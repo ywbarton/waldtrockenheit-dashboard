@@ -26,7 +26,7 @@ const I18N = {
     xAxisTitle: 'Monat', yAxisDeficit: 'VHI-Defizit (Σ(40−VHI))',
     yAxisVhi: 'Mittlerer VHI (0-100)',
     unreliableData: 'unzuverlässige Daten',
-    coverage: 'Abdeckung',
+    coverage: 'Abdeckung', daysLabel: 'Tage', pixelsLabel: 'Pixel', legendAbove: 'Über dem Median', legendBelow: 'Unter dem Median',
     dataDate: 'Datenstand:',
     backToMap: '↑ Karte',
     footerSource: 'Datenquelle: swissEO VHI, © Bundesamt für Landestopografie swisstopo | Waldgefahrenregionen: © Bundesamt für Umwelt (BAFU) | Kartenhintergrund: © swisstopo',
@@ -57,7 +57,7 @@ const I18N = {
     xAxisTitle: 'Mois', yAxisDeficit: 'Déficit VHI (Σ(40−VHI))',
     yAxisVhi: 'VHI moyen (0-100)',
     unreliableData: 'donnée peu fiable',
-    coverage: 'couverture',
+    coverage: 'couverture', daysLabel: 'jours', pixelsLabel: 'pixels', legendAbove: 'Au-dessus de la médiane', legendBelow: 'Sous la médiane',
     dataDate: 'Données au :',
     backToMap: '↑ Carte',
     footerSource: 'Source des données : swissEO VHI, © Office fédéral de topographie swisstopo | Régions de danger forêt : © Office fédéral de l\'environnement (OFEV) | Fond de carte : © swisstopo',
@@ -88,7 +88,7 @@ const I18N = {
     xAxisTitle: 'Mese', yAxisDeficit: 'Deficit VHI (Σ(40−VHI))',
     yAxisVhi: 'VHI medio (0-100)',
     unreliableData: 'dato poco affidabile',
-    coverage: 'copertura',
+    coverage: 'copertura', daysLabel: 'giorni', pixelsLabel: 'pixel', legendAbove: 'Sopra la mediana', legendBelow: 'Sotto la mediana',
     dataDate: 'Dati aggiornati al:',
     backToMap: '↑ Mappa',
     footerSource: 'Fonte dei dati: swissEO VHI, © Ufficio federale di topografia swisstopo | Regioni di pericolo forestale: © Ufficio federale dell\'ambiente (UFAM) | Sfondo mappa: © swisstopo',
@@ -119,7 +119,7 @@ const I18N = {
     xAxisTitle: 'Month', yAxisDeficit: 'VHI deficit (Σ(40−VHI))',
     yAxisVhi: 'Mean VHI (0-100)',
     unreliableData: 'unreliable data',
-    coverage: 'coverage',
+    coverage: 'coverage', daysLabel: 'days', pixelsLabel: 'pixels', legendAbove: 'Above median', legendBelow: 'Below median',
     dataDate: 'Data as of:',
     backToMap: '↑ Map',
     footerSource: 'Data source: swissEO VHI, © Federal Office of Topography swisstopo | Forest hazard regions: © Federal Office for the Environment (FOEN) | Basemap: © swisstopo',
@@ -156,8 +156,10 @@ const DASHBOARD_VERSION = 'V1';
 let mapIndicator = 'deficit'; // 'vhi' | 'deficit'
 
 let timeseriesData = {};
+let stratifiedTimeseriesData = {}; // { regionId: { feuillus: {climatology, years}, resineux: {...} } }
 let strataData = {};
 let regionsGeoJSON = null;
+let selectedForestType = 'global'; // 'global' | 'feuillus' | 'resineux'
 
 let map = null;
 let regionLayerGroup = null;
@@ -180,6 +182,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.getElementById('back-to-map-btn')?.addEventListener('click', () => {
     document.getElementById('map-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('chart-forest-type-select')?.addEventListener('change', (e) => {
+    selectedForestType = e.target.value;
+    updateDeficitChart();
   });
   const indicatorSelectInit = document.getElementById('map-indicator-select');
   if (indicatorSelectInit) indicatorSelectInit.value = mapIndicator;
@@ -224,6 +230,14 @@ function applyStaticTranslations() {
     if (opts[0]) opts[0].textContent = t('indicatorVhi');
     if (opts[1]) opts[1].textContent = t('indicatorDeficit');
   }
+
+  const chartForestSelect = document.getElementById('chart-forest-type-select');
+  if (chartForestSelect) {
+    const opts = chartForestSelect.options;
+    if (opts[0]) opts[0].textContent = t('forestAll');
+    if (opts[1]) opts[1].textContent = t('forestBroadleaf');
+    if (opts[2]) opts[2].textContent = t('forestConifer');
+  }
   set('indicator-label', t('indicatorLabel'));
   set('back-to-map-btn', t('backToMap'));
   renderFooter();
@@ -241,15 +255,17 @@ function renderFooter() {
 
 async function initDashboard() {
   try {
-    const [tsResp, strataResp, geoResp] = await Promise.all([
+    const [tsResp, strataResp, geoResp, stratTsResp] = await Promise.all([
       fetch('data/processed/vhi_timeseries_by_region.json'),
       fetch('data/processed/vhi_stats_by_region_timeseries.json'),
       fetch('data/processed/gefahrenregionen_wgs84.json'),
+      fetch('data/processed/vhi_stratified_timeseries_by_region.json'),
     ]);
 
     if (!tsResp.ok) throw new Error(`${t('loadError')} (${tsResp.status})`);
     timeseriesData = await tsResp.json();
     strataData = strataResp.ok ? await strataResp.json() : {};
+    stratifiedTimeseriesData = stratTsResp.ok ? await stratTsResp.json() : {};
 
     if (geoResp.ok) {
       regionsGeoJSON = await geoResp.json();
@@ -553,9 +569,61 @@ function monthTicks() {
   };
 }
 
+function dayOfYearToLabel(doy) {
+  const d = new Date(Date.UTC(2001, 0, doy)); // annee de reference non-bissextile
+  const dd = String(d.getUTCDate()).padStart(2, '0');
+  const mm = String(d.getUTCMonth() + 1).padStart(2, '0');
+  return `${dd}.${mm}`;
+}
+
+// Aligne une serie annuelle (potentiellement avec des trous) sur le domaine
+// complet jour-de-l'annee de la climatologie -- null la ou aucune donnee.
+function alignToClimatology(climDoy, yearDoy, yearValues) {
+  const lookup = new Map(yearDoy.map((d, i) => [d, yearValues[i]]));
+  return climDoy.map(d => lookup.has(d) ? lookup.get(d) : null);
+}
+
+// Comble les trous INTERNES par interpolation lineaire (entre deux valeurs
+// connues) -- laisse les trous en fin de serie (pas encore de donnee) tels
+// quels, ils sont geres separement par la troncature a maxDoy.
+function interpolateInternalGaps(arr) {
+  const result = arr.slice();
+  let lastValidIdx = null;
+  for (let i = 0; i < result.length; i++) {
+    if (result[i] !== null) {
+      if (lastValidIdx !== null && i - lastValidIdx > 1) {
+        const startVal = result[lastValidIdx];
+        const endVal = result[i];
+        const steps = i - lastValidIdx;
+        for (let k = 1; k < steps; k++) {
+          result[lastValidIdx + k] = startVal + (endVal - startVal) * (k / steps);
+        }
+      }
+      lastValidIdx = i;
+    }
+  }
+  return result;
+}
+
 function updateDeficitChart() {
-  const regionEntry = timeseriesData[selectedRegionId];
-  if (!regionEntry) return;
+  const chartDiv = document.getElementById('deficit-chart');
+
+  let regionEntry;
+  if (selectedForestType === 'global') {
+    regionEntry = timeseriesData[selectedRegionId];
+  } else {
+    regionEntry = stratifiedTimeseriesData[selectedRegionId]?.[selectedForestType];
+  }
+
+  if (!regionEntry) {
+    if (chartDiv) {
+      chartDiv.innerHTML = `<p style="padding:20px;color:#888;">${t('noStrataData')}</p>`;
+    }
+    const noteEl = document.getElementById('deficit-chart-note');
+    if (noteEl) noteEl.textContent = '';
+    return;
+  }
+  if (chartDiv) chartDiv.innerHTML = '';
 
   const rName = regionName(selectedRegionId);
   const clim = regionEntry.climatology;
@@ -564,54 +632,106 @@ function updateDeficitChart() {
   const currentYear = sortedYearKeys[sortedYearKeys.length - 1];
 
   const traces = [];
+  const LINE_GREY_LIGHT = '#c4c4c4';
+  const LINE_GREY_DARK = '#333333';
+  const LINE_WIDTH = 1;
+  const N_BANDS = 20;
+  const BAND_BASE_ALPHA = 0.55;
+  const ORANGE = '230,126,34';
+  const TURQUOISE = '64,200,190';
+  const SPLINE = { shape: 'spline', smoothing: 0.3 };
 
   if (clim) {
+    // Annees passees en gris uniforme, pas d'entree individuelle en legende
+    sortedYearKeys.forEach(year => {
+      if (year === currentYear) return;
+      const yearData = years[year];
+      const isPartial = yearData.coverage_pct < COVERAGE_FULL;
+      const availArr = (yearData.availability_pct || []).map(capAvailability);
+      const pointData = yearData.dates.map((d, i) => [d, availArr[i]]);
+      traces.push({
+        x: yearData.day_of_year, y: yearData.deficit_cum, type: 'scatter', mode: 'lines',
+        name: year, showlegend: false,
+        line: { color: LINE_GREY_LIGHT, width: LINE_WIDTH, dash: isPartial ? 'dot' : 'solid', ...SPLINE },
+        opacity: isPartial ? 0.45 : 0.7,
+        customdata: pointData,
+        hovertemplate: `${year} (${yearData.coverage_pct}% ${t('daysLabel')})<br>%{customdata[0]}<br>${t('deficit')}: %{y:.0f}<br>` +
+          `${t('pixelsLabel')}: %{customdata[1]}%<extra></extra>`,
+      });
+    });
+
+    // Aire degradee : ecart de l'annee en cours vs mediane, uniquement
+    // jusqu'a la derniere date reelle disponible (pas d'extrapolation).
+    // Plusieurs bandes concentriques simulent un degrade (Plotly ne
+    // supporte pas de gradient natif sur un remplissage).
+    if (currentYear && years[currentYear]) {
+      const cur = years[currentYear];
+      const maxDoy = Math.max(...cur.day_of_year);
+      const idx = clim.day_of_year.map((d, i) => i).filter(i => clim.day_of_year[i] <= maxDoy);
+      const doyTrunc = idx.map(i => clim.day_of_year[i]);
+      const medianTrunc = idx.map(i => clim.median[i]);
+      const alignedFull = interpolateInternalGaps(alignToClimatology(clim.day_of_year, cur.day_of_year, cur.deficit_cum));
+      const currentTrunc = idx.map(i => alignedFull[i]);
+
+      const upperTrunc = medianTrunc.map((m, i) => currentTrunc[i] === null ? m : Math.max(currentTrunc[i], m));
+      const lowerTrunc = medianTrunc.map((m, i) => currentTrunc[i] === null ? m : Math.min(currentTrunc[i], m));
+
+      const buildGradientBands = (targetArr, rgb, legendName) => {
+        let prevY = medianTrunc;
+        for (let b = 1; b <= N_BANDS; b++) {
+          const frac = b / N_BANDS;
+          const bandY = medianTrunc.map((m, i) => m + (targetArr[i] - m) * frac);
+          const alpha = BAND_BASE_ALPHA * (b / N_BANDS);
+          traces.push({
+            x: doyTrunc, y: prevY, type: 'scatter', mode: 'lines',
+            line: { width: 0, ...SPLINE }, showlegend: false, hoverinfo: 'skip',
+          });
+          traces.push({
+            x: doyTrunc, y: bandY, type: 'scatter', mode: 'lines',
+            line: { width: 0, ...SPLINE }, fill: 'tonexty', fillcolor: `rgba(${rgb},${alpha.toFixed(2)})`,
+            name: legendName, showlegend: b === N_BANDS, hoverinfo: 'skip',
+          });
+          prevY = bandY;
+        }
+      };
+
+      buildGradientBands(upperTrunc, ORANGE, t('legendAbove'));
+      buildGradientBands(lowerTrunc, TURQUOISE, t('legendBelow'));
+    }
+
+    // Mediane -- meme gris/epaisseur que les autres courbes, trait plein
     traces.push({
       x: clim.day_of_year, y: clim.median, type: 'scatter', mode: 'lines',
-      line: { color: '#1a1a1a', width: 2 },
+      line: { color: LINE_GREY_DARK, width: LINE_WIDTH, dash: 'dot', ...SPLINE },
       name: `${t('median')} ${clim.reference_period}`,
-      hovertemplate: `${t('median')}<br>${t('day')} %{x}<br>${t('deficit')}: %{y:.0f}<extra></extra>`,
+      customdata: clim.day_of_year.map(dayOfYearToLabel),
+      hovertemplate: `${t('median')}<br>%{customdata}<br>${t('deficit')}: %{y:.0f}<extra></extra>`,
     });
   }
 
-  // Annees individuelles (couleur distincte, hors annee en cours)
-  sortedYearKeys.forEach(year => {
-    if (year === currentYear) return;
-    const yearData = years[year];
-    const isPartial = yearData.coverage_pct < COVERAGE_FULL;
-    const availArr = (yearData.availability_pct || []).map(capAvailability);
-    traces.push({
-      x: yearData.day_of_year, y: yearData.deficit_cum, type: 'scatter', mode: 'lines',
-      name: year,
-      line: { color: getYearColor(year), width: 1.5, dash: isPartial ? 'dot' : 'solid' },
-      opacity: isPartial ? 0.55 : 0.9,
-      customdata: availArr,
-      hovertemplate: `${year} (${t('coverage')} ${yearData.coverage_pct}%)<br>${t('day')} %{x}<br>${t('deficit')}: %{y:.0f}<br>` +
-        `${t('coverage')} pixel: %{customdata}%<extra></extra>`,
-    });
-  });
-
-  // Annee en cours : rouge epais, au premier plan
+  // Annee en cours -- meme gris/epaisseur, seul le trait pointille distingue
   if (currentYear && years[currentYear]) {
     const cur = years[currentYear];
     const availArr = (cur.availability_pct || []).map(capAvailability);
+    const pointData = cur.dates.map((d, i) => [d, availArr[i]]);
     traces.push({
       x: cur.day_of_year, y: cur.deficit_cum, type: 'scatter', mode: 'lines',
       name: `${currentYear} ${t('currentYearSuffix')}`,
-      line: { color: '#e34948', width: 3.5 },
-      customdata: availArr,
-      hovertemplate: `${currentYear}<br>${t('day')} %{x}<br>${t('deficit')}: %{y:.0f}<br>` +
-        `${t('coverage')} pixel: %{customdata}%<extra></extra>`,
+      line: { color: LINE_GREY_DARK, width: LINE_WIDTH, ...SPLINE },
+      customdata: pointData,
+      hovertemplate: `${currentYear}<br>%{customdata[0]}<br>${t('deficit')}: %{y:.0f}<br>` +
+        `${t('pixelsLabel')}: %{customdata[1]}%<extra></extra>`,
     });
   }
 
   const layout = {
-    title: { text: `${t('deficitTitlePrefix')} ${rName}`, font: { size: 16 } },
+    title: { text: `${t('deficitTitlePrefix')} ${rName}${selectedForestType !== 'global' ? ' — ' + t(selectedForestType === 'feuillus' ? 'forestBroadleaf' : 'forestConifer') : ''}`, font: { size: 16 } },
     xaxis: { title: t('xAxisTitle'), ...monthTicks() },
     yaxis: { title: t('yAxisDeficit') },
     margin: { t: 40, l: 60, r: 30, b: 50 },
     showlegend: true,
     legend: { orientation: 'h', y: -0.2 },
+    hoverlabel: { bgcolor: '#f5f5f5', bordercolor: '#333333', font: { color: '#333333' } },
   };
 
   Plotly.newPlot('deficit-chart', traces, layout, { responsive: true });
