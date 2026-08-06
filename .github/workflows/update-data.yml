@@ -38,9 +38,11 @@ jobs:
 
       - name: Download and build static rasters (premiere execution uniquement)
         if: steps.cache-rasters.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p data/raw data/processed
-          curl -L -o data/raw/waldmischungsgrad.tif "${{ vars.WALDMISCHUNGSGRAD_URL }}"
+          gh release download data-v1 --repo ${{ github.repository }} --pattern "waldmischungsgrad.tif" --dir data/raw/
           python scripts/build_region_raster.py
 
       - name: Run update pipeline
