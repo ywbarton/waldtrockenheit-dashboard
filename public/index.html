@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Sécheresse Forestière - VHI</title>
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div>
+        <h1 id="page-title">Suivi du VHI par Région d'Alerte</h1>
+        <p id="header-hint" class="header-hint">Cliquez sur une région de la carte pour afficher son détail.</p>
+      </div>
+      <select id="lang-select" class="lang-select">
+        <option value="de" selected>DE</option>
+        <option value="fr">FR</option>
+        <option value="it">IT</option>
+        <option value="en">EN</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <div class="dashboard-grid">
+      <section class="chart-block" id="map-section">
+        <div class="section-header">
+          <h2 id="map-title">Stress hydrique actuel par région</h2>
+          <select id="map-indicator-select" class="header-select">
+            <option value="vhi">VHI actuel</option>
+            <option value="deficit" selected>Déficit cumulé (catégories)</option>
+          </select>
+        </div>
+        <div class="map-wrapper">
+          <div id="region-map"></div>
+          <div id="map-date-badge" class="map-date-badge"></div>
+        </div>
+        <div id="map-legend" class="map-legend"></div>
+      </section>
+
+      <section class="chart-block" id="deficit-section">
+        <div class="section-header">
+          <button id="back-to-map-btn" class="back-button">&uarr; Carte</button>
+          <select id="region-select" class="header-select">
+            <option value="">-- Chargement... --</option>
+          </select>
+        </div>
+        <div id="chart-container">
+          <div id="deficit-chart"></div>
+        </div>
+        <p id="deficit-chart-note" class="chart-note"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer id="app-footer" class="app-footer"></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
