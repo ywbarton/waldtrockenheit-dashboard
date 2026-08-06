@@ -1,0 +1,55 @@
+name: Update VHI Dashboard Data
+
+on:
+  schedule:
+    - cron: '0 3 * * *'   # tous les jours a 3h UTC (5h en ete, 4h en hiver, Suisse)
+  workflow_dispatch:        # permet aussi un declenchement manuel depuis l'onglet Actions
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # waldmischungsgrad.tif (~170 Mo) et region_id.tif ne sont jamais
+      # committes dans git (trop lourds) -- mis en cache une fois pour
+      # toutes entre les executions. La premiere execution les telecharge
+      # depuis un Release GitHub, les suivantes restaurent instantanement
+      # depuis le cache.
+      - name: Cache static rasters
+        id: cache-rasters
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/raw/waldmischungsgrad.tif
+            data/processed/region_id.tif
+          key: static-rasters-v1
+
+      - name: Download and build static rasters (premiere execution uniquement)
+        if: steps.cache-rasters.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p data/raw data/processed
+          curl -L -o data/raw/waldmischungsgrad.tif "${{ vars.WALDMISCHUNGSGRAD_URL }}"
+          python scripts/build_region_raster.py
+
+      - name: Run update pipeline
+        run: python scripts/update_pipeline.py
+
+      - name: Commit and push updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/data/processed/*.json data/processed/vhi_csv_timeseries.csv data/processed/vhi_stratified_daily.csv
+          git diff --cached --quiet || git commit -m "Mise a jour automatique des donnees VHI ($(date -u +%Y-%m-%d))"
+          git push
