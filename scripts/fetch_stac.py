@@ -47,8 +47,7 @@ def get_item(date_str: str = None, lookback_days: int = 21):
 def get_asset_href(item: dict, key_substring: str) -> str:
     assets = item.get("assets", {})
     for key, asset in assets.items():
-        key_lower = key.lower()
-        if key_substring.lower() in key_lower and "vegetation" not in key_lower:
+        if key_substring.lower() in key.lower():
             return asset.get("href")
     raise RuntimeError(
         f"Asset contenant '{key_substring}' introuvable. Disponibles : {list(assets.keys())}"
@@ -86,12 +85,11 @@ def fetch_raster(date_str: str = None) -> tuple:
     return dest, day
 
 
-def find_earliest_available_date(probe_year: int = 2017) -> str:
-    """Interroge toute une annee (avec pagination) pour trouver la date du
-    tout premier item disponible dans la collection -- evite de deviner une
-    date de depart en dur."""
+def list_item_dates_in_range(start_iso: str, end_iso: str) -> list:
+    """Retourne la liste triee (ascendant) des dates 'YYYY-MM-DD' de tous les
+    items dans l'intervalle donne, avec gestion de la pagination."""
     url = f"{STAC_BASE}/collections/{COLLECTION}/items"
-    params = {"datetime": f"{probe_year}-01-01T00:00:00Z/{probe_year}-12-31T23:59:59Z", "limit": 100}
+    params = {"datetime": f"{start_iso}/{end_iso}", "limit": 100}
 
     all_dates = []
     next_url, next_params = url, params
@@ -102,17 +100,44 @@ def find_earliest_available_date(probe_year: int = 2017) -> str:
         for feat in data.get("features", []):
             dt = feat.get("properties", {}).get("datetime", "")
             if dt:
-                all_dates.append(dt)
+                match = re.match(r"(\d{4}-\d{2}-\d{2})", dt)
+                if match:
+                    all_dates.append(match.group(1))
 
         next_link = next((l["href"] for l in data.get("links", []) if l.get("rel") == "next"), None)
         next_url, next_params = (next_link, None) if next_link else (None, None)
 
-    if not all_dates:
-        raise RuntimeError(f"Aucun item trouve en {probe_year}, essayez une autre annee de sonde.")
+    return sorted(set(all_dates))
 
-    earliest = min(all_dates)
-    match = re.match(r"(\d{4}-\d{2}-\d{2})", earliest)
-    return match.group(1) if match else earliest[:10]
+
+def find_earliest_available_date(probe_year: int = 2017) -> str:
+    """Retourne la date du tout premier item disponible dans l'annee sondee."""
+    dates = list_item_dates_in_range(f"{probe_year}-01-01T00:00:00Z", f"{probe_year}-12-31T23:59:59Z")
+    if not dates:
+        raise RuntimeError(f"Aucun item trouve en {probe_year}, essayez une autre annee de sonde.")
+    return dates[0]
+
+
+def find_daily_transition_date(probe_year: int = 2017, min_consecutive_daily: int = 5) -> str:
+    """Trouve la premiere date a partir de laquelle les items s'enchainent
+    quotidiennement (ecart de 1 jour) sur au moins `min_consecutive_daily`
+    occurrences consecutives -- signale le passage du mensuel au quotidien."""
+    dates = list_item_dates_in_range(f"{probe_year}-01-01T00:00:00Z", f"{probe_year}-12-31T23:59:59Z")
+    if len(dates) < min_consecutive_daily + 1:
+        raise RuntimeError(f"Pas assez d'items en {probe_year} pour detecter une transition.")
+
+    parsed = [datetime.date.fromisoformat(d) for d in dates]
+
+    for i in range(len(parsed) - min_consecutive_daily):
+        window = parsed[i:i + min_consecutive_daily + 1]
+        gaps = [(window[j + 1] - window[j]).days for j in range(len(window) - 1)]
+        if all(g == 1 for g in gaps):
+            return dates[i]
+
+    raise RuntimeError(
+        f"Aucune sequence quotidienne de {min_consecutive_daily}+ jours trouvee en {probe_year}. "
+        "La transition a peut-etre lieu l'annee suivante -- relancez avec probe_year+1."
+    )
 
 
 def fetch_csv_bytes(date_str: str) -> bytes:

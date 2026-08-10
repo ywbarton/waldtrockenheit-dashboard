@@ -101,6 +101,11 @@ main {
   flex-shrink: 0;
 }
 
+.header-select-group {
+  display: flex;
+  gap: 8px;
+}
+
 .back-button {
   padding: 6px 12px;
   font-size: 13px;
@@ -131,6 +136,42 @@ main {
 
 #chart-container {
   min-height: 460px;
+}
+
+.deficit-region-heading {
+  grid-column: 1 / -1;
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0 0 4px 0;
+  text-align: center;
+}
+
+.triple-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .triple-chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mini-chart-panel {
+  min-width: 0;
+}
+
+.mini-chart-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary, #555);
+  margin: 0 0 6px 0;
+  text-align: center;
+}
+
+.mini-chart-panel [id^="chart-container-"] {
+  min-height: 300px;
 }
 
 #region-map {

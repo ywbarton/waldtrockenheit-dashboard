@@ -32,10 +32,17 @@
       <section class="chart-block" id="map-section">
         <div class="section-header">
           <h2 id="map-title">Stress hydrique actuel par région</h2>
-          <select id="map-indicator-select" class="header-select">
-            <option value="vhi">VHI actuel</option>
-            <option value="deficit" selected>Déficit cumulé (catégories)</option>
-          </select>
+          <div class="header-select-group">
+            <select id="map-forest-type-select" class="header-select">
+              <option value="global" selected>Toutes forêts</option>
+              <option value="feuillus">Feuillus</option>
+              <option value="resineux">Résineux</option>
+            </select>
+            <select id="map-indicator-select" class="header-select">
+              <option value="vhi">VHI actuel</option>
+              <option value="deficit" selected>Déficit cumulé (catégories)</option>
+            </select>
+          </div>
         </div>
         <div class="map-wrapper">
           <div id="region-map"></div>

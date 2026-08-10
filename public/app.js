@@ -19,7 +19,7 @@ const I18N = {
     strataTitle: 'Aufteilung nach Waldtyp (letzte verfügbare Analyse)',
     noStrataData: 'Noch keine Stratifizierungsdaten für diese Region.',
     noClimData: 'Referenzklimatologie nicht verfügbar.',
-    climNoteTemplate: 'Schwarze Linie = geglätteter Median {period} (fest). Gepunktete Jahre: unvollständige Datenabdeckung.',
+    climNoteTemplate: 'Schwarze Linie = geglätteter Median {period} (fest).',
     unreliableSuffix: '(interpoliert, mit Vorsicht zu interpretieren)',
     currentYearSuffix: '(laufendes Jahr)',
     monthAbbr: ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
@@ -50,7 +50,7 @@ const I18N = {
     strataTitle: 'Stratification par type de forêt (dernière analyse disponible)',
     noStrataData: 'Pas encore de données de stratification pour cette région.',
     noClimData: 'Climatologie de référence indisponible.',
-    climNoteTemplate: 'Ligne noire = médiane lissée {period} (fixe). Années en pointillé : couverture de données partielle.',
+    climNoteTemplate: 'Ligne noire = médiane lissée {period} (fixe).',
     unreliableSuffix: '(interpolé, à interpréter avec prudence)',
     currentYearSuffix: '(année en cours)',
     monthAbbr: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'],
@@ -81,7 +81,7 @@ const I18N = {
     strataTitle: 'Stratificazione per tipo di bosco (ultima analisi disponibile)',
     noStrataData: 'Nessun dato di stratificazione ancora disponibile per questa regione.',
     noClimData: 'Climatologia di riferimento non disponibile.',
-    climNoteTemplate: 'Linea nera = mediana levigata {period} (fissa). Anni tratteggiati: copertura dati parziale.',
+    climNoteTemplate: 'Linea nera = mediana levigata {period} (fissa).',
     unreliableSuffix: '(interpolato, da interpretare con cautela)',
     currentYearSuffix: "(anno in corso)",
     monthAbbr: ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'],
@@ -112,7 +112,7 @@ const I18N = {
     strataTitle: 'Breakdown by forest type (latest available analysis)',
     noStrataData: 'No stratification data yet for this region.',
     noClimData: 'Reference climatology unavailable.',
-    climNoteTemplate: 'Black line = smoothed median {period} (fixed). Dotted years: partial data coverage.',
+    climNoteTemplate: 'Black line = smoothed median {period} (fixed).',
     unreliableSuffix: '(interpolated, interpret with caution)',
     currentYearSuffix: '(current year)',
     monthAbbr: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
@@ -154,12 +154,12 @@ function getYearColor(year) {
 const COVERAGE_FULL = 85;
 const DASHBOARD_VERSION = 'V1';
 let mapIndicator = 'deficit'; // 'vhi' | 'deficit'
+let selectedMapForestType = 'global'; // 'global' | 'feuillus' | 'resineux'
 
 let timeseriesData = {};
 let stratifiedTimeseriesData = {}; // { regionId: { feuillus: {climatology, years}, resineux: {...} } }
 let strataData = {};
 let regionsGeoJSON = null;
-let selectedForestType = 'global'; // 'global' | 'feuillus' | 'resineux'
 
 let map = null;
 let regionLayerGroup = null;
@@ -180,12 +180,12 @@ document.addEventListener('DOMContentLoaded', () => {
     buildLegend();
     if (regionLayerGroup) regionLayerGroup.eachLayer(l => l.setStyle(styleForFeature(l.feature)));
   });
+  document.getElementById('map-forest-type-select')?.addEventListener('change', (e) => {
+    selectedMapForestType = e.target.value;
+    if (regionLayerGroup) regionLayerGroup.eachLayer(l => l.setStyle(styleForFeature(l.feature)));
+  });
   document.getElementById('back-to-map-btn')?.addEventListener('click', () => {
     document.getElementById('map-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-  document.getElementById('chart-forest-type-select')?.addEventListener('change', (e) => {
-    selectedForestType = e.target.value;
-    updateDeficitChart();
   });
   const indicatorSelectInit = document.getElementById('map-indicator-select');
   if (indicatorSelectInit) indicatorSelectInit.value = mapIndicator;
@@ -231,13 +231,17 @@ function applyStaticTranslations() {
     if (opts[1]) opts[1].textContent = t('indicatorDeficit');
   }
 
-  const chartForestSelect = document.getElementById('chart-forest-type-select');
-  if (chartForestSelect) {
-    const opts = chartForestSelect.options;
+  const mapForestSelect = document.getElementById('map-forest-type-select');
+  if (mapForestSelect) {
+    const opts = mapForestSelect.options;
     if (opts[0]) opts[0].textContent = t('forestAll');
     if (opts[1]) opts[1].textContent = t('forestBroadleaf');
     if (opts[2]) opts[2].textContent = t('forestConifer');
   }
+
+  set('panel-title-global', t('forestAll'));
+  set('panel-title-feuillus', t('forestBroadleaf'));
+  set('panel-title-resineux', t('forestConifer'));
   set('indicator-label', t('indicatorLabel'));
   set('back-to-map-btn', t('backToMap'));
   renderFooter();
@@ -277,6 +281,23 @@ async function initDashboard() {
         regionNamesByLang.en[id] = f.properties.name_en;
       });
     }
+
+    // Zones forestieres agregees (regroupement de plusieurs regions
+    // d'alerte, cf. build_macro_region_csv.py) -- IDs 901-905
+    const MACRO_NAMES = {
+      "901": { de: "Jura", fr: "Jura", it: "Giura", en: "Jura" },
+      "902": { de: "Mittelland", fr: "Plateau", it: "Altipiano", en: "Plateau" },
+      "903": { de: "Voralpen", fr: "Préalpes", it: "Prealpi", en: "Prealps" },
+      "904": { de: "Alpen", fr: "Alpes", it: "Alpi", en: "Alps" },
+      "905": { de: "Alpensüdseite", fr: "Sud des Alpes", it: "Sudalpi", en: "Southern Alps" },
+    };
+    Object.entries(MACRO_NAMES).forEach(([id, names]) => {
+      if (!timeseriesData[id]) return; // n'ajoute que si les donnees existent reellement
+      regionNamesByLang.de[id] = `\u2605 ${names.de}`;
+      regionNamesByLang.fr[id] = `\u2605 ${names.fr}`;
+      regionNamesByLang.it[id] = `\u2605 ${names.it}`;
+      regionNamesByLang.en[id] = `\u2605 ${names.en}`;
+    });
 
     applyStaticTranslations();
     populateRegionSelect();
@@ -332,8 +353,18 @@ function capAvailability(value) {
   return Math.max(0, Math.min(100, value));
 }
 
+// Renvoie l'entree de donnees (climatology + years) pour une region, selon
+// le type de foret choisi pour la carte -- global vient de timeseriesData,
+// feuillus/resineux de stratifiedTimeseriesData (schema identique).
+function getMapRegionEntry(regionId) {
+  if (selectedMapForestType === 'global') {
+    return timeseriesData[regionId];
+  }
+  return stratifiedTimeseriesData[regionId]?.[selectedMapForestType];
+}
+
 function getLatestVHI(regionId) {
-  const regionEntry = timeseriesData[regionId];
+  const regionEntry = getMapRegionEntry(regionId);
   if (!regionEntry || !regionEntry.years) return { value: null, availability: null };
 
   const years = Object.keys(regionEntry.years).sort();
@@ -352,7 +383,7 @@ function getLatestVHI(regionId) {
 // climatologie 2018-2025 au MEME jour de l'annee (comparaison equitable,
 // le deficit cumule croit naturellement au fil de la saison).
 function getLatestDeficitCategory(regionId) {
-  const regionEntry = timeseriesData[regionId];
+  const regionEntry = getMapRegionEntry(regionId);
   if (!regionEntry || !regionEntry.years || !regionEntry.climatology) return { category: null, value: null };
 
   const years = Object.keys(regionEntry.years).sort();
@@ -451,12 +482,15 @@ function initMap() {
 
       layer.bindTooltip(() => {
         const name = regionName(id);
+        const forestSuffix = selectedMapForestType !== 'global'
+          ? ` (${t(selectedMapForestType === 'feuillus' ? 'forestBroadleaf' : 'forestConifer')})`
+          : '';
         if (mapIndicator === 'deficit') {
           const { category, value, median, p90 } = getLatestDeficitCategory(id);
           const catLabel = getLabelForDeficitCategory(category);
           const valueText = value !== null && value !== undefined ? value.toFixed(0) : 'n/d';
           const medianText = median !== undefined ? median.toFixed(0) : 'n/d';
-          return `<b>${name}</b> — ${t('deficit')}: ${valueText}<br>${catLabel} (${t('median')}: ${medianText}, P90: ${p90 !== undefined ? p90.toFixed(0) : 'n/d'})`;
+          return `<b>${name}${forestSuffix}</b> — ${t('deficit')}: ${valueText}<br>${catLabel} (${t('median')}: ${medianText}, P90: ${p90 !== undefined ? p90.toFixed(0) : 'n/d'})`;
         }
         const { value, availability } = getLatestVHI(id);
         const valueText = value !== null ? value.toFixed(0) : 'n/d';
@@ -464,7 +498,7 @@ function initMap() {
         const qualityWarning = availability !== null && availability < 50
           ? ` <span style="color:#c0392b;">(${t('unreliableData')})</span>`
           : '';
-        return `<b>${name}</b> — VHI: ${valueText}<br>${t('coverage')}: ${availText}${qualityWarning}`;
+        return `<b>${name}${forestSuffix}</b> — VHI: ${valueText}<br>${t('coverage')}: ${availText}${qualityWarning}`;
       });
 
       layer.on('click', () => {
@@ -607,20 +641,10 @@ function interpolateInternalGaps(arr) {
 
 function updateDeficitChart() {
   const chartDiv = document.getElementById('deficit-chart');
-
-  let regionEntry;
-  if (selectedForestType === 'global') {
-    regionEntry = timeseriesData[selectedRegionId];
-  } else {
-    regionEntry = stratifiedTimeseriesData[selectedRegionId]?.[selectedForestType];
-  }
+  const regionEntry = timeseriesData[selectedRegionId];
 
   if (!regionEntry) {
-    if (chartDiv) {
-      chartDiv.innerHTML = `<p style="padding:20px;color:#888;">${t('noStrataData')}</p>`;
-    }
-    const noteEl = document.getElementById('deficit-chart-note');
-    if (noteEl) noteEl.textContent = '';
+    if (chartDiv) chartDiv.innerHTML = `<p style="padding:20px;color:#888;">${t('noClimData')}</p>`;
     return;
   }
   if (chartDiv) chartDiv.innerHTML = '';
@@ -632,7 +656,6 @@ function updateDeficitChart() {
   const currentYear = sortedYearKeys[sortedYearKeys.length - 1];
 
   const traces = [];
-  const LINE_GREY_LIGHT = '#c4c4c4';
   const LINE_GREY_DARK = '#333333';
   const LINE_WIDTH = 1;
   const N_BANDS = 20;
@@ -642,28 +665,31 @@ function updateDeficitChart() {
   const SPLINE = { shape: 'spline', smoothing: 0.3 };
 
   if (clim) {
-    // Annees passees en gris uniforme, pas d'entree individuelle en legende
+    traces.push({
+      x: clim.day_of_year, y: clim.min, type: 'scatter', mode: 'lines',
+      line: { width: 0, ...SPLINE }, showlegend: false, hoverinfo: 'skip',
+    });
+    traces.push({
+      x: clim.day_of_year, y: clim.max, type: 'scatter', mode: 'lines',
+      line: { width: 0, ...SPLINE }, fill: 'tonexty', fillcolor: 'rgba(180,180,180,0.18)',
+      name: `Min-Max ${clim.reference_period}`, hoverinfo: 'skip',
+    });
+
     sortedYearKeys.forEach(year => {
       if (year === currentYear) return;
       const yearData = years[year];
-      const isPartial = yearData.coverage_pct < COVERAGE_FULL;
       const availArr = (yearData.availability_pct || []).map(capAvailability);
       const pointData = yearData.dates.map((d, i) => [d, availArr[i]]);
       traces.push({
         x: yearData.day_of_year, y: yearData.deficit_cum, type: 'scatter', mode: 'lines',
-        name: year, showlegend: false,
-        line: { color: LINE_GREY_LIGHT, width: LINE_WIDTH, dash: isPartial ? 'dot' : 'solid', ...SPLINE },
-        opacity: isPartial ? 0.45 : 0.7,
+        name: year, showlegend: true, visible: 'legendonly',
+        line: { color: getYearColor(year), width: 1.3, ...SPLINE },
         customdata: pointData,
         hovertemplate: `${year} (${yearData.coverage_pct}% ${t('daysLabel')})<br>%{customdata[0]}<br>${t('deficit')}: %{y:.0f}<br>` +
           `${t('pixelsLabel')}: %{customdata[1]}%<extra></extra>`,
       });
     });
 
-    // Aire degradee : ecart de l'annee en cours vs mediane, uniquement
-    // jusqu'a la derniere date reelle disponible (pas d'extrapolation).
-    // Plusieurs bandes concentriques simulent un degrade (Plotly ne
-    // supporte pas de gradient natif sur un remplissage).
     if (currentYear && years[currentYear]) {
       const cur = years[currentYear];
       const maxDoy = Math.max(...cur.day_of_year);
@@ -699,7 +725,6 @@ function updateDeficitChart() {
       buildGradientBands(lowerTrunc, TURQUOISE, t('legendBelow'));
     }
 
-    // Mediane -- meme gris/epaisseur que les autres courbes, trait plein
     traces.push({
       x: clim.day_of_year, y: clim.median, type: 'scatter', mode: 'lines',
       line: { color: LINE_GREY_DARK, width: LINE_WIDTH, dash: 'dot', ...SPLINE },
@@ -709,7 +734,6 @@ function updateDeficitChart() {
     });
   }
 
-  // Annee en cours -- meme gris/epaisseur, seul le trait pointille distingue
   if (currentYear && years[currentYear]) {
     const cur = years[currentYear];
     const availArr = (cur.availability_pct || []).map(capAvailability);
@@ -724,8 +748,29 @@ function updateDeficitChart() {
     });
   }
 
+  // Superposition feuillus/resineux : uniquement l'annee en cours, sans
+  // leur propre climatologie/bandes -- juste 2 traits colores pour montrer
+  // ou l'agregat "toutes forets" ci-dessus se situe entre les deux essences.
+  const STRATA_COLORS = { feuillus: '#1a7a3c', resineux: '#8b4a1f' };
+  ['feuillus', 'resineux'].forEach(forestType => {
+    const stratEntry = stratifiedTimeseriesData[selectedRegionId]?.[forestType];
+    if (!stratEntry || !stratEntry.years) return;
+    const stratYears = Object.keys(stratEntry.years).sort();
+    const stratCurrentYear = stratYears[stratYears.length - 1];
+    const stratCur = stratEntry.years[stratCurrentYear];
+    if (!stratCur || !stratCur.deficit_cum || !stratCur.deficit_cum.length) return;
+
+    traces.push({
+      x: stratCur.day_of_year, y: stratCur.deficit_cum, type: 'scatter', mode: 'lines',
+      name: `${t(forestType === 'feuillus' ? 'forestBroadleaf' : 'forestConifer')} ${stratCurrentYear}`,
+      line: { color: STRATA_COLORS[forestType], width: 1.5, ...SPLINE },
+      hovertemplate: `${t(forestType === 'feuillus' ? 'forestBroadleaf' : 'forestConifer')} ${stratCurrentYear}<br>` +
+        `${t('day')} %{x}<br>${t('deficit')}: %{y:.0f}<extra></extra>`,
+    });
+  });
+
   const layout = {
-    title: { text: `${t('deficitTitlePrefix')} ${rName}${selectedForestType !== 'global' ? ' — ' + t(selectedForestType === 'feuillus' ? 'forestBroadleaf' : 'forestConifer') : ''}`, font: { size: 16 } },
+    title: { text: `${t('deficitTitlePrefix')} ${rName}`, font: { size: 16 } },
     xaxis: { title: t('xAxisTitle'), ...monthTicks() },
     yaxis: { title: t('yAxisDeficit') },
     margin: { t: 40, l: 60, r: 30, b: 50 },

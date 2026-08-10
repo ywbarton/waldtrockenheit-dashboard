@@ -1,17 +1,17 @@
 """
 Transforme le CSV quotidien en JSON pret pour le frontend.
 
-v6 : abandonne l'historique mensuel interpole (1991-2017). La methode de
-composition temporelle du produit mensuel historique n'est pas documentee
-avec certitude (moyenne vs instantane), et l'interpolation PCHIP amplifiait
-le bruit hivernal en deficit artificiellement eleve (cf. investigation
-precedente). La climatologie de reference est maintenant calculee
-directement a partir des annees quotidiennes reelles disponibles
-(REFERENCE_START_YEAR-REFERENCE_END_YEAR) -- moins d'annees (8 vs 30), mais
-fiable, ce qui prime.
+v7 : source basculee sur vhi_stratified_daily.csv (notre propre calcul
+raster, colonne mean_vhi_global) au lieu de vhi_csv_timeseries.csv (CSV
+officiel swisstopo). Raison : bug identifie et confirme cote swisstopo --
+missing_data (valeur 110) fuite dans leur calcul de moyenne au lieu d'etre
+exclu, biaisant leur vhi_mean a la hausse. Notre propre pipeline filtre
+correctement (vhi <= 100), donc plus fiable en attendant leur correction
+(delai annonce : jours a semaines). A rebasculer sur le CSV officiel une
+fois leur fix confirme et republie.
 
 Reste limite a la periode vegetative (avril-octobre) : l'indice VHI garde
-peu de sens en hiver (neige), independamment du probleme d'interpolation.
+peu de sens en hiver (neige), independamment du probleme ci-dessus.
 """
 
 import json
@@ -19,7 +19,7 @@ import os
 
 import pandas as pd
 
-DAILY_CSV = "data/processed/vhi_csv_timeseries.csv"
+DAILY_CSV = "data/processed/vhi_stratified_daily.csv"
 OUTPUT_JSON = "public/data/processed/vhi_timeseries_by_region.json"
 
 DEFICIT_THRESHOLD = 40
@@ -28,6 +28,8 @@ CUTOFF_DATE = pd.Timestamp("2017-04-01")
 
 VEGETATION_START_MONTH = 4
 VEGETATION_END_MONTH = 10
+VEGETATION_START_DOY = pd.Timestamp(year=2001, month=VEGETATION_START_MONTH, day=1).dayofyear
+VEGETATION_END_DOY = pd.Timestamp(year=2001, month=VEGETATION_END_MONTH, day=31).dayofyear
 
 # Reference "fixe" mais provisoire -- a elargir au fil des annees futures.
 # Volontairement courte (8 ans) car limitee aux donnees quotidiennes fiables.
@@ -67,12 +69,33 @@ def compute_region_series(region_df: pd.DataFrame) -> pd.DataFrame:
     return region_df
 
 
+def fill_climatology_grid(ref: pd.DataFrame) -> pd.DataFrame:
+    """Reindexe chaque annee de reference sur la grille complete
+    jour-de-l'annee (91-304) et reporte la derniere valeur connue dans les
+    trous (report en avant -- legitime pour une somme cumulee : on ne sait
+    pas de combien le deficit a progresse ce jour-la, mais il n'a pas
+    diminue). Sans ca, le jeu d'annees contribuant a la mediane change d'un
+    jour a l'autre au gre des trous, ce qui peut faire "descendre"
+    artificiellement une mediane qui ne devrait jamais pouvoir baisser."""
+    full_doy = range(VEGETATION_START_DOY, VEGETATION_END_DOY + 1)
+    filled_parts = []
+    for year, year_df in ref.groupby("year"):
+        year_df = year_df.set_index("day_of_year").sort_index()
+        year_df = year_df.reindex(full_doy)
+        year_df["deficit_cum"] = year_df["deficit_cum"].ffill()
+        year_df["year"] = year
+        year_df = year_df.dropna(subset=["deficit_cum"]).reset_index().rename(columns={"index": "day_of_year"})
+        filled_parts.append(year_df[["year", "day_of_year", "deficit_cum"]])
+    return pd.concat(filled_parts, ignore_index=True)
+
+
 def build_climatology(region_df: pd.DataFrame) -> dict:
     ref = region_df[
         (region_df["year"] >= REFERENCE_START_YEAR) &
         (region_df["year"] <= REFERENCE_END_YEAR) &
         (region_df["day_of_year"].notna())
     ]
+    ref = fill_climatology_grid(ref)
     if ref.empty:
         return None
 
@@ -131,7 +154,7 @@ def build_recent_years(region_df: pd.DataFrame) -> dict:
             "day_of_year": [int(d) for d in year_df["day_of_year"].tolist()],
             "vhi_mean": year_df["vhi_mean"].round(1).tolist(),
             "deficit_cum": year_df["deficit_cum"].round(1).tolist(),
-            "availability_pct": year_df["availability_percentage"].tolist(),
+            "availability_pct": [None] * len(year_df),  # non fourni par notre pipeline raster
             "coverage_pct": coverage_pct,
         }
     return years_out
@@ -139,6 +162,7 @@ def build_recent_years(region_df: pd.DataFrame) -> dict:
 
 def main():
     daily_df = pd.read_csv(DAILY_CSV, parse_dates=["date"])
+    daily_df = daily_df.rename(columns={"region_id": "REGION_NR", "mean_vhi_global": "vhi_mean"})
     daily_df["vhi_mean"] = pd.to_numeric(daily_df["vhi_mean"], errors="coerce")
     daily_df = daily_df.dropna(subset=["vhi_mean"])
     daily_df = daily_df[daily_df["date"] >= CUTOFF_DATE]
@@ -149,7 +173,7 @@ def main():
     for region_id in all_region_ids:
         region_key = str(int(region_id))
 
-        region_part = daily_df[daily_df["REGION_NR"] == region_id][["date", "vhi_mean", "availability_percentage"]]
+        region_part = daily_df[daily_df["REGION_NR"] == region_id][["date", "vhi_mean"]]
         region_part = filter_isolated_points(region_part)
         if region_part.empty:
             continue
