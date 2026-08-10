@@ -11,7 +11,9 @@ const I18N = {
     mapTitle: 'Aktueller Gesundheitszustand des Walds pro Region',
     forestTypeLabel: 'Waldtyp:',
     forestAll: 'Alle Wälder', forestBroadleaf: 'Laubwald', forestConifer: 'Nadelwald', forestMixed: 'Mischwald',
-    indicatorLabel: 'Indikator:', indicatorVhi: 'Aktueller VHI', indicatorDeficit: 'Kumuliertes Defizit (Kategorien)',
+    indicatorLabel: 'Indikator:', indicatorVhi: 'Aktueller VHI', indicatorDeficit: 'Kumuliertes Defizit (Kategorien)', indicatorExtremeDays: 'Tage in extremem Stress',
+    extremeDaysLabel: 'Tage VHI<10', barplotTitle: 'Tage in extremem Stress pro Jahr',
+    recordBannerIntro: 'Neue Rekorde diese Woche:', recordBannerNone: '',
     catBelowMedian: 'Unter dem Median', catMedianP90: 'Median–P90', catAboveP90: 'Über P90 (ungewöhnlich)', catRecord: 'Historischer Rekord',
     legendVhi: ['Extrem gestresst (<10)', 'Sehr gestresst (10-20)', 'Gestresst (20-30)', 'Leicht gestresst (30-40)', 'Normal (40-50)', 'Gut (50-60)', 'Exzellent (60-100)'],
     vhiLegend: ['Extrem gestresst (<10)', 'Sehr gestresst (10-20)', 'Gestresst (20-30)', 'Leicht gestresst (30-40)', 'Normal (40-50)', 'Gut (50-60)', 'Exzellent (60-100)'],
@@ -28,7 +30,7 @@ const I18N = {
     unreliableData: 'unzuverlässige Daten',
     coverage: 'Abdeckung', daysLabel: 'Tage', pixelsLabel: 'Pixel', legendAbove: 'Über dem Median', legendBelow: 'Unter dem Median',
     dataDate: 'Datenstand:',
-    backToMap: '↑ Karte',
+    overviewTitle: 'Übersicht', navOverview: 'Übersicht', navRegional: 'Regionalanalyse',
     footerSource: 'Datenquelle: swissEO VHI, © Bundesamt für Landestopografie swisstopo | Waldgefahrenregionen: © Bundesamt für Umwelt (BAFU) | Kartenhintergrund: © swisstopo',
     footerDisclaimer: 'Dieses Dashboard ist ein persönliches Werkzeug auf Basis offener Daten (OGD) — keine offizielle Publikation von swisstopo oder BAFU.',
     footerVersion: 'Version',
@@ -43,7 +45,9 @@ const I18N = {
     mapTitle: 'État de santé forestière actuel par région',
     forestTypeLabel: 'Type de forêt :',
     forestAll: 'Toutes forêts', forestBroadleaf: 'Feuillus', forestConifer: 'Résineux', forestMixed: 'Mixte',
-    indicatorLabel: 'Indicateur :', indicatorVhi: 'VHI actuel', indicatorDeficit: 'Déficit cumulé (catégories)',
+    indicatorLabel: 'Indicateur :', indicatorVhi: 'VHI actuel', indicatorDeficit: 'Déficit cumulé (catégories)', indicatorExtremeDays: 'Jours en stress extrême',
+    extremeDaysLabel: 'Jours VHI<10', barplotTitle: 'Jours en stress extrême par année',
+    recordBannerIntro: 'Nouveaux records cette semaine :', recordBannerNone: '',
     catBelowMedian: 'Sous la médiane', catMedianP90: 'Médiane–P90', catAboveP90: 'Au-dessus du P90 (inhabituel)', catRecord: 'Record historique',
     legendVhi: ['Extrêmement stressé (<10)', 'Très stressé (10-20)', 'Stressé (20-30)', 'Légèrement stressé (30-40)', 'Normal (40-50)', 'Bon (50-60)', 'Excellent (60-100)'],
     deficitTitlePrefix: 'Déficit cumulé de santé forestière (VHI) —',
@@ -59,7 +63,7 @@ const I18N = {
     unreliableData: 'donnée peu fiable',
     coverage: 'couverture', daysLabel: 'jours', pixelsLabel: 'pixels', legendAbove: 'Au-dessus de la médiane', legendBelow: 'Sous la médiane',
     dataDate: 'Données au :',
-    backToMap: '↑ Carte',
+    overviewTitle: "Vue d'ensemble", navOverview: "Vue d'ensemble", navRegional: 'Analyse régionale',
     footerSource: 'Source des données : swissEO VHI, © Office fédéral de topographie swisstopo | Régions de danger forêt : © Office fédéral de l\'environnement (OFEV) | Fond de carte : © swisstopo',
     footerDisclaimer: 'Ce dashboard est un outil personnel utilisant des données ouvertes (OGD) — il ne constitue pas une publication officielle de swisstopo ou de l\'OFEV.',
     footerVersion: 'Version',
@@ -74,7 +78,9 @@ const I18N = {
     mapTitle: 'Stato di salute forestale attuale per regione',
     forestTypeLabel: 'Tipo di bosco:',
     forestAll: 'Tutti i boschi', forestBroadleaf: 'Latifoglie', forestConifer: 'Conifere', forestMixed: 'Misto',
-    indicatorLabel: 'Indicatore:', indicatorVhi: 'VHI attuale', indicatorDeficit: 'Deficit cumulato (categorie)',
+    indicatorLabel: 'Indicatore:', indicatorVhi: 'VHI attuale', indicatorDeficit: 'Deficit cumulato (categorie)', indicatorExtremeDays: 'Giorni in stress estremo',
+    extremeDaysLabel: 'Giorni VHI<10', barplotTitle: 'Giorni in stress estremo per anno',
+    recordBannerIntro: 'Nuovi record questa settimana:', recordBannerNone: '',
     catBelowMedian: 'Sotto la mediana', catMedianP90: 'Mediana–P90', catAboveP90: 'Sopra il P90 (insolito)', catRecord: 'Record storico',
     legendVhi: ['Estremamente stressato (<10)', 'Molto stressato (10-20)', 'Stressato (20-30)', 'Leggermente stressato (30-40)', 'Normale (40-50)', 'Buono (50-60)', 'Eccellente (60-100)'],
     deficitTitlePrefix: 'Deficit cumulato di salute forestale (VHI) —',
@@ -90,7 +96,7 @@ const I18N = {
     unreliableData: 'dato poco affidabile',
     coverage: 'copertura', daysLabel: 'giorni', pixelsLabel: 'pixel', legendAbove: 'Sopra la mediana', legendBelow: 'Sotto la mediana',
     dataDate: 'Dati aggiornati al:',
-    backToMap: '↑ Mappa',
+    overviewTitle: 'Panoramica', navOverview: 'Panoramica', navRegional: 'Analisi regionale',
     footerSource: 'Fonte dei dati: swissEO VHI, © Ufficio federale di topografia swisstopo | Regioni di pericolo forestale: © Ufficio federale dell\'ambiente (UFAM) | Sfondo mappa: © swisstopo',
     footerDisclaimer: 'Questa dashboard è uno strumento personale basato su dati aperti (OGD) — non è una pubblicazione ufficiale di swisstopo o dell\'UFAM.',
     footerVersion: 'Versione',
@@ -105,7 +111,9 @@ const I18N = {
     mapTitle: 'Current forest health status by region',
     forestTypeLabel: 'Forest type:',
     forestAll: 'All forests', forestBroadleaf: 'Broadleaf', forestConifer: 'Conifer', forestMixed: 'Mixed',
-    indicatorLabel: 'Indicator:', indicatorVhi: 'Current VHI', indicatorDeficit: 'Cumulative deficit (categories)',
+    indicatorLabel: 'Indicator:', indicatorVhi: 'Current VHI', indicatorDeficit: 'Cumulative deficit (categories)', indicatorExtremeDays: 'Days in extreme stress',
+    extremeDaysLabel: 'Days VHI<10', barplotTitle: 'Days in extreme stress per year',
+    recordBannerIntro: 'New records this week:', recordBannerNone: '',
     catBelowMedian: 'Below median', catMedianP90: 'Median–P90', catAboveP90: 'Above P90 (unusual)', catRecord: 'Historical record',
     legendVhi: ['Extremely stressed (<10)', 'Very stressed (10-20)', 'Stressed (20-30)', 'Slightly stressed (30-40)', 'Normal (40-50)', 'Good (50-60)', 'Excellent (60-100)'],
     deficitTitlePrefix: 'Cumulative forest health deficit (VHI) —',
@@ -121,7 +129,7 @@ const I18N = {
     unreliableData: 'unreliable data',
     coverage: 'coverage', daysLabel: 'days', pixelsLabel: 'pixels', legendAbove: 'Above median', legendBelow: 'Below median',
     dataDate: 'Data as of:',
-    backToMap: '↑ Map',
+    overviewTitle: 'Overview', navOverview: 'Overview', navRegional: 'Regional analysis',
     footerSource: 'Data source: swissEO VHI, © Federal Office of Topography swisstopo | Forest hazard regions: © Federal Office for the Environment (FOEN) | Basemap: © swisstopo',
     footerDisclaimer: 'This dashboard is a personal tool built on open data (OGD) — it is not an official publication of swisstopo or FOEN.',
     footerVersion: 'Version',
@@ -153,7 +161,6 @@ function getYearColor(year) {
 
 const COVERAGE_FULL = 85;
 const DASHBOARD_VERSION = 'V1';
-let mapIndicator = 'deficit'; // 'vhi' | 'deficit'
 let selectedMapForestType = 'global'; // 'global' | 'feuillus' | 'resineux'
 
 let timeseriesData = {};
@@ -161,9 +168,12 @@ let stratifiedTimeseriesData = {}; // { regionId: { feuillus: {climatology, year
 let strataData = {};
 let regionsGeoJSON = null;
 
-let map = null;
-let regionLayerGroup = null;
-const layerByRegionId = {};
+const MAP_CONFIGS = [
+  { indicator: 'vhi', mapDivId: 'region-map-vhi', legendDivId: 'map-legend-vhi', titleKey: 'indicatorVhi', titleElId: 'map-title-vhi' },
+  { indicator: 'deficit', mapDivId: 'region-map-deficit', legendDivId: 'map-legend-deficit', titleKey: 'indicatorDeficit', titleElId: 'map-title-deficit' },
+  { indicator: 'extreme_days', mapDivId: 'region-map-extreme', legendDivId: 'map-legend-extreme', titleKey: 'indicatorExtremeDays', titleElId: 'map-title-extreme' },
+];
+const mapsState = {}; // indicator -> { map, layerGroup, layerByRegionId }
 let selectedRegionId = null;
 
 // =================================================================
@@ -175,30 +185,49 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('region-select')?.addEventListener('change', (e) => {
     selectRegion(e.target.value);
   });
-  document.getElementById('map-indicator-select')?.addEventListener('change', (e) => {
-    mapIndicator = e.target.value;
-    buildLegend();
-    if (regionLayerGroup) regionLayerGroup.eachLayer(l => l.setStyle(styleForFeature(l.feature)));
-  });
   document.getElementById('map-forest-type-select')?.addEventListener('change', (e) => {
     selectedMapForestType = e.target.value;
-    if (regionLayerGroup) regionLayerGroup.eachLayer(l => l.setStyle(styleForFeature(l.feature)));
+    restyleAllMaps();
   });
-  document.getElementById('back-to-map-btn')?.addEventListener('click', () => {
-    document.getElementById('map-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.getElementById('back-to-overview-btn')?.addEventListener('click', () => {
+    document.getElementById('overview-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-  const indicatorSelectInit = document.getElementById('map-indicator-select');
-  if (indicatorSelectInit) indicatorSelectInit.value = mapIndicator;
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById(btn.dataset.target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Met en valeur le bouton correspondant a la section actuellement visible
+  const sectionIds = ['overview-section', 'regional-section'];
+  const setActiveNav = (sectionId) => {
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.target === sectionId);
+    });
+  };
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) setActiveNav(entry.target.id);
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' }); // se declenche quand la section occupe le milieu de l'ecran
+    sectionIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  }
   document.getElementById('forest-type-select')?.addEventListener('change', updateStrataChart);
   document.getElementById('lang-select')?.addEventListener('change', (e) => {
     currentLang = e.target.value;
     applyStaticTranslations();
     populateRegionSelect();
-    buildLegend();
-    if (regionLayerGroup) regionLayerGroup.eachLayer(l => l.setStyle(styleForFeature(l.feature)));
+    MAP_CONFIGS.forEach(config => buildLegend(config.indicator, config.legendDivId));
+    restyleAllMaps();
     updateDeficitChart();
     updateStrataChart();
     updateDateBadge();
+    updateRecordBanner();
+    updateExtremeDaysBarplot();
   });
 });
 
@@ -210,10 +239,14 @@ function applyStaticTranslations() {
   const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
   set('page-title', t('pageTitle'));
   set('header-hint', t('headerHint'));
-  set('region-label', t('regionLabel'));
-  set('map-title', t('mapTitle'));
+  set('overview-title', t('overviewTitle'));
   set('forest-type-label', t('forestTypeLabel'));
   set('strata-title', t('strataTitle'));
+  set('nav-overview-btn', t('navOverview'));
+  set('nav-regional-btn', t('navRegional'));
+  set('back-to-overview-btn', `\u2191 ${t('navOverview')}`);
+
+  MAP_CONFIGS.forEach(config => set(config.titleElId, t(config.titleKey)));
 
   const forestSelect = document.getElementById('forest-type-select');
   if (forestSelect) {
@@ -224,13 +257,6 @@ function applyStaticTranslations() {
     if (opts[3]) opts[3].textContent = t('forestMixed');
   }
 
-  const indicatorSelect = document.getElementById('map-indicator-select');
-  if (indicatorSelect) {
-    const opts = indicatorSelect.options;
-    if (opts[0]) opts[0].textContent = t('indicatorVhi');
-    if (opts[1]) opts[1].textContent = t('indicatorDeficit');
-  }
-
   const mapForestSelect = document.getElementById('map-forest-type-select');
   if (mapForestSelect) {
     const opts = mapForestSelect.options;
@@ -239,11 +265,6 @@ function applyStaticTranslations() {
     if (opts[2]) opts[2].textContent = t('forestConifer');
   }
 
-  set('panel-title-global', t('forestAll'));
-  set('panel-title-feuillus', t('forestBroadleaf'));
-  set('panel-title-resineux', t('forestConifer'));
-  set('indicator-label', t('indicatorLabel'));
-  set('back-to-map-btn', t('backToMap'));
   renderFooter();
 }
 
@@ -303,10 +324,12 @@ async function initDashboard() {
     populateRegionSelect();
 
     if (regionsGeoJSON) {
-      initMap();
+      initAllMaps();
     } else {
-      document.getElementById('region-map').innerHTML =
-        `<p style="padding:20px;color:#888;">${t('mapUnavailable')}</p>`;
+      MAP_CONFIGS.forEach(config => {
+        const el = document.getElementById(config.mapDivId);
+        if (el) el.innerHTML = `<p style="padding:10px;color:#888;font-size:12px;">${t('mapUnavailable')}</p>`;
+      });
     }
 
     const firstRegionId = Object.keys(timeseriesData).sort((a, b) => parseInt(a) - parseInt(b))[0];
@@ -314,12 +337,12 @@ async function initDashboard() {
       selectedRegionId = firstRegionId;
       const regionSelect = document.getElementById('region-select');
       if (regionSelect) regionSelect.value = firstRegionId;
-      if (layerByRegionId[firstRegionId]) {
-        layerByRegionId[firstRegionId].setStyle(styleForFeature(layerByRegionId[firstRegionId].feature));
-      }
+      restyleAllMaps();
       updateDeficitChart();
       updateStrataChart();
+      updateExtremeDaysBarplot();
     }
+    updateRecordBanner();
 
   } catch (error) {
     console.error("Erreur lors de l'initialisation :", error);
@@ -382,6 +405,41 @@ function getLatestVHI(regionId) {
 // Categorise le deficit cumule de l'annee en cours par rapport a la
 // climatologie 2018-2025 au MEME jour de l'annee (comparaison equitable,
 // le deficit cumule croit naturellement au fil de la saison).
+// Categorise le deficit cumule d'une region a un jour-de-l'annee precis
+// (pas forcement le dernier) -- necessaire pour comparer a une date passee
+// (ex. le bandeau "nouveaux records", qui compare a il y a 7 jours).
+// Utilise toujours timeseriesData (global), independamment du filtre de
+// foret choisi pour la carte -- le bandeau porte sur l'indicateur principal.
+function getDeficitCategoryAtDoy(regionId, targetDoy) {
+  const regionEntry = timeseriesData[regionId];
+  if (!regionEntry || !regionEntry.years || !regionEntry.climatology) return { category: null, value: null };
+
+  const years = Object.keys(regionEntry.years).sort();
+  const currentYear = years[years.length - 1];
+  const series = regionEntry.years[currentYear];
+  if (!series || !series.deficit_cum) return { category: null, value: null };
+
+  const i = series.day_of_year.indexOf(targetDoy);
+  if (i === -1) return { category: null, value: null };
+  const value = series.deficit_cum[i];
+
+  const clim = regionEntry.climatology;
+  const climIdx = clim.day_of_year.indexOf(targetDoy);
+  if (climIdx === -1) return { category: null, value };
+
+  const median = clim.median[climIdx];
+  const p90 = clim.p90[climIdx];
+  const max = clim.max[climIdx];
+
+  let category;
+  if (value > max) category = 'record';
+  else if (value > p90) category = 'above_p90';
+  else if (value > median) category = 'median_p90';
+  else category = 'below_median';
+
+  return { category, value, median, p90, max };
+}
+
 function getLatestDeficitCategory(regionId) {
   const regionEntry = getMapRegionEntry(regionId);
   if (!regionEntry || !regionEntry.years || !regionEntry.climatology) return { category: null, value: null };
@@ -410,6 +468,44 @@ function getLatestDeficitCategory(regionId) {
   else category = 'below_median';
 
   return { category, value, median, p90, max };
+}
+
+// Regions dont le dernier point disponible est en "record" alors qu'elles
+// ne l'etaient pas il y a 7 jours -- pour le bandeau.
+function getNewRecordRegions() {
+  const result = [];
+  Object.keys(timeseriesData).forEach(regionId => {
+    const regionEntry = timeseriesData[regionId];
+    const years = Object.keys(regionEntry.years || {}).sort();
+    const currentYear = years[years.length - 1];
+    const series = regionEntry.years?.[currentYear];
+    if (!series || !series.day_of_year || !series.day_of_year.length) return;
+
+    const latestDoy = series.day_of_year[series.day_of_year.length - 1];
+    const weekAgoDoy = latestDoy - 7;
+
+    const current = getDeficitCategoryAtDoy(regionId, latestDoy);
+    const past = getDeficitCategoryAtDoy(regionId, weekAgoDoy);
+
+    if (current.category === 'record' && past.category !== null && past.category !== 'record') {
+      result.push(regionId);
+    }
+  });
+  return result;
+}
+
+function updateRecordBanner() {
+  const banner = document.getElementById('record-banner');
+  if (!banner) return;
+  const newRecords = getNewRecordRegions();
+  if (newRecords.length === 0) {
+    banner.style.display = 'none';
+    banner.textContent = '';
+    return;
+  }
+  const names = newRecords.map(id => regionName(id)).join(', ');
+  banner.textContent = `${t('recordBannerIntro')} ${names}`;
+  banner.style.display = 'block';
 }
 
 const DEFICIT_CATEGORY_COLORS = {
@@ -443,85 +539,146 @@ function getColorForVHI(value) {
   return '#229954';
 }
 
+const EXTREME_VHI_THRESHOLD = 10;
+
+// Nombre TOTAL de jours (pas consecutifs) ou le VHI est passe sous le
+// seuil "extremement stresse", pour une annee donnee. Delibere : un
+// compteur consecutif se remettrait a zero au moindre episode frais/humide
+// passager (bruit thermique du TCI), sans que la foret aille reellement
+// mieux -- un total cumule est plus robuste.
+function countExtremeDays(regionId, forestType, year) {
+  const source = forestType === 'global' ? timeseriesData[regionId] : stratifiedTimeseriesData[regionId]?.[forestType];
+  const series = source?.years?.[year];
+  if (!series || !series.vhi_mean) return null;
+  return series.vhi_mean.filter(v => v !== null && v < EXTREME_VHI_THRESHOLD).length;
+}
+
+function getLatestExtremeDaysCount(regionId) {
+  const source = selectedMapForestType === 'global' ? timeseriesData[regionId] : stratifiedTimeseriesData[regionId]?.[selectedMapForestType];
+  const years = Object.keys(source?.years || {}).sort();
+  if (!years.length) return null;
+  const currentYear = years[years.length - 1];
+  return countExtremeDays(regionId, selectedMapForestType, currentYear);
+}
+
+function getColorForExtremeDays(count) {
+  if (count === null || count === undefined) return '#cccccc';
+  if (count === 0) return '#d4efdf';
+  if (count <= 5) return '#f4d03f';
+  if (count <= 15) return '#e67e22';
+  if (count <= 30) return '#cb4335';
+  return '#7b241c';
+}
+
 // Plus de bordure noire epaisse pour la region selectionnee -- juste une
 // opacite de remplissage plus marquee, moins agressif visuellement.
-function styleForFeature(feature) {
+function getFillColorForIndicator(regionId, indicatorType) {
+  if (indicatorType === 'deficit') {
+    const { category } = getLatestDeficitCategory(regionId);
+    return getColorForDeficitCategory(category);
+  }
+  if (indicatorType === 'extreme_days') {
+    return getColorForExtremeDays(getLatestExtremeDaysCount(regionId));
+  }
+  const { value } = getLatestVHI(regionId);
+  return getColorForVHI(value);
+}
+
+function styleForFeature(feature, indicatorType) {
   const id = String(feature.properties.ID);
   const isSelected = id === selectedRegionId;
-
-  let fillColor;
-  if (mapIndicator === 'deficit') {
-    const { category } = getLatestDeficitCategory(id);
-    fillColor = getColorForDeficitCategory(category);
-  } else {
-    const { value } = getLatestVHI(id);
-    fillColor = getColorForVHI(value);
-  }
-
   return {
-    fillColor,
+    fillColor: getFillColorForIndicator(id, indicatorType),
     fillOpacity: isSelected ? 0.95 : 0.7,
     color: '#666666',
     weight: 1,
   };
 }
 
-function initMap() {
-  map = L.map('region-map', { scrollWheelZoom: false }).setView([46.8, 8.2], 8);
+function buildTooltipForIndicator(id, indicatorType) {
+  const name = regionName(id);
+  const forestSuffix = selectedMapForestType !== 'global'
+    ? ` (${t(selectedMapForestType === 'feuillus' ? 'forestBroadleaf' : 'forestConifer')})`
+    : '';
+  if (indicatorType === 'deficit') {
+    const { category, value, median, p90 } = getLatestDeficitCategory(id);
+    const catLabel = getLabelForDeficitCategory(category);
+    const valueText = value !== null && value !== undefined ? value.toFixed(0) : 'n/d';
+    const medianText = median !== undefined ? median.toFixed(0) : 'n/d';
+    return `<b>${name}${forestSuffix}</b> — ${t('deficit')}: ${valueText}<br>${catLabel} (${t('median')}: ${medianText}, P90: ${p90 !== undefined ? p90.toFixed(0) : 'n/d'})`;
+  }
+  if (indicatorType === 'extreme_days') {
+    const count = getLatestExtremeDaysCount(id);
+    const countText = count !== null ? count : 'n/d';
+    return `<b>${name}${forestSuffix}</b> — ${t('extremeDaysLabel')}: ${countText}`;
+  }
+  const { value, availability } = getLatestVHI(id);
+  const valueText = value !== null ? value.toFixed(0) : 'n/d';
+  const availText = availability !== null ? `${availability.toFixed(0)}%` : 'n/d';
+  const qualityWarning = availability !== null && availability < 50
+    ? ` <span style="color:#c0392b;">(${t('unreliableData')})</span>`
+    : '';
+  return `<b>${name}${forestSuffix}</b> — VHI: ${valueText}<br>${t('coverage')}: ${availText}${qualityWarning}`;
+}
+
+function initOneMap(config) {
+  const el = document.getElementById(config.mapDivId);
+  if (!el) return;
+
+  // Cartes de la vue d'ensemble : statiques (clic + survol seulement),
+  // pas de zoom/pan -- 3 instances simultanees, on garde ca leger.
+  const leafletMap = L.map(config.mapDivId, {
+    zoomControl: false, scrollWheelZoom: false, dragging: false,
+    touchZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false,
+  }).setView([46.8, 8.2], 8);
 
   L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg', {
     attribution: '&copy; <a href="https://www.swisstopo.admin.ch">swisstopo</a>',
     maxZoom: 18,
-  }).addTo(map);
+    // Si une tuile ne charge pas (frequent avec 3 cartes simultanees),
+    // remplace par un gris clair uni plutot que de laisser un trou blanc.
+    errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAOTk5AAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==',
+  }).addTo(leafletMap);
 
-  regionLayerGroup = L.geoJSON(regionsGeoJSON, {
-    style: styleForFeature,
+  const layerByRegionId = {};
+  const layerGroup = L.geoJSON(regionsGeoJSON, {
+    style: (feature) => styleForFeature(feature, config.indicator),
     onEachFeature: (feature, layer) => {
       const id = String(feature.properties.ID);
       layerByRegionId[id] = layer;
 
-      layer.bindTooltip(() => {
-        const name = regionName(id);
-        const forestSuffix = selectedMapForestType !== 'global'
-          ? ` (${t(selectedMapForestType === 'feuillus' ? 'forestBroadleaf' : 'forestConifer')})`
-          : '';
-        if (mapIndicator === 'deficit') {
-          const { category, value, median, p90 } = getLatestDeficitCategory(id);
-          const catLabel = getLabelForDeficitCategory(category);
-          const valueText = value !== null && value !== undefined ? value.toFixed(0) : 'n/d';
-          const medianText = median !== undefined ? median.toFixed(0) : 'n/d';
-          return `<b>${name}${forestSuffix}</b> — ${t('deficit')}: ${valueText}<br>${catLabel} (${t('median')}: ${medianText}, P90: ${p90 !== undefined ? p90.toFixed(0) : 'n/d'})`;
-        }
-        const { value, availability } = getLatestVHI(id);
-        const valueText = value !== null ? value.toFixed(0) : 'n/d';
-        const availText = availability !== null ? `${availability.toFixed(0)}%` : 'n/d';
-        const qualityWarning = availability !== null && availability < 50
-          ? ` <span style="color:#c0392b;">(${t('unreliableData')})</span>`
-          : '';
-        return `<b>${name}${forestSuffix}</b> — VHI: ${valueText}<br>${t('coverage')}: ${availText}${qualityWarning}`;
-      });
+      layer.bindTooltip(() => buildTooltipForIndicator(id, config.indicator));
 
       layer.on('click', () => {
         selectRegion(id);
-        document.getElementById('deficit-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('regional-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
       layer.on('mouseover', () => layer.setStyle({ weight: 2 }));
-      layer.on('mouseout', () => layer.setStyle(styleForFeature(feature)));
+      layer.on('mouseout', () => layer.setStyle(styleForFeature(feature, config.indicator)));
     },
-  }).addTo(map);
+  }).addTo(leafletMap);
 
-  // Ajuste le zoom sur l'etendue reelle des regions plutot qu'un
-  // centre/zoom fixe -- evite que la carte soit tronquee selon la largeur
-  // reelle du conteneur (grille 2 colonnes).
-  map.fitBounds(regionLayerGroup.getBounds(), { padding: [10, 10] });
+  leafletMap.fitBounds(layerGroup.getBounds(), { padding: [5, 5] });
+  setTimeout(() => leafletMap.invalidateSize(), 0);
+  window.addEventListener('resize', () => leafletMap.invalidateSize());
 
-  // Leaflet peut mesurer un conteneur pas encore stabilise par la grille
-  // CSS au moment de l'init -- invalidateSize corrige la taille apres coup.
-  setTimeout(() => map.invalidateSize(), 0);
-  window.addEventListener('resize', () => map.invalidateSize());
+  mapsState[config.indicator] = { map: leafletMap, layerGroup, layerByRegionId };
+  buildLegend(config.indicator, config.legendDivId);
+}
 
-  buildLegend();
+function initAllMaps() {
+  MAP_CONFIGS.forEach((config, i) => {
+    setTimeout(() => initOneMap(config), i * 150);
+  });
   updateDateBadge();
+}
+
+function restyleAllMaps() {
+  MAP_CONFIGS.forEach(config => {
+    const state = mapsState[config.indicator];
+    if (!state) return;
+    state.layerGroup.eachLayer(l => l.setStyle(styleForFeature(l.feature, config.indicator)));
+  });
 }
 
 function getLatestDataDate() {
@@ -547,19 +704,27 @@ function updateDateBadge() {
   badge.textContent = `${t('dataDate')} ${d}.${m}.${y}`;
 }
 
-function buildLegend() {
-  const legendEl = document.getElementById('map-legend');
+function buildLegend(indicatorType, legendDivId) {
+  const legendEl = document.getElementById(legendDivId);
   if (!legendEl) return;
 
   const vhiColors = ['#7b241c', '#cb4335', '#e67e22', '#f4d03f', '#d4efdf', '#58d68d', '#229954'];
-  const classes = mapIndicator === 'deficit'
-    ? [
-        { key: t('catBelowMedian'), color: DEFICIT_CATEGORY_COLORS.below_median },
-        { key: t('catMedianP90'), color: DEFICIT_CATEGORY_COLORS.median_p90 },
-        { key: t('catAboveP90'), color: DEFICIT_CATEGORY_COLORS.above_p90 },
-        { key: t('catRecord'), color: DEFICIT_CATEGORY_COLORS.record },
-      ]
-    : t('legendVhi').map((label, i) => ({ key: label, color: vhiColors[i] }));
+  const extremeColors = ['#d4efdf', '#f4d03f', '#e67e22', '#cb4335', '#7b241c'];
+  const extremeLabels = ['0', '1-5', '6-15', '16-30', '>30'];
+
+  let classes;
+  if (indicatorType === 'deficit') {
+    classes = [
+      { key: t('catBelowMedian'), color: DEFICIT_CATEGORY_COLORS.below_median },
+      { key: t('catMedianP90'), color: DEFICIT_CATEGORY_COLORS.median_p90 },
+      { key: t('catAboveP90'), color: DEFICIT_CATEGORY_COLORS.above_p90 },
+      { key: t('catRecord'), color: DEFICIT_CATEGORY_COLORS.record },
+    ];
+  } else if (indicatorType === 'extreme_days') {
+    classes = extremeLabels.map((label, i) => ({ key: `${t('extremeDaysLabel')}: ${label}`, color: extremeColors[i] }));
+  } else {
+    classes = t('legendVhi').map((label, i) => ({ key: label, color: vhiColors[i] }));
+  }
 
   legendEl.innerHTML = classes.map(c =>
     `<span class="legend-item"><span class="legend-swatch" style="background:${c.color}"></span>${c.key}</span>`
@@ -572,7 +737,6 @@ function buildLegend() {
 function selectRegion(regionId) {
   if (!regionId || !timeseriesData[regionId]) return;
 
-  const previousId = selectedRegionId;
   selectedRegionId = regionId;
 
   const regionSelect = document.getElementById('region-select');
@@ -580,17 +744,43 @@ function selectRegion(regionId) {
     regionSelect.value = regionId;
   }
 
-  if (regionLayerGroup) {
-    if (previousId && layerByRegionId[previousId]) {
-      layerByRegionId[previousId].setStyle(styleForFeature(layerByRegionId[previousId].feature));
-    }
-    if (layerByRegionId[regionId]) {
-      layerByRegionId[regionId].setStyle(styleForFeature(layerByRegionId[regionId].feature));
-    }
-  }
-
+  restyleAllMaps();
   updateDeficitChart();
   updateStrataChart();
+  updateExtremeDaysBarplot();
+}
+
+// Barplot : nombre de jours en stress extreme, une barre par annee,
+// pour la region selectionnee (VHI global uniquement, plus simple a lire).
+function updateExtremeDaysBarplot() {
+  const container = document.getElementById('extreme-days-barplot');
+  if (!container) return;
+
+  const regionEntry = timeseriesData[selectedRegionId];
+  const years = Object.keys(regionEntry?.years || {}).sort();
+  if (!years.length) { container.innerHTML = ''; return; }
+
+  const counts = years.map(y => countExtremeDays(selectedRegionId, 'global', y));
+  const validPairs = years.map((y, i) => [y, counts[i]]).filter(([, c]) => c !== null);
+  if (!validPairs.length) { container.innerHTML = ''; return; }
+
+  const trace = {
+    x: validPairs.map(([y]) => y),
+    y: validPairs.map(([, c]) => c),
+    type: 'bar',
+    marker: { color: validPairs.map(([, c]) => getColorForExtremeDays(c)) },
+    text: validPairs.map(([, c]) => c),
+    textposition: 'auto',
+    hovertemplate: `%{x}<br>${t('extremeDaysLabel')}: %{y}<extra></extra>`,
+  };
+  const layout = {
+    title: { text: t('barplotTitle'), font: { size: 13 } },
+    yaxis: { title: { text: t('extremeDaysLabel'), font: { size: 11 } }, tickfont: { size: 10 } },
+    xaxis: { tickfont: { size: 10 } },
+    margin: { t: 30, l: 45, r: 10, b: 30 },
+    hoverlabel: { bgcolor: '#f5f5f5', bordercolor: '#333333', font: { color: '#333333' } },
+  };
+  Plotly.newPlot('extreme-days-barplot', [trace], layout, { responsive: true, displayModeBar: false });
 }
 
 // =================================================================

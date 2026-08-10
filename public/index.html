@@ -14,10 +14,7 @@
 <body>
   <header>
     <div class="header-top">
-      <div>
-        <h1 id="page-title">Suivi du VHI par Région d'Alerte</h1>
-        <p id="header-hint" class="header-hint">Cliquez sur une région de la carte pour afficher son détail.</p>
-      </div>
+      <h1 id="page-title">Suivi du VHI par Région d'Alerte</h1>
       <select id="lang-select" class="lang-select">
         <option value="de" selected>DE</option>
         <option value="fr">FR</option>
@@ -27,43 +24,71 @@
     </div>
   </header>
 
+  <div id="top-bar" class="top-bar">
+    <div id="floating-nav" class="floating-nav">
+      <button id="nav-overview-btn" class="nav-btn" data-target="overview-section">Vue d'ensemble</button>
+      <button id="nav-regional-btn" class="nav-btn" data-target="regional-section">Analyse régionale</button>
+    </div>
+    <div id="record-banner" class="record-banner" style="display:none;"></div>
+  </div>
+
   <main>
-    <div class="dashboard-grid">
-      <section class="chart-block" id="map-section">
+    <section id="overview-section" class="page-section">
+      <div class="chart-block">
         <div class="section-header">
-          <h2 id="map-title">Stress hydrique actuel par région</h2>
-          <div class="header-select-group">
-            <select id="map-forest-type-select" class="header-select">
-              <option value="global" selected>Toutes forêts</option>
-              <option value="feuillus">Feuillus</option>
-              <option value="resineux">Résineux</option>
-            </select>
-            <select id="map-indicator-select" class="header-select">
-              <option value="vhi">VHI actuel</option>
-              <option value="deficit" selected>Déficit cumulé (catégories)</option>
-            </select>
+          <div>
+            <h2 id="overview-title">Vue d'ensemble</h2>
+            <p id="header-hint" class="header-hint">Cliquez sur une région pour afficher son détail.</p>
+          </div>
+          <select id="map-forest-type-select" class="header-select">
+            <option value="global" selected>Toutes forêts</option>
+            <option value="feuillus">Feuillus</option>
+            <option value="resineux">Résineux</option>
+          </select>
+        </div>
+        <div id="map-date-badge" class="map-date-badge-shared"></div>
+
+        <div class="maps-grid">
+          <div class="mini-map-panel">
+            <p id="map-title-vhi" class="mini-map-title">VHI actuel</p>
+            <div id="region-map-vhi" class="mini-map"></div>
+            <div id="map-legend-vhi" class="map-legend"></div>
+          </div>
+          <div class="mini-map-panel">
+            <p id="map-title-deficit" class="mini-map-title">Déficit cumulé (catégories)</p>
+            <div id="region-map-deficit" class="mini-map"></div>
+            <div id="map-legend-deficit" class="map-legend"></div>
+          </div>
+          <div class="mini-map-panel">
+            <p id="map-title-extreme" class="mini-map-title">Jours en stress extrême</p>
+            <div id="region-map-extreme" class="mini-map"></div>
+            <div id="map-legend-extreme" class="map-legend"></div>
           </div>
         </div>
-        <div class="map-wrapper">
-          <div id="region-map"></div>
-          <div id="map-date-badge" class="map-date-badge"></div>
-        </div>
-        <div id="map-legend" class="map-legend"></div>
-      </section>
+      </div>
+    </section>
 
-      <section class="chart-block" id="deficit-section">
+    <section id="regional-section" class="page-section">
+      <div class="chart-block">
         <div class="section-header">
-          <button id="back-to-map-btn" class="back-button">&uarr; Carte</button>
+          <button id="back-to-overview-btn" class="back-button">&uarr; Vue d'ensemble</button>
           <select id="region-select" class="header-select">
             <option value="">-- Chargement... --</option>
           </select>
         </div>
-        <div id="chart-container">
-          <div id="deficit-chart"></div>
+        <div class="regional-grid">
+          <div class="regional-col">
+            <div id="chart-container">
+              <div id="deficit-chart"></div>
+            </div>
+            <p id="deficit-chart-note" class="chart-note"></p>
+          </div>
+          <div class="regional-col">
+            <div id="extreme-days-barplot" class="extreme-days-barplot"></div>
+          </div>
         </div>
-        <p id="deficit-chart-note" class="chart-note"></p>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
   <footer id="app-footer" class="app-footer"></footer>
