@@ -11,13 +11,13 @@ const I18N = {
     mapTitle: 'Aktueller Gesundheitszustand des Walds pro Region',
     forestTypeLabel: 'Waldtyp:',
     forestAll: 'Alle Wälder', forestBroadleaf: 'Laubwald', forestConifer: 'Nadelwald', forestMixed: 'Mischwald',
-    indicatorLabel: 'Indikator:', indicatorVhi: 'Aktueller VHI', indicatorDeficit: 'Kumuliertes Defizit (Kategorien)', indicatorExtremeDays: 'Tage in extremem Stress',
+    indicatorLabel: 'Indikator:', indicatorVhi: 'Aktueller VHI', indicatorDeficit: 'Kumuliertes Gesundheitsdefizit (Σ(40−VHI))', indicatorExtremeDays: 'Tage in extremem Stress', indicatorTrend: 'Tendenz (7 Tage)', mapExportError: 'Kartenexport nicht möglich (evtl. CORS-Einschränkung der Hintergrundkarte).',
     extremeDaysLabel: 'Tage VHI<10', barplotTitle: 'Tage in extremem Stress pro Jahr',
-    recordBannerIntro: 'Neue Rekorde diese Woche:', recordBannerNone: '',
+    recordBannerIntro: 'Neue Rekorde seit dem', recordBannerSuffix: '(vor 7 Tagen):', trendWorsening: 'Verschlechterung', trendStable: 'Stabil', trendImproving: 'Verbesserung',
     catBelowMedian: 'Unter dem Median', catMedianP90: 'Median–P90', catAboveP90: 'Über P90 (ungewöhnlich)', catRecord: 'Historischer Rekord',
     legendVhi: ['Extrem gestresst (<10)', 'Sehr gestresst (10-20)', 'Gestresst (20-30)', 'Leicht gestresst (30-40)', 'Normal (40-50)', 'Gut (50-60)', 'Exzellent (60-100)'],
     vhiLegend: ['Extrem gestresst (<10)', 'Sehr gestresst (10-20)', 'Gestresst (20-30)', 'Leicht gestresst (30-40)', 'Normal (40-50)', 'Gut (50-60)', 'Exzellent (60-100)'],
-    deficitTitlePrefix: 'Kumuliertes Gesundheitsdefizit (VHI) —',
+    deficitTitlePrefix: 'Kumuliertes Gesundheitsdefizit (Σ(40−VHI)) —',
     strataTitle: 'Aufteilung nach Waldtyp (letzte verfügbare Analyse)',
     noStrataData: 'Noch keine Stratifizierungsdaten für diese Region.',
     noClimData: 'Referenzklimatologie nicht verfügbar.',
@@ -31,7 +31,7 @@ const I18N = {
     coverage: 'Abdeckung', daysLabel: 'Tage', pixelsLabel: 'Pixel', legendAbove: 'Über dem Median', legendBelow: 'Unter dem Median',
     dataDate: 'Datenstand:',
     overviewTitle: 'Übersicht', navOverview: 'Übersicht', navRegional: 'Regionalanalyse',
-    footerSource: 'Datenquelle: swissEO VHI, © Bundesamt für Landestopografie swisstopo | Waldgefahrenregionen: © Bundesamt für Umwelt (BAFU) | Kartenhintergrund: © swisstopo',
+    footerSource: 'Datenquelle: swissEO VHI, © Bundesamt für Landestopografie swisstopo | Waldgefahrenregionen: © Bundesamt für Umwelt (BAFU) | Kartenhintergrund: © swisstopo | Kartografie: Leaflet',
     footerDisclaimer: 'Dieses Dashboard ist ein persönliches Werkzeug auf Basis offener Daten (OGD) — keine offizielle Publikation von swisstopo oder BAFU.',
     footerVersion: 'Version',
     day: 'Tag', deficit: 'Defizit', median: 'Median',
@@ -45,12 +45,12 @@ const I18N = {
     mapTitle: 'État de santé forestière actuel par région',
     forestTypeLabel: 'Type de forêt :',
     forestAll: 'Toutes forêts', forestBroadleaf: 'Feuillus', forestConifer: 'Résineux', forestMixed: 'Mixte',
-    indicatorLabel: 'Indicateur :', indicatorVhi: 'VHI actuel', indicatorDeficit: 'Déficit cumulé (catégories)', indicatorExtremeDays: 'Jours en stress extrême',
+    indicatorLabel: 'Indicateur :', indicatorVhi: 'VHI actuel', indicatorDeficit: 'Déficit cumulé de santé forestière (Σ(40−VHI))', indicatorExtremeDays: 'Jours en stress extrême', indicatorTrend: 'Tendance (7 jours)', mapExportError: "Export de la carte impossible (probablement une restriction CORS du fond de carte).",
     extremeDaysLabel: 'Jours VHI<10', barplotTitle: 'Jours en stress extrême par année',
-    recordBannerIntro: 'Nouveaux records cette semaine :', recordBannerNone: '',
+    recordBannerIntro: 'Nouveaux records depuis le', recordBannerSuffix: '(il y a 7 jours) :', trendWorsening: 'Dégradation', trendStable: 'Stable', trendImproving: 'Amélioration',
     catBelowMedian: 'Sous la médiane', catMedianP90: 'Médiane–P90', catAboveP90: 'Au-dessus du P90 (inhabituel)', catRecord: 'Record historique',
     legendVhi: ['Extrêmement stressé (<10)', 'Très stressé (10-20)', 'Stressé (20-30)', 'Légèrement stressé (30-40)', 'Normal (40-50)', 'Bon (50-60)', 'Excellent (60-100)'],
-    deficitTitlePrefix: 'Déficit cumulé de santé forestière (VHI) —',
+    deficitTitlePrefix: 'Déficit cumulé de santé forestière (Σ(40−VHI)) —',
     strataTitle: 'Stratification par type de forêt (dernière analyse disponible)',
     noStrataData: 'Pas encore de données de stratification pour cette région.',
     noClimData: 'Climatologie de référence indisponible.',
@@ -64,7 +64,7 @@ const I18N = {
     coverage: 'couverture', daysLabel: 'jours', pixelsLabel: 'pixels', legendAbove: 'Au-dessus de la médiane', legendBelow: 'Sous la médiane',
     dataDate: 'Données au :',
     overviewTitle: "Vue d'ensemble", navOverview: "Vue d'ensemble", navRegional: 'Analyse régionale',
-    footerSource: 'Source des données : swissEO VHI, © Office fédéral de topographie swisstopo | Régions de danger forêt : © Office fédéral de l\'environnement (OFEV) | Fond de carte : © swisstopo',
+    footerSource: 'Source des données : swissEO VHI, © Office fédéral de topographie swisstopo | Régions de danger forêt : © Office fédéral de l\'environnement (OFEV) | Fond de carte : © swisstopo | Cartographie : Leaflet',
     footerDisclaimer: 'Ce dashboard est un outil personnel utilisant des données ouvertes (OGD) — il ne constitue pas une publication officielle de swisstopo ou de l\'OFEV.',
     footerVersion: 'Version',
     day: 'Jour', deficit: 'Déficit', median: 'Médiane',
@@ -78,12 +78,12 @@ const I18N = {
     mapTitle: 'Stato di salute forestale attuale per regione',
     forestTypeLabel: 'Tipo di bosco:',
     forestAll: 'Tutti i boschi', forestBroadleaf: 'Latifoglie', forestConifer: 'Conifere', forestMixed: 'Misto',
-    indicatorLabel: 'Indicatore:', indicatorVhi: 'VHI attuale', indicatorDeficit: 'Deficit cumulato (categorie)', indicatorExtremeDays: 'Giorni in stress estremo',
+    indicatorLabel: 'Indicatore:', indicatorVhi: 'VHI attuale', indicatorDeficit: 'Deficit cumulato di salute forestale (Σ(40−VHI))', indicatorExtremeDays: 'Giorni in stress estremo', indicatorTrend: 'Tendenza (7 giorni)', mapExportError: 'Esportazione mappa non riuscita (probabile restrizione CORS dello sfondo).',
     extremeDaysLabel: 'Giorni VHI<10', barplotTitle: 'Giorni in stress estremo per anno',
-    recordBannerIntro: 'Nuovi record questa settimana:', recordBannerNone: '',
+    recordBannerIntro: 'Nuovi record dal', recordBannerSuffix: '(7 giorni fa):', trendWorsening: 'Peggioramento', trendStable: 'Stabile', trendImproving: 'Miglioramento',
     catBelowMedian: 'Sotto la mediana', catMedianP90: 'Mediana–P90', catAboveP90: 'Sopra il P90 (insolito)', catRecord: 'Record storico',
     legendVhi: ['Estremamente stressato (<10)', 'Molto stressato (10-20)', 'Stressato (20-30)', 'Leggermente stressato (30-40)', 'Normale (40-50)', 'Buono (50-60)', 'Eccellente (60-100)'],
-    deficitTitlePrefix: 'Deficit cumulato di salute forestale (VHI) —',
+    deficitTitlePrefix: 'Deficit cumulato di salute forestale (Σ(40−VHI)) —',
     strataTitle: 'Stratificazione per tipo di bosco (ultima analisi disponibile)',
     noStrataData: 'Nessun dato di stratificazione ancora disponibile per questa regione.',
     noClimData: 'Climatologia di riferimento non disponibile.',
@@ -97,7 +97,7 @@ const I18N = {
     coverage: 'copertura', daysLabel: 'giorni', pixelsLabel: 'pixel', legendAbove: 'Sopra la mediana', legendBelow: 'Sotto la mediana',
     dataDate: 'Dati aggiornati al:',
     overviewTitle: 'Panoramica', navOverview: 'Panoramica', navRegional: 'Analisi regionale',
-    footerSource: 'Fonte dei dati: swissEO VHI, © Ufficio federale di topografia swisstopo | Regioni di pericolo forestale: © Ufficio federale dell\'ambiente (UFAM) | Sfondo mappa: © swisstopo',
+    footerSource: 'Fonte dei dati: swissEO VHI, © Ufficio federale di topografia swisstopo | Regioni di pericolo forestale: © Ufficio federale dell\'ambiente (UFAM) | Sfondo mappa: © swisstopo | Cartografia: Leaflet',
     footerDisclaimer: 'Questa dashboard è uno strumento personale basato su dati aperti (OGD) — non è una pubblicazione ufficiale di swisstopo o dell\'UFAM.',
     footerVersion: 'Versione',
     day: 'Giorno', deficit: 'Deficit', median: 'Mediana',
@@ -111,12 +111,12 @@ const I18N = {
     mapTitle: 'Current forest health status by region',
     forestTypeLabel: 'Forest type:',
     forestAll: 'All forests', forestBroadleaf: 'Broadleaf', forestConifer: 'Conifer', forestMixed: 'Mixed',
-    indicatorLabel: 'Indicator:', indicatorVhi: 'Current VHI', indicatorDeficit: 'Cumulative deficit (categories)', indicatorExtremeDays: 'Days in extreme stress',
+    indicatorLabel: 'Indicator:', indicatorVhi: 'Current VHI', indicatorDeficit: 'Cumulative forest health deficit (Σ(40−VHI))', indicatorExtremeDays: 'Days in extreme stress', indicatorTrend: 'Trend (7 days)', mapExportError: 'Map export failed (likely a CORS restriction on the basemap).',
     extremeDaysLabel: 'Days VHI<10', barplotTitle: 'Days in extreme stress per year',
-    recordBannerIntro: 'New records this week:', recordBannerNone: '',
+    recordBannerIntro: 'New records since', recordBannerSuffix: '(7 days ago):', trendWorsening: 'Worsening', trendStable: 'Stable', trendImproving: 'Improving',
     catBelowMedian: 'Below median', catMedianP90: 'Median–P90', catAboveP90: 'Above P90 (unusual)', catRecord: 'Historical record',
     legendVhi: ['Extremely stressed (<10)', 'Very stressed (10-20)', 'Stressed (20-30)', 'Slightly stressed (30-40)', 'Normal (40-50)', 'Good (50-60)', 'Excellent (60-100)'],
-    deficitTitlePrefix: 'Cumulative forest health deficit (VHI) —',
+    deficitTitlePrefix: 'Cumulative forest health deficit (Σ(40−VHI)) —',
     strataTitle: 'Breakdown by forest type (latest available analysis)',
     noStrataData: 'No stratification data yet for this region.',
     noClimData: 'Reference climatology unavailable.',
@@ -130,7 +130,7 @@ const I18N = {
     coverage: 'coverage', daysLabel: 'days', pixelsLabel: 'pixels', legendAbove: 'Above median', legendBelow: 'Below median',
     dataDate: 'Data as of:',
     overviewTitle: 'Overview', navOverview: 'Overview', navRegional: 'Regional analysis',
-    footerSource: 'Data source: swissEO VHI, © Federal Office of Topography swisstopo | Forest hazard regions: © Federal Office for the Environment (FOEN) | Basemap: © swisstopo',
+    footerSource: 'Data source: swissEO VHI, © Federal Office of Topography swisstopo | Forest hazard regions: © Federal Office for the Environment (FOEN) | Basemap: © swisstopo | Mapping: Leaflet',
     footerDisclaimer: 'This dashboard is a personal tool built on open data (OGD) — it is not an official publication of swisstopo or FOEN.',
     footerVersion: 'Version',
     day: 'Day', deficit: 'Deficit', median: 'Median',
@@ -172,6 +172,7 @@ const MAP_CONFIGS = [
   { indicator: 'vhi', mapDivId: 'region-map-vhi', legendDivId: 'map-legend-vhi', titleKey: 'indicatorVhi', titleElId: 'map-title-vhi' },
   { indicator: 'deficit', mapDivId: 'region-map-deficit', legendDivId: 'map-legend-deficit', titleKey: 'indicatorDeficit', titleElId: 'map-title-deficit' },
   { indicator: 'extreme_days', mapDivId: 'region-map-extreme', legendDivId: 'map-legend-extreme', titleKey: 'indicatorExtremeDays', titleElId: 'map-title-extreme' },
+  { indicator: 'trend', mapDivId: 'region-map-trend', legendDivId: 'map-legend-trend', titleKey: 'indicatorTrend', titleElId: 'map-title-trend' },
 ];
 const mapsState = {}; // indicator -> { map, layerGroup, layerByRegionId }
 let selectedRegionId = null;
@@ -195,6 +196,27 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.getElementById(btn.dataset.target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Telechargement d'une mini-carte en image (html2canvas). Reserve
+  // connue : si les tuiles swisstopo n'envoient pas d'en-tetes CORS
+  // permissifs, le fond de carte peut apparaitre vide dans l'export
+  // (regions/legende restent visibles) -- a verifier en conditions reelles.
+  document.querySelectorAll('.map-download-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const mapEl = document.getElementById(btn.dataset.mapId);
+      if (!mapEl || typeof html2canvas === 'undefined') return;
+      try {
+        const canvas = await html2canvas(mapEl, { useCORS: true, allowTaint: false });
+        const link = document.createElement('a');
+        link.download = `carte-${btn.dataset.mapName}-${new Date().toISOString().slice(0, 10)}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      } catch (err) {
+        console.error('Export carte impossible :', err);
+        alert(t('mapExportError'));
+      }
     });
   });
 
@@ -504,7 +526,18 @@ function updateRecordBanner() {
     return;
   }
   const names = newRecords.map(id => regionName(id)).join(', ');
-  banner.textContent = `${t('recordBannerIntro')} ${names}`;
+
+  const latest = getLatestDataDate();
+  let dateText = '';
+  if (latest) {
+    const d = new Date(latest);
+    d.setDate(d.getDate() - 7);
+    const dd = String(d.getDate()).padStart(2, '0');
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    dateText = ` ${dd}.${mm} ${t('recordBannerSuffix')}`;
+  }
+
+  banner.textContent = `${t('recordBannerIntro')}${dateText} ${names}`;
   banner.style.display = 'block';
 }
 
@@ -570,6 +603,60 @@ function getColorForExtremeDays(count) {
   return '#7b241c';
 }
 
+// Tendance = rythme d'accumulation du deficit sur les 7 derniers jours,
+// compare au rythme median historique a la MEME periode de l'annee (pas
+// une comparaison absolue -- le deficit ne peut que croitre, donc ce qui
+// compte c'est si ca s'accelere ou ralentit par rapport a la normale).
+// Tendance = evolution brute du VHI sur 7 jours (memes unites que la carte
+// "VHI actuel", plus intuitif). Reserve connue : reintroduit un peu du
+// bruit thermique (TCI) qu'on evite avec le deficit -- attenue par le fait
+// que le VHI est deja lisse ~2 semaines a la source, mais a surveiller.
+function getWeeklyTrend(regionId) {
+  const source = selectedMapForestType === 'global'
+    ? timeseriesData[regionId]
+    : stratifiedTimeseriesData[regionId]?.[selectedMapForestType];
+  const years = Object.keys(source?.years || {}).sort();
+  if (!years.length) return { trend: null };
+  const currentYear = years[years.length - 1];
+  const series = source.years[currentYear];
+  if (!series || !series.day_of_year || !series.day_of_year.length) return { trend: null };
+
+  const iLatest = series.day_of_year.length - 1;
+  const latestDoy = series.day_of_year[iLatest];
+  const weekAgoDoy = latestDoy - 7;
+  const iWeekAgo = series.day_of_year.indexOf(weekAgoDoy);
+  if (iWeekAgo === -1) return { trend: null };
+
+  const deltaVhi = series.vhi_mean[iLatest] - series.vhi_mean[iWeekAgo];
+
+  let trend;
+  if (deltaVhi < -5) trend = 'worsening';
+  else if (deltaVhi > 5) trend = 'improving';
+  else trend = 'stable';
+
+  return { trend, deltaVhi };
+}
+
+const TREND_COLORS = {
+  worsening: '#cb4335',
+  stable: '#f4d03f',
+  improving: '#58d68d',
+};
+
+function getColorForTrend(trend) {
+  return TREND_COLORS[trend] || '#cccccc';
+}
+
+const TREND_I18N_KEY = {
+  worsening: 'trendWorsening',
+  stable: 'trendStable',
+  improving: 'trendImproving',
+};
+
+function getLabelForTrend(trend) {
+  return trend ? t(TREND_I18N_KEY[trend]) : 'n/d';
+}
+
 // Plus de bordure noire epaisse pour la region selectionnee -- juste une
 // opacite de remplissage plus marquee, moins agressif visuellement.
 function getFillColorForIndicator(regionId, indicatorType) {
@@ -579,6 +666,10 @@ function getFillColorForIndicator(regionId, indicatorType) {
   }
   if (indicatorType === 'extreme_days') {
     return getColorForExtremeDays(getLatestExtremeDaysCount(regionId));
+  }
+  if (indicatorType === 'trend') {
+    const { trend } = getWeeklyTrend(regionId);
+    return getColorForTrend(trend);
   }
   const { value } = getLatestVHI(regionId);
   return getColorForVHI(value);
@@ -612,6 +703,12 @@ function buildTooltipForIndicator(id, indicatorType) {
     const countText = count !== null ? count : 'n/d';
     return `<b>${name}${forestSuffix}</b> — ${t('extremeDaysLabel')}: ${countText}`;
   }
+  if (indicatorType === 'trend') {
+    const { trend, deltaVhi } = getWeeklyTrend(id);
+    const trendLabel = getLabelForTrend(trend);
+    const deltaText = deltaVhi !== undefined ? (deltaVhi >= 0 ? '+' : '') + deltaVhi.toFixed(0) : 'n/d';
+    return `<b>${name}${forestSuffix}</b> — ${trendLabel}<br>VHI ${deltaText} (7j)`;
+  }
   const { value, availability } = getLatestVHI(id);
   const valueText = value !== null ? value.toFixed(0) : 'n/d';
   const availText = availability !== null ? `${availability.toFixed(0)}%` : 'n/d';
@@ -630,6 +727,7 @@ function initOneMap(config) {
   const leafletMap = L.map(config.mapDivId, {
     zoomControl: false, scrollWheelZoom: false, dragging: false,
     touchZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false,
+    attributionControl: false,
   }).setView([46.8, 8.2], 8);
 
   L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg', {
@@ -658,7 +756,8 @@ function initOneMap(config) {
     },
   }).addTo(leafletMap);
 
-  leafletMap.fitBounds(layerGroup.getBounds(), { padding: [5, 5] });
+  leafletMap.fitBounds(layerGroup.getBounds(), { padding: [0, 0] });
+  leafletMap.setZoom(leafletMap.getZoom() + 0.4); // legerement plus serre que le fit exact
   setTimeout(() => leafletMap.invalidateSize(), 0);
   window.addEventListener('resize', () => leafletMap.invalidateSize());
 
@@ -722,6 +821,12 @@ function buildLegend(indicatorType, legendDivId) {
     ];
   } else if (indicatorType === 'extreme_days') {
     classes = extremeLabels.map((label, i) => ({ key: `${t('extremeDaysLabel')}: ${label}`, color: extremeColors[i] }));
+  } else if (indicatorType === 'trend') {
+    classes = [
+      { key: t('trendImproving'), color: TREND_COLORS.improving },
+      { key: t('trendStable'), color: TREND_COLORS.stable },
+      { key: t('trendWorsening'), color: TREND_COLORS.worsening },
+    ];
   } else {
     classes = t('legendVhi').map((label, i) => ({ key: label, color: vhiColors[i] }));
   }

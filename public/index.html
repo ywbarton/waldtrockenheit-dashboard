@@ -9,6 +9,7 @@
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,45 +25,63 @@
     </div>
   </header>
 
-  <div id="top-bar" class="top-bar">
-    <div id="floating-nav" class="floating-nav">
-      <button id="nav-overview-btn" class="nav-btn" data-target="overview-section">Vue d'ensemble</button>
-      <button id="nav-regional-btn" class="nav-btn" data-target="regional-section">Analyse régionale</button>
-    </div>
-    <div id="record-banner" class="record-banner" style="display:none;"></div>
+  <div id="floating-nav" class="floating-nav">
+    <button id="nav-overview-btn" class="nav-btn" data-target="overview-section">Vue d'ensemble</button>
+    <button id="nav-regional-btn" class="nav-btn" data-target="regional-section">Analyse régionale</button>
   </div>
 
   <main>
     <section id="overview-section" class="page-section">
+      <div id="record-banner" class="record-banner" style="display:none;"></div>
+
       <div class="chart-block">
         <div class="section-header">
           <div>
             <h2 id="overview-title">Vue d'ensemble</h2>
             <p id="header-hint" class="header-hint">Cliquez sur une région pour afficher son détail.</p>
           </div>
-          <select id="map-forest-type-select" class="header-select">
-            <option value="global" selected>Toutes forêts</option>
-            <option value="feuillus">Feuillus</option>
-            <option value="resineux">Résineux</option>
-          </select>
+          <div class="header-right-group">
+            <select id="map-forest-type-select" class="header-select">
+              <option value="global" selected>Toutes forêts</option>
+              <option value="feuillus">Feuillus</option>
+              <option value="resineux">Résineux</option>
+            </select>
+            <span id="map-date-badge" class="map-date-badge-inline"></span>
+          </div>
         </div>
-        <div id="map-date-badge" class="map-date-badge-shared"></div>
 
         <div class="maps-grid">
           <div class="mini-map-panel">
             <p id="map-title-vhi" class="mini-map-title">VHI actuel</p>
-            <div id="region-map-vhi" class="mini-map"></div>
+            <div class="mini-map-wrapper">
+              <div id="region-map-vhi" class="mini-map"></div>
+              <button class="map-download-btn" data-map-id="region-map-vhi" data-map-name="vhi" title="Télécharger">&#8681;</button>
+            </div>
             <div id="map-legend-vhi" class="map-legend"></div>
           </div>
           <div class="mini-map-panel">
             <p id="map-title-deficit" class="mini-map-title">Déficit cumulé (catégories)</p>
-            <div id="region-map-deficit" class="mini-map"></div>
+            <div class="mini-map-wrapper">
+              <div id="region-map-deficit" class="mini-map"></div>
+              <button class="map-download-btn" data-map-id="region-map-deficit" data-map-name="deficit" title="Télécharger">&#8681;</button>
+            </div>
             <div id="map-legend-deficit" class="map-legend"></div>
           </div>
           <div class="mini-map-panel">
             <p id="map-title-extreme" class="mini-map-title">Jours en stress extrême</p>
-            <div id="region-map-extreme" class="mini-map"></div>
+            <div class="mini-map-wrapper">
+              <div id="region-map-extreme" class="mini-map"></div>
+              <button class="map-download-btn" data-map-id="region-map-extreme" data-map-name="jours-extremes" title="Télécharger">&#8681;</button>
+            </div>
             <div id="map-legend-extreme" class="map-legend"></div>
+          </div>
+          <div class="mini-map-panel">
+            <p id="map-title-trend" class="mini-map-title">Tendance (7 jours)</p>
+            <div class="mini-map-wrapper">
+              <div id="region-map-trend" class="mini-map"></div>
+              <button class="map-download-btn" data-map-id="region-map-trend" data-map-name="tendance" title="Télécharger">&#8681;</button>
+            </div>
+            <div id="map-legend-trend" class="map-legend"></div>
           </div>
         </div>
       </div>

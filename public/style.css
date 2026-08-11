@@ -59,37 +59,22 @@ main {
 }
 
 .page-section {
-  scroll-margin-top: 64px; /* la barre sticky ne doit pas cacher le haut de section au scroll */
+  scroll-margin-top: 20px;
 }
 
-/* Barre sticky combinant le menu de navigation et le bandeau records --
-   cote a cote au chargement, reste accessible au scroll (sticky, pas
-   fixed : pas de superposition avec le contenu au-dessus au chargement). */
-.top-bar {
-  position: sticky;
-  top: 0;
-  z-index: 2000;
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 12px;
-  flex-wrap: wrap;
-}
-
-@media (max-width: 700px) {
-  .top-bar {
-    flex-direction: column;
-  }
-}
-
+/* Menu flottant, position fixe, toujours accessible au scroll --
+   en bas a droite pour ne pas chevaucher le selecteur de langue du header */
 .floating-nav {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 2000;
   display: flex;
   gap: 6px;
   background: white;
   padding: 6px;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-  flex-shrink: 0;
 }
 
 .nav-btn {
@@ -111,14 +96,13 @@ main {
   color: white;
 }
 
+/* Bandeau records : element normal, defile avec le contenu (pas sticky) */
 .record-banner {
-  flex: 1;
-  min-width: 200px;
   background: #fdecea;
   border: 1px solid #e34948;
   border-radius: 6px;
   padding: 10px 14px;
-  margin: 0;
+  margin-bottom: 12px;
   font-size: 13px;
   color: #a02b28;
 }
@@ -127,6 +111,12 @@ main {
    Leaflet cliquables (sinon rectangle noir/bleu disgracieux au clic) */
 .leaflet-interactive:focus {
   outline: none;
+}
+
+/* Masque le controle d'attribution Leaflet sur chaque mini-carte -- credit
+   regroupe une seule fois dans le footer de page a la place */
+.leaflet-control-attribution {
+  display: none;
 }
 
 .chart-block {
@@ -147,6 +137,19 @@ main {
 .section-header h2 {
   margin: 0;
   font-size: 18px;
+}
+
+.header-right-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.map-date-badge-inline {
+  font-size: 12px;
+  color: #777;
+  white-space: nowrap;
 }
 
 .header-select {
@@ -214,21 +217,21 @@ main {
   margin-top: 10px;
 }
 
-.map-date-badge-shared {
-  text-align: center;
-  font-size: 12px;
-  color: #777;
-  margin-bottom: 10px;
-}
-
-/* Grille des 3 mini-cartes (vue d'ensemble) */
+/* Grille des 4 mini-cartes (vue d'ensemble) : 2x2 sur ecran moyen, 4 en
+   ligne sur tres grand ecran, empilees sur mobile */
 .maps-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
-@media (max-width: 900px) {
+@media (min-width: 1400px) {
+  .maps-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
   .maps-grid {
     grid-template-columns: 1fr;
   }
@@ -244,6 +247,31 @@ main {
   color: #555;
   margin: 0 0 6px 0;
   text-align: center;
+}
+
+.mini-map-wrapper {
+  position: relative;
+}
+
+.map-download-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 500;
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  border: none;
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  color: #333;
+}
+
+.map-download-btn:hover {
+  background: white;
 }
 
 .mini-map {
