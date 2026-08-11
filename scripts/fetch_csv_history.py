@@ -4,6 +4,15 @@ Backfill quotidien du CSV FOREST-WARNREGIONS depuis avril 2017.
 v2 : affichage systematique (chaque iteration, flush force) pour ne jamais
 donner l'impression que le script est bloque -- meme les dates en erreur
 sont maintenant affichees.
+
+v3 : respecte le budget de temps PARTAGE avec les autres etapes du
+pipeline (voir update_pipeline.py). Ce script n'a pas de filtre saisonnier
+(contrairement a process_daily_stratified.py) -- il retente donc chaque
+jour d'hiver depuis 2017 a chaque lancement, potentiellement des centaines
+de tentatives vouees a l'echec si l'absence hivernale est permanente. Pas
+de cache d'abandon definitif pour autant : certaines dates ont deja reussi
+apres plusieurs echecs (ex. incident reseau transitoire), donc impossible
+de garantir qu'un echec restera un echec pour toujours.
 """
 
 import csv
@@ -16,6 +25,18 @@ import fetch_stac
 
 OUTPUT_CSV = "data/processed/vhi_csv_timeseries.csv"
 SLEEP_BETWEEN_REQUESTS = 0.2
+
+# Budget PARTAGE avec les autres etapes (voir update_pipeline.py). Si
+# PIPELINE_DEADLINE_TS est fourni (lancement via l'orchestrateur), on
+# respecte ce delai absolu. En lancement isole, budget fixe par defaut.
+STANDALONE_MAX_RUNTIME_SECONDS = 20 * 60
+
+
+def get_deadline_ts(t_start: float) -> float:
+    shared_deadline = os.environ.get("PIPELINE_DEADLINE_TS")
+    if shared_deadline:
+        return float(shared_deadline)
+    return t_start + STANDALONE_MAX_RUNTIME_SECONDS
 
 
 def load_existing_dates(path: str) -> set:
@@ -49,8 +70,14 @@ def main():
     today = datetime.date.today()
     n_done, n_skipped, n_errors = 0, 0, 0
     t_start = time.time()
+    deadline_ts = get_deadline_ts(t_start)
 
     while current <= today:
+        if time.time() > deadline_ts:
+            print(f"\nBudget de temps atteint (apres {(time.time()-t_start)/60:.0f} min sur ce script) -- "
+                  f"arret propre, la reprise se fera au prochain lancement.", flush=True)
+            break
+
         date_str = current.isoformat()
 
         if date_str in existing_dates:

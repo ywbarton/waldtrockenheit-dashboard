@@ -13,6 +13,7 @@ Resumable comme fetch_csv_history.py : relancable sans tout refaire.
 
 import argparse
 import csv
+import os
 import datetime
 import os
 import time
@@ -29,7 +30,20 @@ SLEEP_BETWEEN_REQUESTS = 0.5
 # jamais se faire tuer en pleine operation (finally/cleanup non garanti sur
 # un kill externe) -- la reprise se fait naturellement au run suivant grace
 # a l'ecriture incrementale deja en place (flush apres chaque succes).
-MAX_RUNTIME_SECONDS = 75 * 60
+#
+# Budget PARTAGE avec les autres etapes du pipeline (voir update_pipeline.py) :
+# si PIPELINE_DEADLINE_TS est fourni (lancement via l'orchestrateur), on
+# respecte ce delai absolu, qui tient compte du temps deja consomme par
+# fetch_csv_history.py avant nous. En lancement isolé (pas de variable
+# d'environnement), on retombe sur un budget fixe raisonnable par defaut.
+STANDALONE_MAX_RUNTIME_SECONDS = 75 * 60
+
+
+def get_deadline_ts(t_start: float) -> float:
+    shared_deadline = os.environ.get("PIPELINE_DEADLINE_TS")
+    if shared_deadline:
+        return float(shared_deadline)
+    return t_start + STANDALONE_MAX_RUNTIME_SECONDS
 
 FIELDNAMES = [
     "date", "region_id",
@@ -81,11 +95,12 @@ def main():
 
     n_done, n_skipped, n_errors = 0, 0, 0
     t_start = time.time()
+    deadline_ts = get_deadline_ts(t_start)
 
     for day in date_range(start, end):
-        if time.time() - t_start > MAX_RUNTIME_SECONDS:
-            print(f"\nBudget de temps atteint ({MAX_RUNTIME_SECONDS/60:.0f} min) -- arret propre, "
-                  f"la reprise se fera au prochain lancement.", flush=True)
+        if time.time() > deadline_ts:
+            print(f"\nBudget de temps atteint (apres {(time.time()-t_start)/60:.0f} min sur ce script) -- "
+                  f"arret propre, la reprise se fera au prochain lancement.", flush=True)
             break
 
         date_str = day.isoformat()
