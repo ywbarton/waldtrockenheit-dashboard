@@ -25,6 +25,12 @@ REFERENCE_START = datetime.date(2018, 1, 1)  # aligne avec le reste du pipeline
 VEGETATION_ONLY = True  # avril-octobre uniquement, coherent avec le reste
 SLEEP_BETWEEN_REQUESTS = 0.5
 
+# Arret propre AVANT la limite externe de GitHub Actions (1h30), pour ne
+# jamais se faire tuer en pleine operation (finally/cleanup non garanti sur
+# un kill externe) -- la reprise se fait naturellement au run suivant grace
+# a l'ecriture incrementale deja en place (flush apres chaque succes).
+MAX_RUNTIME_SECONDS = 75 * 60
+
 FIELDNAMES = [
     "date", "region_id",
     "mean_vhi_global", "pixel_count_global",
@@ -77,6 +83,11 @@ def main():
     t_start = time.time()
 
     for day in date_range(start, end):
+        if time.time() - t_start > MAX_RUNTIME_SECONDS:
+            print(f"\nBudget de temps atteint ({MAX_RUNTIME_SECONDS/60:.0f} min) -- arret propre, "
+                  f"la reprise se fera au prochain lancement.", flush=True)
+            break
+
         date_str = day.isoformat()
         if date_str in existing_dates:
             n_skipped += 1

@@ -11,9 +11,9 @@ const I18N = {
     mapTitle: 'Aktueller Gesundheitszustand des Walds pro Region',
     forestTypeLabel: 'Waldtyp:',
     forestAll: 'Alle Wälder', forestBroadleaf: 'Laubwald', forestConifer: 'Nadelwald', forestMixed: 'Mischwald',
-    indicatorLabel: 'Indikator:', indicatorVhi: 'Aktueller VHI', indicatorDeficit: 'Kumuliertes Gesundheitsdefizit (Σ(40−VHI))', indicatorExtremeDays: 'Tage in extremem Stress', indicatorTrend: 'Tendenz (7 Tage)', mapExportError: 'Kartenexport nicht möglich (evtl. CORS-Einschränkung der Hintergrundkarte).',
+    indicatorLabel: 'Indikator:', indicatorVhi: 'Aktueller VHI', indicatorDeficit: 'Kumuliertes Gesundheitsdefizit (Σ(40−VHI))', indicatorExtremeDays: 'Tage in extremem Stress', indicatorTrend: 'Tendenz VHI (7 Tage)', mapExportError: 'Kartenexport nicht möglich (evtl. CORS-Einschränkung der Hintergrundkarte).',
     extremeDaysLabel: 'Tage VHI<10', barplotTitle: 'Tage in extremem Stress pro Jahr',
-    recordBannerIntro: 'Neue Rekorde seit dem', recordBannerSuffix: '(vor 7 Tagen):', trendWorsening: 'Verschlechterung', trendStable: 'Stabil', trendImproving: 'Verbesserung',
+    recordBannerIntro: 'Neue Rekorde seit dem', recordBannerSuffix: '(vor 7 Tagen):', trendWorseningStrong: 'Starke Verschlechterung', trendWorseningMild: 'Leichte Verschlechterung', trendStable: 'Stabil', trendImprovingMild: 'Leichte Verbesserung', trendImprovingStrong: 'Starke Verbesserung',
     catBelowMedian: 'Unter dem Median', catMedianP90: 'Median–P90', catAboveP90: 'Über P90 (ungewöhnlich)', catRecord: 'Historischer Rekord',
     legendVhi: ['Extrem gestresst (<10)', 'Sehr gestresst (10-20)', 'Gestresst (20-30)', 'Leicht gestresst (30-40)', 'Normal (40-50)', 'Gut (50-60)', 'Exzellent (60-100)'],
     vhiLegend: ['Extrem gestresst (<10)', 'Sehr gestresst (10-20)', 'Gestresst (20-30)', 'Leicht gestresst (30-40)', 'Normal (40-50)', 'Gut (50-60)', 'Exzellent (60-100)'],
@@ -45,9 +45,9 @@ const I18N = {
     mapTitle: 'État de santé forestière actuel par région',
     forestTypeLabel: 'Type de forêt :',
     forestAll: 'Toutes forêts', forestBroadleaf: 'Feuillus', forestConifer: 'Résineux', forestMixed: 'Mixte',
-    indicatorLabel: 'Indicateur :', indicatorVhi: 'VHI actuel', indicatorDeficit: 'Déficit cumulé de santé forestière (Σ(40−VHI))', indicatorExtremeDays: 'Jours en stress extrême', indicatorTrend: 'Tendance (7 jours)', mapExportError: "Export de la carte impossible (probablement une restriction CORS du fond de carte).",
+    indicatorLabel: 'Indicateur :', indicatorVhi: 'VHI actuel', indicatorDeficit: 'Déficit cumulé de santé forestière (Σ(40−VHI))', indicatorExtremeDays: 'Jours en stress extrême', indicatorTrend: 'Tendance VHI (7 jours)', mapExportError: "Export de la carte impossible (probablement une restriction CORS du fond de carte).",
     extremeDaysLabel: 'Jours VHI<10', barplotTitle: 'Jours en stress extrême par année',
-    recordBannerIntro: 'Nouveaux records depuis le', recordBannerSuffix: '(il y a 7 jours) :', trendWorsening: 'Dégradation', trendStable: 'Stable', trendImproving: 'Amélioration',
+    recordBannerIntro: 'Nouveaux records depuis le', recordBannerSuffix: '(il y a 7 jours) :', trendWorseningStrong: 'Forte dégradation', trendWorseningMild: 'Légère dégradation', trendStable: 'Stable', trendImprovingMild: 'Légère amélioration', trendImprovingStrong: 'Forte amélioration',
     catBelowMedian: 'Sous la médiane', catMedianP90: 'Médiane–P90', catAboveP90: 'Au-dessus du P90 (inhabituel)', catRecord: 'Record historique',
     legendVhi: ['Extrêmement stressé (<10)', 'Très stressé (10-20)', 'Stressé (20-30)', 'Légèrement stressé (30-40)', 'Normal (40-50)', 'Bon (50-60)', 'Excellent (60-100)'],
     deficitTitlePrefix: 'Déficit cumulé de santé forestière (Σ(40−VHI)) —',
@@ -78,9 +78,9 @@ const I18N = {
     mapTitle: 'Stato di salute forestale attuale per regione',
     forestTypeLabel: 'Tipo di bosco:',
     forestAll: 'Tutti i boschi', forestBroadleaf: 'Latifoglie', forestConifer: 'Conifere', forestMixed: 'Misto',
-    indicatorLabel: 'Indicatore:', indicatorVhi: 'VHI attuale', indicatorDeficit: 'Deficit cumulato di salute forestale (Σ(40−VHI))', indicatorExtremeDays: 'Giorni in stress estremo', indicatorTrend: 'Tendenza (7 giorni)', mapExportError: 'Esportazione mappa non riuscita (probabile restrizione CORS dello sfondo).',
+    indicatorLabel: 'Indicatore:', indicatorVhi: 'VHI attuale', indicatorDeficit: 'Deficit cumulato di salute forestale (Σ(40−VHI))', indicatorExtremeDays: 'Giorni in stress estremo', indicatorTrend: 'Tendenza VHI (7 giorni)', mapExportError: 'Esportazione mappa non riuscita (probabile restrizione CORS dello sfondo).',
     extremeDaysLabel: 'Giorni VHI<10', barplotTitle: 'Giorni in stress estremo per anno',
-    recordBannerIntro: 'Nuovi record dal', recordBannerSuffix: '(7 giorni fa):', trendWorsening: 'Peggioramento', trendStable: 'Stabile', trendImproving: 'Miglioramento',
+    recordBannerIntro: 'Nuovi record dal', recordBannerSuffix: '(7 giorni fa):', trendWorseningStrong: 'Forte peggioramento', trendWorseningMild: 'Lieve peggioramento', trendStable: 'Stabile', trendImprovingMild: 'Lieve miglioramento', trendImprovingStrong: 'Forte miglioramento',
     catBelowMedian: 'Sotto la mediana', catMedianP90: 'Mediana–P90', catAboveP90: 'Sopra il P90 (insolito)', catRecord: 'Record storico',
     legendVhi: ['Estremamente stressato (<10)', 'Molto stressato (10-20)', 'Stressato (20-30)', 'Leggermente stressato (30-40)', 'Normale (40-50)', 'Buono (50-60)', 'Eccellente (60-100)'],
     deficitTitlePrefix: 'Deficit cumulato di salute forestale (Σ(40−VHI)) —',
@@ -111,9 +111,9 @@ const I18N = {
     mapTitle: 'Current forest health status by region',
     forestTypeLabel: 'Forest type:',
     forestAll: 'All forests', forestBroadleaf: 'Broadleaf', forestConifer: 'Conifer', forestMixed: 'Mixed',
-    indicatorLabel: 'Indicator:', indicatorVhi: 'Current VHI', indicatorDeficit: 'Cumulative forest health deficit (Σ(40−VHI))', indicatorExtremeDays: 'Days in extreme stress', indicatorTrend: 'Trend (7 days)', mapExportError: 'Map export failed (likely a CORS restriction on the basemap).',
+    indicatorLabel: 'Indicator:', indicatorVhi: 'Current VHI', indicatorDeficit: 'Cumulative forest health deficit (Σ(40−VHI))', indicatorExtremeDays: 'Days in extreme stress', indicatorTrend: 'Trend VHI (7 days)', mapExportError: 'Map export failed (likely a CORS restriction on the basemap).',
     extremeDaysLabel: 'Days VHI<10', barplotTitle: 'Days in extreme stress per year',
-    recordBannerIntro: 'New records since', recordBannerSuffix: '(7 days ago):', trendWorsening: 'Worsening', trendStable: 'Stable', trendImproving: 'Improving',
+    recordBannerIntro: 'New records since', recordBannerSuffix: '(7 days ago):', trendWorseningStrong: 'Strong worsening', trendWorseningMild: 'Mild worsening', trendStable: 'Stable', trendImprovingMild: 'Mild improvement', trendImprovingStrong: 'Strong improvement',
     catBelowMedian: 'Below median', catMedianP90: 'Median–P90', catAboveP90: 'Above P90 (unusual)', catRecord: 'Historical record',
     legendVhi: ['Extremely stressed (<10)', 'Very stressed (10-20)', 'Stressed (20-30)', 'Slightly stressed (30-40)', 'Normal (40-50)', 'Good (50-60)', 'Excellent (60-100)'],
     deficitTitlePrefix: 'Cumulative forest health deficit (Σ(40−VHI)) —',
@@ -199,24 +199,44 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Telechargement d'une mini-carte en image (html2canvas). Reserve
-  // connue : si les tuiles swisstopo n'envoient pas d'en-tetes CORS
-  // permissifs, le fond de carte peut apparaitre vide dans l'export
-  // (regions/legende restent visibles) -- a verifier en conditions reelles.
-  document.querySelectorAll('.map-download-btn').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const mapEl = document.getElementById(btn.dataset.mapId);
-      if (!mapEl || typeof html2canvas === 'undefined') return;
-      try {
-        const canvas = await html2canvas(mapEl, { useCORS: true, allowTaint: false });
+  // Telechargement des mini-cartes : leaflet-image, specifique a Leaflet,
+  // evite le decalage spatial que produisait html2canvas (mauvaise
+  // interpretation des transformations CSS internes de Leaflet).
+  // Reserve connue : si les tuiles swisstopo n'envoient pas d'en-tetes
+  // CORS permissifs, le fond de carte peut apparaitre vide dans l'export
+  // (regions/contours restent visibles) -- a verifier en conditions reelles.
+  document.querySelectorAll('.download-btn[data-indicator]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const state = mapsState[btn.dataset.indicator];
+      if (!state || typeof leafletImage === 'undefined') return;
+      leafletImage(state.map, (err, canvas) => {
+        if (err) {
+          console.error('Export carte impossible :', err);
+          alert(t('mapExportError'));
+          return;
+        }
+        const finalCanvas = drawLegendOnCanvas(canvas, btn.dataset.indicator);
         const link = document.createElement('a');
-        link.download = `carte-${btn.dataset.mapName}-${new Date().toISOString().slice(0, 10)}.png`;
-        link.href = canvas.toDataURL('image/png');
+        link.download = `carte-${btn.dataset.name}-${new Date().toISOString().slice(0, 10)}.png`;
+        link.href = finalCanvas.toDataURL('image/png');
         link.click();
-      } catch (err) {
-        console.error('Export carte impossible :', err);
+      });
+    });
+  });
+
+  // Telechargement du graphique/barplot : export natif Plotly, plus fiable
+  // qu'une capture DOM generique.
+  document.querySelectorAll('.download-btn[data-plotly]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const divId = btn.dataset.plotly;
+      if (typeof Plotly === 'undefined' || !document.getElementById(divId)) return;
+      Plotly.downloadImage(divId, {
+        format: 'png',
+        filename: `${btn.dataset.name}-${new Date().toISOString().slice(0, 10)}`,
+      }).catch(err => {
+        console.error('Export graphique impossible :', err);
         alert(t('mapExportError'));
-      }
+      });
     });
   });
 
@@ -630,17 +650,21 @@ function getWeeklyTrend(regionId) {
   const deltaVhi = series.vhi_mean[iLatest] - series.vhi_mean[iWeekAgo];
 
   let trend;
-  if (deltaVhi < -5) trend = 'worsening';
-  else if (deltaVhi > 5) trend = 'improving';
+  if (deltaVhi < -15) trend = 'worsening_strong';
+  else if (deltaVhi < -5) trend = 'worsening_mild';
+  else if (deltaVhi > 15) trend = 'improving_strong';
+  else if (deltaVhi > 5) trend = 'improving_mild';
   else trend = 'stable';
 
   return { trend, deltaVhi };
 }
 
 const TREND_COLORS = {
-  worsening: '#cb4335',
-  stable: '#f4d03f',
-  improving: '#58d68d',
+  worsening_strong: '#a5281f',
+  worsening_mild: '#e5978d',
+  stable: '#f2f2ee',
+  improving_mild: '#a8d9be',
+  improving_strong: '#2e8b57',
 };
 
 function getColorForTrend(trend) {
@@ -648,9 +672,11 @@ function getColorForTrend(trend) {
 }
 
 const TREND_I18N_KEY = {
-  worsening: 'trendWorsening',
+  worsening_strong: 'trendWorseningStrong',
+  worsening_mild: 'trendWorseningMild',
   stable: 'trendStable',
-  improving: 'trendImproving',
+  improving_mild: 'trendImprovingMild',
+  improving_strong: 'trendImprovingStrong',
 };
 
 function getLabelForTrend(trend) {
@@ -728,6 +754,7 @@ function initOneMap(config) {
     zoomControl: false, scrollWheelZoom: false, dragging: false,
     touchZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false,
     attributionControl: false,
+    preferCanvas: true, // requis par leaflet-image pour capturer les couches vectorielles
   }).setView([46.8, 8.2], 8);
 
   L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg', {
@@ -803,37 +830,99 @@ function updateDateBadge() {
   badge.textContent = `${t('dataDate')} ${d}.${m}.${y}`;
 }
 
-function buildLegend(indicatorType, legendDivId) {
-  const legendEl = document.getElementById(legendDivId);
-  if (!legendEl) return;
-
+function getLegendClasses(indicatorType) {
   const vhiColors = ['#7b241c', '#cb4335', '#e67e22', '#f4d03f', '#d4efdf', '#58d68d', '#229954'];
   const extremeColors = ['#d4efdf', '#f4d03f', '#e67e22', '#cb4335', '#7b241c'];
   const extremeLabels = ['0', '1-5', '6-15', '16-30', '>30'];
 
-  let classes;
   if (indicatorType === 'deficit') {
-    classes = [
+    return [
       { key: t('catBelowMedian'), color: DEFICIT_CATEGORY_COLORS.below_median },
       { key: t('catMedianP90'), color: DEFICIT_CATEGORY_COLORS.median_p90 },
       { key: t('catAboveP90'), color: DEFICIT_CATEGORY_COLORS.above_p90 },
       { key: t('catRecord'), color: DEFICIT_CATEGORY_COLORS.record },
     ];
-  } else if (indicatorType === 'extreme_days') {
-    classes = extremeLabels.map((label, i) => ({ key: `${t('extremeDaysLabel')}: ${label}`, color: extremeColors[i] }));
-  } else if (indicatorType === 'trend') {
-    classes = [
-      { key: t('trendImproving'), color: TREND_COLORS.improving },
-      { key: t('trendStable'), color: TREND_COLORS.stable },
-      { key: t('trendWorsening'), color: TREND_COLORS.worsening },
-    ];
-  } else {
-    classes = t('legendVhi').map((label, i) => ({ key: label, color: vhiColors[i] }));
   }
+  if (indicatorType === 'extreme_days') {
+    return extremeLabels.map((label, i) => ({ key: `${t('extremeDaysLabel')}: ${label}`, color: extremeColors[i] }));
+  }
+  if (indicatorType === 'trend') {
+    return [
+      { key: t('trendImprovingStrong'), color: TREND_COLORS.improving_strong },
+      { key: t('trendImprovingMild'), color: TREND_COLORS.improving_mild },
+      { key: t('trendStable'), color: TREND_COLORS.stable },
+      { key: t('trendWorseningMild'), color: TREND_COLORS.worsening_mild },
+      { key: t('trendWorseningStrong'), color: TREND_COLORS.worsening_strong },
+    ];
+  }
+  return t('legendVhi').map((label, i) => ({ key: label, color: vhiColors[i] }));
+}
 
+function buildLegend(indicatorType, legendDivId) {
+  const legendEl = document.getElementById(legendDivId);
+  if (!legendEl) return;
+
+  const classes = getLegendClasses(indicatorType);
   legendEl.innerHTML = classes.map(c =>
     `<span class="legend-item"><span class="legend-swatch" style="background:${c.color}"></span>${c.key}</span>`
   ).join('');
+}
+
+// Dessine la legende directement sur le canvas exporte (leaflet-image ne
+// capture que la carte elle-meme, pas les elements HTML autour). Empile
+// les items en lignes, en enchainant tant que ca tient en largeur.
+function drawLegendOnCanvas(mapCanvas, indicatorType) {
+  const classes = getLegendClasses(indicatorType);
+  const fontSize = 13;
+  const swatchSize = 12;
+  const itemGapX = 10;
+  const rowHeight = 22;
+  const padding = 10;
+  const ctx0 = mapCanvas.getContext('2d');
+  ctx0.font = `${fontSize}px sans-serif`;
+
+  // Calcule le nombre de lignes necessaires selon la largeur disponible
+  const maxWidth = mapCanvas.width - padding * 2;
+  let rows = [[]];
+  let rowWidth = 0;
+  classes.forEach(c => {
+    const itemWidth = swatchSize + 6 + ctx0.measureText(c.key).width + itemGapX;
+    if (rowWidth + itemWidth > maxWidth && rows[rows.length - 1].length > 0) {
+      rows.push([]);
+      rowWidth = 0;
+    }
+    rows[rows.length - 1].push(c);
+    rowWidth += itemWidth;
+  });
+
+  const legendHeight = padding * 2 + rows.length * rowHeight;
+  const outCanvas = document.createElement('canvas');
+  outCanvas.width = mapCanvas.width;
+  outCanvas.height = mapCanvas.height + legendHeight;
+  const ctx = outCanvas.getContext('2d');
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+  ctx.drawImage(mapCanvas, 0, 0);
+
+  ctx.font = `${fontSize}px sans-serif`;
+  ctx.textBaseline = 'middle';
+  rows.forEach((row, rowIndex) => {
+    let x = padding;
+    const y = mapCanvas.height + padding + rowIndex * rowHeight + rowHeight / 2;
+    row.forEach(c => {
+      ctx.fillStyle = c.color;
+      ctx.fillRect(x, y - swatchSize / 2, swatchSize, swatchSize);
+      ctx.strokeStyle = 'rgba(0,0,0,0.2)';
+      ctx.strokeRect(x, y - swatchSize / 2, swatchSize, swatchSize);
+      x += swatchSize + 6;
+      ctx.fillStyle = '#333333';
+      ctx.fillText(c.key, x, y);
+      x += ctx.measureText(c.key).width + itemGapX;
+    });
+  });
+
+  return outCanvas;
 }
 
 // =================================================================

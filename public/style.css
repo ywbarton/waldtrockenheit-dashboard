@@ -26,8 +26,26 @@ h1 {
 .header-top {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 20px;
+}
+
+.header-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.map-date-badge-header {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1a6b3c;
+  background: #e6f4ea;
+  border: 1px solid #a8d9be;
+  border-radius: 12px;
+  padding: 3px 10px;
+  white-space: nowrap;
 }
 
 .lang-select {
@@ -63,11 +81,12 @@ main {
 }
 
 /* Menu flottant, position fixe, toujours accessible au scroll --
-   en bas a droite pour ne pas chevaucher le selecteur de langue du header */
+   en bas a gauche : la droite est trop disputee (langue en haut, boutons
+   telechargement + barplot en bas) */
 .floating-nav {
   position: fixed;
   bottom: 16px;
-  right: 16px;
+  left: 16px;
   z-index: 2000;
   display: flex;
   gap: 6px;
@@ -146,12 +165,6 @@ main {
   flex-shrink: 0;
 }
 
-.map-date-badge-inline {
-  font-size: 12px;
-  color: #777;
-  white-space: nowrap;
-}
-
 .header-select {
   padding: 6px 10px;
   font-size: 13px;
@@ -197,7 +210,7 @@ main {
 
 .regional-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 16px;
   align-items: start;
 }
@@ -249,11 +262,12 @@ main {
   text-align: center;
 }
 
-.mini-map-wrapper {
+.mini-map-wrapper,
+.chart-wrapper {
   position: relative;
 }
 
-.map-download-btn {
+.download-btn {
   position: absolute;
   top: 8px;
   right: 8px;
@@ -270,7 +284,7 @@ main {
   color: #333;
 }
 
-.map-download-btn:hover {
+.download-btn:hover {
   background: white;
 }
 
