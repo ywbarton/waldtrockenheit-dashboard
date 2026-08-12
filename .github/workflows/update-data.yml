@@ -2,7 +2,7 @@ name: Update VHI Dashboard Data
 
 on:
   schedule:
-    - cron: '0 3 * * *'   # tous les jours a 3h UTC (5h en ete, 4h en hiver, Suisse)
+    - cron: '0 7 * * *'   # tous les jours a 7h UTC -- apres la fenetre de publication STAC observee (3h-6h UTC), marge de securite incluse
   workflow_dispatch:        # permet aussi un declenchement manuel depuis l'onglet Actions
 
 jobs:
