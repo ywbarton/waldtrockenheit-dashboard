@@ -33,6 +33,7 @@ STEPS = [
     "fetch_csv_history.py",
     "process_daily_stratified.py",
     "build_timeseries_json.py",
+    "build_stratified_timeseries_json.py",
 ]
 
 MAX_PIPELINE_SECONDS = 78 * 60
