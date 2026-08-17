@@ -17,6 +17,7 @@
     <div class="header-top">
       <div class="header-title-group">
         <h1 id="page-title">Suivi du VHI par Région d'Alerte</h1>
+        <span class="beta-badge" title="Outil personnel, non officiel">BETA</span>
         <span id="map-date-badge" class="map-date-badge-header"></span>
       </div>
       <select id="lang-select" class="lang-select">
@@ -28,10 +29,10 @@
     </div>
   </header>
 
-  <div id="floating-nav" class="floating-nav">
+  <nav id="sticky-nav" class="sticky-nav">
     <button id="nav-overview-btn" class="nav-btn" data-target="overview-section">Vue d'ensemble</button>
     <button id="nav-regional-btn" class="nav-btn" data-target="regional-section">Analyse régionale</button>
-  </div>
+  </nav>
 
   <main>
     <section id="overview-section" class="page-section">
@@ -62,6 +63,14 @@
             <div id="map-legend-vhi" class="map-legend"></div>
           </div>
           <div class="mini-map-panel">
+            <p id="map-title-trend" class="mini-map-title">Tendance (7 jours)</p>
+            <div class="mini-map-wrapper">
+              <div id="region-map-trend" class="mini-map"></div>
+              <button class="download-btn" data-indicator="trend" data-name="tendance" title="Télécharger">&#8681;</button>
+            </div>
+            <div id="map-legend-trend" class="map-legend"></div>
+          </div>
+          <div class="mini-map-panel">
             <p id="map-title-deficit" class="mini-map-title">Déficit cumulé (catégories)</p>
             <div class="mini-map-wrapper">
               <div id="region-map-deficit" class="mini-map"></div>
@@ -76,14 +85,6 @@
               <button class="download-btn" data-indicator="extreme_days" data-name="jours-extremes" title="Télécharger">&#8681;</button>
             </div>
             <div id="map-legend-extreme" class="map-legend"></div>
-          </div>
-          <div class="mini-map-panel">
-            <p id="map-title-trend" class="mini-map-title">Tendance (7 jours)</p>
-            <div class="mini-map-wrapper">
-              <div id="region-map-trend" class="mini-map"></div>
-              <button class="download-btn" data-indicator="trend" data-name="tendance" title="Télécharger">&#8681;</button>
-            </div>
-            <div id="map-legend-trend" class="map-legend"></div>
           </div>
         </div>
       </div>

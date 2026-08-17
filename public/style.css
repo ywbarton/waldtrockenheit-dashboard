@@ -13,9 +13,9 @@ body {
 header {
   background: white;
   padding: 10px 20px;
-  border-radius: 8px;
+  border-radius: 8px 8px 0 0;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  margin-bottom: 12px;
+  margin-bottom: 0;
 }
 
 h1 {
@@ -48,6 +48,18 @@ h1 {
   white-space: nowrap;
 }
 
+.beta-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #a35a00;
+  background: #fdf0dc;
+  border: 1px solid #e67e22;
+  border-radius: 4px;
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+
 .lang-select {
   padding: 6px 10px;
   border-radius: 4px;
@@ -77,28 +89,29 @@ main {
 }
 
 .page-section {
-  scroll-margin-top: 20px;
+  scroll-margin-top: 52px; /* hauteur de la barre sticky, evite qu'elle ne cache le haut de section au clic */
 }
 
-/* Menu flottant, position fixe, toujours accessible au scroll --
-   en bas a gauche : la droite est trop disputee (langue en haut, boutons
-   telechargement + barplot en bas) */
-.floating-nav {
-  position: fixed;
-  bottom: 16px;
-  left: 16px;
+/* Barre de navigation collee en haut de l'ecran (pleine largeur), suit le
+   defilement mais ne recouvre jamais le contenu grace au scroll-margin-top
+   ci-dessus sur les sections cibles. */
+.sticky-nav {
+  position: sticky;
+  top: 0;
   z-index: 2000;
   display: flex;
-  gap: 6px;
+  gap: 4px;
   background: white;
-  padding: 6px;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  padding: 8px 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  border-radius: 0 0 8px 8px;
+  margin-top: -1px;
+  margin-bottom: 12px;
 }
 
 .nav-btn {
-  padding: 6px 12px;
-  font-size: 12px;
+  padding: 7px 16px;
+  font-size: 13px;
   border: none;
   border-radius: 5px;
   background: #f4f6f8;
@@ -111,7 +124,7 @@ main {
 }
 
 .nav-btn.active {
-  background: #333;
+  background: #2d5f3e;
   color: white;
 }
 
@@ -321,21 +334,34 @@ main {
 
 .app-footer {
   margin-top: 20px;
-  padding: 14px 20px;
+  padding: 18px 20px;
   background: white;
   border-radius: 8px;
+  border-top: 3px solid #2d5f3e;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   font-size: 11px;
+  color: #666;
+  line-height: 1.7;
+}
+
+.app-footer .footer-publisher {
+  font-size: 13px;
+  font-weight: 700;
+  color: #2d5f3e;
+  margin-bottom: 6px;
+}
+
+.app-footer .footer-sources {
   color: #888;
-  line-height: 1.6;
 }
 
 .app-footer .footer-disclaimer {
   font-style: italic;
-  margin-top: 4px;
+  color: #999;
+  margin-top: 6px;
 }
 
 .app-footer .footer-version {
-  float: right;
-  color: #aaa;
+  color: #bbb;
+  margin-top: 6px;
 }

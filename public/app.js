@@ -32,7 +32,7 @@ const I18N = {
     dataDate: 'Datenstand:',
     overviewTitle: 'Übersicht', navOverview: 'Übersicht', navRegional: 'Regionalanalyse',
     footerSource: 'Datenquelle: swissEO VHI, © Bundesamt für Landestopografie swisstopo | Waldgefahrenregionen: © Bundesamt für Umwelt (BAFU) | Kartenhintergrund: © swisstopo | Kartografie: Leaflet',
-    footerDisclaimer: 'Dieses Dashboard ist ein persönliches Werkzeug auf Basis offener Daten (OGD) — keine offizielle Publikation von swisstopo oder BAFU.',
+    footerDisclaimer: 'Dieses Dashboard ist ein persönliches Werkzeug auf Basis offener Daten (OGD) — keine offizielle Publikation von swisstopo oder BAFU.', footerPublisher: 'Bundesamt für Umwelt BAFU, Abteilung Wald',
     footerVersion: 'Version',
     day: 'Tag', deficit: 'Defizit', median: 'Median',
     mapUnavailable: 'Karte nicht verfügbar. Verwenden Sie das Dropdown-Menü oben.',
@@ -65,7 +65,7 @@ const I18N = {
     dataDate: 'Données au :',
     overviewTitle: "Vue d'ensemble", navOverview: "Vue d'ensemble", navRegional: 'Analyse régionale',
     footerSource: 'Source des données : swissEO VHI, © Office fédéral de topographie swisstopo | Régions de danger forêt : © Office fédéral de l\'environnement (OFEV) | Fond de carte : © swisstopo | Cartographie : Leaflet',
-    footerDisclaimer: 'Ce dashboard est un outil personnel utilisant des données ouvertes (OGD) — il ne constitue pas une publication officielle de swisstopo ou de l\'OFEV.',
+    footerDisclaimer: 'Ce dashboard est un outil personnel utilisant des données ouvertes (OGD) — il ne constitue pas une publication officielle de swisstopo ou de l\'OFEV.', footerPublisher: 'Office fédéral de l\'environnement OFEV, Division Forêt',
     footerVersion: 'Version',
     day: 'Jour', deficit: 'Déficit', median: 'Médiane',
     mapUnavailable: 'Carte indisponible. Utilisez le menu déroulant ci-dessus.',
@@ -98,7 +98,7 @@ const I18N = {
     dataDate: 'Dati aggiornati al:',
     overviewTitle: 'Panoramica', navOverview: 'Panoramica', navRegional: 'Analisi regionale',
     footerSource: 'Fonte dei dati: swissEO VHI, © Ufficio federale di topografia swisstopo | Regioni di pericolo forestale: © Ufficio federale dell\'ambiente (UFAM) | Sfondo mappa: © swisstopo | Cartografia: Leaflet',
-    footerDisclaimer: 'Questa dashboard è uno strumento personale basato su dati aperti (OGD) — non è una pubblicazione ufficiale di swisstopo o dell\'UFAM.',
+    footerDisclaimer: 'Questa dashboard è uno strumento personale basato su dati aperti (OGD) — non è una pubblicazione ufficiale di swisstopo o dell\'UFAM.', footerPublisher: 'Ufficio federale dell\'ambiente UFAM, Divisione Foreste',
     footerVersion: 'Versione',
     day: 'Giorno', deficit: 'Deficit', median: 'Mediana',
     mapUnavailable: 'Mappa non disponibile. Usa il menu a tendina qui sopra.',
@@ -131,7 +131,7 @@ const I18N = {
     dataDate: 'Data as of:',
     overviewTitle: 'Overview', navOverview: 'Overview', navRegional: 'Regional analysis',
     footerSource: 'Data source: swissEO VHI, © Federal Office of Topography swisstopo | Forest hazard regions: © Federal Office for the Environment (FOEN) | Basemap: © swisstopo | Mapping: Leaflet',
-    footerDisclaimer: 'This dashboard is a personal tool built on open data (OGD) — it is not an official publication of swisstopo or FOEN.',
+    footerDisclaimer: 'This dashboard is a personal tool built on open data (OGD) — it is not an official publication of swisstopo or FOEN.', footerPublisher: 'Federal Office for the Environment FOEN, Forest Division',
     footerVersion: 'Version',
     day: 'Day', deficit: 'Deficit', median: 'Median',
     mapUnavailable: 'Map unavailable. Use the dropdown menu above.',
@@ -160,7 +160,7 @@ function getYearColor(year) {
 }
 
 const COVERAGE_FULL = 85;
-const DASHBOARD_VERSION = 'V1';
+const DASHBOARD_VERSION = 'V2';
 let selectedMapForestType = 'global'; // 'global' | 'feuillus' | 'resineux'
 
 let timeseriesData = {};
@@ -170,9 +170,9 @@ let regionsGeoJSON = null;
 
 const MAP_CONFIGS = [
   { indicator: 'vhi', mapDivId: 'region-map-vhi', legendDivId: 'map-legend-vhi', titleKey: 'indicatorVhi', titleElId: 'map-title-vhi' },
+  { indicator: 'trend', mapDivId: 'region-map-trend', legendDivId: 'map-legend-trend', titleKey: 'indicatorTrend', titleElId: 'map-title-trend' },
   { indicator: 'deficit', mapDivId: 'region-map-deficit', legendDivId: 'map-legend-deficit', titleKey: 'indicatorDeficit', titleElId: 'map-title-deficit' },
   { indicator: 'extreme_days', mapDivId: 'region-map-extreme', legendDivId: 'map-legend-extreme', titleKey: 'indicatorExtremeDays', titleElId: 'map-title-extreme' },
-  { indicator: 'trend', mapDivId: 'region-map-trend', legendDivId: 'map-legend-trend', titleKey: 'indicatorTrend', titleElId: 'map-title-trend' },
 ];
 const mapsState = {}; // indicator -> { map, layerGroup, layerByRegionId }
 let selectedRegionId = null;
@@ -314,9 +314,10 @@ function renderFooter() {
   const footer = document.getElementById('app-footer');
   if (!footer) return;
   footer.innerHTML = `
-    <span class="footer-version">${t('footerVersion')} ${DASHBOARD_VERSION}</span>
-    ${t('footerSource')}
+    <div class="footer-publisher">${t('footerPublisher')}</div>
+    <div class="footer-sources">${t('footerSource')}</div>
     <div class="footer-disclaimer">${t('footerDisclaimer')}</div>
+    <div class="footer-version">${t('footerVersion')} ${DASHBOARD_VERSION}</div>
   `;
 }
 
