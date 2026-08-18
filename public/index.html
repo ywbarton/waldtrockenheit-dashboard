@@ -30,11 +30,28 @@
   </header>
 
   <nav id="sticky-nav" class="sticky-nav">
+    <button id="nav-discoch-btn" class="nav-btn" data-target="discoch-section">DiscoCH</button>
     <button id="nav-overview-btn" class="nav-btn" data-target="overview-section">Vue d'ensemble</button>
     <button id="nav-regional-btn" class="nav-btn" data-target="regional-section">Analyse régionale</button>
   </nav>
 
   <main>
+    <section id="discoch-section" class="page-section">
+      <div class="chart-block">
+        <div class="section-header">
+          <div>
+            <h2 id="discoch-title">DiscoCH — Décoloration précoce du hêtre</h2>
+            <p id="discoch-hint" class="header-hint">Prototype — WSL, données 2026. Une seule date pour l'instant.</p>
+          </div>
+        </div>
+        <div class="mini-map-wrapper">
+          <div id="discoch-map" class="discoch-map"></div>
+        </div>
+        <div id="discoch-legend" class="map-legend"></div>
+        <p class="chart-note">Résultats préliminaires du modèle DiscoCH (WSL) — pas encore validés opérationnellement.</p>
+      </div>
+    </section>
+
     <section id="overview-section" class="page-section">
       <div id="record-banner" class="record-banner" style="display:none;"></div>
 

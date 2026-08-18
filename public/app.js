@@ -32,7 +32,7 @@ const I18N = {
     dataDate: 'Datenstand:',
     overviewTitle: 'Übersicht', navOverview: 'Übersicht', navRegional: 'Regionalanalyse',
     footerSource: 'Datenquelle: swissEO VHI, © Bundesamt für Landestopografie swisstopo | Waldgefahrenregionen: © Bundesamt für Umwelt (BAFU) | Kartenhintergrund: © swisstopo | Kartografie: Leaflet',
-    footerDisclaimer: 'Dieses Dashboard ist ein persönliches Werkzeug auf Basis offener Daten (OGD) — keine offizielle Publikation von swisstopo oder BAFU.', footerPublisher: 'Bundesamt für Umwelt BAFU, Abteilung Wald',
+    footerDisclaimer: 'Dieses Dashboard ist ein persönliches Werkzeug auf Basis offener Daten (OGD) — keine offizielle Publikation von swisstopo oder BAFU.', footerPublisher: 'Yannick Barton, Bundesamt für Umwelt BAFU, Abteilung Wald',
     footerVersion: 'Version',
     day: 'Tag', deficit: 'Defizit', median: 'Median',
     mapUnavailable: 'Karte nicht verfügbar. Verwenden Sie das Dropdown-Menü oben.',
@@ -65,7 +65,7 @@ const I18N = {
     dataDate: 'Données au :',
     overviewTitle: "Vue d'ensemble", navOverview: "Vue d'ensemble", navRegional: 'Analyse régionale',
     footerSource: 'Source des données : swissEO VHI, © Office fédéral de topographie swisstopo | Régions de danger forêt : © Office fédéral de l\'environnement (OFEV) | Fond de carte : © swisstopo | Cartographie : Leaflet',
-    footerDisclaimer: 'Ce dashboard est un outil personnel utilisant des données ouvertes (OGD) — il ne constitue pas une publication officielle de swisstopo ou de l\'OFEV.', footerPublisher: 'Office fédéral de l\'environnement OFEV, Division Forêt',
+    footerDisclaimer: 'Ce dashboard est un outil personnel utilisant des données ouvertes (OGD) — il ne constitue pas une publication officielle de swisstopo ou de l\'OFEV.', footerPublisher: 'Yannick Barton, Office fédéral de l\'environnement OFEV, Division Forêt',
     footerVersion: 'Version',
     day: 'Jour', deficit: 'Déficit', median: 'Médiane',
     mapUnavailable: 'Carte indisponible. Utilisez le menu déroulant ci-dessus.',
@@ -98,7 +98,7 @@ const I18N = {
     dataDate: 'Dati aggiornati al:',
     overviewTitle: 'Panoramica', navOverview: 'Panoramica', navRegional: 'Analisi regionale',
     footerSource: 'Fonte dei dati: swissEO VHI, © Ufficio federale di topografia swisstopo | Regioni di pericolo forestale: © Ufficio federale dell\'ambiente (UFAM) | Sfondo mappa: © swisstopo | Cartografia: Leaflet',
-    footerDisclaimer: 'Questa dashboard è uno strumento personale basato su dati aperti (OGD) — non è una pubblicazione ufficiale di swisstopo o dell\'UFAM.', footerPublisher: 'Ufficio federale dell\'ambiente UFAM, Divisione Foreste',
+    footerDisclaimer: 'Questa dashboard è uno strumento personale basato su dati aperti (OGD) — non è una pubblicazione ufficiale di swisstopo o dell\'UFAM.', footerPublisher: 'Yannick Barton, Ufficio federale dell\'ambiente UFAM, Divisione Foreste',
     footerVersion: 'Versione',
     day: 'Giorno', deficit: 'Deficit', median: 'Mediana',
     mapUnavailable: 'Mappa non disponibile. Usa il menu a tendina qui sopra.',
@@ -131,7 +131,7 @@ const I18N = {
     dataDate: 'Data as of:',
     overviewTitle: 'Overview', navOverview: 'Overview', navRegional: 'Regional analysis',
     footerSource: 'Data source: swissEO VHI, © Federal Office of Topography swisstopo | Forest hazard regions: © Federal Office for the Environment (FOEN) | Basemap: © swisstopo | Mapping: Leaflet',
-    footerDisclaimer: 'This dashboard is a personal tool built on open data (OGD) — it is not an official publication of swisstopo or FOEN.', footerPublisher: 'Federal Office for the Environment FOEN, Forest Division',
+    footerDisclaimer: 'This dashboard is a personal tool built on open data (OGD) — it is not an official publication of swisstopo or FOEN.', footerPublisher: 'Yannick Barton, Federal Office for the Environment FOEN, Forest Division',
     footerVersion: 'Version',
     day: 'Day', deficit: 'Deficit', median: 'Median',
     mapUnavailable: 'Map unavailable. Use the dropdown menu above.',
@@ -241,7 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Met en valeur le bouton correspondant a la section actuellement visible
-  const sectionIds = ['overview-section', 'regional-section'];
+  const sectionIds = ['discoch-section', 'overview-section', 'regional-section'];
   const setActiveNav = (sectionId) => {
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.target === sectionId);
@@ -368,6 +368,7 @@ async function initDashboard() {
 
     if (regionsGeoJSON) {
       initAllMaps();
+      initDiscoChMap();
     } else {
       MAP_CONFIGS.forEach(config => {
         const el = document.getElementById(config.mapDivId);
@@ -791,6 +792,34 @@ function initOneMap(config) {
 
   mapsState[config.indicator] = { map: leafletMap, layerGroup, layerByRegionId };
   buildLegend(config.indicator, config.legendDivId);
+}
+
+// Prototype DiscoCH : carte statique, tuiles servies depuis
+// public/data/processed/discoch/{date}/{z}/{x}/{y}.png une fois generees par
+// build_discoch_tiles.py. En attendant, affiche juste le fond de carte.
+const DISCOCH_DATE = '2026-07-24'; // a rendre dynamique (liste de dates) une fois plusieurs disponibles
+
+function initDiscoChMap() {
+  const el = document.getElementById('discoch-map');
+  if (!el) return;
+
+  const map = L.map('discoch-map', { attributionControl: false }).setView([46.8, 8.2], 8);
+
+  L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg', {
+    maxZoom: 18,
+    errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAOTk5AAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==',
+  }).addTo(map);
+
+  // Couche DiscoCH -- n'existe pas encore tant que les tuiles ne sont pas
+  // generees ; errorTileUrl transparent pour ne pas casser l'affichage.
+  L.tileLayer(`data/processed/discoch/${DISCOCH_DATE}/{z}/{x}/{y}.png`, {
+    maxZoom: 16,
+    opacity: 0.75,
+    errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAAAAACH5BAEAAAAALAAAAAABAAEAAAICTAEAOw==', // 1x1 transparent
+  }).addTo(map);
+
+  setTimeout(() => map.invalidateSize(), 0);
+  window.addEventListener('resize', () => map.invalidateSize());
 }
 
 function initAllMaps() {
