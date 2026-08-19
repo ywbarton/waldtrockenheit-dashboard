@@ -43,14 +43,30 @@
         <div class="section-header">
           <div>
             <h2 id="discoch-title">DiscoCH — Décoloration précoce du hêtre</h2>
-            <p id="discoch-hint" class="header-hint">Prototype — WSL, données 2026. Une seule date pour l'instant.</p>
+            <p id="discoch-hint" class="header-hint">Prototype — WSL, données 2026.</p>
           </div>
         </div>
         <div class="mini-map-wrapper">
           <div id="discoch-map" class="discoch-map"></div>
+          <button class="download-btn" data-discoch-download title="Télécharger">&#8681;</button>
         </div>
-        <div id="discoch-legend" class="map-legend"></div>
-        <p class="chart-note">Résultats préliminaires du modèle DiscoCH (WSL) — pas encore validés opérationnellement.</p>
+
+        <div id="discoch-legend" class="discoch-legend">
+          <span id="discoch-legend-title" class="discoch-legend-title">Probabilité de décoloration</span>
+          <div class="discoch-legend-bar"></div>
+          <div class="discoch-legend-ticks"><span>0</span><span>50</span><span>100</span></div>
+        </div>
+
+        <div id="discoch-time-box" class="discoch-time-box">
+          <span id="discoch-time-date" class="discoch-time-date"></span>
+          <div class="discoch-time-header">
+            <button type="button" id="discoch-play-toggle" class="discoch-play-btn" title="Lecture/Pause">&#9208;</button>
+            <input type="range" id="discoch-time-slider" min="0" max="0" step="1" value="0">
+          </div>
+          <div id="discoch-time-ticks" class="discoch-time-ticks-row"></div>
+        </div>
+
+        <p id="discoch-footer-note" class="chart-note">Résultats préliminaires du modèle DiscoCH (WSL) — pas encore validés opérationnellement.</p>
       </div>
     </section>
 
