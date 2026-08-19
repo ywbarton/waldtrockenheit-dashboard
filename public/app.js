@@ -795,9 +795,13 @@ function initOneMap(config) {
 }
 
 // Prototype DiscoCH : carte statique, tuiles servies depuis
-// public/data/processed/discoch/{date}/{z}/{x}/{y}.png une fois generees par
+// Tuiles servies depuis Vercel Blob Storage (pas via public/, trop
+// volumineux pour git -- voir build_discoch_tiles.py) une fois generees par
 // build_discoch_tiles.py. En attendant, affiche juste le fond de carte.
 const DISCOCH_DATE = '2026-07-24'; // a rendre dynamique (liste de dates) une fois plusieurs disponibles
+// URL du COG sur GitHub Releases (meme pattern que waldmischungsgrad.tif) --
+// remplacer par l'URL reelle une fois le fichier uploade sur la release.
+const DISCOCH_COG_URL = 'https://github.com/ywbarton/waldtrockenheit-dashboard/releases/download/discoch-data/Disco_Proba_2026-07-24_cog.tif';
 
 function initDiscoChMap() {
   const el = document.getElementById('discoch-map');
@@ -810,16 +814,59 @@ function initDiscoChMap() {
     errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAOTk5AAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==',
   }).addTo(map);
 
-  // Couche DiscoCH -- n'existe pas encore tant que les tuiles ne sont pas
-  // generees ; errorTileUrl transparent pour ne pas casser l'affichage.
-  L.tileLayer(`data/processed/discoch/${DISCOCH_DATE}/{z}/{x}/{y}.png`, {
-    maxZoom: 16,
-    opacity: 0.75,
-    errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAAAAACH5BAEAAAAALAAAAAABAAEAAAICTAEAOw==', // 1x1 transparent
-  }).addTo(map);
-
   setTimeout(() => map.invalidateSize(), 0);
   window.addEventListener('resize', () => map.invalidateSize());
+
+  // COG (Cloud-Optimized GeoTIFF) charge directement -- le navigateur ne
+  // recupere que les octets necessaires a la vue actuelle (requetes HTTP
+  // Range), pas de pre-generation de tuiles ni de gros volume a heberger.
+  if (typeof GeoRasterLayer === 'undefined' || typeof parseGeoraster === 'undefined') {
+    console.error('georaster / georaster-layer-for-leaflet non charges.');
+    return;
+  }
+
+  fetch(DISCOCH_COG_URL)
+    .then(response => response.arrayBuffer())
+    .then(arrayBuffer => parseGeoraster(arrayBuffer))
+    .then(georaster => {
+      const layer = new GeoRasterLayer({
+        georaster,
+        opacity: 0.75,
+        resolution: 256,
+        pixelValuesToColorFn: (values) => {
+          const v = values[0];
+          if (v === null || v === undefined || v === georaster.noDataValue || v < 0 || v > 1) {
+            return null; // transparent
+          }
+          return probabilityToColorCss(v);
+        },
+      });
+      layer.addTo(map);
+    })
+    .catch(err => console.error('Chargement du COG DiscoCH impossible :', err));
+}
+
+// Meme rampe de couleur que build_discoch_tiles.py (desormais abandonne),
+// reimplementee cote client puisque la couleur n'est plus pre-cuite dans
+// le fichier -- vert (sain) -> jaune -> rouge (risque eleve).
+function probabilityToColorCss(v) {
+  const stops = [
+    [0.0, [46, 139, 87]],
+    [0.5, [240, 200, 40]],
+    [1.0, [200, 40, 30]],
+  ];
+  for (let i = 0; i < stops.length - 1; i++) {
+    const [v0, c0] = stops[i];
+    const [v1, c1] = stops[i + 1];
+    if (v >= v0 && v <= v1) {
+      const t = (v - v0) / (v1 - v0);
+      const r = Math.round(c0[0] + t * (c1[0] - c0[0]));
+      const g = Math.round(c0[1] + t * (c1[1] - c0[1]));
+      const b = Math.round(c0[2] + t * (c1[2] - c0[2]));
+      return `rgb(${r},${g},${b})`;
+    }
+  }
+  return null;
 }
 
 function initAllMaps() {
