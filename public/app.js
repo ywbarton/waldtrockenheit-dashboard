@@ -801,7 +801,10 @@ function initOneMap(config) {
 const DISCOCH_DATE = '2026-07-24'; // a rendre dynamique (liste de dates) une fois plusieurs disponibles
 // URL du COG sur GitHub Releases (meme pattern que waldmischungsgrad.tif) --
 // remplacer par l'URL reelle une fois le fichier uploade sur la release.
-const DISCOCH_COG_URL = 'https://github.com/ywbarton/waldtrockenheit-dashboard/releases/download/discoch-data/Disco_Proba_2026-07-24_cog.tif';
+// Servi directement depuis public/ (meme origine que le dashboard) --
+// GitHub Releases ne renvoie pas d'en-tete CORS, ce qui bloquait le fetch()
+// depuis le navigateur malgre un fichier parfaitement accessible autrement.
+const DISCOCH_COG_URL = 'data/processed/discoch_cog/Disco_Proba_2026-07-24_cog.tif';
 
 function initDiscoChMap() {
   const el = document.getElementById('discoch-map');
