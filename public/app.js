@@ -11,15 +11,13 @@ const I18N = {
     mapTitle: 'Aktueller Gesundheitszustand des Walds pro Region',
     forestTypeLabel: 'Waldtyp:',
     forestAll: 'Alle Wälder', forestBroadleaf: 'Laubwald', forestConifer: 'Nadelwald', forestMixed: 'Mischwald',
-    indicatorLabel: 'Indikator:', indicatorVhi: 'Aktueller VHI', indicatorDeficit: 'Kumuliertes Gesundheitsdefizit (Σ(40−VHI))', indicatorExtremeDays: 'Tage in extremem Stress', indicatorTrend: 'Tendenz VHI (7 Tage)', mapExportError: 'Kartenexport nicht möglich (evtl. CORS-Einschränkung der Hintergrundkarte).',
+    indicatorLabel: 'Indikator:', indicatorVhi: 'Aktueller VHI', indicatorDeficit: 'Kumuliertes Gesundheitsdefizit (Σ(40−VHI))', indicatorExtremeDays: 'Tage in extremem Stress', indicatorTrend: 'Tendenz VHI (7 Tage)', mapExportError: 'Kartenexport nicht möglich (evtl. CORS-Einschränkung der Hintergrundkarte).', discochTitle: 'DiscoCH — Frühzeitige Buchenverbräunung', discochHint: 'Prototyp — WSL, Daten 2026.', discochLegendTitle: 'Wahrscheinlichkeit der Verbräunung', discochNote: 'Vorlaufige Ergebnisse des DiscoCH-Modells (WSL) — noch nicht operationell validiert.',
     extremeDaysLabel: 'Tage VHI<10', barplotTitle: 'Tage in extremem Stress pro Jahr',
     recordBannerIntro: 'Neue Rekorde seit dem', recordBannerSuffix: '(vor 7 Tagen):', trendWorseningStrong: 'Starke Verschlechterung', trendWorseningMild: 'Leichte Verschlechterung', trendStable: 'Stabil', trendImprovingMild: 'Leichte Verbesserung', trendImprovingStrong: 'Starke Verbesserung',
     catBelowMedian: 'Unter dem Median', catMedianP90: 'Median–P90', catAboveP90: 'Über P90 (ungewöhnlich)', catRecord: 'Historischer Rekord',
     legendVhi: ['Extrem gestresst (<10)', 'Sehr gestresst (10-20)', 'Gestresst (20-30)', 'Leicht gestresst (30-40)', 'Normal (40-50)', 'Gut (50-60)', 'Exzellent (60-100)'],
     vhiLegend: ['Extrem gestresst (<10)', 'Sehr gestresst (10-20)', 'Gestresst (20-30)', 'Leicht gestresst (30-40)', 'Normal (40-50)', 'Gut (50-60)', 'Exzellent (60-100)'],
     deficitTitlePrefix: 'Kumuliertes Gesundheitsdefizit (Σ(40−VHI)) —',
-    strataTitle: 'Aufteilung nach Waldtyp (letzte verfügbare Analyse)',
-    noStrataData: 'Noch keine Stratifizierungsdaten für diese Region.',
     noClimData: 'Referenzklimatologie nicht verfügbar.',
     climNoteTemplate: 'Schwarze Linie = geglätteter Median {period} (fest).',
     unreliableSuffix: '(interpoliert, mit Vorsicht zu interpretieren)',
@@ -45,14 +43,12 @@ const I18N = {
     mapTitle: 'État de santé forestière actuel par région',
     forestTypeLabel: 'Type de forêt :',
     forestAll: 'Toutes forêts', forestBroadleaf: 'Feuillus', forestConifer: 'Résineux', forestMixed: 'Mixte',
-    indicatorLabel: 'Indicateur :', indicatorVhi: 'VHI actuel', indicatorDeficit: 'Déficit cumulé de santé forestière (Σ(40−VHI))', indicatorExtremeDays: 'Jours en stress extrême', indicatorTrend: 'Tendance VHI (7 jours)', mapExportError: "Export de la carte impossible (probablement une restriction CORS du fond de carte).",
+    indicatorLabel: 'Indicateur :', indicatorVhi: 'VHI actuel', indicatorDeficit: 'Déficit cumulé de santé forestière (Σ(40−VHI))', indicatorExtremeDays: 'Jours en stress extrême', indicatorTrend: 'Tendance VHI (7 jours)', mapExportError: "Export de la carte impossible (probablement une restriction CORS du fond de carte).", discochTitle: 'DiscoCH — Décoloration précoce du hêtre', discochHint: "Prototype — WSL, données 2026.", discochLegendTitle: 'Probabilité de décoloration', discochNote: "Résultats préliminaires du modèle DiscoCH (WSL) — pas encore validés opérationnellement.",
     extremeDaysLabel: 'Jours VHI<10', barplotTitle: 'Jours en stress extrême par année',
     recordBannerIntro: 'Nouveaux records depuis le', recordBannerSuffix: '(il y a 7 jours) :', trendWorseningStrong: 'Forte dégradation', trendWorseningMild: 'Légère dégradation', trendStable: 'Stable', trendImprovingMild: 'Légère amélioration', trendImprovingStrong: 'Forte amélioration',
     catBelowMedian: 'Sous la médiane', catMedianP90: 'Médiane–P90', catAboveP90: 'Au-dessus du P90 (inhabituel)', catRecord: 'Record historique',
     legendVhi: ['Extrêmement stressé (<10)', 'Très stressé (10-20)', 'Stressé (20-30)', 'Légèrement stressé (30-40)', 'Normal (40-50)', 'Bon (50-60)', 'Excellent (60-100)'],
     deficitTitlePrefix: 'Déficit cumulé de santé forestière (Σ(40−VHI)) —',
-    strataTitle: 'Stratification par type de forêt (dernière analyse disponible)',
-    noStrataData: 'Pas encore de données de stratification pour cette région.',
     noClimData: 'Climatologie de référence indisponible.',
     climNoteTemplate: 'Ligne noire = médiane lissée {period} (fixe).',
     unreliableSuffix: '(interpolé, à interpréter avec prudence)',
@@ -78,14 +74,12 @@ const I18N = {
     mapTitle: 'Stato di salute forestale attuale per regione',
     forestTypeLabel: 'Tipo di bosco:',
     forestAll: 'Tutti i boschi', forestBroadleaf: 'Latifoglie', forestConifer: 'Conifere', forestMixed: 'Misto',
-    indicatorLabel: 'Indicatore:', indicatorVhi: 'VHI attuale', indicatorDeficit: 'Deficit cumulato di salute forestale (Σ(40−VHI))', indicatorExtremeDays: 'Giorni in stress estremo', indicatorTrend: 'Tendenza VHI (7 giorni)', mapExportError: 'Esportazione mappa non riuscita (probabile restrizione CORS dello sfondo).',
+    indicatorLabel: 'Indicatore:', indicatorVhi: 'VHI attuale', indicatorDeficit: 'Deficit cumulato di salute forestale (Σ(40−VHI))', indicatorExtremeDays: 'Giorni in stress estremo', indicatorTrend: 'Tendenza VHI (7 giorni)', mapExportError: 'Esportazione mappa non riuscita (probabile restrizione CORS dello sfondo).', discochTitle: 'DiscoCH — Scolorimento precoce del faggio', discochHint: 'Prototipo — WSL, dati 2026.', discochLegendTitle: 'Probabilita di scolorimento', discochNote: 'Risultati preliminari del modello DiscoCH (WSL) — non ancora validati operativamente.',
     extremeDaysLabel: 'Giorni VHI<10', barplotTitle: 'Giorni in stress estremo per anno',
     recordBannerIntro: 'Nuovi record dal', recordBannerSuffix: '(7 giorni fa):', trendWorseningStrong: 'Forte peggioramento', trendWorseningMild: 'Lieve peggioramento', trendStable: 'Stabile', trendImprovingMild: 'Lieve miglioramento', trendImprovingStrong: 'Forte miglioramento',
     catBelowMedian: 'Sotto la mediana', catMedianP90: 'Mediana–P90', catAboveP90: 'Sopra il P90 (insolito)', catRecord: 'Record storico',
     legendVhi: ['Estremamente stressato (<10)', 'Molto stressato (10-20)', 'Stressato (20-30)', 'Leggermente stressato (30-40)', 'Normale (40-50)', 'Buono (50-60)', 'Eccellente (60-100)'],
     deficitTitlePrefix: 'Deficit cumulato di salute forestale (Σ(40−VHI)) —',
-    strataTitle: 'Stratificazione per tipo di bosco (ultima analisi disponibile)',
-    noStrataData: 'Nessun dato di stratificazione ancora disponibile per questa regione.',
     noClimData: 'Climatologia di riferimento non disponibile.',
     climNoteTemplate: 'Linea nera = mediana levigata {period} (fissa).',
     unreliableSuffix: '(interpolato, da interpretare con cautela)',
@@ -111,14 +105,12 @@ const I18N = {
     mapTitle: 'Current forest health status by region',
     forestTypeLabel: 'Forest type:',
     forestAll: 'All forests', forestBroadleaf: 'Broadleaf', forestConifer: 'Conifer', forestMixed: 'Mixed',
-    indicatorLabel: 'Indicator:', indicatorVhi: 'Current VHI', indicatorDeficit: 'Cumulative forest health deficit (Σ(40−VHI))', indicatorExtremeDays: 'Days in extreme stress', indicatorTrend: 'Trend VHI (7 days)', mapExportError: 'Map export failed (likely a CORS restriction on the basemap).',
+    indicatorLabel: 'Indicator:', indicatorVhi: 'Current VHI', indicatorDeficit: 'Cumulative forest health deficit (Σ(40−VHI))', indicatorExtremeDays: 'Days in extreme stress', indicatorTrend: 'Trend VHI (7 days)', mapExportError: 'Map export failed (likely a CORS restriction on the basemap).', discochTitle: 'DiscoCH — Early Beech Discoloration', discochHint: 'Prototype — WSL, 2026 data.', discochLegendTitle: 'Discoloration probability', discochNote: 'Preliminary DiscoCH model results (WSL) — not yet operationally validated.',
     extremeDaysLabel: 'Days VHI<10', barplotTitle: 'Days in extreme stress per year',
     recordBannerIntro: 'New records since', recordBannerSuffix: '(7 days ago):', trendWorseningStrong: 'Strong worsening', trendWorseningMild: 'Mild worsening', trendStable: 'Stable', trendImprovingMild: 'Mild improvement', trendImprovingStrong: 'Strong improvement',
     catBelowMedian: 'Below median', catMedianP90: 'Median–P90', catAboveP90: 'Above P90 (unusual)', catRecord: 'Historical record',
     legendVhi: ['Extremely stressed (<10)', 'Very stressed (10-20)', 'Stressed (20-30)', 'Slightly stressed (30-40)', 'Normal (40-50)', 'Good (50-60)', 'Excellent (60-100)'],
     deficitTitlePrefix: 'Cumulative forest health deficit (Σ(40−VHI)) —',
-    strataTitle: 'Breakdown by forest type (latest available analysis)',
-    noStrataData: 'No stratification data yet for this region.',
     noClimData: 'Reference climatology unavailable.',
     climNoteTemplate: 'Black line = smoothed median {period} (fixed).',
     unreliableSuffix: '(interpolated, interpret with caution)',
@@ -165,7 +157,6 @@ let selectedMapForestType = 'global'; // 'global' | 'feuillus' | 'resineux'
 
 let timeseriesData = {};
 let stratifiedTimeseriesData = {}; // { regionId: { feuillus: {climatology, years}, resineux: {...} } }
-let strataData = {};
 let regionsGeoJSON = null;
 
 const MAP_CONFIGS = [
@@ -258,7 +249,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (el) observer.observe(el);
     });
   }
-  document.getElementById('forest-type-select')?.addEventListener('change', updateStrataChart);
   document.getElementById('lang-select')?.addEventListener('change', (e) => {
     currentLang = e.target.value;
     applyStaticTranslations();
@@ -266,7 +256,6 @@ document.addEventListener('DOMContentLoaded', () => {
     MAP_CONFIGS.forEach(config => buildLegend(config.indicator, config.legendDivId));
     restyleAllMaps();
     updateDeficitChart();
-    updateStrataChart();
     updateDateBadge();
     updateRecordBanner();
     updateExtremeDaysBarplot();
@@ -283,21 +272,16 @@ function applyStaticTranslations() {
   set('header-hint', t('headerHint'));
   set('overview-title', t('overviewTitle'));
   set('forest-type-label', t('forestTypeLabel'));
-  set('strata-title', t('strataTitle'));
+  set('nav-discoch-btn', 'DiscoCH');
   set('nav-overview-btn', t('navOverview'));
   set('nav-regional-btn', t('navRegional'));
   set('back-to-overview-btn', `\u2191 ${t('navOverview')}`);
+  set('discoch-title', t('discochTitle'));
+  set('discoch-hint', t('discochHint'));
+  set('discoch-legend-title', t('discochLegendTitle'));
+  set('discoch-footer-note', t('discochNote'));
 
   MAP_CONFIGS.forEach(config => set(config.titleElId, t(config.titleKey)));
-
-  const forestSelect = document.getElementById('forest-type-select');
-  if (forestSelect) {
-    const opts = forestSelect.options;
-    if (opts[0]) opts[0].textContent = t('forestAll');
-    if (opts[1]) opts[1].textContent = t('forestBroadleaf');
-    if (opts[2]) opts[2].textContent = t('forestConifer');
-    if (opts[3]) opts[3].textContent = t('forestMixed');
-  }
 
   const mapForestSelect = document.getElementById('map-forest-type-select');
   if (mapForestSelect) {
@@ -323,16 +307,14 @@ function renderFooter() {
 
 async function initDashboard() {
   try {
-    const [tsResp, strataResp, geoResp, stratTsResp] = await Promise.all([
+    const [tsResp, geoResp, stratTsResp] = await Promise.all([
       fetch('data/processed/vhi_timeseries_by_region.json'),
-      fetch('data/processed/vhi_stats_by_region_timeseries.json'),
       fetch('data/processed/gefahrenregionen_wgs84.json'),
       fetch('data/processed/vhi_stratified_timeseries_by_region.json'),
     ]);
 
     if (!tsResp.ok) throw new Error(`${t('loadError')} (${tsResp.status})`);
     timeseriesData = await tsResp.json();
-    strataData = strataResp.ok ? await strataResp.json() : {};
     stratifiedTimeseriesData = stratTsResp.ok ? await stratTsResp.json() : {};
 
     if (geoResp.ok) {
@@ -383,7 +365,6 @@ async function initDashboard() {
       if (regionSelect) regionSelect.value = firstRegionId;
       restyleAllMaps();
       updateDeficitChart();
-      updateStrataChart();
       updateExtremeDaysBarplot();
     }
     updateRecordBanner();
@@ -796,23 +777,129 @@ function initOneMap(config) {
 
 // Prototype DiscoCH : carte statique, tuiles servies depuis
 // Tuiles servies depuis Vercel Blob Storage (pas via public/, trop
-// volumineux pour git -- voir build_discoch_tiles.py) une fois generees par
-// build_discoch_tiles.py. En attendant, affiche juste le fond de carte.
-const DISCOCH_DATE = '2026-07-24'; // a rendre dynamique (liste de dates) une fois plusieurs disponibles
-// URL du COG sur GitHub Releases (meme pattern que waldmischungsgrad.tif) --
-// remplacer par l'URL reelle une fois le fichier uploade sur la release.
-// Servi directement depuis public/ (meme origine que le dashboard) --
-// GitHub Releases ne renvoie pas d'en-tete CORS, ce qui bloquait le fetch()
-// depuis le navigateur malgre un fichier parfaitement accessible autrement.
-const DISCOCH_COG_URL = 'data/processed/discoch_cog/Disco_Proba_2026-07-24_cog.tif';
+// Liste des dates disponibles -- lue dynamiquement depuis manifest.json
+// (genere automatiquement par build_discoch_cog.py, reflete toujours
+// exactement ce qui est reellement present dans public/) plutot que codee
+// en dur ici.
+let DISCOCH_DATES = [];
 
-function initDiscoChMap() {
+// URL publique du bucket R2 -- remplacer par la votre une fois obtenue
+// (Cloudflare Dashboard -> R2 -> votre bucket -> Settings -> Public Access).
+// Deja une URL absolue par nature (contrairement a l'ancienne approche
+// public/), donc plus besoin de la construire dynamiquement via
+// window.location -- mais geotiff.js exige quand meme une URL absolue,
+// ce qui est deja le cas ici.
+const DISCOCH_R2_BASE = 'https://pub-918b07335cef41c8badec3cdacbbfe6a.r2.dev/discoch';
+
+function discochCogUrl(dateStr) {
+  return `${DISCOCH_R2_BASE}/Disco_Proba_${dateStr}_cog.tif`;
+}
+
+function formatDiscoChDate(dateStr) {
+  const [y, m, d] = dateStr.split('-');
+  return `${d}.${m}.${y}`;
+}
+function formatDiscoChDateShort(dateStr) {
+  const [, m, d] = dateStr.split('-');
+  return `${d}.${m}`;
+}
+
+let discochMap = null;
+let discochCurrentLayer = null;
+let discochLoadGeneration = 0; // ecarte les reponses perimees si on avance vite dans le slider
+let discochPlayTimer = null;
+const DISCOCH_AUTOPLAY_INTERVAL_MS = 1500;
+
+function loadDiscoChDate(index) {
+  if (!discochMap || index < 0 || index >= DISCOCH_DATES.length) return;
+  const dateStr = DISCOCH_DATES[index];
+  const myGeneration = ++discochLoadGeneration;
+
+  const dateEl = document.getElementById('discoch-time-date');
+  if (dateEl) dateEl.textContent = formatDiscoChDate(dateStr);
+
+  parseGeoraster(discochCogUrl(dateStr))
+    .then(georaster => {
+      if (myGeneration !== discochLoadGeneration) return; // reponse perimee, on l'ignore
+      const newLayer = new GeoRasterLayer({
+        georaster,
+        opacity: 0.75,
+        resolution: 256,
+        pixelValuesToColorFn: (values) => {
+          const v = values[0];
+          if (v === null || v === undefined || v === georaster.noDataValue || v < 0 || v > 1) {
+            return null;
+          }
+          return probabilityToColorCss(v);
+        },
+      });
+      newLayer.addTo(discochMap);
+      // L'ancienne couche n'est retiree qu'APRES que la nouvelle soit
+      // dessinee -- evite un clignotement (jamais d'etat "rien affiche")
+      // entre deux dates.
+      if (discochCurrentLayer) discochMap.removeLayer(discochCurrentLayer);
+      discochCurrentLayer = newLayer;
+    })
+    .catch(err => console.error(`Chargement du COG DiscoCH (${dateStr}) impossible :`, err));
+}
+
+function stopDiscoChPlay() {
+  clearInterval(discochPlayTimer);
+  discochPlayTimer = null;
+  const btn = document.getElementById('discoch-play-toggle');
+  if (btn) btn.innerHTML = '&#9654;'; // ▶
+}
+function startDiscoChPlay() {
+  if (discochPlayTimer || DISCOCH_DATES.length <= 1) return;
+  discochPlayTimer = setInterval(() => {
+    const slider = document.getElementById('discoch-time-slider');
+    if (!slider) return;
+    const next = (parseInt(slider.value, 10) + 1) % DISCOCH_DATES.length;
+    slider.value = next;
+    loadDiscoChDate(next);
+  }, DISCOCH_AUTOPLAY_INTERVAL_MS);
+  const btn = document.getElementById('discoch-play-toggle');
+  if (btn) btn.innerHTML = '&#9208;'; // ⏸
+}
+
+function buildDiscoChTimeTicks() {
+  const row = document.getElementById('discoch-time-ticks');
+  if (!row) return;
+  row.innerHTML = DISCOCH_DATES.map(d => `<span>${formatDiscoChDateShort(d)}</span>`).join('');
+}
+
+async function initDiscoChMap() {
   const el = document.getElementById('discoch-map');
   if (!el) return;
 
-  const map = L.map('discoch-map', { attributionControl: false }).setView([46.8, 8.2], 8);
+  try {
+    const manifestResp = await fetch(`${DISCOCH_R2_BASE}/manifest.json`);
+    if (manifestResp.ok) {
+      const manifest = await manifestResp.json();
+      DISCOCH_DATES = manifest.dates || [];
+    }
+  } catch (err) {
+    console.error('Chargement du manifeste DiscoCH impossible :', err);
+  }
 
-  L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg', {
+  if (DISCOCH_DATES.length === 0) {
+    el.innerHTML = `<p style="padding:10px;color:#888;font-size:12px;">${t('mapUnavailable')}</p>`;
+    return;
+  }
+
+  const map = L.map('discoch-map', { attributionControl: false });
+  discochMap = map;
+  // Bornes reelles de la Suisse (pas celles du raster DiscoCH, qui debordent
+  // avec une marge) -- fitBounds calcule le zoom exact pour cette taille de
+  // conteneur precise, plus fiable qu'un niveau de zoom code en dur.
+  map.fitBounds([[45.78, 5.90], [47.87, 10.55]]);
+  map.setMinZoom(map.getZoom()); // interdit de dezoomer plus loin que cette vue
+  // Empeche aussi le panoramique (glisser la carte) au-dela d'une marge
+  // raisonnable autour de la Suisse -- une valeur legerement plus large que
+  // fitBounds pour ne pas se sentir bloque pile sur la frontiere.
+  map.setMaxBounds([[45.5, 5.3], [48.2, 11.2]]);
+
+  L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg', {
     maxZoom: 18,
     errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAOTk5AAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==',
   }).addTo(map);
@@ -820,33 +907,51 @@ function initDiscoChMap() {
   setTimeout(() => map.invalidateSize(), 0);
   window.addEventListener('resize', () => map.invalidateSize());
 
-  // COG (Cloud-Optimized GeoTIFF) charge directement -- le navigateur ne
-  // recupere que les octets necessaires a la vue actuelle (requetes HTTP
-  // Range), pas de pre-generation de tuiles ni de gros volume a heberger.
   if (typeof GeoRasterLayer === 'undefined' || typeof parseGeoraster === 'undefined') {
     console.error('georaster / georaster-layer-for-leaflet non charges.');
     return;
   }
 
-  fetch(DISCOCH_COG_URL)
-    .then(response => response.arrayBuffer())
-    .then(arrayBuffer => parseGeoraster(arrayBuffer))
-    .then(georaster => {
-      const layer = new GeoRasterLayer({
-        georaster,
-        opacity: 0.75,
-        resolution: 256,
-        pixelValuesToColorFn: (values) => {
-          const v = values[0];
-          if (v === null || v === undefined || v === georaster.noDataValue || v < 0 || v > 1) {
-            return null; // transparent
-          }
-          return probabilityToColorCss(v);
-        },
+  // Slider temporel
+  const slider = document.getElementById('discoch-time-slider');
+  if (slider) {
+    slider.max = String(DISCOCH_DATES.length - 1);
+    slider.value = '0';
+    slider.addEventListener('input', (e) => loadDiscoChDate(parseInt(e.target.value, 10)));
+    slider.addEventListener('pointerdown', stopDiscoChPlay); // ajustement manuel = stop la lecture auto
+  }
+  buildDiscoChTimeTicks();
+
+  const playBtn = document.getElementById('discoch-play-toggle');
+  if (playBtn) {
+    playBtn.addEventListener('click', () => {
+      if (discochPlayTimer) stopDiscoChPlay(); else startDiscoChPlay();
+    });
+  }
+
+  // Bouton telechargement -- meme mecanisme (leaflet-image) que les 4
+  // cartes principales, applique ici a la carte DiscoCH.
+  const downloadBtn = document.querySelector('[data-discoch-download]');
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', () => {
+      if (typeof leafletImage === 'undefined') return;
+      leafletImage(map, (err, canvas) => {
+        if (err) {
+          console.error('Export carte DiscoCH impossible :', err);
+          alert(t('mapExportError'));
+          return;
+        }
+        const currentDate = DISCOCH_DATES[parseInt(slider?.value || '0', 10)];
+        const link = document.createElement('a');
+        link.download = `carte-discoch-${currentDate}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
       });
-      layer.addTo(map);
-    })
-    .catch(err => console.error('Chargement du COG DiscoCH impossible :', err));
+    });
+  }
+
+  loadDiscoChDate(0);
+  if (DISCOCH_DATES.length > 1) startDiscoChPlay();
 }
 
 // Meme rampe de couleur que build_discoch_tiles.py (desormais abandonne),
@@ -1020,7 +1125,6 @@ function selectRegion(regionId) {
 
   restyleAllMaps();
   updateDeficitChart();
-  updateStrataChart();
   updateExtremeDaysBarplot();
 }
 
@@ -1250,70 +1354,5 @@ function updateDeficitChart() {
     noteEl.textContent = clim
       ? t('climNoteTemplate').replace('{period}', clim.reference_period)
       : t('noClimData');
-  }
-}
-
-// =================================================================
-// 7. Stratification par type de foret
-// =================================================================
-function getLatestStrataForRegion(regionId) {
-  const dates = Object.keys(strataData).sort();
-  for (let i = dates.length - 1; i >= 0; i--) {
-    const entry = strataData[dates[i]]?.[regionId];
-    if (entry) return { date: dates[i], stats: entry };
-  }
-  return null;
-}
-
-function updateStrataChart() {
-  const regionId = selectedRegionId;
-  const forestTypeSelect = document.getElementById('forest-type-select');
-  if (!regionId || !forestTypeSelect) return;
-
-  const selectedForestType = forestTypeSelect.value;
-  const chartDiv = document.getElementById('strata-chart');
-
-  const latest = getLatestStrataForRegion(regionId);
-  if (!latest) {
-    chartDiv.innerHTML = `<p style="padding:20px;color:#888;">${t('noStrataData')}</p>`;
-    return;
-  }
-
-  const rName = regionName(regionId);
-  const stats = latest.stats;
-
-  if (selectedForestType === 'global') {
-    const categories = [t('forestAll'), t('forestBroadleaf'), t('forestConifer'), t('forestMixed')];
-    const values = [
-      stats.mean_vhi_global ?? 0,
-      stats.mean_vhi_feuillus ?? 0,
-      stats.mean_vhi_resineux ?? 0,
-      stats.mean_vhi_mixte ?? 0,
-    ];
-    const trace = {
-      x: categories, y: values, type: 'bar',
-      marker: { color: ['#2b5c8f', '#2ca02c', '#1f77b4', '#ff7f0e'] },
-      text: values.map(v => v.toFixed(1)), textposition: 'auto',
-    };
-    const layout = {
-      title: { text: `${t('yAxisVhi')} — ${rName} (${latest.date})`, font: { size: 16 } },
-      yaxis: { title: t('yAxisVhi'), range: [0, 100] },
-      margin: { t: 40, l: 50, r: 30, b: 50 },
-    };
-    Plotly.newPlot('strata-chart', [trace], layout, { responsive: true });
-  } else {
-    const labelMap = { feuillus: t('forestBroadleaf'), resineux: t('forestConifer'), mixte: t('forestMixed') };
-    const value = stats[`mean_vhi_${selectedForestType}`] ?? 0;
-    const trace = {
-      x: [labelMap[selectedForestType]], y: [value], type: 'bar',
-      marker: { color: '#2ca02c' },
-      text: [value.toFixed(1)], textposition: 'auto',
-    };
-    const layout = {
-      title: { text: `${labelMap[selectedForestType]} — ${rName} (${latest.date})`, font: { size: 16 } },
-      yaxis: { title: t('yAxisVhi'), range: [0, 100] },
-      margin: { t: 40, l: 50, r: 30, b: 50 },
-    };
-    Plotly.newPlot('strata-chart', [trace], layout, { responsive: true });
   }
 }
