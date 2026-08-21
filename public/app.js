@@ -785,10 +785,6 @@ let DISCOCH_DATES = [];
 
 // URL publique du bucket R2 -- remplacer par la votre une fois obtenue
 // (Cloudflare Dashboard -> R2 -> votre bucket -> Settings -> Public Access).
-// Deja une URL absolue par nature (contrairement a l'ancienne approche
-// public/), donc plus besoin de la construire dynamiquement via
-// window.location -- mais geotiff.js exige quand meme une URL absolue,
-// ce qui est deja le cas ici.
 const DISCOCH_R2_BASE = 'https://pub-918b07335cef41c8badec3cdacbbfe6a.r2.dev/discoch';
 
 function discochCogUrl(dateStr) {
@@ -809,6 +805,83 @@ let discochCurrentLayer = null;
 let discochLoadGeneration = 0; // ecarte les reponses perimees si on avance vite dans le slider
 let discochPlayTimer = null;
 const DISCOCH_AUTOPLAY_INTERVAL_MS = 1500;
+const DISCOCH_TARGET_WIDTH = 3000; // largeur cible du niveau de resume choisi, en pixels
+
+// APPROCHE REVUE : georaster-layer-for-leaflet telechargeait le COG
+// ENTIER (~150 Mo) a chaque changement de date au lieu de lire par plage
+// comme prevu, et echouait a creer certaines tuiles ("near-vectorize")
+// pour des raisons jamais identifiees avec certitude malgre plusieurs
+// pistes tentees (CORS, predictor). Remplace par une lecture directe via
+// geotiff.js : on choisit UN SEUL niveau de resume (overview) de taille
+// raisonnable pour l'affichage (pas la pleine resolution), on le colore
+// nous-memes sur un canvas, et on l'affiche comme une simple image statique
+// (L.imageOverlay) -- plus de decoupage en tuiles, plus de workers, plus
+// de dependance a un comportement de bibliotheque qu'on ne maitrise pas.
+async function buildDiscoChImageOverlay(dateStr) {
+  // fromUrl() tente des requetes Range en interne -- mais l'acces public
+  // gratuit r2.dev de Cloudflare R2 ne les honore pas de facon fiable
+  // (bug documente cote Cloudflare, renvoie parfois 200 au lieu de 206),
+  // ce que geotiff.js detecte et rejette explicitement ("Server responded
+  // with full file"). Le fichier etant de toute facon telecharge en
+  // entier dans ce cas, autant le faire nous-memes explicitement et
+  // laisser geotiff.js lire depuis un buffer deja en main -- aucune
+  // requete Range tentee, donc plus d'incoherence possible.
+  const response = await fetch(discochCogUrl(dateStr));
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const arrayBuffer = await response.arrayBuffer();
+  const tiff = await GeoTIFF.fromArrayBuffer(arrayBuffer);
+  const imageCount = await tiff.getImageCount();
+  const baseImage = await tiff.getImage(0);
+  // Les etendues geographiques des niveaux de resume (overviews) ne
+  // portent pas toujours leur propre metadonnee d'affine transformation
+  // (confirme par test : erreur "no affine transformation" sur ces
+  // niveaux specifiquement) -- l'etendue reelle est de toute facon
+  // identique quel que soit le niveau de detail, donc toujours la lire
+  // depuis l'image de base (niveau 0), qui l'a systematiquement.
+  const bbox = baseImage.getBoundingBox(); // [minX, minY, maxX, maxY] -- EPSG:4326, deja compatible Leaflet
+
+  // Cherche le niveau de resume le plus proche de DISCOCH_TARGET_WIDTH
+  // sans redescendre sous ce seuil (evite un rendu trop grossier).
+  let chosenImage = baseImage;
+  for (let i = 1; i < imageCount; i++) {
+    const candidate = await tiff.getImage(i);
+    if (candidate.getWidth() >= DISCOCH_TARGET_WIDTH) {
+      chosenImage = candidate;
+    } else {
+      break; // les niveaux suivants ne feront que rapetisser davantage
+    }
+  }
+
+  const width = chosenImage.getWidth();
+  const height = chosenImage.getHeight();
+  const rasters = await chosenImage.readRasters();
+  const band = rasters[0];
+  const noDataValue = chosenImage.getGDALNoData();
+
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  const imageData = ctx.createImageData(width, height);
+
+  for (let i = 0; i < band.length; i++) {
+    const v = band[i];
+    const pixelIdx = i * 4;
+    if (v === null || v === undefined || v === noDataValue || v < 0 || v > 1 || Number.isNaN(v)) {
+      imageData.data[pixelIdx + 3] = 0; // transparent
+      continue;
+    }
+    const [r, g, b] = probabilityToRgb(v);
+    imageData.data[pixelIdx] = r;
+    imageData.data[pixelIdx + 1] = g;
+    imageData.data[pixelIdx + 2] = b;
+    imageData.data[pixelIdx + 3] = Math.round(0.75 * 255);
+  }
+  ctx.putImageData(imageData, 0, 0);
+
+  const bounds = [[bbox[1], bbox[0]], [bbox[3], bbox[2]]]; // [[south, west], [north, east]]
+  return { dataUrl: canvas.toDataURL('image/png'), bounds };
+}
 
 function loadDiscoChDate(index) {
   if (!discochMap || index < 0 || index >= DISCOCH_DATES.length) return;
@@ -818,25 +891,11 @@ function loadDiscoChDate(index) {
   const dateEl = document.getElementById('discoch-time-date');
   if (dateEl) dateEl.textContent = formatDiscoChDate(dateStr);
 
-  parseGeoraster(discochCogUrl(dateStr))
-    .then(georaster => {
+  buildDiscoChImageOverlay(dateStr)
+    .then(({ dataUrl, bounds }) => {
       if (myGeneration !== discochLoadGeneration) return; // reponse perimee, on l'ignore
-      const newLayer = new GeoRasterLayer({
-        georaster,
-        opacity: 0.75,
-        resolution: 256,
-        pixelValuesToColorFn: (values) => {
-          const v = values[0];
-          if (v === null || v === undefined || v === georaster.noDataValue || v < 0 || v > 1) {
-            return null;
-          }
-          return probabilityToColorCss(v);
-        },
-      });
+      const newLayer = L.imageOverlay(dataUrl, bounds, { opacity: 1 }); // opacite deja geree pixel par pixel
       newLayer.addTo(discochMap);
-      // L'ancienne couche n'est retiree qu'APRES que la nouvelle soit
-      // dessinee -- evite un clignotement (jamais d'etat "rien affiche")
-      // entre deux dates.
       if (discochCurrentLayer) discochMap.removeLayer(discochCurrentLayer);
       discochCurrentLayer = newLayer;
     })
@@ -907,8 +966,8 @@ async function initDiscoChMap() {
   setTimeout(() => map.invalidateSize(), 0);
   window.addEventListener('resize', () => map.invalidateSize());
 
-  if (typeof GeoRasterLayer === 'undefined' || typeof parseGeoraster === 'undefined') {
-    console.error('georaster / georaster-layer-for-leaflet non charges.');
+  if (typeof GeoTIFF === 'undefined') {
+    console.error('geotiff.js non charge.');
     return;
   }
 
@@ -916,7 +975,7 @@ async function initDiscoChMap() {
   const slider = document.getElementById('discoch-time-slider');
   if (slider) {
     slider.max = String(DISCOCH_DATES.length - 1);
-    slider.value = '0';
+    slider.value = String(DISCOCH_DATES.length - 1); // la plus recente par defaut
     slider.addEventListener('input', (e) => loadDiscoChDate(parseInt(e.target.value, 10)));
     slider.addEventListener('pointerdown', stopDiscoChPlay); // ajustement manuel = stop la lecture auto
   }
@@ -950,14 +1009,13 @@ async function initDiscoChMap() {
     });
   }
 
-  loadDiscoChDate(0);
-  if (DISCOCH_DATES.length > 1) startDiscoChPlay();
+  loadDiscoChDate(DISCOCH_DATES.length - 1); // la plus recente par defaut, lecture auto desactivee
 }
 
-// Meme rampe de couleur que build_discoch_tiles.py (desormais abandonne),
-// reimplementee cote client puisque la couleur n'est plus pre-cuite dans
-// le fichier -- vert (sain) -> jaune -> rouge (risque eleve).
-function probabilityToColorCss(v) {
+// Meme rampe de couleur qu'avant (vert sain -> jaune -> rouge risque
+// eleve), renvoie desormais un tableau [r,g,b] plutot qu'une chaine CSS,
+// plus direct pour ecrire dans un ImageData.
+function probabilityToRgb(v) {
   const stops = [
     [0.0, [46, 139, 87]],
     [0.5, [240, 200, 40]],
@@ -968,14 +1026,16 @@ function probabilityToColorCss(v) {
     const [v1, c1] = stops[i + 1];
     if (v >= v0 && v <= v1) {
       const t = (v - v0) / (v1 - v0);
-      const r = Math.round(c0[0] + t * (c1[0] - c0[0]));
-      const g = Math.round(c0[1] + t * (c1[1] - c0[1]));
-      const b = Math.round(c0[2] + t * (c1[2] - c0[2]));
-      return `rgb(${r},${g},${b})`;
+      return [
+        Math.round(c0[0] + t * (c1[0] - c0[0])),
+        Math.round(c0[1] + t * (c1[1] - c0[1])),
+        Math.round(c0[2] + t * (c1[2] - c0[2])),
+      ];
     }
   }
-  return null;
+  return [0, 0, 0];
 }
+
 
 function initAllMaps() {
   MAP_CONFIGS.forEach((config, i) => {
