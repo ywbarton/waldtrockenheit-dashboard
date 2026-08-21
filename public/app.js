@@ -778,17 +778,21 @@ function initOneMap(config) {
 // Prototype DiscoCH : carte statique, tuiles servies depuis
 // Tuiles servies depuis Vercel Blob Storage (pas via public/, trop
 // Liste des dates disponibles -- lue dynamiquement depuis manifest.json
-// (genere automatiquement par build_discoch_cog.py, reflete toujours
-// exactement ce qui est reellement present dans public/) plutot que codee
-// en dur ici.
+// (genere automatiquement par build_discoch_tiles.py, reflete toujours
+// exactement ce qui est reellement present sur R2) plutot que codee en
+// dur ici.
 let DISCOCH_DATES = [];
 
-// URL publique du bucket R2 -- remplacer par la votre une fois obtenue
-// (Cloudflare Dashboard -> R2 -> votre bucket -> Settings -> Public Access).
-const DISCOCH_R2_BASE = 'https://pub-918b07335cef41c8badec3cdacbbfe6a.r2.dev/discoch';
+// Tuiles PNG pre-colorees sur R2 -- prefixe "discoch-tiles" (a ne pas
+// confondre avec "discoch", l'ancien prefixe COG desormais abandonne).
+// Approche par tuiles standard plutot que lecture COG : R2 gratuit ne
+// respecte pas les requetes Range de facon fiable (documente cote
+// Cloudflare), ce qui cassait la lecture partielle d'un COG. Des petites
+// tuiles completes recuperees par simple GET n'ont pas ce probleme.
+const DISCOCH_R2_TILES_BASE = 'https://pub-918b07335cef41c8badec3cdacbbfe6a.r2.dev/discoch-tiles';
 
-function discochCogUrl(dateStr) {
-  return `${DISCOCH_R2_BASE}/Disco_Proba_${dateStr}_cog.tif`;
+function discochTileUrl(dateStr) {
+  return `${DISCOCH_R2_TILES_BASE}/${dateStr}/{z}/{x}/{y}.png`;
 }
 
 function formatDiscoChDate(dateStr) {
@@ -805,83 +809,6 @@ let discochCurrentLayer = null;
 let discochLoadGeneration = 0; // ecarte les reponses perimees si on avance vite dans le slider
 let discochPlayTimer = null;
 const DISCOCH_AUTOPLAY_INTERVAL_MS = 1500;
-const DISCOCH_TARGET_WIDTH = 3000; // largeur cible du niveau de resume choisi, en pixels
-
-// APPROCHE REVUE : georaster-layer-for-leaflet telechargeait le COG
-// ENTIER (~150 Mo) a chaque changement de date au lieu de lire par plage
-// comme prevu, et echouait a creer certaines tuiles ("near-vectorize")
-// pour des raisons jamais identifiees avec certitude malgre plusieurs
-// pistes tentees (CORS, predictor). Remplace par une lecture directe via
-// geotiff.js : on choisit UN SEUL niveau de resume (overview) de taille
-// raisonnable pour l'affichage (pas la pleine resolution), on le colore
-// nous-memes sur un canvas, et on l'affiche comme une simple image statique
-// (L.imageOverlay) -- plus de decoupage en tuiles, plus de workers, plus
-// de dependance a un comportement de bibliotheque qu'on ne maitrise pas.
-async function buildDiscoChImageOverlay(dateStr) {
-  // fromUrl() tente des requetes Range en interne -- mais l'acces public
-  // gratuit r2.dev de Cloudflare R2 ne les honore pas de facon fiable
-  // (bug documente cote Cloudflare, renvoie parfois 200 au lieu de 206),
-  // ce que geotiff.js detecte et rejette explicitement ("Server responded
-  // with full file"). Le fichier etant de toute facon telecharge en
-  // entier dans ce cas, autant le faire nous-memes explicitement et
-  // laisser geotiff.js lire depuis un buffer deja en main -- aucune
-  // requete Range tentee, donc plus d'incoherence possible.
-  const response = await fetch(discochCogUrl(dateStr));
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const arrayBuffer = await response.arrayBuffer();
-  const tiff = await GeoTIFF.fromArrayBuffer(arrayBuffer);
-  const imageCount = await tiff.getImageCount();
-  const baseImage = await tiff.getImage(0);
-  // Les etendues geographiques des niveaux de resume (overviews) ne
-  // portent pas toujours leur propre metadonnee d'affine transformation
-  // (confirme par test : erreur "no affine transformation" sur ces
-  // niveaux specifiquement) -- l'etendue reelle est de toute facon
-  // identique quel que soit le niveau de detail, donc toujours la lire
-  // depuis l'image de base (niveau 0), qui l'a systematiquement.
-  const bbox = baseImage.getBoundingBox(); // [minX, minY, maxX, maxY] -- EPSG:4326, deja compatible Leaflet
-
-  // Cherche le niveau de resume le plus proche de DISCOCH_TARGET_WIDTH
-  // sans redescendre sous ce seuil (evite un rendu trop grossier).
-  let chosenImage = baseImage;
-  for (let i = 1; i < imageCount; i++) {
-    const candidate = await tiff.getImage(i);
-    if (candidate.getWidth() >= DISCOCH_TARGET_WIDTH) {
-      chosenImage = candidate;
-    } else {
-      break; // les niveaux suivants ne feront que rapetisser davantage
-    }
-  }
-
-  const width = chosenImage.getWidth();
-  const height = chosenImage.getHeight();
-  const rasters = await chosenImage.readRasters();
-  const band = rasters[0];
-  const noDataValue = chosenImage.getGDALNoData();
-
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext('2d');
-  const imageData = ctx.createImageData(width, height);
-
-  for (let i = 0; i < band.length; i++) {
-    const v = band[i];
-    const pixelIdx = i * 4;
-    if (v === null || v === undefined || v === noDataValue || v < 0 || v > 1 || Number.isNaN(v)) {
-      imageData.data[pixelIdx + 3] = 0; // transparent
-      continue;
-    }
-    const [r, g, b] = probabilityToRgb(v);
-    imageData.data[pixelIdx] = r;
-    imageData.data[pixelIdx + 1] = g;
-    imageData.data[pixelIdx + 2] = b;
-    imageData.data[pixelIdx + 3] = Math.round(0.75 * 255);
-  }
-  ctx.putImageData(imageData, 0, 0);
-
-  const bounds = [[bbox[1], bbox[0]], [bbox[3], bbox[2]]]; // [[south, west], [north, east]]
-  return { dataUrl: canvas.toDataURL('image/png'), bounds };
-}
 
 function loadDiscoChDate(index) {
   if (!discochMap || index < 0 || index >= DISCOCH_DATES.length) return;
@@ -891,23 +818,34 @@ function loadDiscoChDate(index) {
   const dateEl = document.getElementById('discoch-time-date');
   if (dateEl) dateEl.textContent = formatDiscoChDate(dateStr);
 
-  buildDiscoChImageOverlay(dateStr)
-    .then(({ dataUrl, bounds }) => {
-      if (myGeneration !== discochLoadGeneration) return; // reponse perimee, on l'ignore
-      const newLayer = L.imageOverlay(dataUrl, bounds, { opacity: 1 }); // opacite deja geree pixel par pixel
-      newLayer.on('add', () => {
-        // Rendu net/pixelise plutot que lisse au zoom -- coherent avec le
-        // fait qu'on regarde de vrais pixels individuels de 10m, pas une
-        // photo continue. Sans ca, le navigateur floute par interpolation
-        // des qu'on zoome au-dela de la resolution de l'image generee.
-        const imgEl = newLayer.getElement();
-        if (imgEl) imgEl.style.imageRendering = 'pixelated';
-      });
-      newLayer.addTo(discochMap);
-      if (discochCurrentLayer) discochMap.removeLayer(discochCurrentLayer);
-      discochCurrentLayer = newLayer;
-    })
-    .catch(err => console.error(`Chargement du COG DiscoCH (${dateStr}) impossible :`, err));
+  const newLayer = L.tileLayer(discochTileUrl(dateStr), {
+    minZoom: 6,
+    maxZoom: 16,
+    tileSize: 256,
+    opacity: 0.75,
+    errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAAAAACH5BAEAAAAALAAAAAABAAEAAAICTAEAOw==', // 1x1 transparent -- tuile vide (hors foret) normale, pas une erreur
+  });
+
+  // 'load' est un evenement standard et fiable de L.TileLayer/GridLayer
+  // (contrairement a l'ancienne approche GeoRasterLayer, abandonnee
+  // justement pour ce genre de fiabilite) -- se declenche une fois toutes
+  // les tuiles visibles chargees, moment surs pour retirer l'ancienne
+  // date sans jamais avoir d'etat "rien affiche" entre les deux.
+  let swapped = false;
+  const doSwap = () => {
+    if (swapped) return;
+    swapped = true;
+    if (myGeneration !== discochLoadGeneration) {
+      discochMap.removeLayer(newLayer); // reponse perimee, on l'ignore
+      return;
+    }
+    if (discochCurrentLayer) discochMap.removeLayer(discochCurrentLayer);
+    discochCurrentLayer = newLayer;
+  };
+  newLayer.once('load', doSwap);
+  setTimeout(doSwap, 6000); // filet de securite, au cas ou
+
+  newLayer.addTo(discochMap);
 }
 
 function stopDiscoChPlay() {
@@ -940,7 +878,7 @@ async function initDiscoChMap() {
   if (!el) return;
 
   try {
-    const manifestResp = await fetch(`${DISCOCH_R2_BASE}/manifest.json`);
+    const manifestResp = await fetch(`${DISCOCH_R2_TILES_BASE}/manifest.json`);
     if (manifestResp.ok) {
       const manifest = await manifestResp.json();
       DISCOCH_DATES = manifest.dates || [];
@@ -973,11 +911,6 @@ async function initDiscoChMap() {
 
   setTimeout(() => map.invalidateSize(), 0);
   window.addEventListener('resize', () => map.invalidateSize());
-
-  if (typeof GeoTIFF === 'undefined') {
-    console.error('geotiff.js non charge.');
-    return;
-  }
 
   // Slider temporel
   const slider = document.getElementById('discoch-time-slider');
@@ -1019,31 +952,6 @@ async function initDiscoChMap() {
 
   loadDiscoChDate(DISCOCH_DATES.length - 1); // la plus recente par defaut, lecture auto desactivee
 }
-
-// Meme rampe de couleur qu'avant (vert sain -> jaune -> rouge risque
-// eleve), renvoie desormais un tableau [r,g,b] plutot qu'une chaine CSS,
-// plus direct pour ecrire dans un ImageData.
-function probabilityToRgb(v) {
-  const stops = [
-    [0.0, [46, 139, 87]],
-    [0.5, [240, 200, 40]],
-    [1.0, [200, 40, 30]],
-  ];
-  for (let i = 0; i < stops.length - 1; i++) {
-    const [v0, c0] = stops[i];
-    const [v1, c1] = stops[i + 1];
-    if (v >= v0 && v <= v1) {
-      const t = (v - v0) / (v1 - v0);
-      return [
-        Math.round(c0[0] + t * (c1[0] - c0[0])),
-        Math.round(c0[1] + t * (c1[1] - c0[1])),
-        Math.round(c0[2] + t * (c1[2] - c0[2])),
-      ];
-    }
-  }
-  return [0, 0, 0];
-}
-
 
 function initAllMaps() {
   MAP_CONFIGS.forEach((config, i) => {
