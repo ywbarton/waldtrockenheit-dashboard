@@ -895,6 +895,14 @@ function loadDiscoChDate(index) {
     .then(({ dataUrl, bounds }) => {
       if (myGeneration !== discochLoadGeneration) return; // reponse perimee, on l'ignore
       const newLayer = L.imageOverlay(dataUrl, bounds, { opacity: 1 }); // opacite deja geree pixel par pixel
+      newLayer.on('add', () => {
+        // Rendu net/pixelise plutot que lisse au zoom -- coherent avec le
+        // fait qu'on regarde de vrais pixels individuels de 10m, pas une
+        // photo continue. Sans ca, le navigateur floute par interpolation
+        // des qu'on zoome au-dela de la resolution de l'image generee.
+        const imgEl = newLayer.getElement();
+        if (imgEl) imgEl.style.imageRendering = 'pixelated';
+      });
       newLayer.addTo(discochMap);
       if (discochCurrentLayer) discochMap.removeLayer(discochCurrentLayer);
       discochCurrentLayer = newLayer;
