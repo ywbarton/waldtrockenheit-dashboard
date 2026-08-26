@@ -36,7 +36,119 @@ h1 {
   flex-wrap: wrap;
 }
 
+.home-link {
+  font-size: 20px;
+  color: #2d5f3e;
+  text-decoration: none;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.home-link:hover {
+  background: #f0f0ec;
+}
+
+/* Page d'accueil (choix entre les produits) */
+.landing-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f4f6f8;
+}
+
+.landing-wrapper {
+  max-width: 720px;
+  width: 100%;
+}
+
+.landing-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.landing-header {
+  text-align: center;
+  flex: 1;
+}
+
+.landing-header h1 {
+  font-size: 26px;
+  margin: 0 0 6px 0;
+  color: #222;
+}
+
+.landing-subtitle {
+  color: #888;
+  font-size: 13px;
+  margin: 0;
+}
+
+.landing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.landing-grid-single {
+  grid-template-columns: minmax(0, 360px);
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .landing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.landing-box {
+  position: relative;
+  display: block;
+  background: white;
+  border-radius: 12px;
+  padding: 28px 24px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.landing-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.landing-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.landing-box h2 {
+  margin: 0 0 10px 0;
+  font-size: 20px;
+  color: #2d5f3e;
+}
+
+.landing-tagline {
+  color: #555;
+  font-size: 14px;
+  margin: 0 0 16px 0;
+  line-height: 1.4;
+}
+
+.landing-date-badge {
+  margin-top: 4px;
+}
+
 .map-date-badge-header {
+  display: inline-block;
   font-size: 12px;
   font-weight: 600;
   color: #1a6b3c;
@@ -72,6 +184,10 @@ h1 {
   color: #777;
   font-size: 12px;
   margin: 2px 0 0 0;
+}
+
+.discoch-hint-top {
+  margin-bottom: 10px;
 }
 
 select {

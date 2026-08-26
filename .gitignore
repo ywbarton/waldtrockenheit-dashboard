@@ -10,5 +10,9 @@ data/processed/region_id.tif
 # Artefacts locaux
 output.txt
 *.zipT h u m b s . d b 
-.discoch_scratch/ 
- 
+.discoch_scratch/
+.discoch_tiles_scratch/
+
+Thumbs.db
+
+Add-Content .gitignore "`npublic/data/processed/discoch_cog/"

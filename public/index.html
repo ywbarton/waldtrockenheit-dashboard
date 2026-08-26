@@ -3,22 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard Sécheresse Forestière - VHI</title>
-  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="https://cdn.jsdelivr.net/npm/leaflet-image@0.4.0/leaflet-image.js"></script>
+  <title>Outils de suivi forestier — OFEV Division Forêt</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header>
-    <div class="header-top">
-      <div class="header-title-group">
-        <h1 id="page-title">Suivi du VHI par Région d'Alerte</h1>
-        <span class="beta-badge" title="Outil personnel, non officiel">BETA</span>
-        <span id="map-date-badge" class="map-date-badge-header"></span>
+<body class="landing-body">
+  <div class="landing-wrapper">
+    <div class="landing-top">
+      <div class="landing-header">
+        <h1 id="landing-title">Outils de suivi forestier</h1>
+        <p class="landing-subtitle">Yannick Barton, OFEV / Division Forêt</p>
       </div>
       <select id="lang-select" class="lang-select">
         <option value="de" selected>DE</option>
@@ -27,132 +20,125 @@
         <option value="en">EN</option>
       </select>
     </div>
-  </header>
 
-  <nav id="sticky-nav" class="sticky-nav">
-    <button id="nav-discoch-btn" class="nav-btn" data-target="discoch-section">DiscoCH</button>
-    <button id="nav-overview-btn" class="nav-btn" data-target="overview-section">Vue d'ensemble</button>
-    <button id="nav-regional-btn" class="nav-btn" data-target="regional-section">Analyse régionale</button>
-  </nav>
+    <div class="landing-grid landing-grid-single">
+      <a href="vhi.html" class="landing-box">
+        <span class="beta-badge landing-badge" title="Outil personnel, non officiel">BETA</span>
+        <h2 id="landing-vhi-name">Suivi VHI</h2>
+        <p class="landing-tagline" id="landing-vhi-tagline">Stress hydrique des forêts par région d'alerte</p>
+        <p class="map-date-badge-header landing-date-badge" id="landing-vhi-date">Chargement...</p>
+      </a>
 
-  <main>
-    <section id="discoch-section" class="page-section">
-      <div class="chart-block">
-        <div class="section-header">
-          <div>
-            <h2 id="discoch-title">DiscoCH — Décoloration précoce du hêtre</h2>
-            <p id="discoch-hint" class="header-hint">Prototype — WSL, données 2026.</p>
-          </div>
-        </div>
-        <div class="mini-map-wrapper">
-          <div id="discoch-map" class="discoch-map"></div>
-          <button class="download-btn" data-discoch-download title="Télécharger">&#8681;</button>
-          <div id="discoch-legend" class="discoch-legend-overlay">
-            <span id="discoch-legend-title" class="discoch-legend-title">Probabilité de décoloration</span>
-            <div class="discoch-legend-bar"></div>
-            <div class="discoch-legend-ticks"><span>0</span><span>50</span><span>100</span></div>
-          </div>
-        </div>
+      <!-- DiscoCH temporairement masque le temps de finir la validation
+           (bug visuel signale, non confirme corrige) -- decommenter ce
+           bloc + retirer "landing-grid-single" ci-dessus pour le remettre.
+      <a href="discoch.html" class="landing-box">
+        <span class="beta-badge landing-badge" title="Prototype WSL, non officiel">BETA</span>
+        <h2>DiscoCH</h2>
+        <p class="landing-tagline" id="landing-discoch-tagline">Décoloration précoce du hêtre</p>
+        <p class="map-date-badge-header landing-date-badge" id="landing-discoch-date">Chargement...</p>
+      </a>
+      -->
+    </div>
+  </div>
 
-        <div id="discoch-time-box" class="discoch-time-box">
-          <span id="discoch-time-date" class="discoch-time-date"></span>
-          <div class="discoch-time-header">
-            <button type="button" id="discoch-play-toggle" class="discoch-play-btn" title="Lecture/Pause">&#9654;</button>
-            <input type="range" id="discoch-time-slider" min="0" max="0" step="1" value="0">
-          </div>
-          <div id="discoch-time-ticks" class="discoch-time-ticks-row"></div>
-        </div>
+  <script>
+    const LANDING_I18N = {
+      de: {
+        title: 'Aktueller Waldzustand',
+        vhiName: 'VHI-Überwachung', vhiTagline: 'Gesundheitszustand der Wälder nach Warnregion',
+        discochTagline: 'Frühzeitige Buchenverbräunung',
+        dataDate: 'Datenstand:', dateUnavailable: 'Datum nicht verfügbar', loading: 'Wird geladen...',
+      },
+      fr: {
+        title: 'État actuel des forêts',
+        vhiName: 'Suivi VHI', vhiTagline: "Stress hydrique des forêts par région d'alerte",
+        discochTagline: 'Décoloration précoce du hêtre',
+        dataDate: 'Données au :', dateUnavailable: 'Date indisponible', loading: 'Chargement...',
+      },
+      it: {
+        title: 'Stato attuale dei boschi',
+        vhiName: 'Monitoraggio VHI', vhiTagline: 'Stress idrico dei boschi per regione di allerta',
+        discochTagline: 'Scolorimento precoce del faggio',
+        dataDate: 'Dati aggiornati al:', dateUnavailable: 'Data non disponibile', loading: 'Caricamento...',
+      },
+      en: {
+        title: 'Current Forest Status',
+        vhiName: 'VHI Monitoring', vhiTagline: 'Forest water stress by warning region',
+        discochTagline: 'Early beech discoloration',
+        dataDate: 'Data as of:', dateUnavailable: 'Date unavailable', loading: 'Loading...',
+      },
+    };
 
-        <p id="discoch-footer-note" class="chart-note">Résultats préliminaires du modèle DiscoCH (WSL) — pas encore validés opérationnellement.</p>
-      </div>
-    </section>
+    let currentLang = 'de';
+    let vhiLatestDate = null;
+    let discochLatestDate = null;
 
-    <section id="overview-section" class="page-section">
-      <div id="record-banner" class="record-banner" style="display:none;"></div>
+    function formatDateBadge(dateStr) {
+      const t = LANDING_I18N[currentLang];
+      if (!dateStr) return t.dateUnavailable;
+      const [y, m, d] = dateStr.split('-');
+      return `${t.dataDate} ${d}.${m}.${y}`;
+    }
 
-      <div class="chart-block">
-        <div class="section-header">
-          <div>
-            <h2 id="overview-title">Vue d'ensemble</h2>
-            <p id="header-hint" class="header-hint">Cliquez sur une région pour afficher son détail.</p>
-          </div>
-          <div class="header-right-group">
-            <select id="map-forest-type-select" class="header-select">
-              <option value="global" selected>Toutes forêts</option>
-              <option value="feuillus">Feuillus</option>
-              <option value="resineux">Résineux</option>
-            </select>
-          </div>
-        </div>
+    function applyLandingLang() {
+      const t = LANDING_I18N[currentLang];
+      document.getElementById('landing-title').textContent = t.title;
+      document.getElementById('landing-vhi-name').textContent = t.vhiName;
+      document.getElementById('landing-vhi-tagline').textContent = t.vhiTagline;
+      document.getElementById('landing-vhi-date').textContent = vhiLatestDate ? formatDateBadge(vhiLatestDate) : t.loading;
+      // DiscoCH temporairement masque (voir commentaire HTML plus haut) --
+      // ces elements peuvent ne pas exister, d'ou les verifications.
+      const discochTaglineEl = document.getElementById('landing-discoch-tagline');
+      if (discochTaglineEl) discochTaglineEl.textContent = t.discochTagline;
+      const discochDateEl = document.getElementById('landing-discoch-date');
+      if (discochDateEl) discochDateEl.textContent = discochLatestDate ? formatDateBadge(discochLatestDate) : t.loading;
+    }
 
-        <div class="maps-grid">
-          <div class="mini-map-panel">
-            <p id="map-title-vhi" class="mini-map-title">VHI actuel</p>
-            <div class="mini-map-wrapper">
-              <div id="region-map-vhi" class="mini-map"></div>
-              <button class="download-btn" data-indicator="vhi" data-name="vhi" title="Télécharger">&#8681;</button>
-            </div>
-            <div id="map-legend-vhi" class="map-legend"></div>
-          </div>
-          <div class="mini-map-panel">
-            <p id="map-title-trend" class="mini-map-title">Tendance (7 jours)</p>
-            <div class="mini-map-wrapper">
-              <div id="region-map-trend" class="mini-map"></div>
-              <button class="download-btn" data-indicator="trend" data-name="tendance" title="Télécharger">&#8681;</button>
-            </div>
-            <div id="map-legend-trend" class="map-legend"></div>
-          </div>
-          <div class="mini-map-panel">
-            <p id="map-title-deficit" class="mini-map-title">Déficit cumulé (catégories)</p>
-            <div class="mini-map-wrapper">
-              <div id="region-map-deficit" class="mini-map"></div>
-              <button class="download-btn" data-indicator="deficit" data-name="deficit" title="Télécharger">&#8681;</button>
-            </div>
-            <div id="map-legend-deficit" class="map-legend"></div>
-          </div>
-          <div class="mini-map-panel">
-            <p id="map-title-extreme" class="mini-map-title">Jours en stress extrême</p>
-            <div class="mini-map-wrapper">
-              <div id="region-map-extreme" class="mini-map"></div>
-              <button class="download-btn" data-indicator="extreme_days" data-name="jours-extremes" title="Télécharger">&#8681;</button>
-            </div>
-            <div id="map-legend-extreme" class="map-legend"></div>
-          </div>
-        </div>
-      </div>
-    </section>
+    document.getElementById('lang-select').addEventListener('change', (e) => {
+      currentLang = e.target.value;
+      applyLandingLang();
+    });
 
-    <section id="regional-section" class="page-section">
-      <div class="chart-block">
-        <div class="section-header">
-          <button id="back-to-overview-btn" class="back-button">&uarr; Vue d'ensemble</button>
-          <select id="region-select" class="header-select">
-            <option value="">-- Chargement... --</option>
-          </select>
-        </div>
-        <div class="regional-grid">
-          <div class="regional-col">
-            <div class="chart-wrapper">
-              <div id="chart-container">
-                <div id="deficit-chart"></div>
-              </div>
-              <button class="download-btn" data-plotly="deficit-chart" data-name="deficit-chart" title="Télécharger">&#8681;</button>
-            </div>
-            <p id="deficit-chart-note" class="chart-note"></p>
-          </div>
-          <div class="regional-col">
-            <div class="chart-wrapper">
-              <div id="extreme-days-barplot" class="extreme-days-barplot"></div>
-              <button class="download-btn" data-plotly="extreme-days-barplot" data-name="barplot" title="Télécharger">&#8681;</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+    // Recuperation legere de la derniere date de chaque produit -- pas
+    // besoin de charger app.js en entier ici, juste ce qu'il faut pour
+    // afficher un aperçu sur la page d'accueil.
+    fetch('data/processed/vhi_timeseries_by_region.json')
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data) throw new Error('non disponible');
+        let latest = null;
+        Object.values(data).forEach(entry => {
+          const years = Object.keys(entry.years || {}).sort();
+          const currentYear = years[years.length - 1];
+          const dates = entry.years?.[currentYear]?.dates;
+          if (dates && dates.length) {
+            const last = dates[dates.length - 1];
+            if (!latest || last > latest) latest = last;
+          }
+        });
+        if (!latest) throw new Error('aucune date');
+        vhiLatestDate = latest;
+        applyLandingLang();
+      })
+      .catch(() => {
+        document.getElementById('landing-vhi-date').textContent = LANDING_I18N[currentLang].dateUnavailable;
+      });
 
-  <footer id="app-footer" class="app-footer"></footer>
-
-  <script src="app.js"></script>
+    // DiscoCH temporairement masque -- ce fetch ne trouvera pas
+    // d'element a mettre a jour (verification defensive), inoffensif de
+    // le laisser tourner en arriere-plan en attendant la reactivation.
+    fetch('https://pub-918b07335cef41c8badec3cdacbbfe6a.r2.dev/discoch-tiles/manifest.json')
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data || !data.dates || data.dates.length === 0) throw new Error('non disponible');
+        discochLatestDate = data.dates[data.dates.length - 1];
+        applyLandingLang();
+      })
+      .catch(() => {
+        const el = document.getElementById('landing-discoch-date');
+        if (el) el.textContent = LANDING_I18N[currentLang].dateUnavailable;
+      });
+  </script>
 </body>
 </html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DiscoCH — Décoloration précoce du hêtre</title>
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet-image@0.4.0/leaflet-image.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="header-title-group">
+        <a href="index.html" class="home-link" title="Retour à l'accueil">&larr;</a>
+        <h1 id="discoch-page-title">DiscoCH — Décoloration précoce du hêtre</h1>
+        <span class="beta-badge" title="Prototype WSL, non officiel">BETA</span>
+        <span id="discoch-date-badge" class="map-date-badge-header"></span>
+      </div>
+      <select id="lang-select" class="lang-select">
+        <option value="de" selected>DE</option>
+        <option value="fr">FR</option>
+        <option value="it">IT</option>
+        <option value="en">EN</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <section id="discoch-section" class="page-section">
+      <div class="chart-block">
+        <p id="discoch-hint" class="header-hint discoch-hint-top">Prototype — données WSL 2026, fond de carte © swisstopo.</p>
+        <div class="mini-map-wrapper">
+          <div id="discoch-map" class="discoch-map"></div>
+          <button class="download-btn" data-discoch-download title="Télécharger">&#8681;</button>
+          <div id="discoch-legend" class="discoch-legend-overlay">
+            <span id="discoch-legend-title" class="discoch-legend-title">Probabilité de décoloration</span>
+            <div class="discoch-legend-bar"></div>
+            <div class="discoch-legend-ticks"><span>0</span><span>50</span><span>100</span></div>
+          </div>
+        </div>
+
+        <div id="discoch-time-box" class="discoch-time-box">
+          <span id="discoch-time-date" class="discoch-time-date"></span>
+          <div class="discoch-time-header">
+            <button type="button" id="discoch-play-toggle" class="discoch-play-btn" title="Lecture/Pause">&#9654;</button>
+            <input type="range" id="discoch-time-slider" min="0" max="0" step="1" value="0">
+          </div>
+          <div id="discoch-time-ticks" class="discoch-time-ticks-row"></div>
+        </div>
+
+        <p id="discoch-footer-note" class="chart-note">Résultats préliminaires du modèle DiscoCH (WSL) — pas encore validés opérationnellement.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="app-footer" class="app-footer"></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -11,7 +11,7 @@ const I18N = {
     mapTitle: 'Aktueller Gesundheitszustand des Walds pro Region',
     forestTypeLabel: 'Waldtyp:',
     forestAll: 'Alle Wälder', forestBroadleaf: 'Laubwald', forestConifer: 'Nadelwald', forestMixed: 'Mischwald',
-    indicatorLabel: 'Indikator:', indicatorVhi: 'Aktueller VHI', indicatorDeficit: 'Kumuliertes Gesundheitsdefizit (Σ(40−VHI))', indicatorExtremeDays: 'Tage in extremem Stress', indicatorTrend: 'Tendenz VHI (7 Tage)', mapExportError: 'Kartenexport nicht möglich (evtl. CORS-Einschränkung der Hintergrundkarte).', discochTitle: 'DiscoCH — Frühzeitige Buchenverbräunung', discochHint: 'Prototyp — WSL, Daten 2026.', discochLegendTitle: 'Wahrscheinlichkeit der Verbräunung', discochNote: 'Vorlaufige Ergebnisse des DiscoCH-Modells (WSL) — noch nicht operationell validiert.',
+    indicatorLabel: 'Indikator:', indicatorVhi: 'Aktueller VHI', indicatorDeficit: 'Kumuliertes Gesundheitsdefizit (Σ(40−VHI))', indicatorExtremeDays: 'Tage in extremem Stress', indicatorTrend: 'Tendenz VHI (7 Tage)', mapExportError: 'Kartenexport nicht möglich (evtl. CORS-Einschränkung der Hintergrundkarte).', discochTitle: 'DiscoCH — Frühzeitige Buchenverbräunung', discochHint: 'Prototyp — WSL-Daten 2026, Kartenhintergrund © swisstopo.', discochLegendTitle: 'Wahrscheinlichkeit der Verbräunung', discochNote: 'Vorlaufige Ergebnisse des DiscoCH-Modells (WSL) — noch nicht operationell validiert.',
     extremeDaysLabel: 'Tage VHI<10', barplotTitle: 'Tage in extremem Stress pro Jahr',
     recordBannerIntro: 'Neue Rekorde seit dem', recordBannerSuffix: '(vor 7 Tagen):', trendWorseningStrong: 'Starke Verschlechterung', trendWorseningMild: 'Leichte Verschlechterung', trendStable: 'Stabil', trendImprovingMild: 'Leichte Verbesserung', trendImprovingStrong: 'Starke Verbesserung',
     catBelowMedian: 'Unter dem Median', catMedianP90: 'Median–P90', catAboveP90: 'Über P90 (ungewöhnlich)', catRecord: 'Historischer Rekord',
@@ -43,7 +43,7 @@ const I18N = {
     mapTitle: 'État de santé forestière actuel par région',
     forestTypeLabel: 'Type de forêt :',
     forestAll: 'Toutes forêts', forestBroadleaf: 'Feuillus', forestConifer: 'Résineux', forestMixed: 'Mixte',
-    indicatorLabel: 'Indicateur :', indicatorVhi: 'VHI actuel', indicatorDeficit: 'Déficit cumulé de santé forestière (Σ(40−VHI))', indicatorExtremeDays: 'Jours en stress extrême', indicatorTrend: 'Tendance VHI (7 jours)', mapExportError: "Export de la carte impossible (probablement une restriction CORS du fond de carte).", discochTitle: 'DiscoCH — Décoloration précoce du hêtre', discochHint: "Prototype — WSL, données 2026.", discochLegendTitle: 'Probabilité de décoloration', discochNote: "Résultats préliminaires du modèle DiscoCH (WSL) — pas encore validés opérationnellement.",
+    indicatorLabel: 'Indicateur :', indicatorVhi: 'VHI actuel', indicatorDeficit: 'Déficit cumulé de santé forestière (Σ(40−VHI))', indicatorExtremeDays: 'Jours en stress extrême', indicatorTrend: 'Tendance VHI (7 jours)', mapExportError: "Export de la carte impossible (probablement une restriction CORS du fond de carte).", discochTitle: 'DiscoCH — Décoloration précoce du hêtre', discochHint: "Prototype — données WSL 2026, fond de carte © swisstopo.", discochLegendTitle: 'Probabilité de décoloration', discochNote: "Résultats préliminaires du modèle DiscoCH (WSL) — pas encore validés opérationnellement.",
     extremeDaysLabel: 'Jours VHI<10', barplotTitle: 'Jours en stress extrême par année',
     recordBannerIntro: 'Nouveaux records depuis le', recordBannerSuffix: '(il y a 7 jours) :', trendWorseningStrong: 'Forte dégradation', trendWorseningMild: 'Légère dégradation', trendStable: 'Stable', trendImprovingMild: 'Légère amélioration', trendImprovingStrong: 'Forte amélioration',
     catBelowMedian: 'Sous la médiane', catMedianP90: 'Médiane–P90', catAboveP90: 'Au-dessus du P90 (inhabituel)', catRecord: 'Record historique',
@@ -74,7 +74,7 @@ const I18N = {
     mapTitle: 'Stato di salute forestale attuale per regione',
     forestTypeLabel: 'Tipo di bosco:',
     forestAll: 'Tutti i boschi', forestBroadleaf: 'Latifoglie', forestConifer: 'Conifere', forestMixed: 'Misto',
-    indicatorLabel: 'Indicatore:', indicatorVhi: 'VHI attuale', indicatorDeficit: 'Deficit cumulato di salute forestale (Σ(40−VHI))', indicatorExtremeDays: 'Giorni in stress estremo', indicatorTrend: 'Tendenza VHI (7 giorni)', mapExportError: 'Esportazione mappa non riuscita (probabile restrizione CORS dello sfondo).', discochTitle: 'DiscoCH — Scolorimento precoce del faggio', discochHint: 'Prototipo — WSL, dati 2026.', discochLegendTitle: 'Probabilita di scolorimento', discochNote: 'Risultati preliminari del modello DiscoCH (WSL) — non ancora validati operativamente.',
+    indicatorLabel: 'Indicatore:', indicatorVhi: 'VHI attuale', indicatorDeficit: 'Deficit cumulato di salute forestale (Σ(40−VHI))', indicatorExtremeDays: 'Giorni in stress estremo', indicatorTrend: 'Tendenza VHI (7 giorni)', mapExportError: 'Esportazione mappa non riuscita (probabile restrizione CORS dello sfondo).', discochTitle: 'DiscoCH — Scolorimento precoce del faggio', discochHint: 'Prototipo — dati WSL 2026, sfondo mappa © swisstopo.', discochLegendTitle: 'Probabilita di scolorimento', discochNote: 'Risultati preliminari del modello DiscoCH (WSL) — non ancora validati operativamente.',
     extremeDaysLabel: 'Giorni VHI<10', barplotTitle: 'Giorni in stress estremo per anno',
     recordBannerIntro: 'Nuovi record dal', recordBannerSuffix: '(7 giorni fa):', trendWorseningStrong: 'Forte peggioramento', trendWorseningMild: 'Lieve peggioramento', trendStable: 'Stabile', trendImprovingMild: 'Lieve miglioramento', trendImprovingStrong: 'Forte miglioramento',
     catBelowMedian: 'Sotto la mediana', catMedianP90: 'Mediana–P90', catAboveP90: 'Sopra il P90 (insolito)', catRecord: 'Record storico',
@@ -105,7 +105,7 @@ const I18N = {
     mapTitle: 'Current forest health status by region',
     forestTypeLabel: 'Forest type:',
     forestAll: 'All forests', forestBroadleaf: 'Broadleaf', forestConifer: 'Conifer', forestMixed: 'Mixed',
-    indicatorLabel: 'Indicator:', indicatorVhi: 'Current VHI', indicatorDeficit: 'Cumulative forest health deficit (Σ(40−VHI))', indicatorExtremeDays: 'Days in extreme stress', indicatorTrend: 'Trend VHI (7 days)', mapExportError: 'Map export failed (likely a CORS restriction on the basemap).', discochTitle: 'DiscoCH — Early Beech Discoloration', discochHint: 'Prototype — WSL, 2026 data.', discochLegendTitle: 'Discoloration probability', discochNote: 'Preliminary DiscoCH model results (WSL) — not yet operationally validated.',
+    indicatorLabel: 'Indicator:', indicatorVhi: 'Current VHI', indicatorDeficit: 'Cumulative forest health deficit (Σ(40−VHI))', indicatorExtremeDays: 'Days in extreme stress', indicatorTrend: 'Trend VHI (7 days)', mapExportError: 'Map export failed (likely a CORS restriction on the basemap).', discochTitle: 'DiscoCH — Early Beech Discoloration', discochHint: 'Prototype — WSL data 2026, basemap © swisstopo.', discochLegendTitle: 'Discoloration probability', discochNote: 'Preliminary DiscoCH model results (WSL) — not yet operationally validated.',
     extremeDaysLabel: 'Days VHI<10', barplotTitle: 'Days in extreme stress per year',
     recordBannerIntro: 'New records since', recordBannerSuffix: '(7 days ago):', trendWorseningStrong: 'Strong worsening', trendWorseningMild: 'Mild worsening', trendStable: 'Stable', trendImprovingMild: 'Mild improvement', trendImprovingStrong: 'Strong improvement',
     catBelowMedian: 'Below median', catMedianP90: 'Median–P90', catAboveP90: 'Above P90 (unusual)', catRecord: 'Historical record',
@@ -181,9 +181,6 @@ document.addEventListener('DOMContentLoaded', () => {
     selectedMapForestType = e.target.value;
     restyleAllMaps();
   });
-  document.getElementById('back-to-overview-btn')?.addEventListener('click', () => {
-    document.getElementById('overview-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.getElementById(btn.dataset.target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -232,7 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Met en valeur le bouton correspondant a la section actuellement visible
-  const sectionIds = ['discoch-section', 'overview-section', 'regional-section'];
+  const sectionIds = ['overview-section', 'regional-section'];
   const setActiveNav = (sectionId) => {
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.target === sectionId);
@@ -275,8 +272,8 @@ function applyStaticTranslations() {
   set('nav-discoch-btn', 'DiscoCH');
   set('nav-overview-btn', t('navOverview'));
   set('nav-regional-btn', t('navRegional'));
-  set('back-to-overview-btn', `\u2191 ${t('navOverview')}`);
-  set('discoch-title', t('discochTitle'));
+  set('regional-title', t('navRegional'));
+  set('discoch-page-title', t('discochTitle'));
   set('discoch-hint', t('discochHint'));
   set('discoch-legend-title', t('discochLegendTitle'));
   set('discoch-footer-note', t('discochNote'));
@@ -822,7 +819,9 @@ function loadDiscoChDate(index) {
     minZoom: 6,
     maxZoom: 16,
     tileSize: 256,
-    opacity: 0.75,
+    // Pas d'opacite ici -- deja geree pixel par pixel dans le PNG (alpha
+    // ~200/255). En ajouter une ici la multiplierait avec celle-la,
+    // rendant tout plus transparent que voulu (~59% au lieu de ~78%).
     errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAAAAACH5BAEAAAAALAAAAAABAAEAAAICTAEAOw==', // 1x1 transparent -- tuile vide (hors foret) normale, pas une erreur
   });
 
@@ -892,6 +891,13 @@ async function initDiscoChMap() {
     return;
   }
 
+  // Badge de date propre a cette page (discoch.html a son propre en-tete,
+  // distinct de celui de vhi.html -- pas le meme id que #map-date-badge).
+  const discochDateBadge = document.getElementById('discoch-date-badge');
+  if (discochDateBadge) {
+    discochDateBadge.textContent = `${t('dataDate')} ${formatDiscoChDate(DISCOCH_DATES[DISCOCH_DATES.length - 1])}`;
+  }
+
   const map = L.map('discoch-map', { attributionControl: false });
   discochMap = map;
   // Bornes reelles de la Suisse (pas celles du raster DiscoCH, qui debordent
@@ -903,6 +909,7 @@ async function initDiscoChMap() {
   // raisonnable autour de la Suisse -- une valeur legerement plus large que
   // fitBounds pour ne pas se sentir bloque pile sur la frontiere.
   map.setMaxBounds([[45.5, 5.3], [48.2, 11.2]]);
+  map.setMaxZoom(16); // plafond au niveau de detail maximum reellement genere dans la pyramide de tuiles
 
   L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg', {
     maxZoom: 18,
