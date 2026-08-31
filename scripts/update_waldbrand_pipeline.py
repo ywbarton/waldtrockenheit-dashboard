@@ -32,16 +32,19 @@ TZ = "Europe/Zurich"
 
 DATA_DIR = Path("data/processed")
 # Fichier interne : format brut (region, canton, level, day), sert de
-# memoire au pipeline pour l'upsert incremental -- ne pas exposer tel quel
-# au telechargement (colonnes non enrichies).
+# memoire au pipeline pour l'upsert incremental. Reste a la racine du repo
+# (non servi publiquement), meme convention que les CSV VHI existants.
 HISTORY_CSV = DATA_DIR / "waldbrand_niveaux_history_internal.csv"
-# Fichier public : version enrichie (region_id + noms multilingues),
-# regeneree a chaque execution a partir du fichier interne -- c'est celui-ci
-# qui est lie au bouton de telechargement sur waldbrand.html.
-PUBLIC_HISTORY_CSV = DATA_DIR / "waldbrand_niveaux_history.csv"
-BY_DATE_JSON = DATA_DIR / "waldbrand_levels_by_date.json"
-DATES_INDEX_JSON = DATA_DIR / "waldbrand_dates_index.json"
-REGIONS_GEOJSON = DATA_DIR / "waldbrand_regions.geojson"
+
+# Tout ce qui est fetch/telecharge cote client (page HTML) doit vivre sous
+# public/ pour etre reellement servi par Vercel -- contrairement au CSV VHI
+# existant, le CSV public d'ici est directement lie a un bouton de
+# telechargement sur la page, donc il doit etre servable.
+PUBLIC_DATA_DIR = Path("public/data/processed")
+PUBLIC_HISTORY_CSV = PUBLIC_DATA_DIR / "waldbrand_niveaux_history.csv"
+BY_DATE_JSON = PUBLIC_DATA_DIR / "waldbrand_levels_by_date.json"
+DATES_INDEX_JSON = PUBLIC_DATA_DIR / "waldbrand_dates_index.json"
+REGIONS_GEOJSON = PUBLIC_DATA_DIR / "waldbrand_regions.geojson"
 
 # Source officielle des limites geographiques des regions d'alerte (BAFU /
 # geo.admin.ch). Coordonnees livrees en EPSG:2056 (LV95) -> reprojetees en
@@ -108,7 +111,7 @@ def fetch_and_convert_boundaries(session: requests.Session, force: bool = False)
             }
             features.append({"type": "Feature", "geometry": geom_out, "properties": props_out})
 
-        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        PUBLIC_DATA_DIR.mkdir(parents=True, exist_ok=True)
         with open(REGIONS_GEOJSON, "w", encoding="utf-8") as f:
             json.dump({"type": "FeatureCollection", "features": features}, f, ensure_ascii=False)
         print(f"Limites geographiques : {len(features)} regions telechargees et sauvegardees ({REGIONS_GEOJSON})")
@@ -253,6 +256,7 @@ def upsert_history(existing: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
 
 def write_outputs(history: pd.DataFrame, regions_ref: pd.DataFrame):
     DATA_DIR.mkdir(parents=True, exist_ok=True)
+    PUBLIC_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
     # Fichier interne (etat brut, sert a l'upsert du prochain run) --
     # colonnes inchangees, jamais enrichies ni comblees.

@@ -32,6 +32,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/processed/waldbrand_niveaux_history.csv data/processed/waldbrand_levels_by_date.json data/processed/waldbrand_dates_index.json data/processed/waldbrand_regions.geojson
+          git add data/processed/waldbrand_niveaux_history_internal.csv public/data/processed/waldbrand_niveaux_history.csv public/data/processed/waldbrand_levels_by_date.json public/data/processed/waldbrand_dates_index.json public/data/processed/waldbrand_regions.geojson
           git diff --cached --quiet || git commit -m "Mise a jour automatique waldbrand ($(date -u +%Y-%m-%d))"
           git push
