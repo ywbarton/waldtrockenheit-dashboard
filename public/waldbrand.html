@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Niveaux de danger de feu de forêt par région d'alerte</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="header-title-group">
+        <a href="index.html" class="home-link" title="Retour à l'accueil">&larr;</a>
+        <h1 id="page-title">Niveaux de danger de feu de forêt par région d'alerte</h1>
+        <span class="beta-badge" title="Outil personnel, provisoire, non officiel">BETA</span>
+        <span id="map-date-badge" class="map-date-badge-header"></span>
+      </div>
+      <select id="lang-select" class="lang-select">
+        <option value="de" selected>DE</option>
+        <option value="fr">FR</option>
+        <option value="it">IT</option>
+        <option value="en">EN</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-section">
+      <div class="chart-block">
+        <div class="section-header">
+          <div>
+            <h2 id="map-title">Niveau de danger par région</h2>
+            <p id="header-hint" class="header-hint">Déplacez le curseur pour naviguer dans l'historique.</p>
+          </div>
+          <div class="header-right-group">
+            <a id="csv-download-link" class="back-button" href="data/processed/waldbrand_niveaux_history.csv" download>
+              Télécharger le CSV complet &#8681;
+            </a>
+          </div>
+        </div>
+
+        <div id="geojson-warning" class="record-banner" style="display:none;">
+          Les limites géographiques des régions d'alerte ne sont pas encore configurées
+          (fichier <code>data/processed/waldbrand_regions.geojson</code> manquant).
+        </div>
+
+        <div class="mini-map-wrapper" style="max-width: 900px; margin: 0 auto;">
+          <div id="warning-map" style="width:100%; aspect-ratio: 16/10; border-radius: 6px;"></div>
+        </div>
+        <div id="map-legend-warning" class="map-legend"></div>
+
+        <div class="discoch-time-box">
+          <span id="selected-date-label" class="discoch-time-date">--</span>
+          <div class="discoch-time-header">
+            <button id="play-btn" class="discoch-play-btn" title="Lecture automatique">&#9654;</button>
+            <input type="range" id="date-slider" min="0" max="0" value="0" step="1">
+          </div>
+          <div id="date-ticks" class="discoch-time-ticks-row"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="app-footer" class="app-footer">
+    <div class="footer-publisher">OFEV — Division Forêt</div>
+    <div class="footer-sources">
+      Source des données : API interne waldbrandgefahr.ch (non officielle, sujette à changement).
+      Limites des régions d'alerte : geo.admin.ch (ch.bafu.gefahren-waldbrand_warnung).
+    </div>
+    <div class="footer-disclaimer">
+      Outil personnel provisoire, en attendant un workflow officiel de mise à disposition des données.
+      Non affilié à une publication officielle de l'OFEV.
+    </div>
+  </footer>
+
+  <script>
+    // --- Palette des niveaux de danger (1 = faible -> 5 = tres eleve) ---
+    // A ajuster si une palette officielle BAFU differente doit etre reprise.
+    const LEVEL_COLORS = {
+      1: '#4a9e4a',
+      2: '#a8c93a',
+      3: '#f2b736',
+      4: '#e2622a',
+      5: '#b3202a',
+    };
+    const LEVEL_LABELS_FR = {
+      1: '1 — faible', 2: '2 — limitée', 3: '3 — marquée', 4: '4 — forte', 5: '5 — très forte',
+    };
+
+    let map, geoLayer;
+    let regionsGeoJSON = null;
+    let levelsByDate = {};
+    let datesIndex = [];
+    let currentIndex = 0;
+    let playTimer = null;
+
+    function styleForLevel(level) {
+      return {
+        fillColor: LEVEL_COLORS[level] || '#cccccc',
+        fillOpacity: 0.75,
+        color: '#ffffff',
+        weight: 1,
+      };
+    }
+
+    function renderLegend() {
+      const el = document.getElementById('map-legend-warning');
+      el.innerHTML = Object.entries(LEVEL_LABELS_FR).map(([lvl, label]) => `
+        <span class="legend-item">
+          <span class="legend-swatch" style="background:${LEVEL_COLORS[lvl]}"></span>${label}
+        </span>
+      `).join('');
+    }
+
+    function applyDateToMap(dateStr) {
+      document.getElementById('selected-date-label').textContent = dateStr || '--';
+      document.getElementById('map-date-badge').textContent = dateStr ? `Données au : ${dateStr}` : '';
+      if (!geoLayer || !levelsByDate[dateStr]) return;
+      const levels = levelsByDate[dateStr];
+      geoLayer.eachLayer(layer => {
+        const regionId = String(layer.feature.properties.region_id);
+        const regionName = layer.feature.properties.name_fr || layer.feature.properties.name_de;
+        const level = levels[regionId];
+        layer.setStyle(styleForLevel(level));
+        layer.bindTooltip(`${regionName}: niveau ${level ?? 'inconnu'}`);
+      });
+    }
+
+    function onSliderChange(idx) {
+      currentIndex = idx;
+      const dateStr = datesIndex[idx];
+      applyDateToMap(dateStr);
+    }
+
+    document.getElementById('date-slider').addEventListener('input', (e) => {
+      onSliderChange(parseInt(e.target.value, 10));
+    });
+
+    document.getElementById('play-btn').addEventListener('click', () => {
+      const btn = document.getElementById('play-btn');
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+        btn.textContent = '\u25B6';
+        return;
+      }
+      btn.textContent = '\u23F8';
+      playTimer = setInterval(() => {
+        currentIndex = (currentIndex + 1) % datesIndex.length;
+        document.getElementById('date-slider').value = currentIndex;
+        onSliderChange(currentIndex);
+      }, 400);
+    });
+
+    async function init() {
+      map = L.map('warning-map', { zoomControl: true, attributionControl: false })
+        .setView([46.8, 8.2], 7);
+
+      renderLegend();
+
+      // --- Chargement des donnees temporelles ---
+      const [datesRes, levelsRes] = await Promise.all([
+        fetch('data/processed/waldbrand_dates_index.json').then(r => r.ok ? r.json() : []),
+        fetch('data/processed/waldbrand_levels_by_date.json').then(r => r.ok ? r.json() : {}),
+      ]);
+      datesIndex = datesRes;
+      levelsByDate = levelsRes;
+
+      const slider = document.getElementById('date-slider');
+      slider.max = Math.max(datesIndex.length - 1, 0);
+      slider.value = datesIndex.length - 1;
+      currentIndex = datesIndex.length - 1;
+
+      // --- Chargement des limites geographiques (regions fines) ---
+      // NOTE : chemin/source a confirmer -- voir bandeau d'avertissement
+      // si le fichier n'existe pas encore.
+      try {
+        const geoRes = await fetch('data/processed/waldbrand_regions.geojson');
+        if (!geoRes.ok) throw new Error('geojson manquant');
+        regionsGeoJSON = await geoRes.json();
+        geoLayer = L.geoJSON(regionsGeoJSON, { style: () => styleForLevel(null) }).addTo(map);
+        map.fitBounds(geoLayer.getBounds());
+        applyDateToMap(datesIndex[currentIndex]);
+      } catch (err) {
+        document.getElementById('geojson-warning').style.display = 'block';
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

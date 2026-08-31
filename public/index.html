@@ -21,12 +21,19 @@
       </select>
     </div>
 
-    <div class="landing-grid landing-grid-single">
+    <div class="landing-grid">
       <a href="vhi.html" class="landing-box">
         <span class="beta-badge landing-badge" title="Outil personnel, non officiel">BETA</span>
         <h2 id="landing-vhi-name">Suivi VHI</h2>
         <p class="landing-tagline" id="landing-vhi-tagline">Stress hydrique des forêts par région d'alerte</p>
         <p class="map-date-badge-header landing-date-badge" id="landing-vhi-date">Chargement...</p>
+      </a>
+
+      <a href="waldbrand.html" class="landing-box">
+        <span class="beta-badge landing-badge" title="Outil personnel, provisoire, non officiel">BETA</span>
+        <h2 id="landing-waldbrand-name">Danger de feu de forêt</h2>
+        <p class="landing-tagline" id="landing-waldbrand-tagline">Niveaux de danger par région d'alerte, historique quotidien</p>
+        <p class="map-date-badge-header landing-date-badge" id="landing-waldbrand-date">Chargement...</p>
       </a>
 
       <!-- DiscoCH temporairement masque le temps de finir la validation
@@ -47,24 +54,28 @@
       de: {
         title: 'Aktueller Waldzustand',
         vhiName: 'VHI-Überwachung', vhiTagline: 'Gesundheitszustand der Wälder nach Warnregion',
+        waldbrandName: 'Waldbrandgefahr', waldbrandTagline: 'Gefahrenstufen nach Warnregion, tägliche Historie',
         discochTagline: 'Frühzeitige Buchenverbräunung',
         dataDate: 'Datenstand:', dateUnavailable: 'Datum nicht verfügbar', loading: 'Wird geladen...',
       },
       fr: {
         title: 'État actuel des forêts',
         vhiName: 'Suivi VHI', vhiTagline: "Stress hydrique des forêts par région d'alerte",
+        waldbrandName: 'Danger de feu de forêt', waldbrandTagline: "Niveaux de danger par région d'alerte, historique quotidien",
         discochTagline: 'Décoloration précoce du hêtre',
         dataDate: 'Données au :', dateUnavailable: 'Date indisponible', loading: 'Chargement...',
       },
       it: {
         title: 'Stato attuale dei boschi',
         vhiName: 'Monitoraggio VHI', vhiTagline: 'Stress idrico dei boschi per regione di allerta',
+        waldbrandName: 'Pericolo di incendio boschivo', waldbrandTagline: 'Livelli di pericolo per regione di allerta, storico giornaliero',
         discochTagline: 'Scolorimento precoce del faggio',
         dataDate: 'Dati aggiornati al:', dateUnavailable: 'Data non disponibile', loading: 'Caricamento...',
       },
       en: {
         title: 'Current Forest Status',
         vhiName: 'VHI Monitoring', vhiTagline: 'Forest water stress by warning region',
+        waldbrandName: 'Forest fire danger', waldbrandTagline: 'Danger levels by warning region, daily history',
         discochTagline: 'Early beech discoloration',
         dataDate: 'Data as of:', dateUnavailable: 'Date unavailable', loading: 'Loading...',
       },
@@ -72,6 +83,7 @@
 
     let currentLang = 'de';
     let vhiLatestDate = null;
+    let waldbrandLatestDate = null;
     let discochLatestDate = null;
 
     function formatDateBadge(dateStr) {
@@ -87,6 +99,9 @@
       document.getElementById('landing-vhi-name').textContent = t.vhiName;
       document.getElementById('landing-vhi-tagline').textContent = t.vhiTagline;
       document.getElementById('landing-vhi-date').textContent = vhiLatestDate ? formatDateBadge(vhiLatestDate) : t.loading;
+      document.getElementById('landing-waldbrand-name').textContent = t.waldbrandName;
+      document.getElementById('landing-waldbrand-tagline').textContent = t.waldbrandTagline;
+      document.getElementById('landing-waldbrand-date').textContent = waldbrandLatestDate ? formatDateBadge(waldbrandLatestDate) : t.loading;
       // DiscoCH temporairement masque (voir commentaire HTML plus haut) --
       // ces elements peuvent ne pas exister, d'ou les verifications.
       const discochTaglineEl = document.getElementById('landing-discoch-tagline');
@@ -123,6 +138,17 @@
       })
       .catch(() => {
         document.getElementById('landing-vhi-date').textContent = LANDING_I18N[currentLang].dateUnavailable;
+      });
+
+    fetch('data/processed/waldbrand_dates_index.json')
+      .then(r => r.ok ? r.json() : null)
+      .then(dates => {
+        if (!dates || !dates.length) throw new Error('non disponible');
+        waldbrandLatestDate = dates[dates.length - 1];
+        applyLandingLang();
+      })
+      .catch(() => {
+        document.getElementById('landing-waldbrand-date').textContent = LANDING_I18N[currentLang].dateUnavailable;
       });
 
     // DiscoCH temporairement masque -- ce fetch ne trouvera pas
