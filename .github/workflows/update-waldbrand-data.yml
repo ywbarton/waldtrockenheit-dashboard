@@ -1,0 +1,37 @@
+name: Update Waldbrand Dashboard Data
+
+on:
+  schedule:
+    # 11:30 UTC = 13:30 CEST / 12:30 CET -- marge de securite apres la
+    # publication quotidienne du niveau de danger (peu apres 12h00, heure
+    # suisse locale, quelle que soit l'heure d'ete/hiver).
+    - cron: '30 11 * * *'
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install pandas requests pyproj
+
+      - name: Run incremental update pipeline
+        run: python scripts/update_waldbrand_pipeline.py
+
+      - name: Commit and push updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/processed/waldbrand_niveaux_history.csv data/processed/waldbrand_levels_by_date.json data/processed/waldbrand_dates_index.json data/processed/waldbrand_regions.geojson
+          git diff --cached --quiet || git commit -m "Mise a jour automatique waldbrand ($(date -u +%Y-%m-%d))"
+          git push
