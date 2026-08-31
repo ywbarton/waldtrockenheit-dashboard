@@ -3,19 +3,89 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Niveaux de danger de feu de forêt par région d'alerte</title>
+  <title>Danger de feu de forêt par région d'alerte</title>
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Double curseur de plage de dates (2 <input type=range> superposes) */
+    .range-slider-wrapper {
+      position: relative;
+      height: 32px;
+      margin: 6px 4px 0;
+    }
+    .range-slider-wrapper input[type="range"] {
+      position: absolute;
+      top: 8px;
+      left: 0;
+      width: 100%;
+      margin: 0;
+      pointer-events: none;
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+    }
+    .range-slider-wrapper input[type="range"]::-webkit-slider-thumb {
+      pointer-events: auto;
+      appearance: none;
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #2d5f3e;
+      cursor: pointer;
+      border: 2px solid white;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+    .range-slider-wrapper input[type="range"]::-moz-range-thumb {
+      pointer-events: auto;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #2d5f3e;
+      cursor: pointer;
+      border: 2px solid white;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+    .range-slider-wrapper input[type="range"]::-webkit-slider-runnable-track {
+      height: 4px;
+      background: transparent;
+    }
+    .range-slider-track-bg {
+      position: absolute;
+      top: 14px;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: #e0e4e0;
+      border-radius: 2px;
+    }
+    .range-slider-track-fill {
+      position: absolute;
+      top: 14px;
+      height: 4px;
+      background: #6fae7f;
+      border-radius: 2px;
+    }
+    .range-slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #666;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+  </style>
 </head>
 <body>
   <header>
     <div class="header-top">
       <div class="header-title-group">
         <a href="index.html" class="home-link" title="Retour à l'accueil">&larr;</a>
-        <h1 id="page-title">Niveaux de danger de feu de forêt par région d'alerte</h1>
+        <h1 id="page-title">Danger de feu de forêt par région d'alerte</h1>
         <span class="beta-badge" title="Outil personnel, provisoire, non officiel">BETA</span>
         <span id="map-date-badge" class="map-date-badge-header"></span>
       </div>
@@ -28,165 +98,436 @@
     </div>
   </header>
 
+  <nav id="sticky-nav" class="sticky-nav">
+    <button id="nav-overview-btn" class="nav-btn" data-target="overview-section">Aktuelle Gefahrenlage</button>
+    <button id="nav-regional-btn" class="nav-btn" data-target="regional-section">Vergangene Ereignisse</button>
+  </nav>
+
   <main>
-    <section class="page-section">
+    <section id="overview-section" class="page-section">
       <div class="chart-block">
         <div class="section-header">
           <div>
-            <h2 id="map-title">Niveau de danger par région</h2>
-            <p id="header-hint" class="header-hint">Déplacez le curseur pour naviguer dans l'historique.</p>
+            <h2 id="map-section-title">Aktuelle Gefahrenlage</h2>
+            <p id="header-hint" class="header-hint">Klicken Sie auf eine Region für den Verlauf.</p>
           </div>
           <div class="header-right-group">
             <a id="csv-download-link" class="back-button" href="data/processed/waldbrand_niveaux_history.csv" download>
-              Télécharger le CSV complet &#8681;
+              &#8681; <span id="csv-download-label">CSV</span>
             </a>
           </div>
         </div>
 
-        <div id="geojson-warning" class="record-banner" style="display:none;">
-          Les limites géographiques des régions d'alerte ne sont pas encore configurées
-          (fichier <code>data/processed/waldbrand_regions.geojson</code> manquant).
-        </div>
+        <div id="geojson-warning" class="record-banner" style="display:none;"></div>
 
         <div class="mini-map-wrapper" style="max-width: 900px; margin: 0 auto;">
           <div id="warning-map" style="width:100%; aspect-ratio: 16/10; border-radius: 6px;"></div>
         </div>
         <div id="map-legend-warning" class="map-legend"></div>
+      </div>
+    </section>
+
+    <section id="regional-section" class="page-section">
+      <div class="chart-block">
+        <div class="section-header">
+          <h2 id="regional-section-title">Vergangene Ereignisse</h2>
+        </div>
+
+        <div id="region-history-barplot"></div>
 
         <div class="discoch-time-box">
-          <span id="selected-date-label" class="discoch-time-date">--</span>
-          <div class="discoch-time-header">
-            <button id="play-btn" class="discoch-play-btn" title="Lecture automatique">&#9654;</button>
-            <input type="range" id="date-slider" min="0" max="0" value="0" step="1">
+          <div class="range-slider-wrapper">
+            <div class="range-slider-track-bg"></div>
+            <div id="range-track-fill" class="range-slider-track-fill"></div>
+            <input type="range" id="range-start" min="0" max="0" value="0" step="1">
+            <input type="range" id="range-end" min="0" max="0" value="0" step="1">
           </div>
-          <div id="date-ticks" class="discoch-time-ticks-row"></div>
+          <div class="range-slider-labels">
+            <span id="range-start-label">--</span>
+            <span id="range-end-label">--</span>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer id="app-footer" class="app-footer">
-    <div class="footer-publisher">OFEV — Division Forêt</div>
-    <div class="footer-sources">
-      Source des données : API interne waldbrandgefahr.ch (non officielle, sujette à changement).
-      Limites des régions d'alerte : geo.admin.ch (ch.bafu.gefahren-waldbrand_warnung).
-    </div>
-    <div class="footer-disclaimer">
-      Outil personnel provisoire, en attendant un workflow officiel de mise à disposition des données.
-      Non affilié à une publication officielle de l'OFEV.
-    </div>
-  </footer>
+  <footer id="app-footer" class="app-footer"></footer>
 
   <script>
-    // --- Palette des niveaux de danger (1 = faible -> 5 = tres eleve) ---
-    // A ajuster si une palette officielle BAFU differente doit etre reprise.
-    const LEVEL_COLORS = {
-      1: '#4a9e4a',
-      2: '#a8c93a',
-      3: '#f2b736',
-      4: '#e2622a',
-      5: '#b3202a',
-    };
-    const LEVEL_LABELS_FR = {
-      1: '1 — faible', 2: '2 — limitée', 3: '3 — marquée', 4: '4 — forte', 5: '5 — très forte',
+    // ===============================================================
+    // i18n
+    // ===============================================================
+    let currentLang = 'de';
+
+    const I18N = {
+      de: {
+        pageTitle: 'Waldbrandgefahr nach Warnregion',
+        headerHint: 'Klicken Sie auf eine Region für den Verlauf.',
+        mapSectionTitle: 'Aktuelle Gefahrenlage',
+        regionalSectionTitleTemplate: 'Vergangene Ereignisse Region {region}',
+        csvDownloadLabel: 'CSV herunterladen',
+        dataDate: 'Datenstand:',
+        levelLabel: 'Stufe',
+        levelNames: { 1: 'gering', 2: 'mässig', 3: 'erheblich', 4: 'gross', 5: 'sehr gross' },
+        barplotYAxis: 'Gefahrenstufe', barplotXAxis: 'Datum',
+        mapUnavailable: 'Karte nicht verfügbar.',
+        loadError: 'Daten konnten nicht geladen werden',
+        footerSource: 'Datenquelle: API waldbrandgefahr.ch (inoffiziell) | Warnregionen: © Bundesamt für Umwelt (BAFU), geo.admin.ch | Kartenhintergrund: © swisstopo | Kartografie: Leaflet',
+        footerDisclaimer: 'Dieses Dashboard ist ein persönliches, provisorisches Werkzeug — keine offizielle Publikation des BAFU.',
+        footerPublisher: 'Yannick Barton, Bundesamt für Umwelt BAFU, Abteilung Wald',
+      },
+      fr: {
+        pageTitle: "Danger de feu de forêt par région d'alerte",
+        headerHint: 'Cliquez sur une région pour voir son historique.',
+        mapSectionTitle: 'Situation actuelle du danger',
+        regionalSectionTitleTemplate: 'Événements passés — Région {region}',
+        csvDownloadLabel: 'Télécharger le CSV',
+        dataDate: 'Données au :',
+        levelLabel: 'Niveau',
+        levelNames: { 1: 'faible', 2: 'limité', 3: 'marqué', 4: 'fort', 5: 'très fort' },
+        barplotYAxis: 'Niveau de danger', barplotXAxis: 'Date',
+        mapUnavailable: 'Carte indisponible.',
+        loadError: 'Impossible de charger les données',
+        footerSource: "Source des données : API waldbrandgefahr.ch (non officielle) | Régions d'alerte : © Office fédéral de l'environnement (OFEV), geo.admin.ch | Fond de carte : © swisstopo | Cartographie : Leaflet",
+        footerDisclaimer: "Ce dashboard est un outil personnel et provisoire — il ne constitue pas une publication officielle de l'OFEV.",
+        footerPublisher: "Yannick Barton, Office fédéral de l'environnement OFEV, Division Forêt",
+      },
+      it: {
+        pageTitle: 'Pericolo di incendio boschivo per regione di allerta',
+        headerHint: 'Clicca su una regione per vedere lo storico.',
+        mapSectionTitle: 'Situazione attuale del pericolo',
+        regionalSectionTitleTemplate: 'Eventi passati — Regione {region}',
+        csvDownloadLabel: 'Scarica il CSV',
+        dataDate: 'Dati aggiornati al:',
+        levelLabel: 'Livello',
+        levelNames: { 1: 'basso', 2: 'moderato', 3: 'considerevole', 4: 'elevato', 5: 'molto elevato' },
+        barplotYAxis: 'Livello di pericolo', barplotXAxis: 'Data',
+        mapUnavailable: 'Mappa non disponibile.',
+        loadError: 'Impossibile caricare i dati',
+        footerSource: "Fonte dei dati: API waldbrandgefahr.ch (non ufficiale) | Regioni di allerta: © Ufficio federale dell'ambiente (UFAM), geo.admin.ch | Sfondo mappa: © swisstopo | Cartografia: Leaflet",
+        footerDisclaimer: "Questa dashboard è uno strumento personale e provvisorio — non è una pubblicazione ufficiale dell'UFAM.",
+        footerPublisher: "Yannick Barton, Ufficio federale dell'ambiente UFAM, Divisione Foreste",
+      },
+      en: {
+        pageTitle: 'Forest fire danger by warning region',
+        headerHint: 'Click a region to see its history.',
+        mapSectionTitle: 'Current danger situation',
+        regionalSectionTitleTemplate: 'Past events — Region {region}',
+        csvDownloadLabel: 'Download CSV',
+        dataDate: 'Data as of:',
+        levelLabel: 'Level',
+        levelNames: { 1: 'low', 2: 'moderate', 3: 'considerable', 4: 'high', 5: 'very high' },
+        barplotYAxis: 'Danger level', barplotXAxis: 'Date',
+        mapUnavailable: 'Map unavailable.',
+        loadError: 'Could not load data',
+        footerSource: 'Data source: waldbrandgefahr.ch API (unofficial) | Warning regions: © Federal Office for the Environment (FOEN), geo.admin.ch | Basemap: © swisstopo | Mapping: Leaflet',
+        footerDisclaimer: 'This dashboard is a personal, provisional tool — it is not an official FOEN publication.',
+        footerPublisher: 'Yannick Barton, Federal Office for the Environment FOEN, Forest Division',
+      },
     };
 
-    let map, geoLayer;
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.fr[key] || key;
+    }
+
+    const LEVEL_COLORS = { 1: '#4a9e4a', 2: '#a8c93a', 3: '#f2b736', 4: '#e2622a', 5: '#b3202a' };
+
+    // regionNamesByLang[lang][region_id] = nom, rempli depuis le GeoJSON
+    const regionNamesByLang = { de: {}, fr: {}, it: {}, en: {} };
+    function regionName(id) {
+      return regionNamesByLang[currentLang][id] || regionNamesByLang.fr[id] || `Region ${id}`;
+    }
+
+    // ===============================================================
+    // Etat + donnees
+    // ===============================================================
     let regionsGeoJSON = null;
-    let levelsByDate = {};
-    let datesIndex = [];
-    let currentIndex = 0;
-    let playTimer = null;
+    let levelsByDate = {};      // { "AAAA-MM-JJ": { region_id: level } }
+    let datesIndex = [];        // dates triees
+    let selectedRegionId = null;
+    let map, geoLayer;
 
     function styleForLevel(level) {
-      return {
-        fillColor: LEVEL_COLORS[level] || '#cccccc',
-        fillOpacity: 0.75,
-        color: '#ffffff',
-        weight: 1,
-      };
+      return { fillColor: LEVEL_COLORS[level] || '#cccccc', fillOpacity: 0.75, color: '#666666', weight: 1 };
     }
 
     function renderLegend() {
       const el = document.getElementById('map-legend-warning');
-      el.innerHTML = Object.entries(LEVEL_LABELS_FR).map(([lvl, label]) => `
+      el.innerHTML = [1, 2, 3, 4, 5].map(lvl => `
         <span class="legend-item">
-          <span class="legend-swatch" style="background:${LEVEL_COLORS[lvl]}"></span>${label}
+          <span class="legend-swatch" style="background:${LEVEL_COLORS[lvl]}"></span>${t('levelLabel')} ${lvl} — ${t('levelNames')[lvl]}
         </span>
       `).join('');
     }
 
-    function applyDateToMap(dateStr) {
-      document.getElementById('selected-date-label').textContent = dateStr || '--';
-      document.getElementById('map-date-badge').textContent = dateStr ? `Données au : ${dateStr}` : '';
-      if (!geoLayer || !levelsByDate[dateStr]) return;
-      const levels = levelsByDate[dateStr];
+    function applyCurrentLevelsToMap() {
+      if (!geoLayer || !datesIndex.length) return;
+      const latestDate = datesIndex[datesIndex.length - 1];
+      const levels = levelsByDate[latestDate] || {};
+      document.getElementById('map-date-badge').textContent = `${t('dataDate')} ${latestDate}`;
       geoLayer.eachLayer(layer => {
         const regionId = String(layer.feature.properties.region_id);
-        const regionName = layer.feature.properties.name_fr || layer.feature.properties.name_de;
         const level = levels[regionId];
         layer.setStyle(styleForLevel(level));
-        layer.bindTooltip(`${regionName}: niveau ${level ?? 'inconnu'}`);
       });
     }
 
-    function onSliderChange(idx) {
-      currentIndex = idx;
-      const dateStr = datesIndex[idx];
-      applyDateToMap(dateStr);
+    function buildTooltip(regionId) {
+      const latestDate = datesIndex[datesIndex.length - 1];
+      const level = (levelsByDate[latestDate] || {})[regionId];
+      const name = regionName(regionId);
+      const levelText = level ? `${t('levelLabel')} ${level} — ${t('levelNames')[level]}` : 'n/d';
+      return `<b>${name}</b><br>${levelText}`;
     }
 
-    document.getElementById('date-slider').addEventListener('input', (e) => {
-      onSliderChange(parseInt(e.target.value, 10));
+    // ===============================================================
+    // Carte -- statique (zoom/pan bloques), identique aux mini-cartes VHI
+    // ===============================================================
+    function initMap() {
+      map = L.map('warning-map', {
+        zoomControl: false, scrollWheelZoom: false, dragging: false,
+        touchZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false,
+        attributionControl: false,
+      }).setView([46.8, 8.2], 8);
+
+      L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg', {
+        attribution: '&copy; <a href="https://www.swisstopo.admin.ch">swisstopo</a>',
+        maxZoom: 18,
+        errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAOTk5AAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==',
+      }).addTo(map);
+
+      geoLayer = L.geoJSON(regionsGeoJSON, {
+        style: () => styleForLevel(null),
+        onEachFeature: (feature, layer) => {
+          const id = String(feature.properties.region_id);
+          layer.bindTooltip(() => buildTooltip(id));
+          layer.on('click', () => {
+            selectRegion(id);
+            document.getElementById('regional-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+          layer.on('mouseover', () => layer.setStyle({ weight: 2 }));
+          layer.on('mouseout', () => {
+            const latestDate = datesIndex[datesIndex.length - 1];
+            const level = (levelsByDate[latestDate] || {})[id];
+            layer.setStyle(styleForLevel(level));
+          });
+        },
+      }).addTo(map);
+
+      map.fitBounds(geoLayer.getBounds(), { padding: [0, 0] });
+      map.setZoom(map.getZoom() + 0.2);
+      setTimeout(() => map.invalidateSize(), 0);
+      window.addEventListener('resize', () => map.invalidateSize());
+
+      applyCurrentLevelsToMap();
+      renderLegend();
+    }
+
+    // ===============================================================
+    // Selection de region + graphique
+    // ===============================================================
+    function buildRegionSeries(regionId) {
+      // Reconstruit la serie complete (date, level) pour une region a
+      // partir du dictionnaire par-date (une seule passe, cout negligeable
+      // meme sur plusieurs annees d'historique).
+      const dates = [];
+      const levels = [];
+      datesIndex.forEach(d => {
+        const lvl = (levelsByDate[d] || {})[regionId];
+        if (lvl !== undefined) { dates.push(d); levels.push(lvl); }
+      });
+      return { dates, levels };
+    }
+
+    let currentSeries = { dates: [], levels: [] };
+    let rangeStartIdx = 0, rangeEndIdx = 0;
+
+    function selectRegion(regionId) {
+      selectedRegionId = regionId;
+      currentSeries = buildRegionSeries(regionId);
+      rangeStartIdx = 0;
+      rangeEndIdx = Math.max(currentSeries.dates.length - 1, 0);
+
+      const startSlider = document.getElementById('range-start');
+      const endSlider = document.getElementById('range-end');
+      startSlider.max = endSlider.max = String(rangeEndIdx);
+      startSlider.value = rangeStartIdx;
+      endSlider.value = rangeEndIdx;
+
+      updateRegionalTitle();
+      updateRangeLabelsAndTrack();
+      renderBarplot();
+    }
+
+    function updateRegionalTitle() {
+      const label = t('regionalSectionTitleTemplate').replace('{region}', selectedRegionId ? regionName(selectedRegionId) : '');
+      document.getElementById('regional-section-title').textContent = label;
+      document.getElementById('nav-regional-btn').textContent = label;
+    }
+
+    function updateRangeLabelsAndTrack() {
+      const { dates } = currentSeries;
+      document.getElementById('range-start-label').textContent = dates[rangeStartIdx] || '--';
+      document.getElementById('range-end-label').textContent = dates[rangeEndIdx] || '--';
+      const maxIdx = Math.max(dates.length - 1, 1);
+      const pctStart = (rangeStartIdx / maxIdx) * 100;
+      const pctEnd = (rangeEndIdx / maxIdx) * 100;
+      const fill = document.getElementById('range-track-fill');
+      fill.style.left = `${pctStart}%`;
+      fill.style.width = `${Math.max(pctEnd - pctStart, 0)}%`;
+    }
+
+    function renderBarplot() {
+      const container = document.getElementById('region-history-barplot');
+      const { dates, levels } = currentSeries;
+      if (!dates.length) { container.innerHTML = ''; return; }
+
+      const dSlice = dates.slice(rangeStartIdx, rangeEndIdx + 1);
+      const lSlice = levels.slice(rangeStartIdx, rangeEndIdx + 1);
+
+      const trace = {
+        x: dSlice, y: lSlice, type: 'bar',
+        marker: { color: lSlice.map(l => LEVEL_COLORS[l] || '#cccccc') },
+        hovertemplate: `%{x}<br>${t('levelLabel')}: %{y}<extra></extra>`,
+      };
+      const layout = {
+        yaxis: { title: t('barplotYAxis'), range: [0, 5.3], dtick: 1 },
+        xaxis: { title: t('barplotXAxis') },
+        margin: { t: 20, l: 55, r: 20, b: 45 },
+        hoverlabel: { bgcolor: '#f5f5f5', bordercolor: '#333333', font: { color: '#333333' } },
+      };
+      Plotly.newPlot('region-history-barplot', [trace], layout, { responsive: true, displayModeBar: false });
+    }
+
+    function onRangeInput(which, value) {
+      const idx = parseInt(value, 10);
+      if (which === 'start') {
+        rangeStartIdx = Math.min(idx, rangeEndIdx);
+        document.getElementById('range-start').value = rangeStartIdx;
+      } else {
+        rangeEndIdx = Math.max(idx, rangeStartIdx);
+        document.getElementById('range-end').value = rangeEndIdx;
+      }
+      updateRangeLabelsAndTrack();
+      renderBarplot();
+    }
+
+    document.getElementById('range-start').addEventListener('input', (e) => onRangeInput('start', e.target.value));
+    document.getElementById('range-end').addEventListener('input', (e) => onRangeInput('end', e.target.value));
+
+    // ===============================================================
+    // Traductions statiques + langue
+    // ===============================================================
+    function applyStaticTranslations() {
+      document.title = t('pageTitle');
+      const langSelect = document.getElementById('lang-select');
+      if (langSelect && langSelect.value !== currentLang) langSelect.value = currentLang;
+
+      const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+      set('page-title', t('pageTitle'));
+      set('header-hint', t('headerHint'));
+      set('map-section-title', t('mapSectionTitle'));
+      set('nav-overview-btn', t('mapSectionTitle'));
+      set('csv-download-label', t('csvDownloadLabel'));
+
+      updateRegionalTitle();
+      renderLegend();
+      renderFooter();
+    }
+
+    function renderFooter() {
+      const footer = document.getElementById('app-footer');
+      if (!footer) return;
+      footer.innerHTML = `
+        <div class="footer-publisher">${t('footerPublisher')}</div>
+        <div class="footer-sources">${t('footerSource')}</div>
+        <div class="footer-disclaimer">${t('footerDisclaimer')}</div>
+      `;
+    }
+
+    document.getElementById('lang-select').addEventListener('change', (e) => {
+      currentLang = e.target.value;
+      applyStaticTranslations();
+      applyCurrentLevelsToMap();
+      if (selectedRegionId) renderBarplot();
     });
 
-    document.getElementById('play-btn').addEventListener('click', () => {
-      const btn = document.getElementById('play-btn');
-      if (playTimer) {
-        clearInterval(playTimer);
-        playTimer = null;
-        btn.textContent = '\u25B6';
-        return;
-      }
-      btn.textContent = '\u23F8';
-      playTimer = setInterval(() => {
-        currentIndex = (currentIndex + 1) % datesIndex.length;
-        document.getElementById('date-slider').value = currentIndex;
-        onSliderChange(currentIndex);
-      }, 400);
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById(btn.dataset.target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     });
+
+    // Met en valeur le bouton correspondant a la section visible
+    const sectionIds = ['overview-section', 'regional-section'];
+    const setActiveNav = (sectionId) => {
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.target === sectionId));
+    };
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) setActiveNav(entry.target.id); });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      sectionIds.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el); });
+    }
+
+    // ===============================================================
+    // Init
+    // ===============================================================
+    const DEFAULT_REGION_NAME = 'sottoceneri (ti)';
+
+    function findRegionIdByName(nameNorm) {
+      if (!regionsGeoJSON) return null;
+      const match = regionsGeoJSON.features.find(f => {
+        const p = f.properties;
+        return [p.name_de, p.name_fr, p.name_it, p.name_en]
+          .some(n => n && n.trim().toLowerCase() === nameNorm);
+      });
+      return match ? String(match.properties.region_id) : null;
+    }
 
     async function init() {
-      map = L.map('warning-map', { zoomControl: true, attributionControl: false })
-        .setView([46.8, 8.2], 7);
-
-      renderLegend();
-
-      // --- Chargement des donnees temporelles ---
-      const [datesRes, levelsRes] = await Promise.all([
-        fetch('data/processed/waldbrand_dates_index.json').then(r => r.ok ? r.json() : []),
-        fetch('data/processed/waldbrand_levels_by_date.json').then(r => r.ok ? r.json() : {}),
-      ]);
-      datesIndex = datesRes;
-      levelsByDate = levelsRes;
-
-      const slider = document.getElementById('date-slider');
-      slider.max = Math.max(datesIndex.length - 1, 0);
-      slider.value = datesIndex.length - 1;
-      currentIndex = datesIndex.length - 1;
-
-      // --- Chargement des limites geographiques (regions fines) ---
-      // NOTE : chemin/source a confirmer -- voir bandeau d'avertissement
-      // si le fichier n'existe pas encore.
       try {
-        const geoRes = await fetch('data/processed/waldbrand_regions.geojson');
-        if (!geoRes.ok) throw new Error('geojson manquant');
-        regionsGeoJSON = await geoRes.json();
-        geoLayer = L.geoJSON(regionsGeoJSON, { style: () => styleForLevel(null) }).addTo(map);
-        map.fitBounds(geoLayer.getBounds());
-        applyDateToMap(datesIndex[currentIndex]);
+        const [datesRes, levelsRes, geoRes] = await Promise.all([
+          fetch('data/processed/waldbrand_dates_index.json'),
+          fetch('data/processed/waldbrand_levels_by_date.json'),
+          fetch('data/processed/waldbrand_regions.geojson'),
+        ]);
+
+        if (!datesRes.ok || !levelsRes.ok) throw new Error(`${t('loadError')}`);
+        datesIndex = await datesRes.json();
+        levelsByDate = await levelsRes.json();
+
+        if (geoRes.ok) {
+          regionsGeoJSON = await geoRes.json();
+          regionsGeoJSON.features.forEach(f => {
+            const id = String(f.properties.region_id);
+            regionNamesByLang.de[id] = f.properties.name_de;
+            regionNamesByLang.fr[id] = f.properties.name_fr;
+            regionNamesByLang.it[id] = f.properties.name_it;
+            regionNamesByLang.en[id] = f.properties.name_en;
+          });
+        }
+
+        applyStaticTranslations();
+
+        if (regionsGeoJSON) {
+          initMap();
+        } else {
+          document.getElementById('geojson-warning').style.display = 'block';
+          document.getElementById('geojson-warning').textContent = t('mapUnavailable');
+        }
+
+        const defaultRegionId = findRegionIdByName(DEFAULT_REGION_NAME);
+        if (defaultRegionId) {
+          selectRegion(defaultRegionId);
+        } else {
+          console.warn(`Region par defaut introuvable ("${DEFAULT_REGION_NAME}")`);
+          updateRegionalTitle();
+        }
       } catch (err) {
-        document.getElementById('geojson-warning').style.display = 'block';
+        console.error("Erreur lors de l'initialisation :", err);
+        const el = document.getElementById('region-history-barplot');
+        if (el) el.innerHTML = `<p style="color:red;padding:20px;">${t('loadError')}: ${err.message}</p>`;
       }
     }
 

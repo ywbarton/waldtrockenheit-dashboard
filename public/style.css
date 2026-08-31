@@ -13,8 +13,9 @@ body {
 header {
   background: white;
   padding: 10px 20px;
-  border-radius: 8px 8px 0 0;
-  margin-bottom: 0;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 12px;
 }
 
 h1 {
@@ -218,9 +219,9 @@ main {
   gap: 4px;
   background: white;
   padding: 8px 20px;
-  box-shadow: 0 6px 8px -6px rgba(0,0,0,0.25);
-  border-radius: 0 0 8px 8px;
-  margin: -4px 0 12px 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  margin: 0 0 12px 0;
 }
 
 .nav-btn {
