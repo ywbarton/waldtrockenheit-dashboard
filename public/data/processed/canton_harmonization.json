@@ -1,0 +1,82 @@
+{
+  "Bern": {
+    "n_regions": 48,
+    "n_days_analyzed": 1623,
+    "concordance_pct": 85.5,
+    "mean_spearman": 0.952,
+    "n_distinct_combos": 63,
+    "misrepresentation_pct": 14.5
+  },
+  "Freiburg": {
+    "n_regions": 7,
+    "n_days_analyzed": 1624,
+    "concordance_pct": 95.4,
+    "mean_spearman": 0.98,
+    "n_distinct_combos": 13,
+    "misrepresentation_pct": 4.6
+  },
+  "Graubünden": {
+    "n_regions": 20,
+    "n_days_analyzed": 1621,
+    "concordance_pct": 23.4,
+    "mean_spearman": 0.738,
+    "n_distinct_combos": 288,
+    "misrepresentation_pct": 76.6
+  },
+  "Jura": {
+    "n_regions": 3,
+    "n_days_analyzed": 1624,
+    "concordance_pct": 99.6,
+    "mean_spearman": 0.996,
+    "n_distinct_combos": 6,
+    "misrepresentation_pct": 0.4
+  },
+  "Neuenburg": {
+    "n_regions": 4,
+    "n_days_analyzed": 1624,
+    "concordance_pct": 92.5,
+    "mean_spearman": 0.963,
+    "n_distinct_combos": 12,
+    "misrepresentation_pct": 7.5
+  },
+  "Solothurn": {
+    "n_regions": 6,
+    "n_days_analyzed": 1624,
+    "concordance_pct": 96.7,
+    "mean_spearman": 0.996,
+    "n_distinct_combos": 12,
+    "misrepresentation_pct": 3.3
+  },
+  "St. Gallen": {
+    "n_regions": 9,
+    "n_days_analyzed": 1623,
+    "concordance_pct": 77.8,
+    "mean_spearman": 0.876,
+    "n_distinct_combos": 30,
+    "misrepresentation_pct": 22.2
+  },
+  "Tessin": {
+    "n_regions": 3,
+    "n_days_analyzed": 1624,
+    "concordance_pct": 79.1,
+    "mean_spearman": 0.913,
+    "n_distinct_combos": 23,
+    "misrepresentation_pct": 20.9
+  },
+  "Waadt": {
+    "n_regions": 3,
+    "n_days_analyzed": 1624,
+    "concordance_pct": 91.9,
+    "mean_spearman": 0.966,
+    "n_distinct_combos": 15,
+    "misrepresentation_pct": 8.1
+  },
+  "Wallis": {
+    "n_regions": 23,
+    "n_days_analyzed": 1623,
+    "concordance_pct": 45.2,
+    "mean_spearman": 0.921,
+    "n_distinct_combos": 108,
+    "misrepresentation_pct": 54.8
+  }
+}

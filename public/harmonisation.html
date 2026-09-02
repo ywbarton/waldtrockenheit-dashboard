@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harmonisation des régions d'alerte par canton</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet-image@0.4.0/leaflet-image.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="header-title-group">
+        <a href="index.html" class="home-link" title="Retour à l'accueil">&larr;</a>
+        <h1 id="page-title">Harmonisation des régions d'alerte par canton</h1>
+        <span class="beta-badge" title="Analyse exploratoire, non officielle">BETA</span>
+      </div>
+      <select id="lang-select" class="lang-select">
+        <option value="de" selected>DE</option>
+        <option value="fr">FR</option>
+        <option value="it">IT</option>
+        <option value="en">EN</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-section">
+      <div class="chart-block">
+        <div class="section-header">
+          <div>
+            <h2 id="overview-title">Indicateurs d'harmonisation cantonale</h2>
+            <p id="header-hint" class="header-hint">Survolez une région pour voir la valeur exacte du canton.</p>
+          </div>
+        </div>
+
+        <div id="geojson-warning" class="record-banner" style="display:none;"></div>
+
+        <div class="maps-grid">
+          <div class="mini-map-panel">
+            <p id="map-title-concordance" class="mini-map-title">% de jours avec niveau identique dans tout le canton</p>
+            <div class="mini-map-wrapper">
+              <div id="map-concordance" class="mini-map"></div>
+              <button class="download-btn" data-metric="concordance_pct" data-name="concordance" title="Télécharger">&#8681;</button>
+            </div>
+            <div id="legend-concordance" class="map-legend"></div>
+          </div>
+          <div class="mini-map-panel">
+            <p id="map-title-spearman" class="mini-map-title">Corrélation moyenne entre régions du canton</p>
+            <div class="mini-map-wrapper">
+              <div id="map-spearman" class="mini-map"></div>
+              <button class="download-btn" data-metric="mean_spearman" data-name="correlation" title="Télécharger">&#8681;</button>
+            </div>
+            <div id="legend-spearman" class="map-legend"></div>
+          </div>
+          <div class="mini-map-panel">
+            <p id="map-title-combos" class="mini-map-title">Nombre de combinaisons de niveaux distinctes observées</p>
+            <div class="mini-map-wrapper">
+              <div id="map-combos" class="mini-map"></div>
+              <button class="download-btn" data-metric="n_distinct_combos" data-name="combinaisons" title="Télécharger">&#8681;</button>
+            </div>
+            <div id="legend-combos" class="map-legend"></div>
+          </div>
+          <div class="mini-map-panel">
+            <p id="map-title-misrep" class="mini-map-title">% de jours mal représentés en cas de fusion des régions</p>
+            <div class="mini-map-wrapper">
+              <div id="map-misrep" class="mini-map"></div>
+              <button class="download-btn" data-metric="misrepresentation_pct" data-name="fusion" title="Télécharger">&#8681;</button>
+            </div>
+            <div id="legend-misrep" class="map-legend"></div>
+          </div>
+        </div>
+
+        <p id="methodology-note" class="chart-note"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="app-footer" class="app-footer"></footer>
+
+  <script>
+    let currentLang = localStorage.getItem('dashboardLang') || 'de';
+
+    const I18N = {
+      de: {
+        pageTitle: 'Harmonisierung der Warnregionen pro Kanton',
+        headerHint: 'Region überfahren, um den genauen Kantonswert zu sehen.',
+        overviewTitle: 'Harmonisierungs-Indikatoren pro Kanton',
+        titleConcordance: 'Anteil Tage mit identischer Stufe im ganzen Kanton',
+        titleSpearman: 'Mittlere Korrelation zwischen Regionen des Kantons',
+        titleCombos: 'Anzahl beobachteter unterschiedlicher Stufenkombinationen',
+        titleMisrep: 'Anteil Tage schlecht repräsentiert bei Zusammenlegung',
+        methodologyNote: 'Nur Kantone mit ≥2 Warnregionen und Tagen mit effektiv gemeldeten Werten (keine wochenendbedingt fortgeschriebenen Werte) werden berücksichtigt.',
+        naLabel: 'Nur 1 Region (nicht analysiert)',
+        dataUnavailable: 'Daten nicht verfügbar.',
+        mapExportError: 'Kartenexport nicht möglich (evtl. CORS-Einschränkung der Hintergrundkarte).',
+        footerSource: 'Datenquelle: eigene Analyse auf Basis der API waldbrandgefahr.ch (inoffiziell) | Warnregionen: © Bundesamt für Umwelt (BAFU), geo.admin.ch | Kartenhintergrund: © swisstopo | Kartografie: Leaflet',
+        footerDisclaimer: 'Diese Analyse ist ein persönliches, exploratives Werkzeug — keine offizielle Publikation des BAFU.',
+        footerPublisher: 'Yannick Barton, Bundesamt für Umwelt BAFU, Abteilung Wald',
+      },
+      fr: {
+        pageTitle: "Harmonisation des régions d'alerte par canton",
+        headerHint: 'Survolez une région pour voir la valeur exacte du canton.',
+        overviewTitle: "Indicateurs d'harmonisation cantonale",
+        titleConcordance: 'Jours avec niveau identique dans tout le canton',
+        titleSpearman: 'Corrélation moyenne entre régions du canton',
+        titleCombos: 'Nombre de combinaisons de niveaux distinctes observées',
+        titleMisrep: 'Jours mal représentés en cas de fusion des régions',
+        methodologyNote: "Seuls les cantons avec ≥2 régions d'alerte et des jours à valeurs effectivement communiquées (hors reconduction de weekend) sont pris en compte.",
+        naLabel: '1 seule région (non analysé)',
+        dataUnavailable: 'Données indisponibles.',
+        mapExportError: "Export de la carte impossible (probablement une restriction CORS du fond de carte).",
+        footerSource: "Source des données : analyse propre basée sur l'API waldbrandgefahr.ch (non officielle) | Régions d'alerte : © Office fédéral de l'environnement (OFEV), geo.admin.ch | Fond de carte : © swisstopo | Cartographie : Leaflet",
+        footerDisclaimer: "Cette analyse est un outil personnel et exploratoire — elle ne constitue pas une publication officielle de l'OFEV.",
+        footerPublisher: "Yannick Barton, Office fédéral de l'environnement OFEV, Division Forêt",
+      },
+      it: {
+        pageTitle: 'Armonizzazione delle regioni di allerta per cantone',
+        headerHint: 'Passa sopra una regione per vedere il valore esatto del cantone.',
+        overviewTitle: 'Indicatori di armonizzazione cantonale',
+        titleConcordance: 'Giorni con livello identico in tutto il cantone',
+        titleSpearman: 'Correlazione media tra le regioni del cantone',
+        titleCombos: 'Numero di combinazioni di livelli distinte osservate',
+        titleMisrep: 'Giorni mal rappresentati in caso di fusione delle regioni',
+        methodologyNote: 'Sono considerati solo i cantoni con ≥2 regioni di allerta e giorni con valori effettivamente comunicati (esclusi i valori riportati nei weekend).',
+        naLabel: 'Solo 1 regione (non analizzato)',
+        dataUnavailable: 'Dati non disponibili.',
+        mapExportError: 'Esportazione mappa non riuscita (probabile restrizione CORS dello sfondo).',
+        footerSource: "Fonte dei dati: analisi propria basata sull'API waldbrandgefahr.ch (non ufficiale) | Regioni di allerta: © Ufficio federale dell'ambiente (UFAM), geo.admin.ch | Sfondo mappa: © swisstopo | Cartografia: Leaflet",
+        footerDisclaimer: "Questa analisi è uno strumento personale ed esplorativo — non è una pubblicazione ufficiale dell'UFAM.",
+        footerPublisher: "Yannick Barton, Ufficio federale dell'ambiente UFAM, Divisione Foreste",
+      },
+      en: {
+        pageTitle: 'Warning region harmonization by canton',
+        headerHint: 'Hover a region to see the exact canton value.',
+        overviewTitle: 'Canton harmonization indicators',
+        titleConcordance: 'Days with identical level across the whole canton',
+        titleSpearman: 'Mean correlation between the canton\'s regions',
+        titleCombos: 'Number of distinct level combinations observed',
+        titleMisrep: 'Days misrepresented if regions were merged',
+        methodologyNote: 'Only cantons with ≥2 warning regions and days with actually reported values (excluding weekend carry-forward values) are considered.',
+        naLabel: 'Only 1 region (not analyzed)',
+        dataUnavailable: 'Data unavailable.',
+        mapExportError: 'Map export failed (likely a CORS restriction on the basemap).',
+        footerSource: 'Data source: own analysis based on the waldbrandgefahr.ch API (unofficial) | Warning regions: © Federal Office for the Environment (FOEN), geo.admin.ch | Basemap: © swisstopo | Mapping: Leaflet',
+        footerDisclaimer: 'This analysis is a personal, exploratory tool — it is not an official FOEN publication.',
+        footerPublisher: 'Yannick Barton, Federal Office for the Environment FOEN, Forest Division',
+      },
+    };
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.fr[key] || key;
+    }
+
+    let regionsGeoJSON = null;
+    let cantonStats = {};
+
+    // Les deux sources de donnees utilisent des conventions differentes
+    // pour designer un canton : l'API waldbrandgefahr.ch renvoie le nom
+    // complet en allemand ("Wallis", "Graubünden"...), alors que le
+    // GeoJSON officiel geo.admin.ch utilise le code a 2 lettres standard
+    // ("VS", "GR"...). Cette table fait le pont entre les deux.
+    const CANTON_NAME_TO_CODE = {
+      'ZÜRICH': 'ZH', 'BERN': 'BE', 'LUZERN': 'LU', 'URI': 'UR',
+      'SCHWYZ': 'SZ', 'OBWALDEN': 'OW', 'NIDWALDEN': 'NW', 'GLARUS': 'GL',
+      'ZUG': 'ZG', 'FREIBURG': 'FR', 'SOLOTHURN': 'SO', 'BASEL-STADT': 'BS',
+      'BASEL-LANDSCHAFT': 'BL', 'SCHAFFHAUSEN': 'SH', 'APPENZELL AUSSERRHODEN': 'AR',
+      'APPENZELL INNERRHODEN': 'AI', 'ST. GALLEN': 'SG', 'GRAUBÜNDEN': 'GR',
+      'AARGAU': 'AG', 'THURGAU': 'TG', 'TESSIN': 'TI', 'WAADT': 'VD',
+      'WALLIS': 'VS', 'NEUENBURG': 'NE', 'GENF': 'GE', 'JURA': 'JU',
+    };
+
+    function normCanton(c) {
+      const raw = (c || '').toString().trim().toUpperCase();
+      return CANTON_NAME_TO_CODE[raw] || raw;
+    }
+
+    const CANTON_CODE_TO_NAME = {
+      ZH: { de: 'Zürich', fr: 'Zurich', it: 'Zurigo', en: 'Zurich' },
+      BE: { de: 'Bern', fr: 'Berne', it: 'Berna', en: 'Bern' },
+      LU: { de: 'Luzern', fr: 'Lucerne', it: 'Lucerna', en: 'Lucerne' },
+      UR: { de: 'Uri', fr: 'Uri', it: 'Uri', en: 'Uri' },
+      SZ: { de: 'Schwyz', fr: 'Schwytz', it: 'Svitto', en: 'Schwyz' },
+      OW: { de: 'Obwalden', fr: 'Obwald', it: 'Obvaldo', en: 'Obwalden' },
+      NW: { de: 'Nidwalden', fr: 'Nidwald', it: 'Nidvaldo', en: 'Nidwalden' },
+      GL: { de: 'Glarus', fr: 'Glaris', it: 'Glarona', en: 'Glarus' },
+      ZG: { de: 'Zug', fr: 'Zoug', it: 'Zugo', en: 'Zug' },
+      FR: { de: 'Freiburg', fr: 'Fribourg', it: 'Friburgo', en: 'Fribourg' },
+      SO: { de: 'Solothurn', fr: 'Soleure', it: 'Soletta', en: 'Solothurn' },
+      BS: { de: 'Basel-Stadt', fr: 'Bâle-Ville', it: 'Basilea Città', en: 'Basel-City' },
+      BL: { de: 'Basel-Landschaft', fr: 'Bâle-Campagne', it: 'Basilea Campagna', en: 'Basel-Country' },
+      SH: { de: 'Schaffhausen', fr: 'Schaffhouse', it: 'Sciaffusa', en: 'Schaffhausen' },
+      AR: { de: 'Appenzell Ausserrhoden', fr: 'Appenzell Rhodes-Extérieures', it: 'Appenzello Esterno', en: 'Appenzell Ausserrhoden' },
+      AI: { de: 'Appenzell Innerrhoden', fr: 'Appenzell Rhodes-Intérieures', it: 'Appenzello Interno', en: 'Appenzell Innerrhoden' },
+      SG: { de: 'St. Gallen', fr: 'Saint-Gall', it: 'San Gallo', en: 'St. Gallen' },
+      GR: { de: 'Graubünden', fr: 'Grisons', it: 'Grigioni', en: 'Grisons' },
+      AG: { de: 'Aargau', fr: 'Argovie', it: 'Argovia', en: 'Aargau' },
+      TG: { de: 'Thurgau', fr: 'Thurgovie', it: 'Turgovia', en: 'Thurgau' },
+      TI: { de: 'Tessin', fr: 'Tessin', it: 'Ticino', en: 'Ticino' },
+      VD: { de: 'Waadt', fr: 'Vaud', it: 'Vaud', en: 'Vaud' },
+      VS: { de: 'Wallis', fr: 'Valais', it: 'Vallese', en: 'Valais' },
+      NE: { de: 'Neuenburg', fr: 'Neuchâtel', it: 'Neuchâtel', en: 'Neuchâtel' },
+      GE: { de: 'Genf', fr: 'Genève', it: 'Ginevra', en: 'Geneva' },
+      JU: { de: 'Jura', fr: 'Jura', it: 'Giura', en: 'Jura' },
+    };
+    function cantonDisplayName(code) {
+      return CANTON_CODE_TO_NAME[code]?.[currentLang] || code;
+    }
+
+    // Noms de canton affiches dans les tooltips, traduits selon la langue
+    // active -- independant du nom brut (toujours en allemand) renvoye par
+    // l'API waldbrandgefahr.ch.
+    const CANTON_NAMES = {
+      ZH: { de: 'Zürich', fr: 'Zurich', it: 'Zurigo', en: 'Zurich' },
+      BE: { de: 'Bern', fr: 'Berne', it: 'Berna', en: 'Bern' },
+      LU: { de: 'Luzern', fr: 'Lucerne', it: 'Lucerna', en: 'Lucerne' },
+      UR: { de: 'Uri', fr: 'Uri', it: 'Uri', en: 'Uri' },
+      SZ: { de: 'Schwyz', fr: 'Schwyz', it: 'Svitto', en: 'Schwyz' },
+      OW: { de: 'Obwalden', fr: 'Obwald', it: 'Obvaldo', en: 'Obwalden' },
+      NW: { de: 'Nidwalden', fr: 'Nidwald', it: 'Nidvaldo', en: 'Nidwalden' },
+      GL: { de: 'Glarus', fr: 'Glaris', it: 'Glarona', en: 'Glarus' },
+      ZG: { de: 'Zug', fr: 'Zoug', it: 'Zugo', en: 'Zug' },
+      FR: { de: 'Freiburg', fr: 'Fribourg', it: 'Friburgo', en: 'Fribourg' },
+      SO: { de: 'Solothurn', fr: 'Soleure', it: 'Soletta', en: 'Solothurn' },
+      BS: { de: 'Basel-Stadt', fr: 'Bâle-Ville', it: 'Basilea Città', en: 'Basel-City' },
+      BL: { de: 'Basel-Landschaft', fr: 'Bâle-Campagne', it: 'Basilea Campagna', en: 'Basel-Country' },
+      SH: { de: 'Schaffhausen', fr: 'Schaffhouse', it: 'Sciaffusa', en: 'Schaffhausen' },
+      AR: { de: 'Appenzell Ausserrhoden', fr: 'Appenzell Rhodes-Extérieures', it: 'Appenzello Esterno', en: 'Appenzell Ausserrhoden' },
+      AI: { de: 'Appenzell Innerrhoden', fr: 'Appenzell Rhodes-Intérieures', it: 'Appenzello Interno', en: 'Appenzell Innerrhoden' },
+      SG: { de: 'St. Gallen', fr: 'Saint-Gall', it: 'San Gallo', en: 'St. Gallen' },
+      GR: { de: 'Graubünden', fr: 'Grisons', it: 'Grigioni', en: 'Grisons' },
+      AG: { de: 'Aargau', fr: 'Argovie', it: 'Argovia', en: 'Aargau' },
+      TG: { de: 'Thurgau', fr: 'Thurgovie', it: 'Turgovia', en: 'Thurgau' },
+      TI: { de: 'Tessin', fr: 'Tessin', it: 'Ticino', en: 'Ticino' },
+      VD: { de: 'Waadt', fr: 'Vaud', it: 'Vaud', en: 'Vaud' },
+      VS: { de: 'Wallis', fr: 'Valais', it: 'Vallese', en: 'Valais' },
+      NE: { de: 'Neuenburg', fr: 'Neuchâtel', it: 'Neuchâtel', en: 'Neuchâtel' },
+      GE: { de: 'Genf', fr: 'Genève', it: 'Ginevra', en: 'Geneva' },
+      JU: { de: 'Jura', fr: 'Jura', it: 'Giura', en: 'Jura' },
+    };
+
+    function cantonDisplayName(canton) {
+      const code = normCanton(canton);
+      return CANTON_NAMES[code]?.[currentLang] || canton;
+    }
+
+    const METRICS = [
+      { key: 'concordance_pct', mapId: 'map-concordance', legendId: 'legend-concordance', titleId: 'map-title-concordance', titleKey: 'titleConcordance',
+        colorScale: (v) => v === null ? '#cccccc' : v >= 95 ? '#229954' : v >= 80 ? '#a8d9be' : v >= 50 ? '#f4d03f' : '#cb4335',
+        legendBins: [
+          { label: '≥95%', color: '#229954' }, { label: '80-95%', color: '#a8d9be' },
+          { label: '50-80%', color: '#f4d03f' }, { label: '<50%', color: '#cb4335' },
+        ],
+        format: (v) => v === null ? 'n/d' : `${v.toFixed(1)}%` },
+      { key: 'mean_spearman', mapId: 'map-spearman', legendId: 'legend-spearman', titleId: 'map-title-spearman', titleKey: 'titleSpearman',
+        colorScale: (v) => v === null ? '#cccccc' : v >= 0.8 ? '#229954' : v >= 0.5 ? '#a8d9be' : v >= 0.2 ? '#f4d03f' : '#cb4335',
+        legendBins: [
+          { label: '≥0.8', color: '#229954' }, { label: '0.5-0.8', color: '#a8d9be' },
+          { label: '0.2-0.5', color: '#f4d03f' }, { label: '<0.2', color: '#cb4335' },
+        ],
+        format: (v) => v === null ? 'n/d' : v.toFixed(2) },
+      { key: 'n_distinct_combos', mapId: 'map-combos', legendId: 'legend-combos', titleId: 'map-title-combos', titleKey: 'titleCombos',
+        colorScale: (v) => v === null ? '#cccccc' : v <= 3 ? '#229954' : v <= 8 ? '#a8d9be' : v <= 15 ? '#f4d03f' : '#cb4335',
+        legendBins: [
+          { label: '≤3', color: '#229954' }, { label: '4-8', color: '#a8d9be' },
+          { label: '9-15', color: '#f4d03f' }, { label: '>15', color: '#cb4335' },
+        ],
+        format: (v) => v === null ? 'n/d' : String(v) },
+      { key: 'misrepresentation_pct', mapId: 'map-misrep', legendId: 'legend-misrep', titleId: 'map-title-misrep', titleKey: 'titleMisrep',
+        colorScale: (v) => v === null ? '#cccccc' : v <= 5 ? '#229954' : v <= 20 ? '#a8d9be' : v <= 50 ? '#f4d03f' : '#cb4335',
+        legendBins: [
+          { label: '≤5%', color: '#229954' }, { label: '5-20%', color: '#a8d9be' },
+          { label: '20-50%', color: '#f4d03f' }, { label: '>50%', color: '#cb4335' },
+        ],
+        format: (v) => v === null ? 'n/d' : `${v.toFixed(1)}%` },
+    ];
+
+    const mapsState = {};
+    const NA_COLOR = '#e0e0e0';
+
+    function styleForMetric(canton, metric) {
+      const stat = cantonStats[normCanton(canton)];
+      if (!stat) return { fillColor: NA_COLOR, fillOpacity: 0.6, color: '#666666', weight: 1 };
+      const value = stat[metric.key];
+      return { fillColor: metric.colorScale(value), fillOpacity: 0.75, color: '#666666', weight: 1 };
+    }
+
+    function buildTooltip(canton, metric) {
+      const stat = cantonStats[normCanton(canton)];
+      const displayName = cantonDisplayName(canton);
+      if (!stat) return `<b>${displayName}</b><br>${t('naLabel')}`;
+      return `<b>${displayName}</b><br>${t(metric.titleKey)}: ${metric.format(stat[metric.key])}`;
+    }
+
+    function buildLegend(metric) {
+      const el = document.getElementById(metric.legendId);
+      if (!el) return;
+      const bins = metric.legendBins.map(b =>
+        `<span class="legend-item"><span class="legend-swatch" style="background:${b.color}"></span>${b.label}</span>`
+      );
+      bins.push(`<span class="legend-item"><span class="legend-swatch" style="background:${NA_COLOR}"></span>${t('naLabel')}</span>`);
+      el.innerHTML = bins.join('');
+    }
+
+    function initOneMap(metric) {
+      const el = document.getElementById(metric.mapId);
+      if (!el) return;
+
+      // Cartes figees : ni zoom ni pan, identique aux mini-cartes VHI --
+      // seul le survol (tooltip) reste actif.
+      const map = L.map(metric.mapId, {
+        zoomControl: false, scrollWheelZoom: false, dragging: false,
+        touchZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false,
+        attributionControl: false,
+        preferCanvas: true, // requis par leaflet-image pour capturer les couches vectorielles
+      }).setView([46.8, 8.2], 8);
+
+      L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg', {
+        attribution: '&copy; <a href="https://www.swisstopo.admin.ch">swisstopo</a>',
+        maxZoom: 18,
+        errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAOTk5AAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==',
+      }).addTo(map);
+
+      const layerGroup = L.geoJSON(regionsGeoJSON, {
+        style: (feature) => styleForMetric(feature.properties.canton, metric),
+        onEachFeature: (feature, layer) => {
+          const canton = feature.properties.canton;
+          layer.bindTooltip(() => buildTooltip(canton, metric));
+          layer.on('mouseover', () => layer.setStyle({ weight: 2 }));
+          layer.on('mouseout', () => layer.setStyle(styleForMetric(canton, metric)));
+        },
+      }).addTo(map);
+
+      map.fitBounds(layerGroup.getBounds(), { padding: [0, 0] });
+      map.setZoom(map.getZoom() + 0.2);
+      setTimeout(() => map.invalidateSize(), 0);
+      window.addEventListener('resize', () => map.invalidateSize());
+
+      mapsState[metric.key] = { map, layerGroup };
+      buildLegend(metric);
+    }
+
+    function restyleAllMaps() {
+      METRICS.forEach(metric => {
+        const state = mapsState[metric.key];
+        if (!state) return;
+        state.layerGroup.eachLayer(l => l.setStyle(styleForMetric(l.feature.properties.canton, metric)));
+        buildLegend(metric);
+      });
+    }
+
+    // Dessine la legende directement sur le canvas exporte (leaflet-image
+    // ne capture que la carte elle-meme, pas les elements HTML autour) --
+    // meme logique que app.js (VHI), adaptee aux bins de chaque metrique.
+    function drawLegendOnCanvas(mapCanvas, metric) {
+      const classes = metric.legendBins.map(b => ({ key: b.label, color: b.color }));
+      classes.push({ key: t('naLabel'), color: NA_COLOR });
+
+      const fontSize = 13;
+      const swatchSize = 12;
+      const itemGapX = 10;
+      const rowHeight = 22;
+      const padding = 10;
+      const ctx0 = mapCanvas.getContext('2d');
+      ctx0.font = `${fontSize}px sans-serif`;
+
+      const maxWidth = mapCanvas.width - padding * 2;
+      let rows = [[]];
+      let rowWidth = 0;
+      classes.forEach(c => {
+        const itemWidth = swatchSize + 6 + ctx0.measureText(c.key).width + itemGapX;
+        if (rowWidth + itemWidth > maxWidth && rows[rows.length - 1].length > 0) {
+          rows.push([]);
+          rowWidth = 0;
+        }
+        rows[rows.length - 1].push(c);
+        rowWidth += itemWidth;
+      });
+
+      const legendHeight = padding * 2 + rows.length * rowHeight;
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = mapCanvas.width;
+      outCanvas.height = mapCanvas.height + legendHeight;
+      const ctx = outCanvas.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+      ctx.drawImage(mapCanvas, 0, 0);
+
+      ctx.font = `${fontSize}px sans-serif`;
+      ctx.textBaseline = 'middle';
+      rows.forEach((row, rowIndex) => {
+        let x = padding;
+        const y = mapCanvas.height + padding + rowIndex * rowHeight + rowHeight / 2;
+        row.forEach(c => {
+          ctx.fillStyle = c.color;
+          ctx.fillRect(x, y - swatchSize / 2, swatchSize, swatchSize);
+          ctx.strokeStyle = 'rgba(0,0,0,0.2)';
+          ctx.strokeRect(x, y - swatchSize / 2, swatchSize, swatchSize);
+          x += swatchSize + 6;
+          ctx.fillStyle = '#333333';
+          ctx.fillText(c.key, x, y);
+          x += ctx.measureText(c.key).width + itemGapX;
+        });
+      });
+
+      return outCanvas;
+    }
+
+    document.querySelectorAll('.download-btn[data-metric]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const metricKey = btn.dataset.metric;
+        const metric = METRICS.find(m => m.key === metricKey);
+        const state = mapsState[metricKey];
+        if (!state || !metric || typeof leafletImage === 'undefined') return;
+        leafletImage(state.map, (err, canvas) => {
+          if (err) {
+            console.error('Export carte impossible :', err);
+            alert(t('mapExportError'));
+            return;
+          }
+          const finalCanvas = drawLegendOnCanvas(canvas, metric);
+          const link = document.createElement('a');
+          link.download = `harmonisation-${btn.dataset.name}-${new Date().toISOString().slice(0, 10)}.png`;
+          link.href = finalCanvas.toDataURL('image/png');
+          link.click();
+        });
+      });
+    });
+
+    function applyStaticTranslations() {
+      document.title = t('pageTitle');
+      const langSelect = document.getElementById('lang-select');
+      if (langSelect && langSelect.value !== currentLang) langSelect.value = currentLang;
+
+      const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+      set('page-title', t('pageTitle'));
+      set('header-hint', t('headerHint'));
+      set('overview-title', t('overviewTitle'));
+      set('methodology-note', t('methodologyNote'));
+      METRICS.forEach(metric => set(metric.titleId, t(metric.titleKey)));
+
+      renderFooter();
+    }
+
+    function renderFooter() {
+      const footer = document.getElementById('app-footer');
+      if (!footer) return;
+      footer.innerHTML = `
+        <div class="footer-publisher">${t('footerPublisher')}</div>
+        <div class="footer-sources">${t('footerSource')}</div>
+        <div class="footer-disclaimer">${t('footerDisclaimer')}</div>
+      `;
+    }
+
+    document.getElementById('lang-select').addEventListener('change', (e) => {
+      currentLang = e.target.value;
+      localStorage.setItem('dashboardLang', currentLang);
+      applyStaticTranslations();
+      restyleAllMaps();
+    });
+
+    async function init() {
+      try {
+        const [geoRes, statsRes] = await Promise.all([
+          fetch('data/processed/waldbrand_regions.geojson'),
+          fetch('data/processed/canton_harmonization.json'),
+        ]);
+
+        if (!geoRes.ok) throw new Error(t('dataUnavailable'));
+        regionsGeoJSON = await geoRes.json();
+        const rawStats = statsRes.ok ? await statsRes.json() : {};
+        cantonStats = {};
+        Object.entries(rawStats).forEach(([canton, stat]) => {
+          cantonStats[normCanton(canton)] = stat;
+        });
+
+        applyStaticTranslations();
+
+        METRICS.forEach((metric, i) => {
+          setTimeout(() => initOneMap(metric), i * 150);
+        });
+      } catch (err) {
+        console.error("Erreur lors de l'initialisation :", err);
+        const el = document.getElementById('geojson-warning');
+        if (el) { el.style.display = 'block'; el.textContent = `${t('dataUnavailable')} (${err.message})`; }
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

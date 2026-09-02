@@ -23,15 +23,18 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install pandas requests pyproj
+        run: pip install pandas requests pyproj scipy
 
       - name: Run incremental update pipeline
         run: python scripts/update_waldbrand_pipeline.py
+
+      - name: Run canton harmonization analysis
+        run: python scripts/analyze_canton_harmonization.py
 
       - name: Commit and push updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/processed/waldbrand_niveaux_history_internal.csv public/data/processed/waldbrand_niveaux_history.csv public/data/processed/waldbrand_levels_by_date.json public/data/processed/waldbrand_dates_index.json public/data/processed/waldbrand_regions.geojson
+          git add data/processed/waldbrand_niveaux_history_internal.csv public/data/processed/waldbrand_niveaux_history.csv public/data/processed/waldbrand_levels_by_date.json public/data/processed/waldbrand_dates_index.json public/data/processed/waldbrand_regions.geojson public/data/processed/canton_harmonization.json
           git diff --cached --quiet || git commit -m "Mise a jour automatique waldbrand ($(date -u +%Y-%m-%d))"
           git push
