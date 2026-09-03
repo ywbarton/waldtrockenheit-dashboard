@@ -23,7 +23,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install pandas requests pyproj scipy
+        run: pip install pandas requests pyproj shapely
 
       - name: Run incremental update pipeline
         run: python scripts/update_waldbrand_pipeline.py

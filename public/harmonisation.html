@@ -18,6 +18,7 @@
         <a href="index.html" class="home-link" title="Retour à l'accueil">&larr;</a>
         <h1 id="page-title">Harmonisation des régions d'alerte par canton</h1>
         <span class="beta-badge" title="Analyse exploratoire, non officielle">BETA</span>
+        <span id="map-date-badge" class="map-date-badge-header"></span>
       </div>
       <select id="lang-select" class="lang-select">
         <option value="de" selected>DE</option>
@@ -50,28 +51,12 @@
             <div id="legend-concordance" class="map-legend"></div>
           </div>
           <div class="mini-map-panel">
-            <p id="map-title-spearman" class="mini-map-title">Corrélation moyenne entre régions du canton</p>
+            <p id="map-title-cluster" class="mini-map-title">Regroupement objectif proposé (régions souvent identiques)</p>
             <div class="mini-map-wrapper">
-              <div id="map-spearman" class="mini-map"></div>
-              <button class="download-btn" data-metric="mean_spearman" data-name="correlation" title="Télécharger">&#8681;</button>
+              <div id="map-cluster" class="mini-map"></div>
+              <button class="download-btn" data-metric="cluster_id" data-name="regroupement" title="Télécharger">&#8681;</button>
             </div>
-            <div id="legend-spearman" class="map-legend"></div>
-          </div>
-          <div class="mini-map-panel">
-            <p id="map-title-combos" class="mini-map-title">Nombre de combinaisons de niveaux distinctes observées</p>
-            <div class="mini-map-wrapper">
-              <div id="map-combos" class="mini-map"></div>
-              <button class="download-btn" data-metric="n_distinct_combos" data-name="combinaisons" title="Télécharger">&#8681;</button>
-            </div>
-            <div id="legend-combos" class="map-legend"></div>
-          </div>
-          <div class="mini-map-panel">
-            <p id="map-title-misrep" class="mini-map-title">% de jours mal représentés en cas de fusion des régions</p>
-            <div class="mini-map-wrapper">
-              <div id="map-misrep" class="mini-map"></div>
-              <button class="download-btn" data-metric="misrepresentation_pct" data-name="fusion" title="Télécharger">&#8681;</button>
-            </div>
-            <div id="legend-misrep" class="map-legend"></div>
+            <div id="legend-cluster" class="map-legend"></div>
           </div>
         </div>
 
@@ -91,12 +76,13 @@
         headerHint: 'Region überfahren, um den genauen Kantonswert zu sehen.',
         overviewTitle: 'Harmonisierungs-Indikatoren pro Kanton',
         titleConcordance: 'Anteil Tage mit identischer Stufe im ganzen Kanton',
-        titleSpearman: 'Mittlere Korrelation zwischen Regionen des Kantons',
-        titleCombos: 'Anzahl beobachteter unterschiedlicher Stufenkombinationen',
-        titleMisrep: 'Anteil Tage schlecht repräsentiert bei Zusammenlegung',
-        methodologyNote: 'Nur Kantone mit ≥2 Warnregionen und Tagen mit effektiv gemeldeten Werten (keine wochenendbedingt fortgeschriebenen Werte) werden berücksichtigt.',
+        titleCluster: 'Objektiv vorgeschlagene Gruppierung (häufig identisch behandelte Regionen)',
+        methodologyNote: 'Nur Kantone mit ≥2 Warnregionen berücksichtigt. Beide Indikatoren (Konkordanz, Gruppierung) basieren nur auf "aktiven" Tagen (mindestens eine Region auf Stufe 2 oder höher, keine wochenendbedingt fortgeschriebenen Werte). Kantone mit weniger als 5 aktiven Tagen werden ausgeschlossen. Die vorgeschlagene Gruppierung berücksichtigt zusätzlich die geografische Nachbarschaft — nur tatsächlich angrenzende Regionen können zusammengelegt werden.',
         naLabel: 'Nur 1 Region (nicht analysiert)',
         dataUnavailable: 'Daten nicht verfügbar.',
+        dataDate: 'Datenstand:',
+        groupLabel: 'Gruppe', aloneLabel: 'allein (keine Fusion vorgeschlagen)', withLabel: 'Mit:',
+        clusterLegendNote: 'Gleiche Farbe = gleiche vorgeschlagene Gruppe (Farben nicht zwischen Kantonen vergleichbar).',
         mapExportError: 'Kartenexport nicht möglich (evtl. CORS-Einschränkung der Hintergrundkarte).',
         footerSource: 'Datenquelle: eigene Analyse auf Basis der API waldbrandgefahr.ch (inoffiziell) | Warnregionen: © Bundesamt für Umwelt (BAFU), geo.admin.ch | Kartenhintergrund: © swisstopo | Kartografie: Leaflet',
         footerDisclaimer: 'Diese Analyse ist ein persönliches, exploratives Werkzeug — keine offizielle Publikation des BAFU.',
@@ -107,12 +93,13 @@
         headerHint: 'Survolez une région pour voir la valeur exacte du canton.',
         overviewTitle: "Indicateurs d'harmonisation cantonale",
         titleConcordance: 'Jours avec niveau identique dans tout le canton',
-        titleSpearman: 'Corrélation moyenne entre régions du canton',
-        titleCombos: 'Nombre de combinaisons de niveaux distinctes observées',
-        titleMisrep: 'Jours mal représentés en cas de fusion des régions',
-        methodologyNote: "Seuls les cantons avec ≥2 régions d'alerte et des jours à valeurs effectivement communiquées (hors reconduction de weekend) sont pris en compte.",
+        titleCluster: 'Regroupement objectif proposé (régions souvent identiques)',
+        methodologyNote: "Seuls les cantons avec ≥2 régions d'alerte sont pris en compte. Les deux indicateurs (concordance, regroupement) sont calculés uniquement sur les jours « actifs » (au moins une région au niveau 2 ou plus, hors reconduction de weekend). Les cantons avec moins de 5 jours actifs sont exclus. Le regroupement proposé respecte en plus la contiguïté géographique — seules des régions effectivement voisines peuvent être fusionnées.",
         naLabel: '1 seule région (non analysé)',
         dataUnavailable: 'Données indisponibles.',
+        dataDate: 'Données au :',
+        groupLabel: 'Groupe', aloneLabel: 'seule (aucune fusion proposée)', withLabel: 'Avec :',
+        clusterLegendNote: "Même couleur = même groupe proposé (couleurs non comparables entre cantons).",
         mapExportError: "Export de la carte impossible (probablement une restriction CORS du fond de carte).",
         footerSource: "Source des données : analyse propre basée sur l'API waldbrandgefahr.ch (non officielle) | Régions d'alerte : © Office fédéral de l'environnement (OFEV), geo.admin.ch | Fond de carte : © swisstopo | Cartographie : Leaflet",
         footerDisclaimer: "Cette analyse est un outil personnel et exploratoire — elle ne constitue pas une publication officielle de l'OFEV.",
@@ -123,12 +110,13 @@
         headerHint: 'Passa sopra una regione per vedere il valore esatto del cantone.',
         overviewTitle: 'Indicatori di armonizzazione cantonale',
         titleConcordance: 'Giorni con livello identico in tutto il cantone',
-        titleSpearman: 'Correlazione media tra le regioni del cantone',
-        titleCombos: 'Numero di combinazioni di livelli distinte osservate',
-        titleMisrep: 'Giorni mal rappresentati in caso di fusione delle regioni',
-        methodologyNote: 'Sono considerati solo i cantoni con ≥2 regioni di allerta e giorni con valori effettivamente comunicati (esclusi i valori riportati nei weekend).',
+        titleCluster: 'Raggruppamento oggettivo proposto (regioni spesso identiche)',
+        methodologyNote: 'Sono considerati solo i cantoni con ≥2 regioni di allerta. Entrambi gli indicatori (concordanza, raggruppamento) sono calcolati solo sui giorni "attivi" (almeno una regione al livello 2 o superiore, esclusi i valori riportati nei weekend). I cantoni con meno di 5 giorni attivi sono esclusi. Il raggruppamento proposto rispetta inoltre la contiguità geografica — solo regioni effettivamente confinanti possono essere fuse.',
         naLabel: 'Solo 1 regione (non analizzato)',
         dataUnavailable: 'Dati non disponibili.',
+        dataDate: 'Dati aggiornati al:',
+        groupLabel: 'Gruppo', aloneLabel: 'da sola (nessuna fusione proposta)', withLabel: 'Con:',
+        clusterLegendNote: 'Stesso colore = stesso gruppo proposto (colori non comparabili tra cantoni).',
         mapExportError: 'Esportazione mappa non riuscita (probabile restrizione CORS dello sfondo).',
         footerSource: "Fonte dei dati: analisi propria basata sull'API waldbrandgefahr.ch (non ufficiale) | Regioni di allerta: © Ufficio federale dell'ambiente (UFAM), geo.admin.ch | Sfondo mappa: © swisstopo | Cartografia: Leaflet",
         footerDisclaimer: "Questa analisi è uno strumento personale ed esplorativo — non è una pubblicazione ufficiale dell'UFAM.",
@@ -139,12 +127,13 @@
         headerHint: 'Hover a region to see the exact canton value.',
         overviewTitle: 'Canton harmonization indicators',
         titleConcordance: 'Days with identical level across the whole canton',
-        titleSpearman: 'Mean correlation between the canton\'s regions',
-        titleCombos: 'Number of distinct level combinations observed',
-        titleMisrep: 'Days misrepresented if regions were merged',
-        methodologyNote: 'Only cantons with ≥2 warning regions and days with actually reported values (excluding weekend carry-forward values) are considered.',
+        titleCluster: 'Objective proposed grouping (frequently identical regions)',
+        methodologyNote: 'Only cantons with ≥2 warning regions are considered. Both indicators (concordance, grouping) are computed only on "active" days (at least one region at level 2 or higher, excluding weekend carry-forward values). Cantons with fewer than 5 active days are excluded. The proposed grouping also respects geographic adjacency — only actually neighboring regions can be merged.',
         naLabel: 'Only 1 region (not analyzed)',
         dataUnavailable: 'Data unavailable.',
+        dataDate: 'Data as of:',
+        groupLabel: 'Group', aloneLabel: 'alone (no merge proposed)', withLabel: 'With:',
+        clusterLegendNote: 'Same color = same proposed group (colors not comparable across cantons).',
         mapExportError: 'Map export failed (likely a CORS restriction on the basemap).',
         footerSource: 'Data source: own analysis based on the waldbrandgefahr.ch API (unofficial) | Warning regions: © Federal Office for the Environment (FOEN), geo.admin.ch | Basemap: © swisstopo | Mapping: Leaflet',
         footerDisclaimer: 'This analysis is a personal, exploratory tool — it is not an official FOEN publication.',
@@ -158,6 +147,8 @@
 
     let regionsGeoJSON = null;
     let cantonStats = {};
+    let regionStats = {};
+    let dataAsOf = null;
 
     // Les deux sources de donnees utilisent des conventions differentes
     // pour designer un canton : l'API waldbrandgefahr.ch renvoie le nom
@@ -179,38 +170,6 @@
       return CANTON_NAME_TO_CODE[raw] || raw;
     }
 
-    const CANTON_CODE_TO_NAME = {
-      ZH: { de: 'Zürich', fr: 'Zurich', it: 'Zurigo', en: 'Zurich' },
-      BE: { de: 'Bern', fr: 'Berne', it: 'Berna', en: 'Bern' },
-      LU: { de: 'Luzern', fr: 'Lucerne', it: 'Lucerna', en: 'Lucerne' },
-      UR: { de: 'Uri', fr: 'Uri', it: 'Uri', en: 'Uri' },
-      SZ: { de: 'Schwyz', fr: 'Schwytz', it: 'Svitto', en: 'Schwyz' },
-      OW: { de: 'Obwalden', fr: 'Obwald', it: 'Obvaldo', en: 'Obwalden' },
-      NW: { de: 'Nidwalden', fr: 'Nidwald', it: 'Nidvaldo', en: 'Nidwalden' },
-      GL: { de: 'Glarus', fr: 'Glaris', it: 'Glarona', en: 'Glarus' },
-      ZG: { de: 'Zug', fr: 'Zoug', it: 'Zugo', en: 'Zug' },
-      FR: { de: 'Freiburg', fr: 'Fribourg', it: 'Friburgo', en: 'Fribourg' },
-      SO: { de: 'Solothurn', fr: 'Soleure', it: 'Soletta', en: 'Solothurn' },
-      BS: { de: 'Basel-Stadt', fr: 'Bâle-Ville', it: 'Basilea Città', en: 'Basel-City' },
-      BL: { de: 'Basel-Landschaft', fr: 'Bâle-Campagne', it: 'Basilea Campagna', en: 'Basel-Country' },
-      SH: { de: 'Schaffhausen', fr: 'Schaffhouse', it: 'Sciaffusa', en: 'Schaffhausen' },
-      AR: { de: 'Appenzell Ausserrhoden', fr: 'Appenzell Rhodes-Extérieures', it: 'Appenzello Esterno', en: 'Appenzell Ausserrhoden' },
-      AI: { de: 'Appenzell Innerrhoden', fr: 'Appenzell Rhodes-Intérieures', it: 'Appenzello Interno', en: 'Appenzell Innerrhoden' },
-      SG: { de: 'St. Gallen', fr: 'Saint-Gall', it: 'San Gallo', en: 'St. Gallen' },
-      GR: { de: 'Graubünden', fr: 'Grisons', it: 'Grigioni', en: 'Grisons' },
-      AG: { de: 'Aargau', fr: 'Argovie', it: 'Argovia', en: 'Aargau' },
-      TG: { de: 'Thurgau', fr: 'Thurgovie', it: 'Turgovia', en: 'Thurgau' },
-      TI: { de: 'Tessin', fr: 'Tessin', it: 'Ticino', en: 'Ticino' },
-      VD: { de: 'Waadt', fr: 'Vaud', it: 'Vaud', en: 'Vaud' },
-      VS: { de: 'Wallis', fr: 'Valais', it: 'Vallese', en: 'Valais' },
-      NE: { de: 'Neuenburg', fr: 'Neuchâtel', it: 'Neuchâtel', en: 'Neuchâtel' },
-      GE: { de: 'Genf', fr: 'Genève', it: 'Ginevra', en: 'Geneva' },
-      JU: { de: 'Jura', fr: 'Jura', it: 'Giura', en: 'Jura' },
-    };
-    function cantonDisplayName(code) {
-      return CANTON_CODE_TO_NAME[code]?.[currentLang] || code;
-    }
-
     // Noms de canton affiches dans les tooltips, traduits selon la langue
     // active -- independant du nom brut (toujours en allemand) renvoye par
     // l'API waldbrandgefahr.ch.
@@ -219,7 +178,7 @@
       BE: { de: 'Bern', fr: 'Berne', it: 'Berna', en: 'Bern' },
       LU: { de: 'Luzern', fr: 'Lucerne', it: 'Lucerna', en: 'Lucerne' },
       UR: { de: 'Uri', fr: 'Uri', it: 'Uri', en: 'Uri' },
-      SZ: { de: 'Schwyz', fr: 'Schwyz', it: 'Svitto', en: 'Schwyz' },
+      SZ: { de: 'Schwyz', fr: 'Schwytz', it: 'Svitto', en: 'Schwyz' },
       OW: { de: 'Obwalden', fr: 'Obwald', it: 'Obvaldo', en: 'Obwalden' },
       NW: { de: 'Nidwalden', fr: 'Nidwald', it: 'Nidvaldo', en: 'Nidwalden' },
       GL: { de: 'Glarus', fr: 'Glaris', it: 'Glarona', en: 'Glarus' },
@@ -250,55 +209,96 @@
 
     const METRICS = [
       { key: 'concordance_pct', mapId: 'map-concordance', legendId: 'legend-concordance', titleId: 'map-title-concordance', titleKey: 'titleConcordance',
-        colorScale: (v) => v === null ? '#cccccc' : v >= 95 ? '#229954' : v >= 80 ? '#a8d9be' : v >= 50 ? '#f4d03f' : '#cb4335',
+        // Seuils recalibres sur la distribution reelle observee une fois
+        // le filtre "jours actifs" applique (etalee de ~2% a ~99%,
+        // beaucoup plus large que les paliers par defaut d'origine).
+        colorScale: (v) => v === null ? '#cccccc' : v >= 85 ? '#229954' : v >= 60 ? '#a8d9be' : v >= 25 ? '#f4d03f' : '#cb4335',
         legendBins: [
-          { label: '≥95%', color: '#229954' }, { label: '80-95%', color: '#a8d9be' },
-          { label: '50-80%', color: '#f4d03f' }, { label: '<50%', color: '#cb4335' },
+          { label: '≥85%', color: '#229954' }, { label: '60-85%', color: '#a8d9be' },
+          { label: '25-60%', color: '#f4d03f' }, { label: '<25%', color: '#cb4335' },
         ],
         format: (v) => v === null ? 'n/d' : `${v.toFixed(1)}%` },
-      { key: 'mean_spearman', mapId: 'map-spearman', legendId: 'legend-spearman', titleId: 'map-title-spearman', titleKey: 'titleSpearman',
-        colorScale: (v) => v === null ? '#cccccc' : v >= 0.8 ? '#229954' : v >= 0.5 ? '#a8d9be' : v >= 0.2 ? '#f4d03f' : '#cb4335',
-        legendBins: [
-          { label: '≥0.8', color: '#229954' }, { label: '0.5-0.8', color: '#a8d9be' },
-          { label: '0.2-0.5', color: '#f4d03f' }, { label: '<0.2', color: '#cb4335' },
-        ],
-        format: (v) => v === null ? 'n/d' : v.toFixed(2) },
-      { key: 'n_distinct_combos', mapId: 'map-combos', legendId: 'legend-combos', titleId: 'map-title-combos', titleKey: 'titleCombos',
-        colorScale: (v) => v === null ? '#cccccc' : v <= 3 ? '#229954' : v <= 8 ? '#a8d9be' : v <= 15 ? '#f4d03f' : '#cb4335',
-        legendBins: [
-          { label: '≤3', color: '#229954' }, { label: '4-8', color: '#a8d9be' },
-          { label: '9-15', color: '#f4d03f' }, { label: '>15', color: '#cb4335' },
-        ],
-        format: (v) => v === null ? 'n/d' : String(v) },
-      { key: 'misrepresentation_pct', mapId: 'map-misrep', legendId: 'legend-misrep', titleId: 'map-title-misrep', titleKey: 'titleMisrep',
-        colorScale: (v) => v === null ? '#cccccc' : v <= 5 ? '#229954' : v <= 20 ? '#a8d9be' : v <= 50 ? '#f4d03f' : '#cb4335',
-        legendBins: [
-          { label: '≤5%', color: '#229954' }, { label: '5-20%', color: '#a8d9be' },
-          { label: '20-50%', color: '#f4d03f' }, { label: '>50%', color: '#cb4335' },
-        ],
-        format: (v) => v === null ? 'n/d' : `${v.toFixed(1)}%` },
+      { key: 'cluster_id', perRegion: true, categorical: true, mapId: 'map-cluster', legendId: 'legend-cluster', titleId: 'map-title-cluster', titleKey: 'titleCluster',
+        colorScale: (v, feature) => colorForCluster(feature.properties.canton, v),
+        format: (v) => v === null ? 'n/d' : `${t('groupLabel')} ${v}` },
     ];
 
     const mapsState = {};
     const NA_COLOR = '#e0e0e0';
 
-    function styleForMetric(canton, metric) {
-      const stat = cantonStats[normCanton(canton)];
-      if (!stat) return { fillColor: NA_COLOR, fillOpacity: 0.6, color: '#666666', weight: 1 };
-      const value = stat[metric.key];
-      return { fillColor: metric.colorScale(value), fillOpacity: 0.75, color: '#666666', weight: 1 };
+    // Palette cyclique pour le regroupement propose -- les couleurs n'ont
+    // de sens qu'AU SEIN d'un canton (cluster_id est numerote localement
+    // par canton), jamais entre cantons differents.
+    const CLUSTER_PALETTE = ['#2f6f8e', '#c0532c', '#5a9367', '#8659a6', '#c9a227', '#4a7fbd', '#c25b8f', '#4f9d9d'];
+    // Base sur un hash canton+cluster plutot qu'un simple index cyclique
+    // -- sinon le cluster n°1 de chaque canton retombe systematiquement
+    // sur la meme couleur (souvent le plus gros groupe), donnant
+    // l'impression trompeuse d'un groupe partage entre cantons alors que
+    // le clustering est strictement independant par canton.
+    function colorForCluster(canton, clusterId) {
+      if (clusterId === null || clusterId === undefined) return NA_COLOR;
+      const key = `${canton}-${clusterId}`;
+      let hash = 0;
+      for (let i = 0; i < key.length; i++) {
+        hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+      }
+      return CLUSTER_PALETTE[hash % CLUSTER_PALETTE.length];
     }
 
-    function buildTooltip(canton, metric) {
-      const stat = cantonStats[normCanton(canton)];
-      const displayName = cantonDisplayName(canton);
-      if (!stat) return `<b>${displayName}</b><br>${t('naLabel')}`;
-      return `<b>${displayName}</b><br>${t(metric.titleKey)}: ${metric.format(stat[metric.key])}`;
+    function regionNameById(regionId) {
+      const feat = regionsGeoJSON?.features.find(f => String(f.properties.region_id) === String(regionId));
+      if (!feat) return `#${regionId}`;
+      return feat.properties[`name_${currentLang}`] || feat.properties.name_fr || `#${regionId}`;
+    }
+
+    // 2 des 3 cartes sont par canton (toutes les regions du canton
+    // partagent la meme couleur) ; seul "cluster_id" est par region
+    // (chaque polygone a sa propre valeur, propre a son canton).
+    function statForFeature(feature, metric) {
+      if (metric.perRegion) {
+        return regionStats[String(feature.properties.region_id)];
+      }
+      return cantonStats[normCanton(feature.properties.canton)];
+    }
+
+    function styleForFeature(feature, metric) {
+      const stat = statForFeature(feature, metric);
+      if (!stat) return { fillColor: NA_COLOR, fillOpacity: 0.6, color: '#666666', weight: 1 };
+      const value = stat[metric.key];
+      return { fillColor: metric.colorScale(value, feature), fillOpacity: 0.75, color: '#666666', weight: 1 };
+    }
+
+    function buildTooltip(feature, metric) {
+      const displayName = cantonDisplayName(feature.properties.canton);
+      const stat = statForFeature(feature, metric);
+      const label = metric.perRegion
+        ? `${feature.properties.name_fr || feature.properties.name_de} (${displayName})`
+        : displayName;
+      if (!stat) return `<b>${label}</b><br>${t('naLabel')}`;
+
+      if (metric.key === 'cluster_id') {
+        const value = stat[metric.key];
+        const size = stat.cluster_size;
+        if (size <= 1) {
+          return `<b>${label}</b><br>${t('groupLabel')} ${value} — ${t('aloneLabel')}`;
+        }
+        const teammates = Object.entries(regionStats)
+          .filter(([rid, s]) => s.canton === feature.properties.canton && s.cluster_id === value
+            && rid !== String(feature.properties.region_id))
+          .map(([rid]) => regionNameById(rid));
+        return `<b>${label}</b><br>${t('groupLabel')} ${value}<br>${t('withLabel')} ${teammates.join(', ')}`;
+      }
+
+      return `<b>${label}</b><br>${t(metric.titleKey)}: ${metric.format(stat[metric.key])}`;
     }
 
     function buildLegend(metric) {
       const el = document.getElementById(metric.legendId);
       if (!el) return;
+      if (metric.categorical) {
+        el.innerHTML = `<span class="legend-item">${t('clusterLegendNote')}</span>`;
+        return;
+      }
       const bins = metric.legendBins.map(b =>
         `<span class="legend-item"><span class="legend-swatch" style="background:${b.color}"></span>${b.label}</span>`
       );
@@ -326,12 +326,11 @@
       }).addTo(map);
 
       const layerGroup = L.geoJSON(regionsGeoJSON, {
-        style: (feature) => styleForMetric(feature.properties.canton, metric),
+        style: (feature) => styleForFeature(feature, metric),
         onEachFeature: (feature, layer) => {
-          const canton = feature.properties.canton;
-          layer.bindTooltip(() => buildTooltip(canton, metric));
+          layer.bindTooltip(() => buildTooltip(feature, metric));
           layer.on('mouseover', () => layer.setStyle({ weight: 2 }));
-          layer.on('mouseout', () => layer.setStyle(styleForMetric(canton, metric)));
+          layer.on('mouseout', () => layer.setStyle(styleForFeature(feature, metric)));
         },
       }).addTo(map);
 
@@ -348,7 +347,7 @@
       METRICS.forEach(metric => {
         const state = mapsState[metric.key];
         if (!state) return;
-        state.layerGroup.eachLayer(l => l.setStyle(styleForMetric(l.feature.properties.canton, metric)));
+        state.layerGroup.eachLayer(l => l.setStyle(styleForFeature(l.feature, metric)));
         buildLegend(metric);
       });
     }
@@ -357,6 +356,21 @@
     // ne capture que la carte elle-meme, pas les elements HTML autour) --
     // meme logique que app.js (VHI), adaptee aux bins de chaque metrique.
     function drawLegendOnCanvas(mapCanvas, metric) {
+      if (metric.categorical) {
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = mapCanvas.width;
+        outCanvas.height = mapCanvas.height + 34;
+        const ctx = outCanvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+        ctx.drawImage(mapCanvas, 0, 0);
+        ctx.font = '13px sans-serif';
+        ctx.fillStyle = '#333333';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(t('clusterLegendNote'), 10, mapCanvas.height + 17);
+        return outCanvas;
+      }
+
       const classes = metric.legendBins.map(b => ({ key: b.label, color: b.color }));
       classes.push({ key: t('naLabel'), color: NA_COLOR });
 
@@ -432,6 +446,12 @@
       });
     });
 
+    function updateDateBadge() {
+      const dateBadge = document.getElementById('map-date-badge');
+      if (!dateBadge) return;
+      dateBadge.textContent = dataAsOf ? `${t('dataDate')} ${dataAsOf}` : '';
+    }
+
     function applyStaticTranslations() {
       document.title = t('pageTitle');
       const langSelect = document.getElementById('lang-select');
@@ -444,6 +464,7 @@
       set('methodology-note', t('methodologyNote'));
       METRICS.forEach(metric => set(metric.titleId, t(metric.titleKey)));
 
+      updateDateBadge();
       renderFooter();
     }
 
@@ -473,11 +494,15 @@
 
         if (!geoRes.ok) throw new Error(t('dataUnavailable'));
         regionsGeoJSON = await geoRes.json();
-        const rawStats = statsRes.ok ? await statsRes.json() : {};
+        const rawStats = statsRes.ok ? await statsRes.json() : { meta: {}, cantons: {}, regions: {} };
         cantonStats = {};
-        Object.entries(rawStats).forEach(([canton, stat]) => {
+        Object.entries(rawStats.cantons || {}).forEach(([canton, stat]) => {
           cantonStats[normCanton(canton)] = stat;
         });
+        regionStats = rawStats.regions || {};
+
+        dataAsOf = rawStats.meta?.data_as_of || null;
+        updateDateBadge();
 
         applyStaticTranslations();
 

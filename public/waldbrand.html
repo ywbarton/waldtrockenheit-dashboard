@@ -157,7 +157,7 @@
     // ===============================================================
     // i18n
     // ===============================================================
-    let currentLang = 'de';
+    let currentLang = localStorage.getItem('dashboardLang') || 'de';
 
     const I18N = {
       de: {
@@ -447,6 +447,7 @@
 
     document.getElementById('lang-select').addEventListener('change', (e) => {
       currentLang = e.target.value;
+      localStorage.setItem('dashboardLang', currentLang);
       applyStaticTranslations();
       applyCurrentLevelsToMap();
       if (selectedRegionId) renderBarplot();
