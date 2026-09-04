@@ -7,3 +7,4 @@
 
 earthkit-data-meteoswiss-opendata
 cffdrs @ git+https://github.com/gagreene/cffdrs.git
+pillow
