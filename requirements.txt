@@ -1,7 +1,10 @@
-rasterio
-numpy
+# Socle commun -- utilise sur Windows (pipeline dashboard + extraction
+# spin-up depuis l'archive historique) ET sur Mac (base avant les extras
+# FWI). Ne contient rien qui pose probleme sur Windows.
+
 pandas
-geopandas
-matplotlib
 requests
-scipy
+pyproj
+shapely
+numpy
+rasterio

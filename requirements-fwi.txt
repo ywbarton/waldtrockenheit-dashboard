@@ -1,0 +1,9 @@
+# Extras du prototype de calcul FWI (recuperation ICON + cffdrs).
+#
+# NE PAS INSTALLER SUR WINDOWS -- earthkit-data-meteoswiss-opendata
+# depend d'eccodeslib, qui n'a AUCUN wheel Windows sur PyPI (verifie :
+# uniquement macosx_*/manylinux_* disponibles, toutes versions
+# confondues). Reserve a macOS/Linux.
+
+earthkit-data-meteoswiss-opendata
+cffdrs @ git+https://github.com/gagreene/cffdrs.git
