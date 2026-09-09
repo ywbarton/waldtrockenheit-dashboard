@@ -26,3 +26,4 @@ data/raw/*.tif
 .venv/
 .DS_Store
 git_report.txt
+data/kenda_cache/
