@@ -724,6 +724,34 @@ function buildTooltipForIndicator(id, indicatorType) {
   return `<b>${name}${forestSuffix}</b> — VHI: ${valueText}<br>${t('coverage')}: ${availText}${qualityWarning}`;
 }
 
+// fitBounds() ROBUSTE -- verifie MECANIQUEMENT apres coup que les bornes
+// voulues sont entierement contenues (dezoome si necessaire), PUIS tente
+// de rezoomer d'un cran a la fois tant que le confinement reste garanti
+// (evite une marge excessive autour du pays) -- l'arrondi de zoom de
+// Leaflet peut couper les bords OU laisser trop de marge selon le
+// rapport d'aspect du conteneur, jamais previsible a l'avance. Fonction
+// PARTAGEE (pas nichee dans une fonction specifique) -- utilisee a la
+// fois par initOneMap et initDiscoChMap.
+function fitBoundsRobust(targetMap, targetBounds, options) {
+  targetMap.fitBounds(targetBounds, { ...options, animate: false });
+  let safety = 0;
+  while (!targetMap.getBounds().contains(targetBounds) && safety < 10) {
+    targetMap.setZoom(targetMap.getZoom() - 1, { animate: false });
+    safety++;
+  }
+  safety = 0;
+  while (safety < 10) {
+    const testZoom = targetMap.getZoom() + 1;
+    if (testZoom > targetMap.getMaxZoom()) break;
+    targetMap.setZoom(testZoom, { animate: false });
+    if (!targetMap.getBounds().contains(targetBounds)) {
+      targetMap.setZoom(testZoom - 1, { animate: false });
+      break;
+    }
+    safety++;
+  }
+}
+
 function initOneMap(config) {
   const el = document.getElementById(config.mapDivId);
   if (!el) return;
@@ -763,10 +791,17 @@ function initOneMap(config) {
     },
   }).addTo(leafletMap);
 
-  leafletMap.fitBounds(layerGroup.getBounds(), { padding: [0, 0] });
-  leafletMap.setZoom(leafletMap.getZoom() + 0.4); // legerement plus serre que le fit exact
+  const oneMapViewBounds = layerGroup.getBounds();
+  fitBoundsRobust(leafletMap, oneMapViewBounds);
   setTimeout(() => leafletMap.invalidateSize(), 0);
-  window.addEventListener('resize', () => leafletMap.invalidateSize());
+  let oneMapResizeTimeout;
+  window.addEventListener('resize', () => {
+    clearTimeout(oneMapResizeTimeout);
+    oneMapResizeTimeout = setTimeout(() => {
+      leafletMap.invalidateSize();
+      fitBoundsRobust(leafletMap, oneMapViewBounds);
+    }, 150);
+  });
 
   mapsState[config.indicator] = { map: leafletMap, layerGroup, layerByRegionId };
   buildLegend(config.indicator, config.legendDivId);
@@ -900,16 +935,15 @@ async function initDiscoChMap() {
 
   const map = L.map('discoch-map', { attributionControl: false });
   discochMap = map;
-  // Bornes reelles de la Suisse (pas celles du raster DiscoCH, qui debordent
-  // avec une marge) -- fitBounds calcule le zoom exact pour cette taille de
-  // conteneur precise, plus fiable qu'un niveau de zoom code en dur.
-  map.fitBounds([[45.78, 5.90], [47.87, 10.55]]);
+
+  const DISCOCH_VIEW_BOUNDS = L.latLngBounds([[45.78, 5.90], [47.87, 10.55]]);
+  map.setMaxZoom(16); // AVANT fitBoundsRobust -- sinon sa boucle de rapprochement se baserait sur la limite par defaut de Leaflet, pas celle-ci (plafond reel de la pyramide de tuiles generee)
+  fitBoundsRobust(map, DISCOCH_VIEW_BOUNDS);
   map.setMinZoom(map.getZoom()); // interdit de dezoomer plus loin que cette vue
   // Empeche aussi le panoramique (glisser la carte) au-dela d'une marge
   // raisonnable autour de la Suisse -- une valeur legerement plus large que
   // fitBounds pour ne pas se sentir bloque pile sur la frontiere.
   map.setMaxBounds([[45.5, 5.3], [48.2, 11.2]]);
-  map.setMaxZoom(16); // plafond au niveau de detail maximum reellement genere dans la pyramide de tuiles
 
   L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg', {
     maxZoom: 18,
@@ -917,7 +951,21 @@ async function initDiscoChMap() {
   }).addTo(map);
 
   setTimeout(() => map.invalidateSize(), 0);
-  window.addEventListener('resize', () => map.invalidateSize());
+  // Recalcule le cadrage EN ENTIER au redimensionnement, pas juste
+  // invalidateSize() -- sinon la carte garde le meme zoom/centre qu'au
+  // chargement initial, cadrage qui ne correspond plus a la nouvelle
+  // taille du conteneur (bug observe en pratique : la Suisse ne
+  // s'ajustait plus lors d'un redimensionnement progressif de la fenetre).
+  let discochResizeTimeout;
+  window.addEventListener('resize', () => {
+    clearTimeout(discochResizeTimeout);
+    discochResizeTimeout = setTimeout(() => {
+      map.invalidateSize();
+      map.setMinZoom(1); // leve temporairement la contrainte -- sinon fitBoundsRobust pourrait etre bride par l'ancienne valeur si le conteneur a retreci
+      fitBoundsRobust(map, DISCOCH_VIEW_BOUNDS);
+      map.setMinZoom(map.getZoom());
+    }, 150);
+  });
 
   // Slider temporel
   const slider = document.getElementById('discoch-time-slider');
@@ -1266,7 +1314,7 @@ function updateDeficitChart() {
           traces.push({
             x: doyTrunc, y: bandY, type: 'scatter', mode: 'lines',
             line: { width: 0, ...SPLINE }, fill: 'tonexty', fillcolor: `rgba(${rgb},${alpha.toFixed(2)})`,
-            name: legendName, showlegend: b === N_BANDS, hoverinfo: 'skip',
+            name: legendName, showlegend: false, hoverinfo: 'skip', // jamais dans la legende -- desactiver ces bandes individuellement n'apporte rien a l'utilisateur, seul l'effet visuel du degrade compte
           });
           prevY = bandY;
         }
@@ -1322,7 +1370,7 @@ function updateDeficitChart() {
 
   const layout = {
     title: { text: `${t('deficitTitlePrefix')} ${rName}`, font: { size: 16 } },
-    xaxis: { title: t('xAxisTitle'), ...monthTicks() },
+    xaxis: { ...monthTicks() },
     yaxis: { title: t('yAxisDeficit') },
     margin: { t: 40, l: 60, r: 30, b: 50 },
     showlegend: true,

@@ -25,6 +25,7 @@ compute_fwi_test.py, cf. avertissements en tete de ce fichier-la) :
 """
 
 import datetime as dt
+from zoneinfo import ZoneInfo
 
 import earthkit.data as ekd
 import numpy as np
@@ -32,11 +33,35 @@ from cffdrs import cffwis
 
 SION_LAT = 46.23
 SION_LON = 7.36
-NOON_UTC_HOUR = 10  # 12h00 CEST = 10h00 UTC -- a ajuster hors saison estivale
+LOCAL_TZ = ZoneInfo("Europe/Zurich")
+
+# Run CH1-EPS de reference : 00h UTC, alignement avec la convention
+# operationnelle actuelle du systeme IDW (carte prete ~06h locale) --
+# permet en plus une comparaison equitable (meme instant d'initialisation)
+# et couvre exactement la premiere fenetre d'alerte (midi-a-midi tombe sur
+# les echeances 10h-33h en ete/CEST, pile la limite de CH1).
+CH1_RUN_HOUR_UTC = 0
 
 FFMC0_START = 85.0
 DMC0_START = 6.0
 DC0_START = 15.0
+
+
+def local_noon_utc(date: dt.date) -> dt.datetime:
+    """Midi heure locale (Europe/Zurich, gere automatiquement CET/CEST)
+    pour une date donnee, converti en UTC."""
+    local_noon = dt.datetime(date.year, date.month, date.day, 12, 0, tzinfo=LOCAL_TZ)
+    return local_noon.astimezone(dt.timezone.utc)
+
+
+def window_lead_hours(ref_time: dt.datetime, window_start_date: dt.date) -> list:
+    """Echeances (heures depuis ref_time) couvrant la fenetre d'alerte
+    midi-a-midi [midi local de window_start_date, midi local du lendemain)."""
+    start = local_noon_utc(window_start_date)
+    end = local_noon_utc(window_start_date + dt.timedelta(days=1))
+    start_h = round((start - ref_time).total_seconds() / 3600)
+    end_h = round((end - ref_time).total_seconds() / 3600)
+    return list(range(start_h, end_h))
 
 
 def fetch_variable(collection: str, variable: str, ref_time: dt.datetime, hours: list):
@@ -95,91 +120,113 @@ def fetch_day_data(collection: str, ref_time: dt.datetime, hours: list, target_l
     return {
         "temp_c": temp_c, "rh": rh, "wind_kmh": wind_kmh,
         "precip_hourly": precip_hourly,
-        "precip_daily_total": float(precip_cumul[-1] - precip_cumul[0]),
+        "precip_window_total": float(precip_cumul[-1] - precip_cumul[0]),
         "lat": float(ds_t["latitude"].values[idx]),
         "lon": float(ds_t["longitude"].values[idx]),
     }
 
 
-def compute_daily_indices(day_data: dict, month: int, lat: float, ffmc0: float, dmc0: float, dc0: float) -> dict:
-    """Calcule les 6 indices journaliers (valeurs de midi) a partir d'un
-    jour de donnees deja extraites, en partant des valeurs de la veille."""
-    ffmc = float(cffwis.dailyFFMC(ffmc0=ffmc0, temp=day_data["temp_c"][NOON_UTC_HOUR],
-                                   rh=day_data["rh"][NOON_UTC_HOUR], wind=day_data["wind_kmh"][NOON_UTC_HOUR],
-                                   precip=day_data["precip_daily_total"]))
-    dmc = float(cffwis.dailyDMC(dmc0=dmc0, temp=day_data["temp_c"][NOON_UTC_HOUR], rh=day_data["rh"][NOON_UTC_HOUR],
-                                 precip=day_data["precip_daily_total"], month=month, lat=lat, lat_adjust=True))
-    dc = float(cffwis.dailyDC(dc0=dc0, temp=day_data["temp_c"][NOON_UTC_HOUR],
-                               precip=day_data["precip_daily_total"], month=month, lat=lat, lat_adjust=True))
-    isi = float(cffwis.dailyISI(wind=day_data["wind_kmh"][NOON_UTC_HOUR], ffmc=ffmc))
+def compute_window_indices(window_data: dict, month: int, lat: float, ffmc0: float, dmc0: float, dc0: float) -> dict:
+    """
+    Calcule les 6 indices pour UNE fenetre d'alerte (midi a midi) :
+    - DC/DMC/BUI : une seule valeur (pas de variante horaire dans le
+      module -- convention : temp/RH de midi (premiere heure de la
+      fenetre), precip = cumul total de la fenetre).
+    - FFMC/ISI/FWI : serie horaire complete sur la fenetre, on retient le
+      MAX (objectif : capter le pic, pas une valeur lissee) + l'heure a
+      laquelle il survient (heures depuis le debut de la fenetre).
+    """
+    # DC/DMC/BUI : valeurs de "midi" = premiere heure de la fenetre, precip = cumul de toute la fenetre
+    dmc = float(cffwis.dailyDMC(dmc0=dmc0, temp=window_data["temp_c"][0], rh=window_data["rh"][0],
+                                 precip=window_data["precip_window_total"], month=month, lat=lat, lat_adjust=True))
+    dc = float(cffwis.dailyDC(dc0=dc0, temp=window_data["temp_c"][0],
+                               precip=window_data["precip_window_total"], month=month, lat=lat, lat_adjust=True))
     bui = float(cffwis.dailyBUI(dmc=dmc, dc=dc))
-    fwi = float(cffwis.dailyFWI(isi=isi, bui=bui))
-    return {"ffmc": ffmc, "dmc": dmc, "dc": dc, "isi": isi, "bui": bui, "fwi": fwi}
 
-
-def compute_hourly_series(day_data: dict, ffmc0: float, bui_daily: float) -> list:
-    """FFMC/ISI/FWI heure par heure pour un jour donne, DMC/DC/BUI restant
-    fixes a la valeur journaliere. Retourne le FFMC de fin de journee
-    (pour chainer sur le jour suivant si besoin), la liste des FWI
-    horaires, et le pic quotidien."""
+    # FFMC/ISI/FWI horaires sur toute la fenetre
+    n_hours = len(window_data["temp_c"])
     ffmc_prev = ffmc0
-    wind_prev = day_data["wind_kmh"][0]
-    hourly_fwi = []
-    for h in range(24):
-        ffmc_h = float(cffwis.hourlyFFMC(ffmc0=ffmc_prev, temp=day_data["temp_c"][h], rh=day_data["rh"][h],
-                                          wind=day_data["wind_kmh"][h], precip=day_data["precip_hourly"][h]))
+    wind_prev = window_data["wind_kmh"][0]
+    ffmc_series, isi_series, fwi_series = [], [], []
+    for h in range(n_hours):
+        ffmc_h = float(cffwis.hourlyFFMC(ffmc0=ffmc_prev, temp=window_data["temp_c"][h], rh=window_data["rh"][h],
+                                          wind=window_data["wind_kmh"][h], precip=window_data["precip_hourly"][h]))
         isi_h = float(cffwis.dailyISI(wind=wind_prev, ffmc=ffmc_prev))
-        fwi_h = float(cffwis.dailyFWI(isi=isi_h, bui=bui_daily))
-        hourly_fwi.append(fwi_h)
+        fwi_h = float(cffwis.dailyFWI(isi=isi_h, bui=bui))
+        ffmc_series.append(ffmc_h)
+        isi_series.append(isi_h)
+        fwi_series.append(fwi_h)
         ffmc_prev = ffmc_h
-        wind_prev = day_data["wind_kmh"][h]
-    return hourly_fwi
+        wind_prev = window_data["wind_kmh"][h]
+
+    fwi_peak_idx = int(np.argmax(fwi_series))
+
+    return {
+        "dc": dc, "dmc": dmc, "bui": bui,
+        "ffmc_max": max(ffmc_series), "ffmc_max_hour": int(np.argmax(ffmc_series)),
+        "isi_max": max(isi_series), "isi_max_hour": int(np.argmax(isi_series)),
+        "fwi_max": fwi_series[fwi_peak_idx], "fwi_max_hour": fwi_peak_idx,
+        "ffmc_end_of_window": ffmc_series[-1],  # pour chainer sur la fenetre suivante
+    }
+
+
+CH1_MAX_LEAD_HOURS = 33  # horizon reel du run CH1-EPS choisi (hors run 03h, non utilise ici)
 
 
 def main():
-    today = dt.datetime.now(dt.timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    today = dt.date.today()
     ffmc0, dmc0, dc0 = FFMC0_START, DMC0_START, DC0_START
 
+    # Reference CH1 : run le plus recent avant midi local aujourd'hui
+    ch1_ref = dt.datetime.combine(today, dt.time(CH1_RUN_HOUR_UTC, 0), tzinfo=dt.timezone.utc)
+    # Reference CH2 : run 00h UTC du jour meme (suffisant, horizon 5 jours larges)
+    ch2_ref = dt.datetime.combine(today, dt.time(0, 0), tzinfo=dt.timezone.utc)
+
     print("=" * 70)
-    print("PREVISION FWI A 5 JOURS -- Sion (VS)")
+    print("PREVISION FWI A 5 JOURS -- Sion (VS) -- fenetres midi-a-midi (heure locale)")
+    print(f"Run CH1 de reference : {ch1_ref.isoformat()}  (horizon considere : {CH1_MAX_LEAD_HOURS}h)")
+    print(f"Run CH2 de reference : {ch2_ref.isoformat()}")
     print("=" * 70)
 
-    for day_offset in range(1, 6):
-        target_day = today + dt.timedelta(days=day_offset)
-        month = target_day.month
+    # 4 fenetres completes (pas 5) : demarrer a midi (plutot qu'a minuit)
+    # decale tout de ~10h, et 5 fenetres de 24h depasseraient l'horizon
+    # reel de CH2-EPS (120h) de 10h. Mieux vaut une prevision honnete de
+    # ~4.5 jours que de deborder silencieusement du modele.
+    for day_offset in range(4):
+        window_start_date = today + dt.timedelta(days=day_offset)
+        month = window_start_date.month
 
-        if day_offset == 1:
-            # J+1 : CH1-EPS, run du jour meme (00h UTC), echeances 0-23h
-            collection = "ogd-forecasting-icon-ch1"
-            ref_time = today
-            hours = list(range(24))
-            source_label = "CH1-EPS (1km)"
+        ch1_hours = window_lead_hours(ch1_ref, window_start_date)
+        if max(ch1_hours) <= CH1_MAX_LEAD_HOURS:
+            collection, ref_time, hours, source_label = "ogd-forecasting-icon-ch1", ch1_ref, ch1_hours, "CH1-EPS (1km)"
         else:
-            # J+2 a J+5 : CH2-EPS -- meme run 00h UTC du jour courant,
-            # echeance decalee de day_offset*24h a (day_offset*24+23)h
-            collection = "ogd-forecasting-icon-ch2"
-            ref_time = today
-            hours = list(range(day_offset * 24, day_offset * 24 + 24))
-            source_label = "CH2-EPS (2.1km)"
+            hours = window_lead_hours(ch2_ref, window_start_date)
+            collection, ref_time, source_label = "ogd-forecasting-icon-ch2", ch2_ref, "CH2-EPS (2.1km)"
 
-        print(f"\n--- J+{day_offset} ({target_day.date()}) -- source : {source_label} ---")
-        day_data = fetch_day_data(collection, ref_time, hours, SION_LAT, SION_LON)
-        print(f"Point de grille : ({day_data['lat']:.3f}, {day_data['lon']:.3f})")
+        print(f"\n--- Fenetre {window_start_date} 12h00 -> {window_start_date + dt.timedelta(days=1)} 12h00 (locale) "
+              f"-- source : {source_label} (echeances {hours[0]}-{hours[-1]}h) ---")
 
-        indices = compute_daily_indices(day_data, month, SION_LAT, ffmc0, dmc0, dc0)
-        print(f"Journalier (midi) : FFMC={indices['ffmc']:.1f}  DMC={indices['dmc']:.1f}  "
-              f"DC={indices['dc']:.1f}  ISI={indices['isi']:.1f}  BUI={indices['bui']:.1f}  FWI={indices['fwi']:.1f}")
+        window_data = fetch_day_data(collection, ref_time, hours, SION_LAT, SION_LON)
+        print(f"Point de grille : ({window_data['lat']:.3f}, {window_data['lon']:.3f})")
 
-        if day_offset == 1:
-            # Horaire uniquement pour J+1 (source 1km, la plus fiable pour ce niveau de detail)
-            hourly_fwi = compute_hourly_series(day_data, ffmc0, indices["bui"])
-            print(f"FWI horaire (min/max/moyen) : {min(hourly_fwi):.1f} / {max(hourly_fwi):.1f} / {np.mean(hourly_fwi):.1f}")
+        indices = compute_window_indices(window_data, month, SION_LAT, ffmc0, dmc0, dc0)
 
-        # Chainage vers le jour suivant : les indices d'AUJOURD'HUI deviennent le "0" de demain
-        ffmc0, dmc0, dc0 = indices["ffmc"], indices["dmc"], indices["dc"]
+        print(f"DC={indices['dc']:.1f}  DMC={indices['dmc']:.1f}  BUI={indices['bui']:.1f}  "
+              f"(valeur unique par fenetre, pas de pic horaire)")
+        print(f"FFMC max={indices['ffmc_max']:.1f} (a h+{indices['ffmc_max_hour']})  "
+              f"ISI max={indices['isi_max']:.1f} (a h+{indices['isi_max_hour']})  "
+              f"FWI max={indices['fwi_max']:.1f} (a h+{indices['fwi_max_hour']})")
+
+        # Chainage vers la fenetre suivante
+        ffmc0 = indices["ffmc_end_of_window"]
+        dmc0, dc0 = indices["dmc"], indices["dc"]
 
     print("\n" + "=" * 70)
-    print("Termine. Rappel : spin-up par defaut (85/6/15) -- DMC/DC pas encore fiables en valeur absolue.")
+    print("Termine. Rappel : verifier le choix de CH1_RUN_HOUR_UTC contre la convention operationnelle reelle.")
+
+
+if __name__ == "__main__":
+    main()
 
 
 if __name__ == "__main__":

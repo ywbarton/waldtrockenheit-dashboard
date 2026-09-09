@@ -1,0 +1,60 @@
+name: Compute and render FWI national forecast
+
+# Tourne UNE FOIS par jour, le matin -- utilise le run ICON-CH1/CH2-EPS
+# de minuit UTC. PAS de dependance sur compute-kenda-archive.yml : la
+# prevision du jour utilise le spin-up d'HIER (deja calcule et commite
+# la veille vers midi, cf. spinup_date = today - 1 jour dans
+# compute_fwi_national.py) -- l'archive d'AUJOURD'HUI, calculee plus
+# tard dans la journee, sert a preparer le spin-up de DEMAIN, pas
+# celui du jour meme. Les deux workflows sont donc independants.
+#
+# Horaire : 06h00 UTC, marge confortable apres le run ICON de minuit UTC
+# pour laisser le temps a MeteoSwiss de publier l'ensemble complet
+# (delai de traitement/publication non precisement mesure pour ce
+# run -- a ajuster si des echecs "donnee pas encore disponible" sont
+# observes en pratique).
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+env:
+  FWI_STATE_RELEASE_TAG: fwi-state
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Installer les dependances
+        run: pip install -r requirements.txt -r requirements-fwi.txt
+
+      - name: Telecharger le spin-up (etat KENDA d'hier)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p data/raw
+          gh release download "$FWI_STATE_RELEASE_TAG" --repo ${{ github.repository }} \
+            --pattern "fwi-spinup.tar.gz" --dir /tmp --clobber || echo "Pas de spin-up disponible -- repli sur les valeurs de depart standard (cf. load_spinup_grids)."
+          if [ -f /tmp/fwi-spinup.tar.gz ]; then tar -xzf /tmp/fwi-spinup.tar.gz -C data/raw/; fi
+
+      - name: Calculer la prevision FWI (ICON-CH1/CH2-EPS)
+        run: python scripts/compute_fwi_national.py
+
+      - name: Generer les cartes et le manifeste
+        run: python scripts/render_fwi_maps.py
+
+      - name: Committer et pousser les donnees rendues
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/data/processed/fwi/
+          git diff --staged --quiet || git commit -m "Prevision FWI nationale mise a jour ($(date -u +%Y-%m-%d))"
+          git pull --rebase
+          git push

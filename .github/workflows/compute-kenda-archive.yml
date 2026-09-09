@@ -1,0 +1,68 @@
+name: Compute KENDA daily archive
+
+# Tourne UNE FOIS par jour, apres la cloture de la fenetre midi-a-midi
+# LST (11h00 UTC en hiver, 10h00 UTC en ete -- LST fixe, jamais ajuste
+# pour l'heure d'ete, cf. compute_fwi_national.py). 12h00 UTC laisse une
+# marge suffisante dans les deux cas pour la publication du cycle KENDA
+# de midi.
+#
+# Depend de fetch-kenda-hourly.yml : necessite que le cache (telecharge
+# depuis la Release fwi-state) couvre deja les 24 heures de la fenetre
+# au moment de l'execution -- sinon echoue explicitement en listant les
+# heures manquantes (cf. load_kenda_window_from_cache dans le script).
+#
+# TRANSITION -- le tout premier jour de mise en service peut echouer
+# (fenetre incomplete, cache pas encore assez rempli) : normal, PAS un
+# bug. compute_fwi_national.py degrade gracieusement dans ce cas (repli
+# sur des valeurs de depart standard, cf. load_spinup_grids) plutot que
+# de planter -- la prevision continue de tourner meme sans archive du
+# jour, juste avec un etat initial moins precis pour cette seule
+# journee de transition.
+#
+# PERSISTANCE -- meme mecanisme Release que fetch-kenda-hourly.yml (etat
+# rotatif, change chaque jour) : les fichiers de spin-up (ffmc/dmc/dc*.tif)
+# sont telecharges/mis a jour/reuploades a chaque execution, jamais
+# commites dans git directement.
+
+on:
+  schedule:
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+
+env:
+  FWI_STATE_RELEASE_TAG: fwi-state
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Installer les dependances
+        run: pip install -r requirements.txt -r requirements-fwi.txt
+
+      - name: Telecharger le cache KENDA et le spin-up existants
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p data/kenda_cache data/raw
+          gh release download "$FWI_STATE_RELEASE_TAG" --repo ${{ github.repository }} \
+            --pattern "kenda-cache.tar.gz" --dir /tmp --clobber || echo "Pas de cache KENDA existant."
+          if [ -f /tmp/kenda-cache.tar.gz ]; then tar -xzf /tmp/kenda-cache.tar.gz -C data/kenda_cache/; fi
+          gh release download "$FWI_STATE_RELEASE_TAG" --repo ${{ github.repository }} \
+            --pattern "fwi-spinup.tar.gz" --dir /tmp --clobber || echo "Pas de spin-up existant."
+          if [ -f /tmp/fwi-spinup.tar.gz ]; then tar -xzf /tmp/fwi-spinup.tar.gz -C data/raw/; fi
+
+      - name: Calculer l'archive journaliere
+        run: python scripts/compute_kenda_archive.py
+
+      - name: Reuploader le spin-up mis a jour
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tar -czf /tmp/fwi-spinup.tar.gz -C data/raw/ $(cd data/raw/ && ls ffmc*.tif dmc*.tif dc*.tif 2>/dev/null)
+          gh release upload "$FWI_STATE_RELEASE_TAG" /tmp/fwi-spinup.tar.gz --repo ${{ github.repository }} --clobber

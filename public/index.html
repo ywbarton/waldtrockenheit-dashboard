@@ -45,11 +45,18 @@
     </div>
 
     <div class="landing-category">
-      <h3 class="landing-category-title" id="landing-cat-fire">Feu de forêt</h3>
+      <h3 class="landing-category-title" id="landing-cat-fire">Incendie de forêt</h3>
       <div class="landing-grid">
+        <a href="fwi_national.html" class="landing-box landing-box-fire">
+          <span class="beta-badge landing-badge" title="Prototype exploratoire, non officiel, non validé">BETA</span>
+          <h2 id="landing-fwi-name">FWI horaire — prévision 4 jours</h2>
+          <p class="landing-tagline" id="landing-fwi-tagline">Indices de danger de feu calculés depuis ICON-CH1/CH2-EPS</p>
+          <p class="map-date-badge-header landing-date-badge" id="landing-fwi-date">Chargement...</p>
+        </a>
+
         <a href="waldbrand.html" class="landing-box landing-box-fire">
           <span class="beta-badge landing-badge" title="Outil personnel, provisoire, non officiel">BETA</span>
-          <h2 id="landing-waldbrand-name">Danger de feu de forêt</h2>
+          <h2 id="landing-waldbrand-name">Danger d'incendie de forêt</h2>
           <p class="landing-tagline" id="landing-waldbrand-tagline">Niveaux de danger par région d'alerte, historique quotidien</p>
           <p class="map-date-badge-header landing-date-badge" id="landing-waldbrand-date">Chargement...</p>
         </a>
@@ -69,8 +76,10 @@
       de: {
         title: 'Aktueller Waldzustand',
         vhiName: 'VHI-Überwachung', vhiTagline: 'Gesundheitszustand der Wälder nach Warnregion',
-        waldbrandName: 'Waldbrandgefahr', waldbrandTagline: 'Gefahrenstufen nach Warnregion, tägliche Historie',
+        waldbrandName: 'Waldbrandgefahr Archiv', waldbrandTagline: 'Gefahrenstufen nach Warnregion, tägliche Historie',
         harmonName: 'Kantonale Harmonisierung', harmonTagline: 'Vergleich der Gefahrenstufen zwischen Warnregionen desselben Kantons',
+        fwiName: 'Stündlicher FWI — 4-Tage-Vorhersage', fwiTagline: 'Feuergefahrenindizes berechnet aus ICON-CH1/CH2-EPS',
+        fwiDataDate: 'Lauf vom:',
         catDrought: 'Trockenheit', catFire: 'Waldbrand',
         discochTagline: 'Frühzeitige Buchenverbräunung',
         dataDate: 'Datenstand:', dateUnavailable: 'Datum nicht verfügbar', loading: 'Wird geladen...',
@@ -78,8 +87,10 @@
       fr: {
         title: 'État actuel des forêts',
         vhiName: 'Suivi VHI', vhiTagline: "Stress hydrique des forêts par région d'alerte",
-        waldbrandName: 'Danger de feu de forêt', waldbrandTagline: "Niveaux de danger par région d'alerte, historique quotidien",
+        waldbrandName: "Danger d'incendie de forêt — Archives", waldbrandTagline: "Niveaux de danger par région d'alerte, historique quotidien",
         harmonName: 'Harmonisation cantonale', harmonTagline: "Comparaison des niveaux d'alerte entre régions d'un même canton",
+        fwiName: 'FWI horaire — prévision 4 jours', fwiTagline: 'Indices de danger de feu calculés depuis ICON-CH1/CH2-EPS',
+        fwiDataDate: 'Run du :',
         catDrought: 'Sécheresse', catFire: 'Incendie de forêt',
         discochTagline: 'Décoloration précoce du hêtre',
         dataDate: 'Données au :', dateUnavailable: 'Date indisponible', loading: 'Chargement...',
@@ -87,8 +98,10 @@
       it: {
         title: 'Stato attuale dei boschi',
         vhiName: 'Monitoraggio VHI', vhiTagline: 'Stress idrico dei boschi per regione di allerta',
-        waldbrandName: 'Pericolo di incendio boschivo', waldbrandTagline: 'Livelli di pericolo per regione di allerta, storico giornaliero',
+        waldbrandName: 'Pericolo di incendio boschivo — Archivio', waldbrandTagline: 'Livelli di pericolo per regione di allerta, storico giornaliero',
         harmonName: 'Armonizzazione cantonale', harmonTagline: 'Confronto dei livelli di allerta tra le regioni di uno stesso cantone',
+        fwiName: 'FWI orario — previsione 4 giorni', fwiTagline: 'Indici di pericolo incendio calcolati da ICON-CH1/CH2-EPS',
+        fwiDataDate: 'Run del:',
         catDrought: 'Siccità', catFire: 'Incendi',
         discochTagline: 'Scolorimento precoce del faggio',
         dataDate: 'Dati aggiornati al:', dateUnavailable: 'Data non disponibile', loading: 'Caricamento...',
@@ -96,8 +109,10 @@
       en: {
         title: 'Current Forest Status',
         vhiName: 'VHI Monitoring', vhiTagline: 'Forest water stress by warning region',
-        waldbrandName: 'Forest fire danger', waldbrandTagline: 'Danger levels by warning region, daily history',
+        waldbrandName: 'Forest fire danger — Archive', waldbrandTagline: 'Danger levels by warning region, daily history',
         harmonName: 'Canton harmonization', harmonTagline: "Comparing alert levels across a canton's warning regions",
+        fwiName: 'Hourly FWI — 4-day forecast', fwiTagline: 'Fire danger indices computed from ICON-CH1/CH2-EPS',
+        fwiDataDate: 'Run from:',
         catDrought: 'Drought', catFire: 'Fire',
         discochTagline: 'Early beech discoloration',
         dataDate: 'Data as of:', dateUnavailable: 'Date unavailable', loading: 'Loading...',
@@ -108,6 +123,7 @@
     let vhiLatestDate = null;
     let waldbrandLatestDate = null;
     let harmonLatestDate = null;
+    let fwiLatestDateTime = null;
     let discochLatestDate = null;
 
     function formatDateBadge(dateStr) {
@@ -132,6 +148,11 @@
       document.getElementById('landing-waldbrand-date').textContent = waldbrandLatestDate ? formatDateBadge(waldbrandLatestDate) : t.loading;
       document.getElementById('landing-harmon-name').textContent = t.harmonName;
       document.getElementById('landing-harmon-tagline').textContent = t.harmonTagline;
+      document.getElementById('landing-fwi-name').textContent = t.fwiName;
+      document.getElementById('landing-fwi-tagline').textContent = t.fwiTagline;
+      document.getElementById('landing-fwi-date').textContent = fwiLatestDateTime
+        ? `${t.fwiDataDate} ${fwiLatestDateTime}`
+        : t.loading;
       document.getElementById('landing-harmon-date').textContent = harmonLatestDate ? formatDateBadge(harmonLatestDate) : t.loading;
       // DiscoCH temporairement masque (voir commentaire HTML plus haut) --
       // ces elements peuvent ne pas exister, d'ou les verifications.
@@ -192,6 +213,20 @@
       })
       .catch(() => {
         document.getElementById('landing-harmon-date').textContent = LANDING_I18N[currentLang].dateUnavailable;
+      });
+
+    fetch('data/processed/fwi/manifest.json')
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data || !data.run_datetime_utc) throw new Error('non disponible');
+        const runDt = new Date(data.run_datetime_utc);
+        const dateStr = `${String(runDt.getUTCDate()).padStart(2, '0')}.${String(runDt.getUTCMonth() + 1).padStart(2, '0')}.${runDt.getUTCFullYear()}`;
+        const timeStr = `${String(runDt.getUTCHours()).padStart(2, '0')}:${String(runDt.getUTCMinutes()).padStart(2, '0')}`;
+        fwiLatestDateTime = `${dateStr} ${timeStr} UTC`;
+        applyLandingLang();
+      })
+      .catch(() => {
+        document.getElementById('landing-fwi-date').textContent = LANDING_I18N[currentLang].dateUnavailable;
       });
 
     // DiscoCH temporairement masque -- ce fetch ne trouvera pas

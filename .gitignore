@@ -9,10 +9,20 @@ data/processed/region_id.tif
 
 # Artefacts locaux
 output.txt
-*.zipT h u m b s . d b 
+*.zipT h u m b s . d b 
+
 .discoch_scratch/
 .discoch_tiles_scratch/
 
 Thumbs.db
 
-Add-Content .gitignore "`npublic/data/processed/discoch_cog/"
+Add-Content .gitignore "`npublic/data/processed/discoch_cog/"data/fwi_intermediate/
+data/fwi_intermediate/*
+!data/fwi_intermediate/fwi_region_id.tif
+!data/fwi_intermediate/alert_region_id.tif
+!data/fwi_intermediate/alert_region_dominant_climate.json
+data/raw/*.tif
+
+.venv/
+.DS_Store
+git_report.txt

@@ -41,7 +41,7 @@
 
         <div id="geojson-warning" class="record-banner" style="display:none;"></div>
 
-        <div class="maps-grid">
+        <div class="maps-grid" id="harmonisation-maps-grid">
           <div class="mini-map-panel">
             <p id="map-title-concordance" class="mini-map-title">% de jours avec niveau identique dans tout le canton</p>
             <div class="mini-map-wrapper">
@@ -334,10 +334,43 @@
         },
       }).addTo(map);
 
-      map.fitBounds(layerGroup.getBounds(), { padding: [0, 0] });
-      map.setZoom(map.getZoom() + 0.2);
-      setTimeout(() => map.invalidateSize(), 0);
-      window.addEventListener('resize', () => map.invalidateSize());
+      // IMPORTANT -- fitBounds() est DIFFERE (double rAF) et invalidateSize()
+      // appele AVANT, pas apres : sinon fitBounds se calibre sur la
+      // taille du conteneur au moment ou CE code s'execute, qui peut
+      // encore etre l'ancienne taille (avant que la mise en page CSS
+      // n'ait fini de se stabiliser) -- explique le cadrage trop large
+      // observe en pratique apres avoir agrandi ces cartes.
+      // fitBounds() ROBUSTE -- ne se contente pas du zoom que Leaflet
+      // calcule en interne (arrondi parfois AU PLUS PROCHE plutot que
+      // TOUJOURS vers le bas, ce qui peut couper les bords -- confirme
+      // par diagnostic concret : bornes visibles plus etroites que les
+      // bornes demandees). Verifie MECANIQUEMENT apres coup que les
+      // bornes voulues sont entierement contenues, dezoome d'un cran
+      // sinon, jusqu'a ce que ce soit garanti -- ne depend plus d'une
+      // hypothese sur le comportement interne de Leaflet.
+      function fitBoundsRobust(map, targetBounds, padding) {
+        map.fitBounds(targetBounds, { padding, animate: false }); // animate:false essentiel -- sinon getBounds() juste apres peut lire un etat intermediaire, pas le resultat final (meme piege deja rencontre et corrige ailleurs, oublie ici)
+        let safety = 0;
+        while (!map.getBounds().contains(targetBounds) && safety < 10) {
+          map.setZoom(map.getZoom() - 1, { animate: false });
+          safety++;
+        }
+      }
+
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        map.invalidateSize();
+        const size = map.getSize();
+        const dataBounds = layerGroup.getBounds();
+        console.log(`[DIAGNOSTIC ${metric.mapId}] Taille conteneur : ${size.x}x${size.y} (ratio ${(size.x/size.y).toFixed(3)})`);
+        console.log(`[DIAGNOSTIC ${metric.mapId}] Bornes des donnees (regions) :`, dataBounds.toBBoxString());
+        fitBoundsRobust(map, dataBounds, [10, 10]);
+        console.log(`[DIAGNOSTIC ${metric.mapId}] Zoom final : ${map.getZoom()}, bornes REELLEMENT visibles :`, map.getBounds().toBBoxString());
+        console.log(`[DIAGNOSTIC ${metric.mapId}] Bornes demandees entierement contenues ?`, map.getBounds().contains(dataBounds));
+      }));
+      window.addEventListener('resize', () => {
+        map.invalidateSize();
+        fitBoundsRobust(map, layerGroup.getBounds(), [10, 10]);
+      });
 
       mapsState[metric.key] = { map, layerGroup };
       buildLegend(metric);

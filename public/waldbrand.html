@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Danger de feu de forêt par région d'alerte</title>
+  <title>Danger d'incendie de forêt par région d'alerte</title>
   <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
@@ -85,7 +85,7 @@
     <div class="header-top">
       <div class="header-title-group">
         <a href="index.html" class="home-link" title="Retour à l'accueil">&larr;</a>
-        <h1 id="page-title">Danger de feu de forêt par région d'alerte</h1>
+        <h1 id="page-title">Danger d'incendie de forêt par région d'alerte</h1>
         <span class="beta-badge" title="Outil personnel, provisoire, non officiel">BETA</span>
         <span id="map-date-badge" class="map-date-badge-header"></span>
       </div>
@@ -133,7 +133,14 @@
           <h2 id="regional-section-title">Vergangene Ereignisse</h2>
         </div>
 
-        <div id="region-history-barplot"></div>
+        <p id="barplot-resolution-note" class="barplot-resolution-note"></p>
+        <div class="barplot-wrapper">
+          <div id="region-history-barplot"></div>
+          <div id="barplot-tooltip" class="fwi-tooltip-custom" style="display:none;">
+            <span class="fwi-tooltip-content"></span>
+            <div class="fwi-tooltip-arrow"></div>
+          </div>
+        </div>
 
         <div class="discoch-time-box">
           <div class="range-slider-wrapper">
@@ -170,6 +177,8 @@
         levelLabel: 'Stufe',
         levelNames: { 1: 'gering', 2: 'mässig', 3: 'erheblich', 4: 'gross', 5: 'sehr gross' },
         barplotYAxis: 'Gefahrenstufe', barplotXAxis: 'Datum',
+        barplotWeeklyNote: 'Wöchentliche Aggregation (Höchststufe der Woche) -- der gewählte Zeitraum ist zu lang für eine tägliche Darstellung.',
+        barplotMonthlyNote: 'Monatliche Aggregation (Höchststufe des Monats) -- der gewählte Zeitraum ist zu lang für eine tägliche Darstellung.',
         mapUnavailable: 'Karte nicht verfügbar.',
         loadError: 'Daten konnten nicht geladen werden',
         footerSource: 'Datenquelle: API waldbrandgefahr.ch (inoffiziell) | Warnregionen: © Bundesamt für Umwelt (BAFU), geo.admin.ch | Kartenhintergrund: © swisstopo | Kartografie: Leaflet',
@@ -177,7 +186,7 @@
         footerPublisher: 'Yannick Barton, Bundesamt für Umwelt BAFU, Abteilung Wald',
       },
       fr: {
-        pageTitle: "Danger de feu de forêt par région d'alerte",
+        pageTitle: "Danger d'incendie de forêt par région d'alerte",
         headerHint: 'Cliquez sur une région pour voir son historique.',
         mapSectionTitle: 'Situation actuelle du danger',
         regionalSectionTitleTemplate: 'Événements passés — Région {region}',
@@ -186,6 +195,8 @@
         levelLabel: 'Niveau',
         levelNames: { 1: 'faible', 2: 'limité', 3: 'marqué', 4: 'fort', 5: 'très fort' },
         barplotYAxis: 'Niveau de danger', barplotXAxis: 'Date',
+        barplotWeeklyNote: 'Agrégation hebdomadaire (niveau maximum de la semaine) -- la période choisie est trop longue pour un affichage quotidien.',
+        barplotMonthlyNote: 'Agrégation mensuelle (niveau maximum du mois) -- la période choisie est trop longue pour un affichage quotidien.',
         mapUnavailable: 'Carte indisponible.',
         loadError: 'Impossible de charger les données',
         footerSource: "Source des données : API waldbrandgefahr.ch (non officielle) | Régions d'alerte : © Office fédéral de l'environnement (OFEV), geo.admin.ch | Fond de carte : © swisstopo | Cartographie : Leaflet",
@@ -202,6 +213,8 @@
         levelLabel: 'Livello',
         levelNames: { 1: 'basso', 2: 'moderato', 3: 'considerevole', 4: 'elevato', 5: 'molto elevato' },
         barplotYAxis: 'Livello di pericolo', barplotXAxis: 'Data',
+        barplotWeeklyNote: 'Aggregazione settimanale (livello massimo della settimana) -- il periodo scelto è troppo lungo per una visualizzazione giornaliera.',
+        barplotMonthlyNote: 'Aggregazione mensile (livello massimo del mese) -- il periodo scelto è troppo lungo per una visualizzazione giornaliera.',
         mapUnavailable: 'Mappa non disponibile.',
         loadError: 'Impossibile caricare i dati',
         footerSource: "Fonte dei dati: API waldbrandgefahr.ch (non ufficiale) | Regioni di allerta: © Ufficio federale dell'ambiente (UFAM), geo.admin.ch | Sfondo mappa: © swisstopo | Cartografia: Leaflet",
@@ -218,6 +231,8 @@
         levelLabel: 'Level',
         levelNames: { 1: 'low', 2: 'moderate', 3: 'considerable', 4: 'high', 5: 'very high' },
         barplotYAxis: 'Danger level', barplotXAxis: 'Date',
+        barplotWeeklyNote: 'Weekly aggregation (highest level of the week) -- the selected period is too long for a daily view.',
+        barplotMonthlyNote: 'Monthly aggregation (highest level of the month) -- the selected period is too long for a daily view.',
         mapUnavailable: 'Map unavailable.',
         loadError: 'Could not load data',
         footerSource: 'Data source: waldbrandgefahr.ch API (unofficial) | Warning regions: © Federal Office for the Environment (FOEN), geo.admin.ch | Basemap: © swisstopo | Mapping: Leaflet',
@@ -230,7 +245,7 @@
       return (I18N[currentLang] && I18N[currentLang][key]) || I18N.fr[key] || key;
     }
 
-    const LEVEL_COLORS = { 1: '#4a9e4a', 2: '#a8c93a', 3: '#f2b736', 4: '#e2622a', 5: '#b3202a' };
+    const LEVEL_COLORS = { 1: '#ccff66', 2: '#ffff00', 3: '#ff9900', 4: '#ff0000', 5: '#800000' };
 
     // regionNamesByLang[lang][region_id] = nom, rempli depuis le GeoJSON
     const regionNamesByLang = { de: {}, fr: {}, it: {}, en: {} };
@@ -377,26 +392,121 @@
       fill.style.width = `${Math.max(pctEnd - pctStart, 0)}%`;
     }
 
+    function aggregateByMax(dates, levels, bucketDays) {
+      // Regroupe par fenetres de bucketDays jours, en gardant le niveau
+      // MAXIMUM de chaque fenetre (pas une moyenne -- pour un danger
+      // d'incendie, "y a-t-il eu un pic" est l'information pertinente,
+      // pas un lissage qui masquerait justement les pics).
+      const bucketedDates = [];
+      const bucketedLevels = [];
+      let i = 0;
+      while (i < dates.length) {
+        const bucketStartTime = new Date(dates[i]).getTime();
+        let maxLevel = levels[i];
+        let j = i;
+        while (j < dates.length && (new Date(dates[j]).getTime() - bucketStartTime) < bucketDays * 86400000) {
+          if (levels[j] > maxLevel) maxLevel = levels[j];
+          j++;
+        }
+        bucketedDates.push(dates[i]);
+        bucketedLevels.push(maxLevel);
+        i = j;
+      }
+      return { dates: bucketedDates, levels: bucketedLevels };
+    }
+
     function renderBarplot() {
       const container = document.getElementById('region-history-barplot');
       const { dates, levels } = currentSeries;
       if (!dates.length) { container.innerHTML = ''; return; }
 
-      const dSlice = dates.slice(rangeStartIdx, rangeEndIdx + 1);
-      const lSlice = levels.slice(rangeStartIdx, rangeEndIdx + 1);
+      const dSliceRaw = dates.slice(rangeStartIdx, rangeEndIdx + 1);
+      const lSliceRaw = levels.slice(rangeStartIdx, rangeEndIdx + 1);
+
+      // Resolution adaptative -- au-dela d'un certain nombre de jours
+      // affiches, des barres quotidiennes deviennent sub-pixel et
+      // produisent des artefacts de rendu vectoriel (l'alpha semble
+      // disparaitre, motifs de moire) -- limite physique du rendu, pas un
+      // reglage de style a ajuster. On agrege alors par semaine ou par
+      // mois selon l'etendue -- ET on le signale explicitement (jamais de
+      // changement silencieux du sens du graphique).
+      const spanDays = dSliceRaw.length;
+      let dSlice, lSlice, noteKey = null;
+      if (spanDays <= 120) {
+        dSlice = dSliceRaw; lSlice = lSliceRaw;
+      } else if (spanDays <= 730) {
+        ({ dates: dSlice, levels: lSlice } = aggregateByMax(dSliceRaw, lSliceRaw, 7));
+        noteKey = 'barplotWeeklyNote';
+      } else {
+        ({ dates: dSlice, levels: lSlice } = aggregateByMax(dSliceRaw, lSliceRaw, 30));
+        noteKey = 'barplotMonthlyNote';
+      }
+      const noteEl = document.getElementById('barplot-resolution-note');
+      if (noteEl) noteEl.textContent = noteKey ? t(noteKey) : '';
 
       const trace = {
         x: dSlice, y: lSlice, type: 'bar',
-        marker: { color: lSlice.map(l => LEVEL_COLORS[l] || '#cccccc') },
-        hovertemplate: `%{x}<br>${t('levelLabel')}: %{y}<extra></extra>`,
+        marker: { color: lSlice.map(l => LEVEL_COLORS[l] || '#cccccc'), opacity: 0.75 }, // meme alpha que fillOpacity sur la carte
+        hoverinfo: 'none', // tooltip natif Plotly desactive -- son accroche par un coin (pas centree) n'est pas configurable ; on construit le notre ci-dessous
       };
       const layout = {
         yaxis: { title: t('barplotYAxis'), range: [0, 5.3], dtick: 1 },
-        xaxis: { title: t('barplotXAxis') },
+        xaxis: {},
         margin: { t: 20, l: 55, r: 20, b: 45 },
-        hoverlabel: { bgcolor: '#f5f5f5', bordercolor: '#333333', font: { color: '#333333' } },
+        bargap: 0, // barres parfaitement adjacentes -- reduit les artefacts residuels meme a resolution quotidienne
       };
-      Plotly.newPlot('region-history-barplot', [trace], layout, { responsive: true, displayModeBar: false });
+      Plotly.newPlot(container, [trace], layout, { responsive: true, displayModeBar: false }).then(() => {
+        attachBarplotTooltip(container, dSlice, lSlice);
+      });
+    }
+
+    // Tooltip "maison" (meme principe que sur les cartes FWI) -- le
+    // tooltip natif de Plotly accroche sa fleche par un coin, jamais
+    // centree sur la barre, sans option de configuration simple pour ca.
+    // Plotly expose le rectangle exact de la barre survolee (bbox) via
+    // l'evenement plotly_hover -- on l'utilise pour centrer nous-memes.
+    function attachBarplotTooltip(container, dSlice, lSlice) {
+      const wrapper = container.closest('.barplot-wrapper');
+      const tooltipEl = document.getElementById('barplot-tooltip');
+      const tooltipContentEl = tooltipEl.querySelector('.fwi-tooltip-content');
+      const tooltipArrowEl = tooltipEl.querySelector('.fwi-tooltip-arrow');
+      const ARROW_SIZE = 8;
+
+      // renderBarplot() est rappelee a chaque interaction avec le curseur
+      // de plage -- sans ce nettoyage, les gestionnaires s'empileraient a
+      // chaque fois (Plotly.newPlot ne les retire pas automatiquement).
+      container.removeAllListeners('plotly_hover');
+      container.removeAllListeners('plotly_unhover');
+
+      container.on('plotly_hover', (e) => {
+        const pt = e.points[0];
+        if (!pt || !pt.bbox) return;
+        const date = dSlice[pt.pointIndex];
+        const level = lSlice[pt.pointIndex];
+        tooltipContentEl.innerHTML = `${date}<br>${t('levelLabel')}: ${level}`;
+
+        const wrapperRect = wrapper.getBoundingClientRect();
+        const containerRect = container.getBoundingClientRect();
+        const offsetX = containerRect.left - wrapperRect.left;
+        const offsetY = containerRect.top - wrapperRect.top;
+
+        const barCenterX = offsetX + (pt.bbox.x0 + pt.bbox.x1) / 2;
+        const barTopY = offsetY + pt.bbox.y0;
+
+        tooltipEl.style.display = 'block';
+        const tw = tooltipEl.offsetWidth;
+        const th = tooltipEl.offsetHeight;
+
+        tooltipEl.style.left = `${barCenterX - tw / 2}px`;
+        tooltipEl.style.top = `${barTopY - th - ARROW_SIZE}px`;
+        tooltipEl.classList.remove('flipped');
+        tooltipArrowEl.style.left = '50%'; // toujours centree -- pas de decalage a compenser ici (contrairement au tooltip carte, pas de risque de deborder du wrapper etroit)
+        tooltipArrowEl.style.transform = 'translateX(-50%)';
+      });
+
+      container.on('plotly_unhover', () => {
+        tooltipEl.style.display = 'none';
+      });
     }
 
     function onRangeInput(which, value) {

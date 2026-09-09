@@ -49,6 +49,12 @@ h1 {
   background: #f0f0ec;
 }
 
+.nav-home-link {
+  margin-right: 4px;
+  display: inline-flex;
+  align-items: center;
+}
+
 /* Page d'accueil (choix entre les produits) */
 .landing-body {
   display: flex;
@@ -128,6 +134,19 @@ h1 {
   margin: 0 0 12px 4px;
 }
 
+/* Desactive le lissage/interpolation du navigateur sur les calques
+   raster FWI (image overlay Leaflet) -- montre les vrais pixels bruts du
+   plus-proche-voisin plutot qu'un flou visuel du a l'agrandissement. */
+#fwi-map {
+  background: #f0f1ee;
+}
+
+.leaflet-image-layer {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
 .landing-box {
   position: relative;
   display: block;
@@ -163,6 +182,7 @@ h1 {
 .landing-box h2 {
   margin: 0 0 10px 0;
   font-size: 20px;
+  padding-right: 70px; /* reserve la place du badge BETA (absolument positionne, ne participe pas au flux normal) -- sans ca, un titre long passe dessous au lieu de s'enrouler avant */
   color: #2d5f3e;
 }
 
@@ -302,8 +322,97 @@ main {
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
+.fwi-national-map {
+  width: 100%; /* remplit la largeur de sa colonne de grille -- se redimensionne pour tenir dans la boite, plutot qu'une largeur fixe qui forcait la boite a s'elargir ou a deborder */
+  aspect-ratio: 1.52;
+  border-radius: 6px;
+}
+
+.fwi-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+#fwi-controls-block {
+  width: 320px; /* fixe, dimensionnee pour la rangee de boutons dates -- fit-content laissait a tort le texte long de la legende (plus large que les boutons) dicter la largeur totale */
+  flex-shrink: 0;
+  box-sizing: border-box;
+  position: sticky;
+  top: 62px; /* sous la barre de navigation collante (52px) + une petite marge */
+  max-height: calc(100vh - 82px);
+  overflow-y: auto; /* si le contenu (legende large) depasse la hauteur visible, on scrolle DANS la boite plutot que de la laisser deborder */
+}
+
+.fwi-main-content {
+  flex: 1;
+  min-width: 0; /* necessaire pour qu'un enfant flex puisse retrecir en dessous de sa largeur naturelle (sinon les cartes larges forcent ce conteneur a deborder) */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* En dessous de ce seuil, une barre laterale collante prend trop de
+   place et nuit a la lisibilite -- revient a un empilement vertical
+   classique, comme avant cette restructuration. */
+@media (max-width: 1100px) {
+  .fwi-layout {
+    flex-direction: column;
+  }
+  #fwi-controls-block {
+    position: static;
+    width: 100%;
+    max-width: 842px;
+    max-height: none;
+    overflow-y: visible;
+    margin: 0 auto;
+  }
+}
+
+#pixel-maps-chart-block {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+  /* PAS de max-width -- aligne exactement sur aggregated-chart-block et
+     hourly-chart-block (les 3 boites utilisent la meme largeur
+     disponible reelle, plutot que 3 valeurs fixes qui pouvaient diverger). */
+}
+
+#aggregated-chart-block {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+  /* PAS de max-width ici -- carte censee remplir la fenetre (vue
+     "alerte", premiere lecture), contrairement aux 2 autres boites qui
+     restent alignees sur la largeur compacte des cartes de detail. */
+}
+
+.aggregated-map {
+  width: 100%; /* remplit toute la largeur de la boite -- plus de hauteur fixe qui bridait la largeur via aspect-ratio */
+  aspect-ratio: 1.52;
+  border-radius: 6px;
+}
+
+
+#pixel-maps-chart-block #methodology-note {
+  max-width: 900px;
+  white-space: normal;
+}
+
+#hourly-chart-block {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+  /* PAS de max-width -- aligne exactement sur les 2 autres boites */
+}
+
+#hourly-chart-plot {
+  min-height: 320px;
+}
+
 .section-header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
@@ -320,6 +429,279 @@ main {
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
+}
+
+#hourly-header-right-group {
+  flex-shrink: 1; /* annule flex-shrink:0 herite -- ici, DEUX selects doivent pouvoir retrecir/passer a la ligne sur ecran etroit, contrairement a l'usage habituel (un seul controle) de cette classe partagee */
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+#hourly-header-right-group select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Selecteur de jour -- un controle de filtre au sein du bloc carte, pas
+   un menu de navigation entre sections (d'ou un style distinct de
+   .sticky-nav/.nav-btn). */
+/* Barre d'outils flottante en haut de la carte FWI (jours a gauche,
+   indicateur + telechargement a droite) -- meme esprit que les controles
+   Leaflet natifs (+/-), pas une rangee de controles hors de la carte. */
+.map-toolbar {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  z-index: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none; /* le conteneur ne bloque pas le glisser-deposer de la carte */
+}
+
+.map-toolbar > * {
+  pointer-events: auto; /* les vrais controles, eux, restent cliquables */
+}
+
+/* Barre d'outils COMMUNE aux deux cartes (jours + indicateur) -- au-dessus
+   des deux, pas flottante sur l'une d'elles -- evite la duplication et
+   garantit que les deux cartes affichent toujours le meme jour/indicateur. */
+.shared-map-toolbar {
+  display: flex;
+  flex-wrap: wrap; /* sans ca, le contenu (jours + badge modele + menu) force le conteneur a deborder au lieu de se replier sur 2 lignes -- cause probable du debordement de la boite sur ecran etroit */
+  justify-content: center; /* pas space-between -- dans la barre laterale etroite, chaque groupe se replie souvent sur sa propre ligne, et space-between le laissait alors colle a gauche (aucun 2e element sur la meme ligne pour "repousser"), creant un vide asymetrique a droite */
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto 10px;
+  max-width: 802px;
+}
+
+.day-selector-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.model-source-badge {
+  font-size: 11px;
+  color: #777;
+  background: rgba(0,0,0,0.05);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.maps-container {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  justify-content: center; /* centre le bloc compact dans son ensemble, plutot que de centrer chaque carte dans une cellule surdimensionnee */
+  gap: 12px;
+  width: max-content; /* le conteneur lui-meme adopte la largeur de son contenu -- sinon il reste un bloc pleine largeur malgre le centrage interne des cellules */
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+@media (max-width: 800px) {
+  .maps-container { grid-template-columns: max-content; width: 100%; } /* empilees verticalement sur petit ecran */
+}
+
+#aggregated-maps-container {
+  display: block; /* pas une grille ici -- une seule carte qui doit remplir toute la largeur, pas une cellule de grille dimensionnee a son contenu (incompatible avec un enfant en width:100%, cause de la disparition de la carte) */
+  width: 100% !important; /* annule width:max-content herite de .maps-container -- meme conflit circulaire avec un enfant en width:100% */
+}
+
+#pixel-maps-container {
+  display: grid !important; /* annule width:max-content herite de .maps-container -- les colonnes en 1fr ont besoin d'un conteneur qui remplit vraiment sa largeur disponible, pas une largeur dimensionnee a son contenu */
+  width: 100% !important;
+  /* grid-template-columns fixe dynamiquement en JS (loadAllCards) selon
+     le nombre reel de cartes affichees -- 2 pour la meteo, 3 pour les
+     indices FWI. Une valeur fixe ici laissait une colonne vide pour la
+     meteo (2 cartes dans une grille a 3 colonnes), qui n'occupait alors
+     que les 2/3 de la largeur de la boite. */
+}
+
+@media (max-width: 900px) {
+  #pixel-maps-container { grid-template-columns: 1fr !important; } /* empile verticalement en dessous de ce seuil -- cartes cote a cote deviennent trop etroites pour rester lisibles */
+}
+
+.map-card-header {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  z-index: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none; /* laisse passer le glisser/survol de la carte en dessous, sauf sur les elements cliquables eux-memes */
+}
+
+.map-card-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+  background: rgba(255,255,255,0.85);
+  padding: 3px 8px;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.download-btn-inline {
+  position: static; /* annule le positionnement absolu par defaut de .download-btn -- gere par le flex de l'en-tete superpose */
+  pointer-events: auto; /* redevient cliquable malgre le pointer-events:none du conteneur parent */
+  box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+}
+
+.shared-legend-area {
+  display: flex;
+  flex-direction: column; /* empile les blocs (valeurs/IQR) verticalement -- la barre laterale (280px) est trop etroite pour les cote a cote comme dans l'ancienne mise en page pleine largeur */
+  gap: 12px;
+  align-items: center; /* centre chaque bloc de legende dans la boite, plutot que de les etirer sur toute la largeur */
+  width: fit-content; /* ajustee a son contenu -- comme la pilule du badge modele -- plutot qu'etiree sur toute la largeur de la barre laterale */
+  max-width: 100%;
+  margin: 0 auto 16px;
+  padding: 8px 12px;
+  background: rgba(0,0,0,0.03);
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.shared-legend-details {
+  display: contents; /* le details lui-meme ne doit pas creer de boite -- laisse le flex du parent gerer les blocs */
+}
+
+.legend-info-summary {
+  display: none; /* cache par defaut -- visible seulement en dessous du seuil de largeur, cf. media query */
+  cursor: pointer;
+  font-size: 18px;
+  list-style: none;
+  color: #555;
+  padding: 4px 8px;
+}
+.legend-info-summary::-webkit-details-marker { display: none; } /* Safari : masque le triangle natif, on gere l'apparence nous-memes */
+
+@media (max-width: 900px) {
+  .shared-legend-details { display: block; } /* redevient un vrai conteneur repliable a cette largeur */
+  .legend-info-summary { display: inline-block; }
+  .shared-legend-block { display: none; } /* replie par defaut -- le clic sur le bouton info (natif <details>) le revele */
+  .shared-legend-details[open] .shared-legend-block { display: block; }
+}
+
+.shared-legend-block {
+  text-align: left;
+  min-width: 180px;
+  flex: 1;
+}
+
+#shared-legend-discrete-0, #shared-legend-discrete-1 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+#shared-legend-discrete-0 .legend-item-compact,
+#shared-legend-discrete-1 .legend-item-compact {
+  display: inline-flex;
+  align-items: center;
+}
+
+.day-selector {
+  display: flex;
+  gap: 4px;
+}
+
+.day-btn {
+  padding: 5px 10px;
+  font-size: 12px;
+  border: none;
+  border-radius: 5px;
+  background: rgba(255,255,255,0.92);
+  color: #333;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+}
+
+.day-btn:hover {
+  background: white;
+}
+
+.day-btn.active {
+  background: #2d5f3e;
+  color: white;
+}
+
+.map-toolbar-right {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* .download-btn est normalement positionne en absolu (usage standalone
+   sur les autres pages, ex. VHI) -- ici il vit dans une rangee flex, il
+   faut annuler ce positionnement pour qu'il s'y insere normalement au
+   lieu de flotter par-dessus le dropdown. */
+.map-toolbar-right .download-btn {
+  position: static;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+}
+
+/* Legende discrete compacte (5 niveaux) -- une ligne par element, pas de
+   retour a la ligne (le nom complet du danger reste disponible au
+   survol via le tooltip, deja en place). */
+.legend-item-compact {
+  white-space: nowrap;
+  display: block;
+  font-size: 12px;
+}
+
+/* Tooltip FWI "maison" (pas L.Popup de Leaflet, qui ne sait pas inverser
+   sa fleche selon la direction d'ouverture) -- positionne en JS via
+   left/top calcules a partir de latLngToContainerPoint, jamais via
+   l'auto-pan de Leaflet qui deplacerait la carte. */
+.fwi-tooltip-custom {
+  position: absolute;
+  z-index: 1000;
+  pointer-events: none;
+  background: white;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: #333;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  white-space: nowrap;
+}
+
+.fwi-tooltip-arrow {
+  position: absolute;
+  bottom: -8px; /* flèche vers le bas par defaut : la boite est AU-DESSUS du curseur */
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid white;
+}
+
+.fwi-tooltip-custom.flipped .fwi-tooltip-arrow {
+  bottom: auto;
+  top: -8px;
+  border-top: none;
+  border-bottom: 8px solid white; /* flèche vers le haut : la boite est EN-DESSOUS du curseur */
+}
+
+.map-indicator-select {
+  padding: 5px 8px;
+  font-size: 12px;
+  border: none;
+  border-radius: 5px;
+  background: rgba(255,255,255,0.92);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+  cursor: pointer;
+  max-width: 180px;
+  text-overflow: ellipsis;
 }
 
 .header-select {
@@ -357,8 +739,20 @@ main {
 .chart-note {
   color: #999;
   font-size: 12px;
-  margin-top: 10px;
+  margin-top: 16px;
   margin-bottom: 0;
+}
+
+.barplot-resolution-note {
+  color: #888;
+  font-size: 11.5px;
+  font-style: italic;
+  margin: 0 0 4px;
+  min-height: 1.2em; /* evite un saut de mise en page quand la note apparait/disparait */
+}
+
+.barplot-wrapper {
+  position: relative;
 }
 
 #chart-container {
@@ -417,6 +811,18 @@ main {
   color: #555;
   margin: 0 0 6px 0;
   text-align: center;
+  min-height: 2.6em; /* reserve la place de 2 lignes -- sinon un titre plus long qui s'enroule pousse SA carte vers le bas d'une ligne, decalant les cartes entre elles (l'autre titre, reste sur 1 ligne, ne bouge pas) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #2d5f3e;
+  margin: 0 0 12px 0;
+  text-align: left;
 }
 
 .mini-map-wrapper,
@@ -452,6 +858,27 @@ main {
   cursor: pointer;
 }
 
+#harmonisation-maps-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important; /* annule la regle partagee a 4 colonnes (pensee pour vhi.html) -- seulement 2 cartes ici, agrandies plutot que compressees a 25% */
+  max-width: 1400px;
+}
+
+@media (max-width: 700px) {
+  #harmonisation-maps-grid {
+    grid-template-columns: 1fr !important; /* empile verticalement -- 2 colonnes devient trop etroit pour rester lisible en dessous de ce seuil */
+  }
+}
+
+#harmonisation-maps-grid .mini-map {
+  aspect-ratio: 14 / 10; /* legerement plus haut que la base partagee, pour des cartes visiblement plus grandes */
+}
+
+@media (min-width: 900px) {
+  #harmonisation-maps-grid .mini-map {
+    aspect-ratio: 4 / 3; /* encore plus genereux sur grand ecran */
+  }
+}
+
 .discoch-map {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -470,6 +897,15 @@ main {
   border-radius: 6px;
   box-shadow: 0 1px 4px rgba(0,0,0,0.25);
   max-width: 220px;
+}
+
+/* Variante haut-gauche -- utilisee sur fwi_national.html (deux cartes,
+   legende en haut pour ne pas interferer avec le bas de carte). Modificateur
+   plutot que de changer .discoch-legend-overlay directement, pour ne pas
+   affecter les autres pages qui l'utilisent en bas (waldbrand.html, etc.) */
+.discoch-legend-overlay.legend-top-left {
+  bottom: auto;
+  top: 10px;
 }
 
 .discoch-legend-title {
