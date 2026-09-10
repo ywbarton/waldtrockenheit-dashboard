@@ -8,15 +8,19 @@ name: Compute and render FWI national forecast
 # tard dans la journee, sert a preparer le spin-up de DEMAIN, pas
 # celui du jour meme. Les deux workflows sont donc independants.
 #
-# Horaire : 06h00 UTC, marge confortable apres le run ICON de minuit UTC
-# pour laisser le temps a MeteoSwiss de publier l'ensemble complet
-# (delai de traitement/publication non precisement mesure pour ce
-# run -- a ajuster si des echecs "donnee pas encore disponible" sont
-# observes en pratique).
+# Horaire : 04h07 UTC -- teste un horaire plus matinal que les 6h00
+# initiales (delai de publication ICON non precisement documente par
+# MeteoSwiss -- A SURVEILLER dans les prochains jours : si des echecs
+# "donnee pas encore disponible" apparaissent, reculer d'une heure ou
+# deux). Decale de 7 minutes apres l'heure ronde -- recommandation
+# officielle de GitHub pour reduire le risque de retard/omission des
+# declenchements programmes (charge plus importante pile a l'heure
+# ronde) -- pertinent suite a une premiere occurrence programmee
+# manquante, sans cause locale identifiee.
 
 on:
   schedule:
-    - cron: '0 6 * * *'
+    - cron: '7 4 * * *'
   workflow_dispatch:
 
 env:

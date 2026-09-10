@@ -26,7 +26,7 @@ name: Compute KENDA daily archive
 
 on:
   schedule:
-    - cron: '0 12 * * *'
+    - cron: '7 12 * * *'
   workflow_dispatch:
 
 env:
