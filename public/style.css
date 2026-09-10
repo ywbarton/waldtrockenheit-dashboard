@@ -514,17 +514,21 @@ main {
 }
 
 #pixel-maps-container {
-  display: grid !important; /* annule width:max-content herite de .maps-container -- les colonnes en 1fr ont besoin d'un conteneur qui remplit vraiment sa largeur disponible, pas une largeur dimensionnee a son contenu */
+  display: flex !important; /* PAS grid -- bug Safari confirme par diagnostic : la hauteur derivee par aspect-ratio des enfants n'est pas correctement propagee a la hauteur de ligne d'une grille CSS, le conteneur se retrouve reduit a la hauteur du gap seul (12px, exactement notre valeur de gap -- aucun hasard). flex fonctionne de facon fiable pour ce meme besoin (deja confirme sur aggregated-maps-container). */
+  flex-wrap: wrap;
   width: 100% !important;
-  /* grid-template-columns fixe dynamiquement en JS (loadAllCards) selon
-     le nombre reel de cartes affichees -- 2 pour la meteo, 3 pour les
-     indices FWI. Une valeur fixe ici laissait une colonne vide pour la
-     meteo (2 cartes dans une grille a 3 colonnes), qui n'occupait alors
-     que les 2/3 de la largeur de la boite. */
+  /* Chaque carte prend une part egale de la largeur (equivalent de
+     1fr en grid) -- nombre de cartes fixe dynamiquement en JS
+     (loadAllCards) selon l'indicateur (2 pour la meteo, 3 pour FWI). */
+}
+#pixel-maps-container > .mini-map-wrapper {
+  flex: 1 1 0;
+  min-width: 0; /* necessaire pour qu'un enfant flex puisse retrecir en dessous de sa largeur naturelle */
 }
 
+
 @media (max-width: 900px) {
-  #pixel-maps-container { grid-template-columns: 1fr !important; } /* empile verticalement en dessous de ce seuil -- cartes cote a cote deviennent trop etroites pour rester lisibles */
+  #pixel-maps-container { flex-direction: column !important; } /* empile verticalement en dessous de ce seuil -- cartes cote a cote deviennent trop etroites pour rester lisibles */
 }
 
 .map-card-header {
@@ -828,6 +832,15 @@ main {
 .mini-map-wrapper,
 .chart-wrapper {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Centre le contenu (carte) dans son enveloppe -- si un ecart mineur
+     de dimensionnement subsiste entre la carte (contrainte par
+     aspect-ratio) et son conteneur, le flux de bloc normal l'aurait
+     ancree en haut-gauche par defaut (signale : cartes legerement
+     excentrees). Centrer est une position plus naturelle et evite ce
+     symptome quelle qu'en soit la cause exacte residuelle. */
 }
 
 .download-btn {

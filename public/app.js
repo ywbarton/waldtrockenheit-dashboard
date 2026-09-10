@@ -187,6 +187,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Fleche de retour dans le menu flottant -- visible uniquement quand
+  // l'en-tete (avec sa propre fleche) a completement disparu du
+  // defilement, pour permettre de revenir a l'accueil rapidement sans
+  // avoir a remonter tout en haut de la page.
+  const headerEl = document.querySelector('header');
+  const navHomeLink = document.getElementById('nav-home-link');
+  if (headerEl && navHomeLink) {
+    new IntersectionObserver(([entry]) => {
+      navHomeLink.style.display = entry.isIntersecting ? 'none' : 'inline-flex';
+    }).observe(headerEl);
+  }
+
   // Telechargement des mini-cartes : leaflet-image, specifique a Leaflet,
   // evite le decalage spatial que produisait html2canvas (mauvaise
   // interpretation des transformations CSS internes de Leaflet).
@@ -1009,9 +1021,13 @@ async function initDiscoChMap() {
 }
 
 function initAllMaps() {
-  MAP_CONFIGS.forEach((config, i) => {
-    setTimeout(() => initOneMap(config), i * 150);
-  });
+  // Pas de decalage artificiel entre les cartes -- initOneMap ne fait
+  // AUCUN appel reseau (les donnees geojson/timeseries sont deja en
+  // memoire a ce stade), donc rien ne justifiait un setTimeout echelonne
+  // ici. C'etait la cause principale de l'effet "par etapes" visible au
+  // chargement (450ms de pause pure avant meme que la derniere carte ne
+  // commence a se construire).
+  MAP_CONFIGS.forEach(config => initOneMap(config));
   updateDateBadge();
 }
 
@@ -1189,7 +1205,7 @@ function updateExtremeDaysBarplot() {
     margin: { t: 30, l: 45, r: 10, b: 30 },
     hoverlabel: { bgcolor: '#f5f5f5', bordercolor: '#333333', font: { color: '#333333' } },
   };
-  Plotly.newPlot('extreme-days-barplot', [trace], layout, { responsive: true, displayModeBar: false });
+  Plotly.react('extreme-days-barplot', [trace], layout, { responsive: true, displayModeBar: false });
 }
 
 // =================================================================
@@ -1378,7 +1394,7 @@ function updateDeficitChart() {
     hoverlabel: { bgcolor: '#f5f5f5', bordercolor: '#333333', font: { color: '#333333' } },
   };
 
-  Plotly.newPlot('deficit-chart', traces, layout, { responsive: true });
+  Plotly.react('deficit-chart', traces, layout, { responsive: true });
 
   const noteEl = document.getElementById('deficit-chart-note');
   if (noteEl) {

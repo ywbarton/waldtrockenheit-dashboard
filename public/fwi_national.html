@@ -523,7 +523,17 @@
       // sinon Plotly etend automatiquement l'axe pour englober aussi les
       // bandes de fond (comportement observe en pratique, plage Y bien
       // trop grande).
+      // Suit le MINIMUM et le maximum reels des COURBES uniquement
+      // (jamais des bandes de fond) -- sert a fixer une plage Y explicite
+      // sur TOUTE la plage utile. Auparavant, la borne basse etait figee
+      // a 0 -- correct pour un indice comme le DC (variation large,
+      // souvent proche de 0), mais pour le FFMC (echelle bornee, valeurs
+      // typiquement hautes et regroupees, ex. 82-95) ca ecrasait les
+      // courbes dans le haut du graphique, gaspillant l'essentiel de
+      // l'espace vertical sur une plage 0-80 jamais atteinte (signale en
+      // pratique : region Ajoie, minimum reel 81.8 mais ymin reste a 0).
       let curveMaxValue = Math.max(...mainValues.filter(v => v !== null && !isNaN(v)));
+      let curveMinValue = Math.min(...mainValues.filter(v => v !== null && !isNaN(v)));
 
       // Precipitation -- cumul PAR HEURE, pas une grandeur qui evolue en
       // continu comme un FWI ou une temperature -- un barplot (une barre
@@ -553,12 +563,16 @@
         if (meanValues.length === xLabels.length) {
           traces.push({ x: xLabels, y: meanValues, mode: 'lines', name: t('hourlyMeanLabel'),
                         line: { color: '#e67e22', width: 2, dash: 'dash' } });
-          curveMaxValue = Math.max(curveMaxValue, ...meanValues.filter(v => v !== null && !isNaN(v)));
+          const meanFinite = meanValues.filter(v => v !== null && !isNaN(v));
+          curveMaxValue = Math.max(curveMaxValue, ...meanFinite);
+          curveMinValue = Math.min(curveMinValue, ...meanFinite);
         }
         if (maxValues.length === xLabels.length) {
           traces.push({ x: xLabels, y: maxValues, mode: 'lines', name: t('hourlyMaxLabel'),
                         line: { color: '#8e44ad', width: 2, dash: 'dot' } });
-          curveMaxValue = Math.max(curveMaxValue, ...maxValues.filter(v => v !== null && !isNaN(v)));
+          const maxFinite = maxValues.filter(v => v !== null && !isNaN(v));
+          curveMaxValue = Math.max(curveMaxValue, ...maxFinite);
+          curveMinValue = Math.min(curveMinValue, ...maxFinite);
         }
       }
 
@@ -600,24 +614,34 @@
       // classification utilisee partout ailleurs dans le projet).
       // N'existe que pour FFMC/ISI/FWI (seuls indices avec des seuils
       // regionaux -- la meteo n'en a pas, cf. classify_weather.py).
+      //
+      // Marge PROPORTIONNELLE A L'ETENDUE REELLE des courbes (max-min),
+      // pas juste un pourcentage du maximum -- une marge basee sur le
+      // maximum seul n'aurait aucun sens pour la borne basse (et
+      // maintenait a tort ymin=0 auparavant). Garde-fou (Math.max(...,1))
+      // si les courbes sont quasi plates (span proche de 0).
+      const curveSpan = curveMaxValue - curveMinValue;
+      const yMargin = curveSpan > 0 ? curveSpan * 0.1 : Math.max(curveMaxValue * 0.1, 1);
+      const yAxisMin = Math.max(0, curveMinValue - yMargin); // jamais negatif -- tous nos indicateurs FWI sont non-negatifs par definition
+      const yAxisMax = curveMaxValue + yMargin;
       const shapes = [];
       if (regionThresholds?.[currentIndicator] && alertRegionDominantClimate && selectedHourlyRegionId) {
         const climateCode = alertRegionDominantClimate[selectedHourlyRegionId];
         const thresholds = regionThresholds[currentIndicator]?.[String(climateCode)];
         if (thresholds) {
           const [low, mod, high, vhigh] = thresholds;
-          const yMax = Math.max(curveMaxValue, vhigh) * 1.15; // marge au-dessus du seuil Extreme, pour que la bande superieure (ouverte) reste visible -- basee sur le meme maximum que la plage Y explicite, pour rester coherente
           const bands = [
             { from: 0, to: low, level: 1 },
             { from: low, to: mod, level: 2 },
             { from: mod, to: high, level: 3 },
             { from: high, to: vhigh, level: 4 },
-            { from: vhigh, to: yMax, level: 5 },
+            { from: vhigh, to: yAxisMax, level: 5 }, // plafonnee exactement a la borne de l'axe, jamais au-dela
           ];
           bands.forEach(b => {
+            if (b.from >= yAxisMax || b.to <= yAxisMin) return; // bande entierement hors-cadre (sous ymin ou au-dessus de ymax) -- inutile de la dessiner
             shapes.push({
               type: 'rect', xref: 'paper', x0: 0, x1: 1,
-              yref: 'y', y0: b.from, y1: b.to,
+              yref: 'y', y0: Math.max(b.from, yAxisMin), y1: Math.min(b.to, yAxisMax), // jamais hors de la plage visible de l'axe, ni en haut ni en bas
               fillcolor: OFFICIAL_LEVEL_COLORS[b.level], opacity: 0.75, // meme alpha que le remplissage des polygones sur la carte agregee -- coherent avec le reste du projet
               line: { width: 0 }, layer: 'below',
             });
@@ -628,7 +652,7 @@
       const layout = {
         margin: { l: 50, r: compareKey ? 50 : 20, t: 10, b: 60 },
         xaxis: { title: '', tickvals, ticktext, tickangle: -45 },
-        yaxis: { title: t('indicators')[currentIndicator], tickformat: '.1f', range: [0, curveMaxValue * 1.1] },
+        yaxis: { title: t('indicators')[currentIndicator], tickformat: '.1f', range: [yAxisMin, yAxisMax], autorange: false }, // autorange:false explicite -- elimine toute ambiguite sur une possible influence des shapes (bandes) sur l'echelle automatique
         legend: { orientation: 'h', y: -0.25 },
         shapes,
       };
@@ -788,21 +812,43 @@
       const pixelContainer = document.getElementById('pixel-maps-container');
       // Nombre de colonnes = nombre de cartes qui iront REELLEMENT dans ce
       // conteneur (tout sauf "agregee", qui a sa propre section) -- 2
-      // pour la meteo, 3 pour les indices FWI. Fixe dynamiquement plutot
-      // qu'une valeur codee en dur, qui laissait une colonne vide (donc
-      // 1/3 de largeur perdue) pour la meteo.
+      // pour la meteo, 3 pour les indices FWI. Suivi ici (pas besoin de
+      // fixer explicitement le nombre de colonnes desormais -- flex:1 sur
+      // chaque carte visible repartit deja la largeur egalement tout
+      // seul) uniquement pour detecter un CHANGEMENT de nombre de cartes
+      // (bascule FWI <-> meteo), qui necessite un recalcul du zoom
+      // partage (cf. plus bas).
       const pixelCardCount = cardKeys.filter(k => k !== 'aggregated').length;
       const columnCountChanged = lastPixelCardCount !== null && lastPixelCardCount !== pixelCardCount;
-      pixelContainer.style.gridTemplateColumns = `repeat(${pixelCardCount}, 1fr)`;
       lastPixelCardCount = pixelCardCount;
 
-      for (let i = 0; i < N_CARD_SLOTS; i++) {
+      // Attenue legerement la grille pendant le chargement -- evite
+      // l'effet de "vague" ou chaque carte apparaissait l'une apres
+      // l'autre au fur et a mesure de ses propres donnees (signale comme
+      // peu fluide) : maintenant, tout le monde change d'aspect au MEME
+      // moment, une fois que TOUTES les cartes ont fini de charger.
+      aggregatedContainer.style.transition = 'opacity 0.15s';
+      pixelContainer.style.transition = 'opacity 0.15s';
+      aggregatedContainer.style.opacity = '0.4';
+      pixelContainer.style.opacity = '0.4';
+
+      // PASSE 1 -- SYNCHRONE, pour LES 4 CARTES D'ABORD : determine le
+      // role de chaque emplacement et deplace/redimensionne son wrapper
+      // si besoin. CRUCIAL que ceci se termine pour toutes les cartes
+      // AVANT que la carte 0 (ou toute autre) ne mesure sa largeur reelle
+      // -- sinon la carte 0, traitee en premier par Promise.all, mesurait
+      // sa largeur AVANT que la carte agregee n'ait quitte le conteneur
+      // partage, se basant a tort sur un partage a 4 au lieu de 3 (les
+      // cartes 2/3, traitees apres coup dans la meme passe, mesuraient
+      // deja correctement) -- cause confirmee du decalage persistant sur
+      // la toute premiere carte specifiquement.
+      function assignCardRole(i) {
         const wrapper = document.getElementById(`map-wrapper-${i}`);
         const ctx = mapContexts[i];
 
         if (i >= cardKeys.length) {
           wrapper.style.display = 'none';
-          continue;
+          return null;
         }
         wrapper.style.display = 'block';
         const cardKey = cardKeys[i];
@@ -817,18 +863,37 @@
         // deplacees dans le DOM tant qu'on appelle invalidateSize()
         // ensuite (teste et confirme dans ce projet).
         const targetContainer = cardKey === 'aggregated' ? aggregatedContainer : pixelContainer;
-        if (wrapper.parentElement !== targetContainer) {
+        const wasReparented = wrapper.parentElement !== targetContainer;
+        if (wasReparented) {
           targetContainer.appendChild(wrapper);
-          ctx.map.invalidateSize();
         }
         // Taille de carte AGRANDIE uniquement pour le role "agregee" --
         // le meme slot (1) sert aussi l'IQR meteo, qui doit garder la
         // taille normale des cartes de detail.
         const mapDiv = document.getElementById(`fwi-map-${i}`);
         const wantsBigMap = cardKey === 'aggregated';
-        if (mapDiv.classList.contains('aggregated-map') !== wantsBigMap) {
+        const classChanged = mapDiv.classList.contains('aggregated-map') !== wantsBigMap;
+        if (classChanged) {
           mapDiv.classList.toggle('aggregated-map', wantsBigMap);
           mapDiv.classList.toggle('fwi-national-map', !wantsBigMap);
+        }
+        return { cardKey, wantsBigMap, classChanged, needsResize: wasReparented || classChanged };
+      }
+
+      const roleResults = [0, 1, 2, 3].map(i => assignCardRole(i));
+
+      // PASSE 2 -- ASYNCHRONE, EN PARALLELE : maintenant que TOUS les
+      // deplacements/changements de classe sont faits, chaque carte peut
+      // mesurer sa taille reelle et definitive sans risque qu'un autre
+      // emplacement ne bouge encore sous ses pieds.
+      async function loadSingleCard(i) {
+        const role = roleResults[i];
+        if (!role) return; // wrapper cache (i >= cardKeys.length)
+        const { cardKey, wantsBigMap, needsResize } = role;
+        const ctx = mapContexts[i];
+
+        if (needsResize) {
+          await waitForNonZeroSize(ctx.map);
           ctx.map.invalidateSize();
           if (wantsBigMap) {
             // Cadrage INDEPENDANT et FIXE pour la carte agregee -- pas de
@@ -837,7 +902,7 @@
             // limites administratives, sans suivre le pan/zoom des
             // cartes de detail (cf. discussion).
             ctx.map.setMinZoom(1); // leve la contrainte partagee -- sinon fitBoundsRobust pourrait etre bride par sharedMinZoom (pense pour un conteneur plus petit)
-            const aggBounds = sharedGeoBounds ? sharedGeoBounds.pad(0.01) : L.latLngBounds([[45.78, 5.90], [47.87, 10.55]]);
+            const aggBounds = sharedGeoBounds ? sharedGeoBounds.pad(0.03) : L.latLngBounds([[45.78, 5.90], [47.87, 10.55]]);
             fitBoundsRobust(ctx.map, aggBounds);
             ctx.map.setMinZoom(ctx.map.getZoom()); // verrouille sur ce cadrage precis -- pas de dezoom possible, coherent avec "pas besoin de zoom" pour cette carte
             ctx.map.dragging.disable();
@@ -874,15 +939,19 @@
         if (!cardData) {
           ctx.currentValuesData = null;
           ctx.currentHourData = null;
-          continue;
+          return;
         }
 
         if (cardKey === 'aggregated') {
           // Rendu VECTORIEL -- vrais polygones GeoJSON colores par classe,
           // pas un raster (bords en escalier le long des frontieres
-          // administratives, signale comme moins lisible).
-          const geojson = await loadRegionsGeojsonOnce();
-          const valuesRes = await fetch(`data/processed/fwi/${cardData.values}?v=${cacheBust}`);
+          // administratives, signale comme moins lisible). Les 2 fetch
+          // (geojson + valeurs) sont INDEPENDANTS l'un de l'autre --
+          // lances en parallele via Promise.all plutot qu'en sequence.
+          const [geojson, valuesRes] = await Promise.all([
+            loadRegionsGeojsonOnce(),
+            fetch(`data/processed/fwi/${cardData.values}?v=${cacheBust}`),
+          ]);
           const p80Data = valuesRes.ok ? await valuesRes.json() : {};
           ctx.currentValuesData = p80Data; // {region_id: {p80, class}} -- reutilise pour le tooltip
           if (geojson) {
@@ -902,28 +971,39 @@
             }).addTo(ctx.map);
             if (ctx.regionsLayer) ctx.regionsLayer.bringToFront();
           }
-          continue;
+          return;
         }
 
+        // invalidateSize() FRAIS juste avant de positionner l'overlay --
+        // par securite supplementaire, meme si la passe 1 a deja stabilise
+        // le nombre de cartes partageant le conteneur avant toute mesure.
+        ctx.map.invalidateSize();
         ctx.overlayLayer = L.imageOverlay(`data/processed/fwi/${cardData.png}?v=${cacheBust}`, bounds, { opacity: 0.85 }).addTo(ctx.map);
         if (ctx.regionsLayer) ctx.regionsLayer.bringToFront();
 
-        if (cardData.values) {
-          const valuesRes = await fetch(`data/processed/fwi/${cardData.values}?v=${cacheBust}`);
-          ctx.currentValuesData = valuesRes.ok ? await valuesRes.json() : null;
-        } else {
-          // Cartes moyenne/max sans fichier de valeurs (cas residuel,
-          // normalement toujours present desormais) -- pas de tooltip
-          // detaille dans ce cas.
-          ctx.currentValuesData = null;
-        }
-
-        ctx.currentHourData = null;
-        if (cardKey === 'main' && dayEntry.hour_values) {
-          const hourRes = await fetch(`data/processed/fwi/${dayEntry.hour_values}?v=${cacheBust}`);
-          ctx.currentHourData = hourRes.ok ? await hourRes.json() : null;
-        }
+        // Les 2 fetch JSON (valeurs + donnees horaires) sont INDEPENDANTS
+        // l'un de l'autre -- lances en parallele plutot qu'en sequence.
+        const fetchPromises = [];
+        fetchPromises.push(cardData.values
+          ? fetch(`data/processed/fwi/${cardData.values}?v=${cacheBust}`).then(r => r.ok ? r.json() : null)
+          : Promise.resolve(null));
+        fetchPromises.push((cardKey === 'main' && dayEntry.hour_values)
+          ? fetch(`data/processed/fwi/${dayEntry.hour_values}?v=${cacheBust}`).then(r => r.ok ? r.json() : null)
+          : Promise.resolve(null));
+        const [valuesData, hourData] = await Promise.all(fetchPromises);
+        ctx.currentValuesData = valuesData;
+        ctx.currentHourData = hourData;
       }
+
+      // Les 4 cartes se chargent EN PARALLELE -- auparavant une boucle
+      // sequentielle (await dans un for), ou le temps total etait la
+      // SOMME de tous les allers-retours reseau plutot que leur MAXIMUM.
+      // Cause principale de la lenteur/du manque de fluidite signales.
+      await Promise.all([0, 1, 2, 3].map(i => loadSingleCard(i)));
+
+      aggregatedContainer.style.opacity = '1';
+      pixelContainer.style.opacity = '1';
+
 
       updateSharedLegend(dayEntry); // une seule fois, apres que toutes les cartes (donc leurs valeurs IQR eventuelles) soient chargees
 
@@ -1021,6 +1101,62 @@
     // Fonction PARTAGEE (pas nichee dans initMapInstance) -- necessaire
     // depuis loadAllCards() aussi, pour le cadrage independant de la
     // carte agregee (cf. discussion sur le decouplage du zoom).
+    // Attend ACTIVEMENT que le conteneur ait une taille reelle (pas juste
+    // "quelques frames d'animation", insuffisant en pratique avec cette
+    // mise en page complexe). Sonde la taille reelle toutes les 30ms,
+    // jusqu'a 3s maximum (garde-fou). Fonction PARTAGEE (pas nichee dans
+    // initMapInstance) -- necessaire aussi depuis loadSingleCard, au
+    // moment precis ou la carte agregee bascule vers sa grande taille
+    // (changement de classe CSS) : appeler fitBoundsRobust juste apres un
+    // invalidateSize() SANS attendre la stabilisation reelle du nouveau
+    // dimensionnement a produit un cadrage errone en pratique (confirme
+    // par analyse HAR -- tuiles a zoom 1, requetes WMTS en erreur 400).
+    function diagnoseZeroSizeContainer(container) {
+      // Diagnostic approfondi -- affiche l'etat display/visibility de
+      // CHAQUE ancetre, plus les dimensions exactes, pour voir la VRAIE
+      // cause au lieu de continuer a deviner (un ResizeObserver ne se
+      // declenche jamais sur un element display:none, par exemple --
+      // aucune boite de mise en page a observer).
+      console.warn('[DIAGNOSTIC taille nulle] Analyse de la chaine d ancetres :');
+      let el = container;
+      let depth = 0;
+      while (el && depth < 10) {
+        const cs = getComputedStyle(el);
+        const rect = el.getBoundingClientRect();
+        console.warn(`  [${depth}] <${el.tagName.toLowerCase()} id="${el.id || ''}" class="${el.className || ''}"> ` +
+          `display=${cs.display} visibility=${cs.visibility} ` +
+          `rect=${rect.width.toFixed(0)}x${rect.height.toFixed(0)} ` +
+          `position=${cs.position}`);
+        el = el.parentElement;
+        depth++;
+      }
+    }
+
+    async function waitForNonZeroSize(map, maxWaitMs = 3000) {
+      // Sondage simple par intervalles -- ResizeObserver ABANDONNE : son
+      // callback ne s'est PAS declenche de facon fiable dans cet
+      // environnement (confirme par diagnostic : la carte agregee avait
+      // une taille parfaitement valide, 1050x691, au moment du timeout,
+      // preuve que le callback n'avait jamais ete appele malgre un
+      // changement de taille bien reel). Retour a un mecanisme plus
+      // simple et plus previsible. La VRAIE cause de la taille nulle
+      // etait ailleurs -- un bug Safari CSS Grid + aspect-ratio (cf.
+      // pixel-maps-container, corrige en CSS) -- ce sondage n'est plus
+      // qu'un filet de securite, il devrait reussir tres vite en pratique
+      // maintenant que la cause reelle est traitee.
+      const container = map.getContainer();
+      const start = performance.now();
+      while (performance.now() - start < maxWaitMs) {
+        const size = map.getSize();
+        if (size.x > 0 && size.y > 0) return true;
+        await new Promise(r => setTimeout(r, 30));
+      }
+      console.warn(`[fitBoundsRobust] Conteneur toujours a taille nulle apres ${maxWaitMs}ms -- abandon de l attente, le cadrage risque d etre incorrect.`);
+      diagnoseZeroSizeContainer(container);
+      return false;
+    }
+
+
     function fitBoundsRobust(map, targetBounds, options) {
       map.fitBounds(targetBounds, { ...options, animate: false });
       let safety = 0;
@@ -1069,23 +1205,6 @@
         if (sharedGeoBounds === null) sharedGeoBounds = ctx.regionsLayer.getBounds();
       }
 
-      // CRUCIAL -- attend ACTIVEMENT que le conteneur ait une taille reelle
-      // (pas juste "2 frames d'animation", qui s'est revele insuffisant en
-      // pratique avec cette mise en page complexe -- barre laterale
-      // collante + grilles CSS peuvent prendre plus de 2 frames a se
-      // stabiliser). Sonde la taille reelle toutes les 30ms, jusqu'a 3s
-      // maximum (garde-fou) -- ne depend plus d'un nombre de frames
-      // suppose, juste de la condition reellement necessaire.
-      async function waitForNonZeroSize(map, maxWaitMs = 3000) {
-        const start = performance.now();
-        while (performance.now() - start < maxWaitMs) {
-          const size = map.getSize();
-          if (size.x > 0 && size.y > 0) return true;
-          await new Promise(r => setTimeout(r, 30));
-        }
-        console.warn('[fitBoundsRobust] Conteneur toujours a taille nulle apres 3s -- abandon de l attente, le cadrage risque d etre incorrect.');
-        return false;
-      }
       await waitForNonZeroSize(ctx.map);
       ctx.map.invalidateSize();
 
@@ -1537,19 +1656,17 @@
           const aggCtx = mapContexts.find(ctx => ctx.cardKey === 'aggregated');
           if (aggCtx) {
             aggCtx.map.setMinZoom(1);
-            const aggBounds = sharedGeoBounds ? sharedGeoBounds.pad(0.01) : L.latLngBounds([[45.78, 5.90], [47.87, 10.55]]);
+            const aggBounds = sharedGeoBounds ? sharedGeoBounds.pad(0.03) : L.latLngBounds([[45.78, 5.90], [47.87, 10.55]]);
             fitBoundsRobust(aggCtx.map, aggBounds);
             aggCtx.map.setMinZoom(aggCtx.map.getZoom());
           }
         }
 
-        // Declenchement FORCE juste apres le chargement initial -- meme
-        // effet qu'ouvrir les DevTools manuellement, mais automatique.
-        // Plusieurs tentatives espacees (500ms, 1500ms, 3000ms) : la
-        // mise en page peut mettre un temps variable a se stabiliser
-        // selon la machine/le navigateur, un seul essai pourrait tomber
-        // encore trop tot.
-        [500, 1500, 3000].forEach(delay => setTimeout(recomputeAllMapsFit, delay));
+        // Le declenchement force a delais fixes (500/1500/3000ms) reste
+        // retire -- redondant maintenant que le cadrage initial attend
+        // (sondage simple, cf. waitForNonZeroSize) la vraie taille du
+        // conteneur avant de cadrer, au lieu de sonder a l'aveugle sans
+        // jamais reessayer ensuite.
 
         // Recalcul CENTRALISE au redimensionnement -- une seule fois pour
         // les 4 cartes ensemble (pas un gestionnaire par carte, qui

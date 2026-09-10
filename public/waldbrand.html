@@ -99,6 +99,7 @@
   </header>
 
   <nav id="sticky-nav" class="sticky-nav">
+    <a href="index.html" class="home-link nav-home-link" id="nav-home-link" title="Retour à l'accueil" style="display:none;">&larr;</a>
     <button id="nav-overview-btn" class="nav-btn" data-target="overview-section">Aktuelle Gefahrenlage</button>
     <button id="nav-regional-btn" class="nav-btn" data-target="regional-section">Vergangene Ereignisse</button>
   </nav>
@@ -568,6 +569,18 @@
         document.getElementById(btn.dataset.target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
+
+    // Fleche de retour dans le menu flottant -- visible uniquement quand
+    // l'en-tete (avec sa propre fleche) a completement disparu du
+    // defilement, pour permettre de revenir a l'accueil rapidement sans
+    // avoir a remonter tout en haut de la page.
+    const headerEl = document.querySelector('header');
+    const navHomeLink = document.getElementById('nav-home-link');
+    if (headerEl && navHomeLink) {
+      new IntersectionObserver(([entry]) => {
+        navHomeLink.style.display = entry.isIntersecting ? 'none' : 'inline-flex';
+      }).observe(headerEl);
+    }
 
     // Met en valeur le bouton correspondant a la section visible
     const sectionIds = ['overview-section', 'regional-section'];

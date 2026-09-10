@@ -29,6 +29,10 @@
     </div>
   </header>
 
+  <nav id="sticky-nav-arrow-only" class="sticky-nav" style="display:none;">
+    <a href="index.html" class="home-link nav-home-link" title="Retour à l'accueil">&larr;</a>
+  </nav>
+
   <main>
     <section class="page-section">
       <div class="chart-block">
@@ -363,13 +367,24 @@
         const dataBounds = layerGroup.getBounds();
         console.log(`[DIAGNOSTIC ${metric.mapId}] Taille conteneur : ${size.x}x${size.y} (ratio ${(size.x/size.y).toFixed(3)})`);
         console.log(`[DIAGNOSTIC ${metric.mapId}] Bornes des donnees (regions) :`, dataBounds.toBBoxString());
-        fitBoundsRobust(map, dataBounds, [10, 10]);
+        fitBoundsRobust(map, dataBounds, [30, 30]);
         console.log(`[DIAGNOSTIC ${metric.mapId}] Zoom final : ${map.getZoom()}, bornes REELLEMENT visibles :`, map.getBounds().toBBoxString());
         console.log(`[DIAGNOSTIC ${metric.mapId}] Bornes demandees entierement contenues ?`, map.getBounds().contains(dataBounds));
       }));
+      // Re-verification PLUS TARDIVE (apres chargement complet de la
+      // page, pas juste 2 frames d'animation) -- filet de securite pour
+      // une fine bande de tuiles manquante en bas des cartes, signalee en
+      // pratique : soit un contenu autour de la carte (legende construite
+      // dynamiquement) modifie legerement la mise en page apres le
+      // premier cadrage, soit force simplement Leaflet a recalculer sa
+      // grille de tuiles (contourne un eventuel arrondi de bord).
+      window.addEventListener('load', () => {
+        map.invalidateSize();
+        fitBoundsRobust(map, layerGroup.getBounds(), [30, 30]);
+      });
       window.addEventListener('resize', () => {
         map.invalidateSize();
-        fitBoundsRobust(map, layerGroup.getBounds(), [10, 10]);
+        fitBoundsRobust(map, layerGroup.getBounds(), [30, 30]);
       });
 
       mapsState[metric.key] = { map, layerGroup };
@@ -547,6 +562,21 @@
         const el = document.getElementById('geojson-warning');
         if (el) { el.style.display = 'block'; el.textContent = `${t('dataUnavailable')} (${err.message})`; }
       }
+    }
+
+    // Barre flottante reduite a la fleche de retour -- visible uniquement
+    // quand l'en-tete (avec sa propre fleche) a completement disparu du
+    // defilement, pour permettre de revenir a l'accueil rapidement sans
+    // avoir a remonter tout en haut de la page. Contrairement aux pages
+    // avec une vraie navigation par sections, cette barre ne contient
+    // QUE la fleche -- on affiche/masque la barre entiere, pas juste son
+    // contenu.
+    const headerEl = document.querySelector('header');
+    const arrowOnlyNav = document.getElementById('sticky-nav-arrow-only');
+    if (headerEl && arrowOnlyNav) {
+      new IntersectionObserver(([entry]) => {
+        arrowOnlyNav.style.display = entry.isIntersecting ? 'none' : 'flex';
+      }).observe(headerEl);
     }
 
     init();
