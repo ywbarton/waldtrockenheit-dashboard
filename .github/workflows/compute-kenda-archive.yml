@@ -24,9 +24,12 @@ name: Compute KENDA daily archive
 # sont telecharges/mis a jour/reuploades a chaque execution, jamais
 # commites dans git directement.
 
+# Declenchement : cron-job.org (externe), pas le cron interne de GitHub
+# -- retire volontairement suite a une fiabilite insuffisante confirmee
+# en pratique sur ce depot prive. workflow_dispatch reste disponible
+# pour un declenchement manuel depuis l'onglet Actions si besoin.
+
 on:
-  schedule:
-    - cron: '7 12 * * *'
   workflow_dispatch:
 
 env:

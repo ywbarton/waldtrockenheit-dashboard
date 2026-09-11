@@ -16,9 +16,13 @@ name: Fetch KENDA hourly cache
 # (cf. FWI_STATE_RELEASE_TAG ci-dessous, a creer une fois manuellement
 # si besoin : gh release create fwi-state --notes "Etat rotatif pipeline FWI").
 
+# Declenchement : cron-job.org (externe), pas le cron interne de GitHub
+# -- retire volontairement suite a une fiabilite insuffisante confirmee
+# en pratique sur ce depot prive (executions horaires trouvees espacees
+# de 4-6h au lieu d'une par heure). workflow_dispatch reste disponible
+# pour un declenchement manuel depuis l'onglet Actions si besoin.
+
 on:
-  schedule:
-    - cron: '5 * * * *'  # 5 min apres chaque heure pleine -- petite marge pour la publication
   workflow_dispatch:  # permet un declenchement manuel depuis l'onglet Actions, utile pour tester
 
 env:

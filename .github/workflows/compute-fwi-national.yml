@@ -18,9 +18,13 @@ name: Compute and render FWI national forecast
 # ronde) -- pertinent suite a une premiere occurrence programmee
 # manquante, sans cause locale identifiee.
 
+# Declenchement : cron-job.org (externe), pas le cron interne de GitHub
+# -- retire volontairement suite a une fiabilite insuffisante confirmee
+# en pratique sur ce depot prive (declenchements retardes de plusieurs
+# heures ou manques, cf. discussion). workflow_dispatch reste disponible
+# pour un declenchement manuel depuis l'onglet Actions si besoin.
+
 on:
-  schedule:
-    - cron: '7 4 * * *'
   workflow_dispatch:
 
 env:
