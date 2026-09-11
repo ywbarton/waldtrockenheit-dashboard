@@ -232,7 +232,7 @@
         navAggregated: 'Warnstufe', navPixel: 'Detail', navHourly: 'Stündlicher Verlauf',
         aggregatedSectionTitle: 'Warnstufe (aggregiert nach Warnregion)',
         pixelMapsSectionTitle: 'Detailkarten (Rasterdaten)',
-        hourlyMeanLabel: 'Ensemble-Mittel', hourlyMaxLabel: 'Ensemble-Maximum',
+        hourlyMeanLabel: 'Ensemble-Mittel', hourlyMaxLabel: 'Ensemble-Maximum', hourlyKendaLabel: 'KENDA (beobachtet)', hourlyObservedLabel: 'Beobachtung', hourlyForecastLabel: 'Prognose',
       },
       fr: {
         pageTitle: 'Prévision FWI horaire — Suisse',
@@ -265,7 +265,7 @@
         navAggregated: 'Alerte', navPixel: 'Détail', navHourly: 'Évolution horaire',
         aggregatedSectionTitle: 'Niveau d\'alerte (agrégé par région)',
         pixelMapsSectionTitle: 'Cartes détaillées (données pixel)',
-        hourlyMeanLabel: 'Moyenne d\'ensemble', hourlyMaxLabel: 'Maximum d\'ensemble',
+        hourlyMeanLabel: 'Moyenne d\'ensemble', hourlyMaxLabel: 'Maximum d\'ensemble', hourlyKendaLabel: 'KENDA (observe)', hourlyObservedLabel: 'Observation', hourlyForecastLabel: 'Prevision',
       },
       it: {
         pageTitle: 'Previsione FWI oraria — Svizzera',
@@ -298,7 +298,7 @@
         navAggregated: 'Allerta', navPixel: 'Dettaglio', navHourly: 'Andamento orario',
         aggregatedSectionTitle: 'Livello di allerta (aggregato per regione)',
         pixelMapsSectionTitle: 'Mappe dettagliate (dati pixel)',
-        hourlyMeanLabel: 'Media dell\'insieme', hourlyMaxLabel: 'Massimo dell\'insieme',
+        hourlyMeanLabel: 'Media dell\'insieme', hourlyMaxLabel: 'Massimo dell\'insieme', hourlyKendaLabel: 'KENDA (osservato)', hourlyObservedLabel: 'Osservazione', hourlyForecastLabel: 'Previsione',
       },
       en: {
         pageTitle: 'Hourly FWI forecast — Switzerland',
@@ -331,7 +331,7 @@
         navAggregated: 'Alert', navPixel: 'Detail', navHourly: 'Hourly evolution',
         aggregatedSectionTitle: 'Alert level (aggregated by region)',
         pixelMapsSectionTitle: 'Detailed maps (pixel data)',
-        hourlyMeanLabel: 'Ensemble mean', hourlyMaxLabel: 'Ensemble max',
+        hourlyMeanLabel: 'Ensemble mean', hourlyMaxLabel: 'Ensemble max', hourlyKendaLabel: 'KENDA (observed)', hourlyObservedLabel: 'Observation', hourlyForecastLabel: 'Forecast',
       },
     };
 
@@ -344,6 +344,7 @@
     let cacheBust = ''; // derive de manifest.run_datetime_utc -- evite qu'un navigateur serve un PNG/JSON en cache d'un run precedent apres un recalcul
     let regionData = null; // { shape:[h,w], values:[...] } -- codes region (1-6), pour afficher le nom au survol
     let alertRegionDominantClimate = null; // {region_id: code_region_climatique} -- pour savoir quels seuils appliquer aux bandes de fond du graphique
+    let kendaHourlyData = null; // {indicateur_court: {region_id: [72 valeurs, historique glissant 3 jours]}} -- pour la comparaison prevision/observe sur le graphique horaire
     let regionThresholds = null; // {indicateur: {code_region_climatique: [seuil_bas, seuil_modere, seuil_eleve, seuil_tresEleve]}}
     let alertRegionData = null; // meme format, codes region d'alerte -- pour savoir sur quelle region l'utilisateur a clique
 
@@ -587,24 +588,58 @@
         }
       }
 
+      // Historique KENDA (observe) -- superpose a la prevision pour
+      // visualiser l'erreur. Utilise son PROPRE tableau x (pas xLabels,
+      // qui reste celui de la prevision seule) -- Plotly n'exige pas que
+      // toutes les traces partagent le meme axe x, chacune n'a besoin que
+      // de couvrir sa propre plage. Fenetre KENDA : 3 jours se terminant
+      // exactement a la meme heure ou commence la prevision (J0, midi
+      // LST) -- meme convention de decoupage journalier des deux cotes
+      // (confirme : windowStartDate() cote JS et local_noon_utc() cote
+      // Python), donc les deux segments s'enchainent sans discontinuite.
+      let kendaXLabels = [];
+      const kendaKey = HOURLY_KEY_MAP[currentIndicator];
+      const kendaSeries = kendaHourlyData?.[kendaKey]?.[selectedHourlyRegionId];
+      if (kendaSeries && kendaSeries.length > 0) {
+        const kendaDays = Math.ceil(kendaSeries.length / 24);
+        for (let day = 0; day < kendaDays; day++) {
+          for (let h = 0; h < 24 && kendaXLabels.length < kendaSeries.length; h++) {
+            kendaXLabels.push(formatMultiDayHourLabel(day - kendaDays, h));
+          }
+        }
+        const kendaIsPrecip = kendaKey === 'precip';
+        traces.push(kendaIsPrecip
+          ? { x: kendaXLabels, y: kendaSeries, type: 'bar', name: t('hourlyKendaLabel'), marker: { color: '#16a085', opacity: 0.5 } }
+          : { x: kendaXLabels, y: kendaSeries, mode: 'lines', name: t('hourlyKendaLabel'), line: { color: '#16a085', width: 2, dash: 'dashdot' } });
+        const kendaFinite = kendaSeries.filter(v => v !== null && !isNaN(v));
+        if (kendaFinite.length > 0) {
+          curveMaxValue = Math.max(curveMaxValue, ...kendaFinite);
+          curveMinValue = Math.min(curveMinValue, ...kendaFinite);
+        }
+      }
+
       // Un seul chiffre apres la virgule au survol -- Plotly affiche
       // sinon la valeur brute non arrondie (potentiellement de nombreuses
       // decimales). Applique uniformement a toutes les traces en une
       // passe, plutot que de repeter le meme hovertemplate a chaque point
-      // de construction ci-dessus.
-      traces.forEach(tr => { tr.hovertemplate = '%{y:.1f}<extra></extra>'; });
+      // de construction ci-dessus. %{x} inclus -- l'heure (deja au format
+      // lisible "jou. Hh" via xLabels) manquait du tooltip auparavant.
+      traces.forEach(tr => { tr.hovertemplate = '%{x} : %{y:.1f}<extra></extra>'; });
 
-      // Optimisation des etiquettes de l'axe X -- avec 96h concatenees,
-      // afficher toutes les etiquettes serait illisible. Approche
-      // dynamique : vise environ 16 etiquettes visibles, peu importe le
+      // Optimisation des etiquettes de l'axe X -- avec l'historique KENDA
+      // en plus des 96h de prevision, afficher toutes les etiquettes
+      // serait illisible. Approche dynamique : vise environ 16 etiquettes
+      // visibles sur la plage COMBINEE (historique + prevision), peu
+      // importe le nombre total d'heures.
+      const allTimelineLabels = [...kendaXLabels, ...xLabels];      // dynamique : vise environ 16 etiquettes visibles, peu importe le
       // nombre total d'heures (fonctionne aussi bien si des jours
       // manquent -- moins de 96 points au total).
       const targetTickCount = 16;
-      const tickStep = Math.max(1, Math.round(xLabels.length / targetTickCount));
+      const tickStep = Math.max(1, Math.round(allTimelineLabels.length / targetTickCount));
       const tickvals = [], ticktext = [];
-      for (let i = 0; i < xLabels.length; i += tickStep) {
-        tickvals.push(xLabels[i]);
-        ticktext.push(xLabels[i]);
+      for (let i = 0; i < allTimelineLabels.length; i += tickStep) {
+        tickvals.push(allTimelineLabels[i]);
+        ticktext.push(allTimelineLabels[i]);
       }
 
       // Bandes de fond colorees par degre de danger -- permet de situer
@@ -649,12 +684,34 @@
         }
       }
 
+      // Repere visuel entre l'historique observe (KENDA) et la prevision
+      // (ICON) -- sans lui, la coupure ou la courbe KENDA s'arrete n'est
+      // pas evidente a comprendre au premier coup d'oeil. Trait vertical
+      // fin + 2 fleches en sens oppose, uniquement si de l'historique
+      // KENDA est effectivement present sur ce graphique.
+      const annotations = [];
+      if (kendaXLabels.length > 0) {
+        const boundaryX = xLabels[0]; // premiere heure de la prevision -- tout ce qui precede est observe
+        shapes.push({
+          type: 'line', xref: 'x', x0: boundaryX, x1: boundaryX,
+          yref: 'paper', y0: 0, y1: 1,
+          line: { color: '#333333', width: 1, dash: 'dot' },
+        });
+        annotations.push(
+          { x: boundaryX, y: 1.08, yref: 'paper', xref: 'x', text: `← ${t('hourlyObservedLabel')}`,
+            showarrow: false, xanchor: 'right', font: { size: 11, color: '#555555' } },
+          { x: boundaryX, y: 1.08, yref: 'paper', xref: 'x', text: `${t('hourlyForecastLabel')} →`,
+            showarrow: false, xanchor: 'left', font: { size: 11, color: '#555555' } },
+        );
+      }
+
       const layout = {
-        margin: { l: 50, r: compareKey ? 50 : 20, t: 10, b: 60 },
+        margin: { l: 50, r: compareKey ? 50 : 20, t: 30, b: 60 }, // marge haute agrandie (10->30) -- laisse la place aux annotations Observations/Prevision, sinon rognees
         xaxis: { title: '', tickvals, ticktext, tickangle: -45 },
         yaxis: { title: t('indicators')[currentIndicator], tickformat: '.1f', range: [yAxisMin, yAxisMax], autorange: false }, // autorange:false explicite -- elimine toute ambiguite sur une possible influence des shapes (bandes) sur l'echelle automatique
         legend: { orientation: 'h', y: -0.25 },
         shapes,
+        annotations,
       };
       if (compareKey) {
         // La cle yaxis2 ne doit EXISTER que si une comparaison est active
@@ -1615,6 +1672,12 @@
           regionThresholds = thresholdsRes.ok ? await thresholdsRes.json() : null;
         } catch (err) {
           console.warn('Seuils regionaux non charges -- pas de bandes de fond sur le graphique :', err);
+        }
+        try {
+          const kendaRes = await fetch(`data/processed/fwi/hourly_by_region_kenda.json?v=${cacheBust}`);
+          kendaHourlyData = kendaRes.ok ? await kendaRes.json() : null;
+        } catch (err) {
+          console.warn('Donnees KENDA horaires non chargees -- pas de comparaison prevision/observe sur le graphique :', err);
         }
 
         applyStaticTranslations();
