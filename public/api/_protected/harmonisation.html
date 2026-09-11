@@ -537,7 +537,7 @@
       try {
         const [geoRes, statsRes] = await Promise.all([
           fetch('data/processed/waldbrand_regions.geojson'),
-          fetch('data/processed/canton_harmonization.json'),
+          fetch('/api/harmonisation-data'),
         ]);
 
         if (!geoRes.ok) throw new Error(t('dataUnavailable'));
