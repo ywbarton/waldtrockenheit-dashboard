@@ -54,6 +54,26 @@ jobs:
       - name: Generer les cartes et le manifeste
         run: python scripts/render_fwi_maps.py
 
+      # FWI horaire KENDA (historique glissant, comparaison prevision/
+      # observe) -- produit par compute-kenda-archive.yml, publie ICI
+      # (pas dans ce dernier) pour centraliser la responsabilite "donnees
+      # publiques servies au frontend" dans un seul workflow. NON-
+      # BLOQUANT : peut ne pas encore exister (premiers jours de mise en
+      # service, ou echec de cette etape annexe cote archive) -- la
+      # prevision elle-meme ne doit jamais en dependre.
+      - name: Recuperer le FWI horaire KENDA (comparaison prevision/observe)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download "$FWI_STATE_RELEASE_TAG" --repo ${{ github.repository }} \
+            --pattern "hourly_by_region_kenda.json" --dir /tmp --clobber \
+            || echo "Pas de donnees KENDA horaires disponibles pour l'instant -- normal les premiers jours."
+          if [ -f /tmp/hourly_by_region_kenda.json ]; then
+            mkdir -p public/data/processed/fwi
+            cp /tmp/hourly_by_region_kenda.json public/data/processed/fwi/hourly_by_region_kenda.json
+          fi
+
       - name: Committer et pousser les donnees rendues
         run: |
           git config user.name "github-actions[bot]"

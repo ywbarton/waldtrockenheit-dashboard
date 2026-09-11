@@ -66,3 +66,23 @@ jobs:
         run: |
           tar -czf /tmp/fwi-spinup.tar.gz -C data/raw/ $(cd data/raw/ && ls ffmc*.tif dmc*.tif dc*.tif 2>/dev/null)
           gh release upload "$FWI_STATE_RELEASE_TAG" /tmp/fwi-spinup.tar.gz --repo ${{ github.repository }} --clobber
+
+      # Calcul FWI horaire KENDA (historique glissant 3 jours) -- pour
+      # comparaison prevision/observe sur le graphique. NON-BLOQUANT
+      # (continue-on-error) : l'archive quotidienne elle-meme (etape
+      # precedente) est la sortie PRIORITAIRE de ce workflow, ne doit
+      # jamais etre compromise par l'echec d'une fonctionnalite annexe.
+      - name: Calculer le FWI horaire KENDA (historique glissant)
+        continue-on-error: true
+        run: python scripts/compute_kenda_hourly_fwi.py
+
+      - name: Uploader le FWI horaire KENDA
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f data/fwi_intermediate/hourly_by_region_kenda.json ]; then
+            gh release upload "$FWI_STATE_RELEASE_TAG" data/fwi_intermediate/hourly_by_region_kenda.json --repo ${{ github.repository }} --clobber
+          else
+            echo "Fichier hourly_by_region_kenda.json non genere -- rien a uploader (cf. etape precedente pour la cause)."
+          fi

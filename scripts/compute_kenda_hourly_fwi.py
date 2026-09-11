@@ -1,0 +1,125 @@
+"""
+Calcule les 6 indices FWI (+ parametres meteo) HEURE PAR HEURE a partir
+du cache KENDA, sur un historique glissant de 3 jours -- destine a etre
+superpose a la prevision (ICON) sur le graphique horaire, pour comparer
+visuellement prevision et observation reelle (et donc estimer l'erreur
+de prevision).
+
+Reutilise EXACTEMENT la meme fonction que la prevision elle-meme
+(compute_window_indices_grid, compute_fwi_national.py) -- meme cascade
+FFMC horaire / DMC-DC quotidien / ISI-BUI-FWI derives -- appliquee JOUR
+PAR JOUR (chainage ffmc0/dmc0/dc0 entre journees, memes bornes
+midi-a-midi LST que le reste du projet), plutot qu'en un seul bloc de
+plusieurs jours : la fonction ne recalcule DMC/DC qu'UNE fois par appel
+(pensee a l'origine pour une fenetre de 24h exactement, cf. le run
+quotidien de la prevision), pas pour plusieurs jours d'affilee.
+
+Retention : 3 jours d'historique glissant -- decide explicitement comme
+alternative a une archive climatologique complete (jugee trop lourde en
+stockage pour l'instant, cf. discussion). La retention existante des
+fichiers de spin-up quotidiens (compute_kenda_archive.py, marge de 3
+jours) couvre deja exactement ce qu'il faut pour chainer 3 jours de
+calcul horaire -- aucune modification necessaire de ce cote.
+
+Sortie : hourly_by_region_kenda.json, meme structure que
+hourly_by_region_control_J{n}.json (deja utilise par le frontend) --
+{indicateur: {region_id: [valeurs concatenees sur les 3 jours, dans
+l'ordre chronologique]}} -- directement compatible avec le graphique
+horaire existant, moyennant l'ajout d'une trace supplementaire cote JS.
+"""
+
+import datetime as dt
+import json
+
+import numpy as np
+import rasterio
+
+from compute_fwi_national import (
+    LST_OFFSET,
+    OUTPUT_DIR,
+    compute_window_indices_grid,
+    local_noon_utc,
+    log,
+)
+from compute_kenda_archive import load_kenda_window_from_cache, load_or_bootstrap_spinup
+from regrid_icon import CH_BOUNDS_LV95, DEFAULT_RESOLUTION_M, build_target_grid, grid_cell_latlon
+
+HISTORY_DAYS = 3  # jours glissants a conserver/afficher -- decide explicitement, cf. docstring
+OUTPUT_FILENAME = "hourly_by_region_kenda.json"
+
+
+def main():
+    try:
+        log("=" * 70)
+        log("FWI HORAIRE KENDA (historique glissant, comparaison prevision/observe) -- demarrage")
+        log("=" * 70)
+
+        now_utc = dt.datetime.now(dt.timezone.utc)
+        today = now_utc.astimezone(LST_OFFSET).date()
+
+        grid_x, grid_y, _, _ = build_target_grid(CH_BOUNDS_LV95, DEFAULT_RESOLUTION_M)
+        lat_grid, _ = grid_cell_latlon(grid_x, grid_y)
+
+        alert_region_tif = OUTPUT_DIR / "alert_region_id.tif"
+        if not alert_region_tif.exists():
+            raise FileNotFoundError(
+                f"Grille des regions d'alerte introuvable : {alert_region_tif} -- "
+                f"necessaire pour l'agregation par region (build_alert_region_mapping.py)."
+            )
+        with rasterio.open(alert_region_tif) as src:
+            alert_region_grid = src.read(1)
+        alert_region_ids = np.unique(alert_region_grid)
+        alert_region_ids = alert_region_ids[alert_region_ids != 0]
+        log(f"  Regions d'alerte chargees : {len(alert_region_ids)} regions.")
+
+        # Traite les jours du PLUS ANCIEN au PLUS RECENT -- necessaire
+        # pour que le chainage ffmc0/dmc0/dc0 (via le spin-up de la veille
+        # de CHAQUE jour) suive l'ordre chronologique naturel.
+        combined_hourly = {}  # {indicateur: {region_id: [valeurs concatenees, ordre chronologique]}}
+        days_processed = 0
+
+        for day_back in range(HISTORY_DAYS - 1, -1, -1):
+            day_date = today - dt.timedelta(days=day_back)
+            window_start = local_noon_utc(day_date - dt.timedelta(days=1))
+            window_end = local_noon_utc(day_date)
+
+            try:
+                window_data = load_kenda_window_from_cache(window_start, window_end)
+            except RuntimeError as err:
+                log(f"  Jour {day_date} : fenetre incomplete, ignore -- {err}")
+                continue
+
+            spinup = load_or_bootstrap_spinup(day_date - dt.timedelta(days=1), grid_shape=lat_grid.shape)
+            result = compute_window_indices_grid(
+                window_data, day_date.month, lat_grid,
+                spinup["ffmc"], spinup["dmc"], spinup["dc"],
+                alert_region_grid=alert_region_grid, region_ids=alert_region_ids,
+            )
+
+            for key, by_region in result["hourly_by_region"].items():
+                combined_hourly.setdefault(key, {})
+                for rid, values in by_region.items():
+                    combined_hourly[key].setdefault(str(rid), [])
+                    combined_hourly[key][str(rid)].extend(values)
+
+            days_processed += 1
+            log(f"  Jour {day_date} : 24h ajoutees.")
+
+        if days_processed == 0:
+            log("ATTENTION : aucun jour complet disponible dans le cache -- fichier de sortie non genere.")
+            return
+
+        out_path = OUTPUT_DIR / OUTPUT_FILENAME
+        with open(out_path, "w") as f:
+            json.dump(combined_hourly, f)
+        log(f"Sauvegarde : {out_path} ({days_processed}/{HISTORY_DAYS} jour(s) inclus).")
+
+        log("Termine.")
+
+    except Exception as err:
+        log(f"ERREUR : {err}")
+        raise
+
+
+if __name__ == "__main__":
+    main()
