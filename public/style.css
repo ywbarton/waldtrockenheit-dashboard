@@ -179,13 +179,6 @@ h1 {
   right: 16px;
 }
 
-.landing-badge-lock {
-  position: absolute;
-  top: 44px; /* empile sous le badge BETA, evite la superposition (les deux partagent la meme position de base) */
-  right: 16px;
-  font-size: 14px;
-}
-
 .landing-box h2 {
   margin: 0 0 10px 0;
   font-size: 20px;
