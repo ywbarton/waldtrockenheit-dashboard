@@ -1,0 +1,826 @@
+{
+  "meta": {
+    "data_as_of": "2026-09-12",
+    "n_cantons_analyzed": 10
+  },
+  "cantons": {
+    "Bern": {
+      "n_regions": 48,
+      "n_active_days": 553,
+      "concordance_pct": 55.9,
+      "n_clusters_proposed": 2
+    },
+    "Freiburg": {
+      "n_regions": 7,
+      "n_active_days": 487,
+      "concordance_pct": 84.8,
+      "n_clusters_proposed": 1
+    },
+    "Graubünden": {
+      "n_regions": 20,
+      "n_active_days": 1302,
+      "concordance_pct": 3.8,
+      "n_clusters_proposed": 11
+    },
+    "Jura": {
+      "n_regions": 3,
+      "n_active_days": 496,
+      "concordance_pct": 98.6,
+      "n_clusters_proposed": 1
+    },
+    "Neuenburg": {
+      "n_regions": 4,
+      "n_active_days": 505,
+      "concordance_pct": 75.2,
+      "n_clusters_proposed": 1
+    },
+    "Solothurn": {
+      "n_regions": 6,
+      "n_active_days": 538,
+      "concordance_pct": 90.1,
+      "n_clusters_proposed": 1
+    },
+    "St. Gallen": {
+      "n_regions": 9,
+      "n_active_days": 661,
+      "concordance_pct": 43.7,
+      "n_clusters_proposed": 2
+    },
+    "Tessin": {
+      "n_regions": 3,
+      "n_active_days": 823,
+      "concordance_pct": 58.6,
+      "n_clusters_proposed": 2
+    },
+    "Waadt": {
+      "n_regions": 3,
+      "n_active_days": 479,
+      "concordance_pct": 71.8,
+      "n_clusters_proposed": 1
+    },
+    "Wallis": {
+      "n_regions": 23,
+      "n_active_days": 917,
+      "concordance_pct": 1.7,
+      "n_clusters_proposed": 9
+    }
+  },
+  "regions": {
+    "301": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "302": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "303": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "304": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "305": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "306": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "307": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "308": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "309": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "310": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "311": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "312": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "313": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 2,
+      "cluster_size": 16
+    },
+    "314": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "315": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "316": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "317": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "318": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 2,
+      "cluster_size": 16
+    },
+    "319": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 2,
+      "cluster_size": 16
+    },
+    "320": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 2,
+      "cluster_size": 16
+    },
+    "321": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "322": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 2,
+      "cluster_size": 16
+    },
+    "323": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 2,
+      "cluster_size": 16
+    },
+    "324": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 2,
+      "cluster_size": 16
+    },
+    "325": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 2,
+      "cluster_size": 16
+    },
+    "326": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 2,
+      "cluster_size": 16
+    },
+    "327": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "328": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 2,
+      "cluster_size": 16
+    },
+    "329": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 2,
+      "cluster_size": 16
+    },
+    "330": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 2,
+      "cluster_size": 16
+    },
+    "331": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "332": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "333": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "334": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "335": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 2,
+      "cluster_size": 16
+    },
+    "336": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "337": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 2,
+      "cluster_size": 16
+    },
+    "338": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 2,
+      "cluster_size": 16
+    },
+    "339": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "340": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "341": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "342": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "343": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 2,
+      "cluster_size": 16
+    },
+    "344": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "345": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "346": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "347": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "350": {
+      "canton": "Bern",
+      "n_active_days": 553,
+      "cluster_id": 1,
+      "cluster_size": 32
+    },
+    "700": {
+      "canton": "Freiburg",
+      "n_active_days": 487,
+      "cluster_id": 1,
+      "cluster_size": 7
+    },
+    "701": {
+      "canton": "Freiburg",
+      "n_active_days": 487,
+      "cluster_id": 1,
+      "cluster_size": 7
+    },
+    "702": {
+      "canton": "Freiburg",
+      "n_active_days": 487,
+      "cluster_id": 1,
+      "cluster_size": 7
+    },
+    "703": {
+      "canton": "Freiburg",
+      "n_active_days": 487,
+      "cluster_id": 1,
+      "cluster_size": 7
+    },
+    "704": {
+      "canton": "Freiburg",
+      "n_active_days": 487,
+      "cluster_id": 1,
+      "cluster_size": 7
+    },
+    "705": {
+      "canton": "Freiburg",
+      "n_active_days": 487,
+      "cluster_id": 1,
+      "cluster_size": 7
+    },
+    "706": {
+      "canton": "Freiburg",
+      "n_active_days": 487,
+      "cluster_id": 1,
+      "cluster_size": 7
+    },
+    "1000": {
+      "canton": "Graubünden",
+      "n_active_days": 1302,
+      "cluster_id": 1,
+      "cluster_size": 3
+    },
+    "1001": {
+      "canton": "Graubünden",
+      "n_active_days": 1302,
+      "cluster_id": 2,
+      "cluster_size": 5
+    },
+    "1002": {
+      "canton": "Graubünden",
+      "n_active_days": 1302,
+      "cluster_id": 3,
+      "cluster_size": 2
+    },
+    "1003": {
+      "canton": "Graubünden",
+      "n_active_days": 1302,
+      "cluster_id": 2,
+      "cluster_size": 5
+    },
+    "1004": {
+      "canton": "Graubünden",
+      "n_active_days": 1302,
+      "cluster_id": 1,
+      "cluster_size": 3
+    },
+    "1005": {
+      "canton": "Graubünden",
+      "n_active_days": 1302,
+      "cluster_id": 2,
+      "cluster_size": 5
+    },
+    "1006": {
+      "canton": "Graubünden",
+      "n_active_days": 1302,
+      "cluster_id": 4,
+      "cluster_size": 1
+    },
+    "1007": {
+      "canton": "Graubünden",
+      "n_active_days": 1302,
+      "cluster_id": 2,
+      "cluster_size": 5
+    },
+    "1008": {
+      "canton": "Graubünden",
+      "n_active_days": 1302,
+      "cluster_id": 2,
+      "cluster_size": 5
+    },
+    "1009": {
+      "canton": "Graubünden",
+      "n_active_days": 1302,
+      "cluster_id": 5,
+      "cluster_size": 2
+    },
+    "1010": {
+      "canton": "Graubünden",
+      "n_active_days": 1302,
+      "cluster_id": 5,
+      "cluster_size": 2
+    },
+    "1011": {
+      "canton": "Graubünden",
+      "n_active_days": 1302,
+      "cluster_id": 1,
+      "cluster_size": 3
+    },
+    "1012": {
+      "canton": "Graubünden",
+      "n_active_days": 1302,
+      "cluster_id": 6,
+      "cluster_size": 1
+    },
+    "1013": {
+      "canton": "Graubünden",
+      "n_active_days": 1302,
+      "cluster_id": 7,
+      "cluster_size": 2
+    },
+    "1014": {
+      "canton": "Graubünden",
+      "n_active_days": 1302,
+      "cluster_id": 7,
+      "cluster_size": 2
+    },
+    "1015": {
+      "canton": "Graubünden",
+      "n_active_days": 1302,
+      "cluster_id": 3,
+      "cluster_size": 2
+    },
+    "1016": {
+      "canton": "Graubünden",
+      "n_active_days": 1302,
+      "cluster_id": 8,
+      "cluster_size": 1
+    },
+    "1017": {
+      "canton": "Graubünden",
+      "n_active_days": 1302,
+      "cluster_id": 9,
+      "cluster_size": 1
+    },
+    "1018": {
+      "canton": "Graubünden",
+      "n_active_days": 1302,
+      "cluster_id": 10,
+      "cluster_size": 1
+    },
+    "1019": {
+      "canton": "Graubünden",
+      "n_active_days": 1302,
+      "cluster_id": 11,
+      "cluster_size": 1
+    },
+    "1100": {
+      "canton": "Jura",
+      "n_active_days": 496,
+      "cluster_id": 1,
+      "cluster_size": 3
+    },
+    "1101": {
+      "canton": "Jura",
+      "n_active_days": 496,
+      "cluster_id": 1,
+      "cluster_size": 3
+    },
+    "1102": {
+      "canton": "Jura",
+      "n_active_days": 496,
+      "cluster_id": 1,
+      "cluster_size": 3
+    },
+    "1300": {
+      "canton": "Neuenburg",
+      "n_active_days": 505,
+      "cluster_id": 1,
+      "cluster_size": 4
+    },
+    "1301": {
+      "canton": "Neuenburg",
+      "n_active_days": 505,
+      "cluster_id": 1,
+      "cluster_size": 4
+    },
+    "1302": {
+      "canton": "Neuenburg",
+      "n_active_days": 505,
+      "cluster_id": 1,
+      "cluster_size": 4
+    },
+    "1303": {
+      "canton": "Neuenburg",
+      "n_active_days": 505,
+      "cluster_id": 1,
+      "cluster_size": 4
+    },
+    "1800": {
+      "canton": "Solothurn",
+      "n_active_days": 538,
+      "cluster_id": 1,
+      "cluster_size": 6
+    },
+    "1801": {
+      "canton": "Solothurn",
+      "n_active_days": 538,
+      "cluster_id": 1,
+      "cluster_size": 6
+    },
+    "1802": {
+      "canton": "Solothurn",
+      "n_active_days": 538,
+      "cluster_id": 1,
+      "cluster_size": 6
+    },
+    "1803": {
+      "canton": "Solothurn",
+      "n_active_days": 538,
+      "cluster_id": 1,
+      "cluster_size": 6
+    },
+    "1804": {
+      "canton": "Solothurn",
+      "n_active_days": 538,
+      "cluster_id": 1,
+      "cluster_size": 6
+    },
+    "1805": {
+      "canton": "Solothurn",
+      "n_active_days": 538,
+      "cluster_id": 1,
+      "cluster_size": 6
+    },
+    "1600": {
+      "canton": "St. Gallen",
+      "n_active_days": 661,
+      "cluster_id": 1,
+      "cluster_size": 5
+    },
+    "1601": {
+      "canton": "St. Gallen",
+      "n_active_days": 661,
+      "cluster_id": 1,
+      "cluster_size": 5
+    },
+    "1602": {
+      "canton": "St. Gallen",
+      "n_active_days": 661,
+      "cluster_id": 1,
+      "cluster_size": 5
+    },
+    "1603": {
+      "canton": "St. Gallen",
+      "n_active_days": 661,
+      "cluster_id": 1,
+      "cluster_size": 5
+    },
+    "1604": {
+      "canton": "St. Gallen",
+      "n_active_days": 661,
+      "cluster_id": 1,
+      "cluster_size": 5
+    },
+    "1605": {
+      "canton": "St. Gallen",
+      "n_active_days": 661,
+      "cluster_id": 2,
+      "cluster_size": 4
+    },
+    "1606": {
+      "canton": "St. Gallen",
+      "n_active_days": 661,
+      "cluster_id": 2,
+      "cluster_size": 4
+    },
+    "1607": {
+      "canton": "St. Gallen",
+      "n_active_days": 661,
+      "cluster_id": 2,
+      "cluster_size": 4
+    },
+    "1608": {
+      "canton": "St. Gallen",
+      "n_active_days": 661,
+      "cluster_id": 2,
+      "cluster_size": 4
+    },
+    "2100": {
+      "canton": "Tessin",
+      "n_active_days": 823,
+      "cluster_id": 1,
+      "cluster_size": 1
+    },
+    "2101": {
+      "canton": "Tessin",
+      "n_active_days": 823,
+      "cluster_id": 2,
+      "cluster_size": 2
+    },
+    "2102": {
+      "canton": "Tessin",
+      "n_active_days": 823,
+      "cluster_id": 2,
+      "cluster_size": 2
+    },
+    "2300": {
+      "canton": "Waadt",
+      "n_active_days": 479,
+      "cluster_id": 1,
+      "cluster_size": 3
+    },
+    "2301": {
+      "canton": "Waadt",
+      "n_active_days": 479,
+      "cluster_id": 1,
+      "cluster_size": 3
+    },
+    "2302": {
+      "canton": "Waadt",
+      "n_active_days": 479,
+      "cluster_id": 1,
+      "cluster_size": 3
+    },
+    "2420": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 1,
+      "cluster_size": 3
+    },
+    "2421": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 1,
+      "cluster_size": 3
+    },
+    "2422": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 2,
+      "cluster_size": 1
+    },
+    "2423": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 3,
+      "cluster_size": 4
+    },
+    "2424": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 4,
+      "cluster_size": 1
+    },
+    "2425": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 3,
+      "cluster_size": 4
+    },
+    "2426": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 5,
+      "cluster_size": 2
+    },
+    "2427": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 5,
+      "cluster_size": 2
+    },
+    "2428": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 6,
+      "cluster_size": 5
+    },
+    "2429": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 1,
+      "cluster_size": 3
+    },
+    "2430": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 3,
+      "cluster_size": 4
+    },
+    "2431": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 7,
+      "cluster_size": 3
+    },
+    "2432": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 3,
+      "cluster_size": 4
+    },
+    "2433": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 6,
+      "cluster_size": 5
+    },
+    "2434": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 6,
+      "cluster_size": 5
+    },
+    "2435": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 7,
+      "cluster_size": 3
+    },
+    "2436": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 7,
+      "cluster_size": 3
+    },
+    "2437": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 6,
+      "cluster_size": 5
+    },
+    "2438": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 6,
+      "cluster_size": 5
+    },
+    "2439": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 8,
+      "cluster_size": 2
+    },
+    "2440": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 8,
+      "cluster_size": 2
+    },
+    "2441": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 9,
+      "cluster_size": 2
+    },
+    "2442": {
+      "canton": "Wallis",
+      "n_active_days": 917,
+      "cluster_id": 9,
+      "cluster_size": 2
+    }
+  }
+}
