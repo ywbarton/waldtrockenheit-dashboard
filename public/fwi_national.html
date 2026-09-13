@@ -34,7 +34,6 @@
     <a href="index.html" class="home-link nav-home-link" id="nav-home-link" title="Retour à l'accueil" style="display:none;">&larr;</a>
     <button class="nav-btn active" data-target="aggregated-section" id="nav-aggregated-btn">Alerte</button>
     <button class="nav-btn" data-target="pixel-maps-section" id="nav-pixel-btn">Détail</button>
-    <button class="nav-btn" data-target="hourly-chart-section" id="nav-hourly-btn">Évolution horaire</button>
   </nav>
 
   <main>
@@ -97,8 +96,9 @@
     </div>
 
     <div id="fwi-main-content" class="fwi-main-content">
-    <!-- Vue d'alerte -- carte agregee seule (P80/region d'alerte),
-         pensee comme le premier niveau de lecture (decision rapide).
+    <!-- GROUPE 1 -- Vue d'alerte : carte agregee (P80/region d'alerte),
+         pensee comme le premier niveau de lecture (decision rapide),
+         suivie du graphique d'evolution PAR REGION juste en dessous.
          N'existe pas pour la meteo (pas de notion d'agregation par
          region pour temp/precip/etc.) -- la section entiere se cache
          alors, geree en JS. -->
@@ -107,11 +107,25 @@
         <h2 id="aggregated-section-title" class="section-title"></h2>
         <div id="aggregated-maps-container" class="maps-container"></div>
       </div>
+
+      <div class="chart-block" id="hourly-chart-block">
+        <div class="section-header">
+          <div>
+            <h2 id="hourly-chart-title" class="section-title"></h2>
+          </div>
+          <div class="header-right-group" id="hourly-header-right-group">
+            <select id="hourly-region-select" class="header-select"></select>
+            <select id="hourly-compare-select" class="header-select"></select>
+          </div>
+        </div>
+        <p id="hourly-chart-unavailable-note" class="chart-note" style="display:none;"></p>
+        <div id="hourly-chart-plot"></div>
+      </div>
     </section>
 
-    <!-- Detail pixel -- controle/moyenne/max pour les indices FWI,
-         controle+IQR pour la meteo (structure originale, avant la
-         separation de la carte agregee). -->
+    <!-- GROUPE 2 -- Detail pixel : controle/moyenne/max pour les indices
+         FWI, controle+IQR pour la meteo, suivi du graphique d'evolution
+         PAR PIXEL (clic sur la carte) juste en dessous. -->
     <section id="pixel-maps-section" class="page-section">
       <div class="chart-block" id="pixel-maps-chart-block">
         <h2 id="pixel-maps-section-title" class="section-title"></h2>
@@ -143,21 +157,15 @@
 
         <p id="methodology-note" class="chart-note"></p>
       </div>
-    </section>
 
-    <section id="hourly-chart-section" class="page-section">
-      <div class="chart-block" id="hourly-chart-block">
+      <div class="chart-block" id="pixel-chart-block">
         <div class="section-header">
           <div>
-            <h2 id="hourly-chart-title" class="section-title"></h2>
-          </div>
-          <div class="header-right-group" id="hourly-header-right-group">
-            <select id="hourly-region-select" class="header-select"></select>
-            <select id="hourly-compare-select" class="header-select"></select>
+            <h2 id="pixel-chart-title" class="section-title"></h2>
           </div>
         </div>
-        <p id="hourly-chart-unavailable-note" class="chart-note" style="display:none;"></p>
-        <div id="hourly-chart-plot"></div>
+        <p id="pixel-chart-unavailable-note" class="chart-note"></p>
+        <div id="pixel-chart-plot" style="display:none;"></div>
       </div>
     </section>
     </div>
@@ -208,7 +216,7 @@
         navAggregated: 'Warnstufe', navPixel: 'Detail', navHourly: 'Stündlicher Verlauf',
         aggregatedSectionTitle: 'Warnstufe (aggregiert nach Warnregion)',
         pixelMapsSectionTitle: 'Detailkarten (Rasterdaten)',
-        hourlyMeanLabel: 'Ensemble-Mittel', hourlyMaxLabel: 'Ensemble-Maximum', hourlyKendaLabel: 'KENDA (beobachtet)', hourlyObservedLabel: 'Beobachtung', hourlyForecastLabel: 'Prognose',
+        hourlyMeanLabel: 'Ensemble-Mittel', hourlyMaxLabel: 'Ensemble-Maximum', hourlyKendaLabel: 'KENDA (beobachtet)', hourlyObservedLabel: 'Beobachtung', hourlyForecastLabel: 'Prognose', pixelChartTitle: 'Stündlicher Verlauf (Pixel)', pixelChartNoMetadata: 'Pixelweise Daten nicht verfügbar.', pixelChartUnsupportedIndicator: 'Dieser Indikator wird für die Pixelansicht (Prototyp) noch nicht unterstützt.', pixelChartLoading: 'Berechnung läuft...', pixelChartError: 'Fehler bei der Berechnung -- bitte erneut versuchen.', pixelChartClickInstruction: 'Klicken Sie auf die Karte oben, um den stündlichen Verlauf dieses Pixels anzuzeigen.',
       },
       fr: {
         pageTitle: 'Prévision FWI horaire — Suisse',
@@ -241,7 +249,7 @@
         navAggregated: 'Alerte', navPixel: 'Détail', navHourly: 'Évolution horaire',
         aggregatedSectionTitle: 'Niveau d\'alerte (agrégé par région)',
         pixelMapsSectionTitle: 'Cartes détaillées (données pixel)',
-        hourlyMeanLabel: 'Moyenne d\'ensemble', hourlyMaxLabel: 'Maximum d\'ensemble', hourlyKendaLabel: 'KENDA (observe)', hourlyObservedLabel: 'Observation', hourlyForecastLabel: 'Prevision',
+        hourlyMeanLabel: 'Moyenne d\'ensemble', hourlyMaxLabel: 'Maximum d\'ensemble', hourlyKendaLabel: 'KENDA (observe)', hourlyObservedLabel: 'Observation', hourlyForecastLabel: 'Prevision', pixelChartTitle: 'Évolution horaire (pixel)', pixelChartNoMetadata: 'Données par pixel non disponibles.', pixelChartUnsupportedIndicator: 'Cet indicateur n\'est pas encore pris en charge pour la vue par pixel (prototype).', pixelChartLoading: 'Calcul en cours...', pixelChartError: 'Échec du calcul -- réessayez.', pixelChartClickInstruction: 'Cliquez sur la carte ci-dessus pour afficher l\'évolution horaire de ce pixel.',
       },
       it: {
         pageTitle: 'Previsione FWI oraria — Svizzera',
@@ -274,7 +282,7 @@
         navAggregated: 'Allerta', navPixel: 'Dettaglio', navHourly: 'Andamento orario',
         aggregatedSectionTitle: 'Livello di allerta (aggregato per regione)',
         pixelMapsSectionTitle: 'Mappe dettagliate (dati pixel)',
-        hourlyMeanLabel: 'Media dell\'insieme', hourlyMaxLabel: 'Massimo dell\'insieme', hourlyKendaLabel: 'KENDA (osservato)', hourlyObservedLabel: 'Osservazione', hourlyForecastLabel: 'Previsione',
+        hourlyMeanLabel: 'Media dell\'insieme', hourlyMaxLabel: 'Massimo dell\'insieme', hourlyKendaLabel: 'KENDA (osservato)', hourlyObservedLabel: 'Osservazione', hourlyForecastLabel: 'Previsione', pixelChartTitle: 'Andamento orario (pixel)', pixelChartNoMetadata: 'Dati per pixel non disponibili.', pixelChartUnsupportedIndicator: 'Questo indicatore non e ancora supportato per la vista per pixel (prototipo).', pixelChartLoading: 'Calcolo in corso...', pixelChartError: 'Errore nel calcolo -- riprova.', pixelChartClickInstruction: 'Clicca sulla mappa sopra per visualizzare l\'andamento orario di questo pixel.',
       },
       en: {
         pageTitle: 'Hourly FWI forecast — Switzerland',
@@ -307,7 +315,7 @@
         navAggregated: 'Alert', navPixel: 'Detail', navHourly: 'Hourly evolution',
         aggregatedSectionTitle: 'Alert level (aggregated by region)',
         pixelMapsSectionTitle: 'Detailed maps (pixel data)',
-        hourlyMeanLabel: 'Ensemble mean', hourlyMaxLabel: 'Ensemble max', hourlyKendaLabel: 'KENDA (observed)', hourlyObservedLabel: 'Observation', hourlyForecastLabel: 'Forecast',
+        hourlyMeanLabel: 'Ensemble mean', hourlyMaxLabel: 'Ensemble max', hourlyKendaLabel: 'KENDA (observed)', hourlyObservedLabel: 'Observation', hourlyForecastLabel: 'Forecast', pixelChartTitle: 'Hourly evolution (pixel)', pixelChartNoMetadata: 'Pixel-level data unavailable.', pixelChartUnsupportedIndicator: 'This indicator is not yet supported for the pixel view (prototype).', pixelChartLoading: 'Computing...', pixelChartError: 'Computation failed -- please try again.', pixelChartClickInstruction: 'Click on the map above to display this pixel\'s hourly evolution.',
       },
     };
 
@@ -321,6 +329,7 @@
     let regionData = null; // { shape:[h,w], values:[...] } -- codes region (1-6), pour afficher le nom au survol
     let alertRegionDominantClimate = null; // {region_id: code_region_climatique} -- pour savoir quels seuils appliquer aux bandes de fond du graphique
     let kendaHourlyData = null; // {indicateur_court: {region_id: [72 valeurs, historique glissant 3 jours]}} -- pour la comparaison prevision/observe sur le graphique horaire
+    let pixelMetadata = null; // {height, width, ...} -- dimensions EXACTES de la grille utilisee par la fonction serverless /api/pixel-fwi (prototype graphique par pixel), necessaires pour convertir lat/lng en ligne/colonne de facon coherente avec le backend
     let regionThresholds = null; // {indicateur: {code_region_climatique: [seuil_bas, seuil_modere, seuil_eleve, seuil_tresEleve]}}
     let alertRegionData = null; // meme format, codes region d'alerte -- pour savoir sur quelle region l'utilisateur a clique
 
@@ -829,20 +838,13 @@
       const cardKeys = isFwiType ? FWI_CARD_KEYS : WEATHER_CARD_KEYS;
       const bounds = [manifest.bounds.southWest, manifest.bounds.northEast];
 
-      // La section "Alerte" (carte agregee) n'a de sens que pour les
-      // indices FWI -- la meteo n'a pas de notion d'agregation par
-      // region d'alerte. Cachee entierement dans ce cas (pas juste une
-      // carte vide dans une boite visible).
-      document.getElementById('aggregated-section').style.display = isFwiType ? 'block' : 'none';
-      const navAggregatedBtn = document.getElementById('nav-aggregated-btn');
-      navAggregatedBtn.style.display = isFwiType ? 'inline-flex' : 'none';
-      if (!isFwiType && navAggregatedBtn.classList.contains('active')) {
-        // Le bouton actif pointait vers une section maintenant cachee --
-        // bascule l'etat actif vers "Detail", qui reste toujours visible.
-        navAggregatedBtn.classList.remove('active');
-        document.getElementById('nav-pixel-btn')?.classList.add('active');
-      }
-
+      // La carte agregee n'a de sens que pour les indices FWI -- la
+      // meteo n'a pas de notion d'agregation par region d'alerte. Cachee
+      // SEULEMENT la carte (aggregated-chart-block), PAS la section
+      // entiere -- celle-ci contient aussi le graphique d'evolution par
+      // region depuis la fusion des groupes, qui LUI reste pertinent
+      // pour la meteo (temperature/precipitation dans le temps, etc.).
+      document.getElementById('aggregated-chart-block').style.display = isFwiType ? 'block' : 'none';
       const aggregatedContainer = document.getElementById('aggregated-maps-container');
       const pixelContainer = document.getElementById('pixel-maps-container');
       // Attenue legerement la grille pendant le chargement -- evite
@@ -1069,20 +1071,88 @@
       const sel = document.getElementById('hourly-region-select');
       if (sel) sel.value = selectedHourlyRegionId;
       updateHourlyChart();
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.target === 'hourly-chart-section'));
-      document.getElementById('hourly-chart-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.target === 'aggregated-section'));
+      document.getElementById('hourly-chart-block')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    function pixelValueAtLatLng(latlng, dataObj) {
-      if (!dataObj) return null;
-      const [h, w] = dataObj.shape;
+    // PROTOTYPE -- graphique par pixel, calcule A LA DEMANDE cote serveur
+    // (pas de precalcul pour tous les pixels -- bien trop lourd en
+    // stockage, cf. discussion). Portee actuelle : J0 uniquement, et
+    // seuls FFMC/ISI/FWI + les 4 parametres meteo sont disponibles (pas
+    // DC/DMC/BUI, qui sont des mises a jour quotidiennes uniques, pas
+    // une cascade horaire -- moins pertinents pour ce prototype).
+    const PIXEL_CHART_SUPPORTED_KEYS = { fwi_max: 'fwi', isi_max: 'isi', ffmc_max: 'ffmc',
+                                          temp_max: 'temp', rh_min: 'rh', wind_max: 'wind', precip_sum: 'precip' };
+
+    async function loadAndRenderPixelChart(latlng) {
+      const plotEl = document.getElementById('pixel-chart-plot');
+      const noteEl = document.getElementById('pixel-chart-unavailable-note');
+
+      if (!pixelMetadata) {
+        noteEl.textContent = t('pixelChartNoMetadata');
+        noteEl.style.display = 'block';
+        plotEl.style.display = 'none';
+        return;
+      }
+      const rc = latLngToRowCol(latlng, pixelMetadata.height, pixelMetadata.width);
+      if (!rc) return; // clic hors de la grille (ex. pays voisin) -- ignore silencieusement
+
+      const resultKey = PIXEL_CHART_SUPPORTED_KEYS[currentIndicator];
+      if (!resultKey) {
+        noteEl.textContent = t('pixelChartUnsupportedIndicator');
+        noteEl.style.display = 'block';
+        plotEl.style.display = 'none';
+        return;
+      }
+
+      noteEl.textContent = t('pixelChartLoading');
+      noteEl.style.display = 'block';
+      plotEl.style.display = 'none';
+
+      try {
+        const res = await fetch(`/api/pixel-fwi?row=${rc.row}&col=${rc.col}`);
+        if (!res.ok) throw new Error(`Statut HTTP ${res.status}`);
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+
+        const values = data[resultKey];
+        const hourLabels = values.map((_, h) => formatMultiDayHourLabel(0, h)); // PROTOTYPE J0 uniquement -- meme convention d'etiquette que le graphique par region
+
+        Plotly.newPlot(plotEl, [{
+          x: hourLabels, y: values, mode: 'lines', line: { color: '#2980b9', width: 2 },
+          hovertemplate: '%{x} : %{y:.1f}<extra></extra>',
+        }], {
+          margin: { l: 50, r: 20, t: 10, b: 60 },
+          xaxis: { title: '', tickangle: -45 },
+          yaxis: { title: t('indicators')[currentIndicator], tickformat: '.1f' },
+        }, { responsive: true, displayModeBar: false });
+
+        noteEl.style.display = 'none';
+        plotEl.style.display = 'block';
+      } catch (err) {
+        console.error('Graphique par pixel (prototype) : echec du calcul cote serveur :', err);
+        noteEl.textContent = t('pixelChartError');
+        noteEl.style.display = 'block';
+        plotEl.style.display = 'none';
+      }
+    }
+
+    function latLngToRowCol(latlng, h, w) {
       const { southWest, northEast } = manifest.bounds;
       const fracX = (latlng.lng - southWest[1]) / (northEast[1] - southWest[1]);
       const fracY = (northEast[0] - latlng.lat) / (northEast[0] - southWest[0]); // nord en haut = ligne 0
       if (fracX < 0 || fracX > 1 || fracY < 0 || fracY > 1) return null;
       const col = Math.min(Math.floor(fracX * w), w - 1);
       const row = Math.min(Math.floor(fracY * h), h - 1);
-      return dataObj.values[row * w + col];
+      return { row, col };
+    }
+
+    function pixelValueAtLatLng(latlng, dataObj) {
+      if (!dataObj) return null;
+      const [h, w] = dataObj.shape;
+      const rc = latLngToRowCol(latlng, h, w);
+      if (!rc) return null;
+      return dataObj.values[rc.row * w + rc.col];
     }
 
     // Cadrage national -- inspire de la carte DiscoCH (vhi.html/app.js),
@@ -1267,16 +1337,16 @@
       });
       ctx.map.dragging.disable(); // etat initial : on demarre toujours exactement au zoom minimum
 
-      // Clic sur la carte (uniquement pertinent pour les cartes RASTER --
-      // controle/moyenne/max ; la carte agregee, vectorielle, gere son
+      // Clic sur la carte de detail (pas la carte agregee, qui gere son
       // propre clic par polygone via onEachFeature, cf. loadAllCards) --
-      // determine la region d'alerte du pixel clique, fait defiler vers
-      // le graphique et y selectionne cette region (meme logique que sur
-      // la page VHI).
+      // declenche le NOUVEAU graphique par pixel (calcul a la demande
+      // cote serveur), qui vit juste en dessous dans le meme groupe
+      // "Detail". Remplace l'ancien comportement (defiler vers le
+      // graphique par region, qui vit desormais dans le groupe "Alerte"
+      // separement).
       ctx.map.on('click', (e) => {
         if (ctx.cardKey === 'aggregated') return; // gere separement (clic sur polygone, pas sur pixel)
-        const regionId = pixelValueAtLatLng(e.latlng, alertRegionData);
-        selectRegionAndScrollToChart(regionId);
+        loadAndRenderPixelChart(e.latlng);
       });
 
       // Pas de window.addEventListener('resize') ici -- centralise une
@@ -1571,7 +1641,8 @@
       set('nav-pixel-btn', t('navPixel'));
       set('aggregated-section-title', t('aggregatedSectionTitle'));
       set('pixel-maps-section-title', t('pixelMapsSectionTitle'));
-      set('nav-hourly-btn', t('navHourly'));
+      set('pixel-chart-title', t('pixelChartTitle'));
+      set('pixel-chart-unavailable-note', t('pixelChartClickInstruction'));
       set('page-title', t('pageTitle'));
       set('methodology-note', t('methodologyNote'));
 
@@ -1652,6 +1723,12 @@
           kendaHourlyData = kendaRes.ok ? await kendaRes.json() : null;
         } catch (err) {
           console.warn('Donnees KENDA horaires non chargees -- pas de comparaison prevision/observe sur le graphique :', err);
+        }
+        try {
+          const pixelMetaRes = await fetch(`data/processed/fwi/pixel_metadata.json?v=${cacheBust}`);
+          pixelMetadata = pixelMetaRes.ok ? await pixelMetaRes.json() : null;
+        } catch (err) {
+          console.warn('Metadonnees pixel non chargees -- graphique par pixel (prototype) indisponible :', err);
         }
 
         applyStaticTranslations();
