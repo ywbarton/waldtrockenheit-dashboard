@@ -221,6 +221,11 @@ h1 {
   white-space: nowrap;
 }
 
+.lock-icon {
+  vertical-align: -1px; /* alignement fin avec le texte -- un SVG inline se place legerement au-dessus de la ligne de base par defaut */
+  margin-right: 2px;
+}
+
 .lang-select {
   padding: 6px 10px;
   border-radius: 4px;
@@ -536,7 +541,7 @@ main {
   top: 8px;
   left: 8px;
   right: 8px;
-  z-index: 500;
+  z-index: 1000; /* augmente de 500 -- pas assez pour depasser de facon fiable certains elements internes de Leaflet (controles, panes), rendant le dropdown non cliquable en pratique (les clics atterrissaient sur la carte en dessous) */
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -552,6 +557,19 @@ main {
   padding: 3px 8px;
   border-radius: 4px;
   box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.map-run-selector {
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+  background: rgba(255,255,255,0.92);
+  border: none;
+  padding: 3px 8px;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  cursor: pointer;
+  pointer-events: auto; /* redevient cliquable malgre le pointer-events:none du conteneur parent -- cause du "dropdown incliquable" signale en pratique */
 }
 
 .download-btn-inline {

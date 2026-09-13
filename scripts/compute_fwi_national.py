@@ -628,6 +628,49 @@ def main():
         ffmc0_ens, dmc0_ens, dc0_ens = ffmc0, dmc0, dc0
         log("  Spin-up charge.")
 
+        # PROTOTYPE graphique par pixel (cf. export meteo J0 plus bas) --
+        # le spin-up est necessaire cote fonction serverless pour amorcer
+        # la cascade FFMC/DMC/DC de CE pixel precis. Meme format binaire
+        # compact, ordre fixe (ffmc0, dmc0, dc0).
+        spinup_export_path = Path("public/data/processed/fwi/pixel_spinup.bin")
+        spinup_export_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(spinup_export_path, "wb") as f:
+            for grid in (ffmc0, dmc0, dc0):
+                f.write(grid.astype(np.float32).tobytes())
+        log(f"  Export prototype pixel (spin-up) : {spinup_export_path} "
+            f"({spinup_export_path.stat().st_size / 1e6:.1f} Mo)")
+
+        # Petites metadonnees -- dimensions de la grille (pour que la
+        # fonction serverless sache comment decouper le tableau plat
+        # binaire) + latitude PAR LIGNE (pas la grille complete -- une
+        # seule valeur par ligne suffit pour dailyDMC/dailyDC, qui
+        # n'utilisent la latitude que pour l'ajustement saisonnier, pas
+        # une vraie variation par colonne) -- evite de reimplementer la
+        # projection LV95->WGS84 complete en JavaScript, juste besoin de
+        # cette petite table de correspondance.
+        import json as _json
+        metadata_export_path = Path("public/data/processed/fwi/pixel_metadata.json")
+        with open(metadata_export_path, "w") as f:
+            _json.dump({
+                "height": lat_grid.shape[0], "width": lat_grid.shape[1],
+                "month": today.month,
+                "lat_by_row": [round(float(lat_grid[row, 0]), 4) for row in range(lat_grid.shape[0])],
+                "bounds": CH_BOUNDS_LV95, "resolution_m": DEFAULT_RESOLUTION_M,
+            }, f)
+        log(f"  Export prototype pixel (metadonnees) : {metadata_export_path}")
+
+        # PROTOTYPE graphique par pixel (cf. export meteo J0 plus bas) --
+        # le spin-up est necessaire cote fonction serverless pour amorcer
+        # la cascade FFMC/DMC/DC de CE pixel precis. Meme format binaire
+        # compact, ordre fixe (ffmc0, dmc0, dc0).
+        spinup_export_path = Path("public/data/processed/fwi/pixel_spinup.bin")
+        spinup_export_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(spinup_export_path, "wb") as f:
+            for grid in (ffmc0, dmc0, dc0):
+                f.write(grid.astype(np.float32).tobytes())
+        log(f"  Export prototype pixel (spin-up) : {spinup_export_path} "
+            f"({spinup_export_path.stat().st_size / 1e6:.1f} Mo)")
+
         log("Etape 3/4 : boucle sur les fenetres d'alerte (4 fenetres)")
         day_sources = {}  # {jour: "CH1-EPS (1km)" ou "CH2-EPS (2.1km)"} -- affiche cote page pour indiquer le modele actif
         for day_offset in range(4):
@@ -650,6 +693,33 @@ def main():
                 f"{window_start_date + dt.timedelta(days=1)} 12h -- {source_label} ---")
 
             window_data = fetch_window_grids(collection, ref_time, hours, nearest_idx)
+
+            if day_offset == 0:
+                # PROTOTYPE -- graphique par pixel a la demande (calcul
+                # cote serveur au clic, pas de precalcul pour tous les
+                # indices/jours -- beaucoup trop lourd en stockage, cf.
+                # discussion). Exporte la meteo horaire BRUTE (pas les
+                # indices FWI derives) pour J0 uniquement : la fonction
+                # serverless calculera elle-meme la cascade FFMC/ISI/FWI
+                # pour le SEUL pixel clique, a partir de cette donnee +
+                # le spin-up (deja disponible separement via les rasters
+                # d'archive quotidiens).
+                #
+                # Format binaire compact BRUT (pas .npz -- illisible
+                # facilement en JavaScript cote fonction serverless) :
+                # 4 variables (temp_c, rh, wind_kmh, precip_hourly),
+                # chacune (24, H, W) float32, concatenees dans cet ordre
+                # fixe. La forme (H, W) est deductible des constantes
+                # CH_BOUNDS_LV95/DEFAULT_RESOLUTION_M, identiques cote
+                # JS (evite d'avoir a lire un en-tete de fichier).
+                export_path = Path("public/data/processed/fwi/pixel_weather_hourly_J0.bin")
+                export_path.parent.mkdir(parents=True, exist_ok=True)
+                with open(export_path, "wb") as f:
+                    for key in ("temp_c", "rh", "wind_kmh", "precip_hourly"):
+                        f.write(window_data[key].astype(np.float32).tobytes())
+                log(f"  Export prototype pixel (meteo horaire brute J0) : {export_path} "
+                    f"({export_path.stat().st_size / 1e6:.1f} Mo)")
+
             indices = compute_window_indices_grid(window_data, month, lat_grid, ffmc0, dmc0, dc0,
                                                     alert_region_grid=alert_region_grid, region_ids=alert_region_ids)
 

@@ -118,7 +118,7 @@
         <div id="pixel-maps-container" class="maps-container">
           <div class="mini-map-wrapper" id="map-wrapper-0">
             <div class="map-card-header">
-              <p class="map-card-title" id="map-card-title-0"></p>
+              <select id="run-selector" class="map-run-selector" title="Choix du run"></select>
               <button id="download-btn-0" class="download-btn download-btn-inline" title="Télécharger">&#8681;</button>
             </div>
             <div id="fwi-map-0" class="fwi-national-map"></div>
@@ -135,30 +135,6 @@
             </div>
             <div id="fwi-map-1" class="fwi-national-map"></div>
             <div id="fwi-tooltip-1" class="fwi-tooltip-custom" style="display:none;">
-              <span class="fwi-tooltip-content"></span>
-              <div class="fwi-tooltip-arrow"></div>
-            </div>
-          </div>
-
-          <div class="mini-map-wrapper" id="map-wrapper-2">
-            <div class="map-card-header">
-              <p class="map-card-title" id="map-card-title-2"></p>
-              <button id="download-btn-2" class="download-btn download-btn-inline" title="Télécharger">&#8681;</button>
-            </div>
-            <div id="fwi-map-2" class="fwi-national-map"></div>
-            <div id="fwi-tooltip-2" class="fwi-tooltip-custom" style="display:none;">
-              <span class="fwi-tooltip-content"></span>
-              <div class="fwi-tooltip-arrow"></div>
-            </div>
-          </div>
-
-          <div class="mini-map-wrapper" id="map-wrapper-3">
-            <div class="map-card-header">
-              <p class="map-card-title" id="map-card-title-3"></p>
-              <button id="download-btn-3" class="download-btn download-btn-inline" title="Télécharger">&#8681;</button>
-            </div>
-            <div id="fwi-map-3" class="fwi-national-map"></div>
-            <div id="fwi-tooltip-3" class="fwi-tooltip-custom" style="display:none;">
               <span class="fwi-tooltip-content"></span>
               <div class="fwi-tooltip-arrow"></div>
             </div>
@@ -359,17 +335,19 @@
         cardKey: null, // quelle carte ce slot affiche actuellement ('main'/'aggregated'/'mean'/'max'/'iqr')
       };
     }
-    const N_CARD_SLOTS = 4;
+    const N_CARD_SLOTS = 2; // slot 0 = carte de detail fusionnee (controle/moyenne/max ou controle/IQR selon dropdown), slot 1 = carte agregee. Auparavant 4 (une carte separee par role) -- fusionne en une seule carte de detail avec selecteur, a la demande.
     const mapContexts = Array.from({ length: N_CARD_SLOTS }, (_, i) => createMapContext(`fwi-tooltip-${i}`));
     let isSyncingMaps = false; // garde-fou anti-reentrance pour la synchronisation des cartes
 
-    // Les 6 indices FWI utilisent 4 cartes (controle/agregee/moyenne/max) ;
-    // les 4 parametres meteo n'en utilisent que 2 (controle/IQR) -- une
-    // carte "moyenne/max/agregee" par pixel n'a pas ete construite pour la
-    // meteo (seule l'incertitude IQR l'est, cf. discussion).
+    // Les 6 indices FWI ont 3 runs possibles pour la carte de detail
+    // (controle/moyenne/max) + la carte agregee a part ; les 4
+    // parametres meteo n'en ont que 2 (controle/IQR) -- pas de
+    // moyenne/max par pixel pour la meteo (seule l'incertitude IQR
+    // l'est, cf. discussion).
     const FWI_CARD_KEYS = ['main', 'aggregated', 'mean', 'max'];
     const WEATHER_CARD_KEYS = ['main', 'iqr'];
     const CARD_TITLE_KEYS = { main: 'cardControl', aggregated: 'cardAggregated', mean: 'cardMean', max: 'cardMax', iqr: 'cardIqr' };
+    let currentRunKey = 'main'; // run actuellement affiche sur la carte de detail fusionnee -- 'main'/'mean'/'max' (FWI) ou 'main'/'iqr' (meteo), pilote par le nouveau selecteur
 
     function windowStartDate(dayOffset) {
       // Midi LST (UTC+1 FIXE, jamais ajuste pour l'heure d'ete) -- doit
@@ -867,18 +845,6 @@
 
       const aggregatedContainer = document.getElementById('aggregated-maps-container');
       const pixelContainer = document.getElementById('pixel-maps-container');
-      // Nombre de colonnes = nombre de cartes qui iront REELLEMENT dans ce
-      // conteneur (tout sauf "agregee", qui a sa propre section) -- 2
-      // pour la meteo, 3 pour les indices FWI. Suivi ici (pas besoin de
-      // fixer explicitement le nombre de colonnes desormais -- flex:1 sur
-      // chaque carte visible repartit deja la largeur egalement tout
-      // seul) uniquement pour detecter un CHANGEMENT de nombre de cartes
-      // (bascule FWI <-> meteo), qui necessite un recalcul du zoom
-      // partage (cf. plus bas).
-      const pixelCardCount = cardKeys.filter(k => k !== 'aggregated').length;
-      const columnCountChanged = lastPixelCardCount !== null && lastPixelCardCount !== pixelCardCount;
-      lastPixelCardCount = pixelCardCount;
-
       // Attenue legerement la grille pendant le chargement -- evite
       // l'effet de "vague" ou chaque carte apparaissait l'une apres
       // l'autre au fur et a mesure de ses propres donnees (signale comme
@@ -899,22 +865,37 @@
       // cartes 2/3, traitees apres coup dans la meme passe, mesuraient
       // deja correctement) -- cause confirmee du decalage persistant sur
       // la toute premiere carte specifiquement.
+      // Options du run pour l'indicateur actuel -- exclut "aggregated"
+      // (sa propre section, pas une option du selecteur de run). FWI :
+      // controle/moyenne/max. Meteo : controle/IQR.
+      const runOptions = cardKeys.filter(k => k !== 'aggregated');
+      if (!runOptions.includes(currentRunKey)) currentRunKey = runOptions[0] || 'main'; // repli si le run choisi n'existe pas pour ce type d'indicateur (ex. 'max' invalide en bascule vers la meteo)
+
+      const runSelector = document.getElementById('run-selector');
+      runSelector.innerHTML = runOptions.map(k => `<option value="${k}">${t(CARD_TITLE_KEYS[k] || 'cardControl')}</option>`).join('');
+      runSelector.value = currentRunKey;
+
       function assignCardRole(i) {
         const wrapper = document.getElementById(`map-wrapper-${i}`);
         const ctx = mapContexts[i];
 
-        if (i >= cardKeys.length) {
+        // Slot 0 = carte de detail FUSIONNEE, pilotee par le selecteur de
+        // run (plus une carte fixe par role) ; slot 1 = carte agregee,
+        // absente pour la meteo (pas de notion d'agregation par region
+        // pour temp/precip/etc.).
+        const cardKey = i === 0 ? currentRunKey : (cardKeys.includes('aggregated') ? 'aggregated' : null);
+
+        if (!cardKey) {
           wrapper.style.display = 'none';
           return null;
         }
         wrapper.style.display = 'block';
-        const cardKey = cardKeys[i];
         ctx.cardKey = cardKey;
-        document.getElementById(`map-card-title-${i}`).textContent = t(CARD_TITLE_KEYS[cardKey] || 'cardControl');
+        if (i === 1) document.getElementById('map-card-title-1').textContent = t(CARD_TITLE_KEYS[cardKey] || 'cardAggregated');
 
         // Deplace la carte vers le BON conteneur selon son ROLE actuel
         // (pas sa position fixe) -- necessaire car le meme emplacement
-        // (slot 1) est "agregee" pour les indices FWI mais "IQR" pour la
+        // (slot 1) est "agregee" pour les indices FWI mais absent pour la
         // meteo -- une simple separation par position ne fonctionnerait
         // pas pour les deux cas. Les cartes Leaflet tolerent d'etre
         // deplacees dans le DOM tant qu'on appelle invalidateSize()
@@ -924,9 +905,7 @@
         if (wasReparented) {
           targetContainer.appendChild(wrapper);
         }
-        // Taille de carte AGRANDIE uniquement pour le role "agregee" --
-        // le meme slot (1) sert aussi l'IQR meteo, qui doit garder la
-        // taille normale des cartes de detail.
+        // Taille de carte AGRANDIE uniquement pour le role "agregee".
         const mapDiv = document.getElementById(`fwi-map-${i}`);
         const wantsBigMap = cardKey === 'aggregated';
         const classChanged = mapDiv.classList.contains('aggregated-map') !== wantsBigMap;
@@ -937,7 +916,7 @@
         return { cardKey, wantsBigMap, classChanged, needsResize: wasReparented || classChanged };
       }
 
-      const roleResults = [0, 1, 2, 3].map(i => assignCardRole(i));
+      const roleResults = [0, 1].map(i => assignCardRole(i));
 
       // PASSE 2 -- ASYNCHRONE, EN PARALLELE : maintenant que TOUS les
       // deplacements/changements de classe sont faits, chaque carte peut
@@ -949,7 +928,13 @@
         const { cardKey, wantsBigMap, needsResize } = role;
         const ctx = mapContexts[i];
 
-        if (needsResize) {
+        if (needsResize || sharedMinZoom === null) {
+          // sharedMinZoom===null en plus de needsResize -- l'emplacement 0
+          // ne change JAMAIS de conteneur ni de classe (toujours en role
+          // de detail, jamais agrege), donc needsResize seul serait
+          // TOUJOURS faux pour lui, meme au tout premier chargement,
+          // empechant le calcul initial du zoom partage de jamais se
+          // declencher.
           await waitForNonZeroSize(ctx.map);
           ctx.map.invalidateSize();
           if (wantsBigMap) {
@@ -968,6 +953,20 @@
             ctx.map.touchZoom.disable();
             ctx.map.boxZoom.disable();
             if (ctx.zoomControl) { ctx.map.removeControl(ctx.zoomControl); ctx.zoomControl = null; } // pas de zoom interactif du tout pour cette carte -- le controle +/- n'a plus lieu d'etre
+          } else if (sharedMinZoom === null) {
+            // PREMIER calcul du zoom partage -- deplace ici (pas dans
+            // initMapInstance) precisement parce qu'a ce stade, le
+            // repositionnement des cartes dans leur conteneur DEFINITIF
+            // (cf. assignCardRole, passe 1) a deja eu lieu : mesurer ICI
+            // donne la VRAIE taille finale, pas une taille partagee
+            // temporaire avec une carte qui va bientot partir ailleurs
+            // (cause du "zoom trop loin + tooltip decale" signale en
+            // pratique).
+            const boundsToFit = sharedGeoBounds ? sharedGeoBounds.pad(0.03) : L.latLngBounds([[45.78, 5.90], [47.87, 10.55]]);
+            fitBoundsRobust(ctx.map, boundsToFit);
+            sharedMinZoom = ctx.map.getZoom();
+            sharedDefaultCenter = ctx.map.getCenter();
+            ctx.map.setMinZoom(sharedMinZoom);
           } else if (sharedMinZoom !== null) {
             // Reintegre la synchronisation partagee si cet emplacement
             // reprend un role de detail (ex. bascule FWI -> meteo, ce
@@ -1052,45 +1051,16 @@
         ctx.currentHourData = hourData;
       }
 
-      // Les 4 cartes se chargent EN PARALLELE -- auparavant une boucle
-      // sequentielle (await dans un for), ou le temps total etait la
-      // SOMME de tous les allers-retours reseau plutot que leur MAXIMUM.
-      // Cause principale de la lenteur/du manque de fluidite signales.
-      await Promise.all([0, 1, 2, 3].map(i => loadSingleCard(i)));
+      // Les 2 cartes se chargent EN PARALLELE (detail fusionnee +
+      // agregee) -- auparavant 4 cartes separees, fusionnees en 2 (une
+      // carte de detail avec selecteur de run, plus la carte agregee).
+      await Promise.all([0, 1].map(i => loadSingleCard(i)));
 
       aggregatedContainer.style.opacity = '1';
       pixelContainer.style.opacity = '1';
 
 
       updateSharedLegend(dayEntry); // une seule fois, apres que toutes les cartes (donc leurs valeurs IQR eventuelles) soient chargees
-
-      if (columnCountChanged) {
-        // Le nombre de colonnes a change (bascule FWI <-> meteo) -- la
-        // meme largeur de boite divisee en 2 ou 3 donne une taille reelle
-        // differente a chaque carte, rendant le zoom partage (calcule
-        // pour l'AUTRE configuration) incorrect (trop eloigne ou trop
-        // serre selon le sens du changement). Recalcule a neuf pour les
-        // cartes de detail (pas la carte agregee, qui gere son cadrage
-        // independamment). Differe d'une frame -- sinon on risque de
-        // mesurer AVANT que le navigateur ait fini d'appliquer le nouveau
-        // grid-template-columns (meme piege de timing deja rencontre
-        // plusieurs fois dans ce projet).
-        requestAnimationFrame(() => {
-          const pixelContexts = mapContexts.filter(ctx => ctx.cardKey !== 'aggregated');
-          pixelContexts.forEach(ctx => ctx.map.invalidateSize());
-          if (pixelContexts.length > 0) {
-            const boundsToFit = sharedGeoBounds ? sharedGeoBounds.pad(0.03) : L.latLngBounds([[45.78, 5.90], [47.87, 10.55]]);
-            pixelContexts[0].map.setMinZoom(1); // leve la contrainte -- sinon fitBoundsRobust pourrait etre bride par l'ancienne valeur
-            fitBoundsRobust(pixelContexts[0].map, boundsToFit);
-            sharedMinZoom = pixelContexts[0].map.getZoom();
-            sharedDefaultCenter = pixelContexts[0].map.getCenter();
-            pixelContexts.forEach(ctx => {
-              ctx.map.setMinZoom(sharedMinZoom);
-              ctx.map.setView(sharedDefaultCenter, sharedMinZoom, { animate: false });
-            });
-          }
-        });
-      }
     }
 
     function selectRegionAndScrollToChart(regionId) {
@@ -1132,7 +1102,6 @@
     let sharedMinZoom = null;
     let sharedDefaultCenter = null;
     let sharedGeoBounds = null; // hisse au niveau partage -- necessaire pour le recalcul centralise au redimensionnement (cf. init())
-    let lastPixelCardCount = null; // detecte un changement 2<->3 colonnes (FWI vs meteo) -- la meme largeur de boite divisee differemment change la taille reelle de chaque carte, invalidant le zoom partage calcule pour l'autre configuration
 
     // Charge le GeoJSON UNE SEULE FOIS (pas une fois par carte) -- avant,
     // chaque carte le rechargeait independamment en parallele, risquant
@@ -1270,18 +1239,18 @@
       // sinon, jusqu'a ce que ce soit garanti -- ne depend plus d'une
       // hypothese sur le comportement interne de Leaflet.
       ctx.map.setMaxZoom(13); // AVANT fitBoundsRobust -- sinon sa boucle de rapprochement se base sur la limite par defaut de Leaflet (18), pas notre limite voulue (au-dela, la grille 1km devient visiblement pixelisee)
-
-      const fallbackBounds = [[45.78, 5.90], [47.87, 10.55]];
-      if (sharedMinZoom === null) {
-        const boundsToFit = sharedGeoBounds ? sharedGeoBounds.pad(0.03) : L.latLngBounds(fallbackBounds);
-        fitBoundsRobust(ctx.map, boundsToFit);
-        sharedMinZoom = ctx.map.getZoom();
-        sharedDefaultCenter = ctx.map.getCenter();
-      } else {
-        ctx.map.setView(sharedDefaultCenter, sharedMinZoom, { animate: false });
-      }
-      ctx.map.setMinZoom(sharedMinZoom);
       ctx.map.setMaxBounds(SWISS_MAX_BOUNDS);
+
+      // PAS de calcul de zoom ici -- deplace dans loadSingleCard
+      // (assignCardRole/needsResize), qui s'execute APRES le repositionnement
+      // des cartes dans leur conteneur definitif. Ici, les 2 cartes
+      // partagent encore temporairement le meme conteneur (avant que la
+      // carte agregee ne soit deplacee), donc mesurer une largeur
+      // partagee ici donnait un zoom trop eloigne -- la largeur mesuree
+      // ne correspondait a aucune configuration reellement affichee par
+      // la suite (signale en pratique : zoom trop loin + tooltip decale,
+      // symptome d'une image positionnee selon une taille de conteneur
+      // perimee).
 
       // Pas de panoramique au zoom minimum -- simple bascule de
       // dragging.disable()/enable() selon le niveau de zoom, SANS aucun
@@ -1566,6 +1535,11 @@
       loadAllCards();
       buildHourlyCompareSelect();
       updateHourlyChart();
+    });
+
+    document.getElementById('run-selector').addEventListener('change', (e) => {
+      currentRunKey = e.target.value;
+      loadAllCards();
     });
 
     function updateDateBadge() {
