@@ -8,4 +8,11 @@ pyproj
 shapely
 numpy
 rasterio
-cffdrs
+
+# cffdrs -- meme source exacte que dans requirements-fwi.txt (pas
+# disponible sous ce nom sur PyPI, doit venir de ce depot Git precis).
+# Ajoute ICI (en plus de requirements-fwi.txt) car Vercel construit
+# api/pixel-fwi.py a partir de CE SEUL fichier -- il ne connait pas
+# requirements-fwi.txt, qui n'est combine que par la commande explicite
+# de GitHub Actions (-r requirements.txt -r requirements-fwi.txt).
+cffdrs @ git+https://github.com/gagreene/cffdrs.git
