@@ -1639,6 +1639,6 @@
       }
     }
   },
-  "region_values": "fwi_region_id_values.json",
+  "region_values": null,
   "alert_region_values": "alert_region_values.json"
 }
