@@ -748,6 +748,44 @@ main {
   text-overflow: ellipsis;
 }
 
+.geoloc-toolbar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.npa-input {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  font-size: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.geoloc-btn {
+  padding: 5px 9px;
+  font-size: 13px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: white;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.geoloc-btn.active {
+  background: #2980b9;
+  color: white;
+  border-color: #2980b9;
+}
+
+.geoloc-status {
+  font-size: 11px;
+  color: #666;
+  margin: 4px 0 0 0;
+}
+
 .header-select {
   padding: 6px 10px;
   font-size: 13px;

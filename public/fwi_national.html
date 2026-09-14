@@ -57,6 +57,23 @@
         <select id="indicator-select" class="map-indicator-select"></select>
       </div>
 
+      <!-- Geolocalisation -- vue globale par defaut (aucune surbrillance),
+           ou localisation par NPA saisi manuellement / position du
+           navigateur, qui met en evidence la region d'alerte et le pixel
+           correspondants sur les 2 cartes, et charge directement les
+           graphiques lies. Utilise l'API de recherche officielle de
+           geo.admin.ch (origins=zipcode) en DIRECT -- pas de table NPA
+           statique a maintenir, coherent avec le reste du projet (deja
+           base sur des services swisstopo en direct, jamais de copie
+           locale de leurs donnees de reference). -->
+      <div class="geoloc-toolbar">
+        <input type="text" id="npa-input" class="npa-input" placeholder="NPA (ex. 1700)" inputmode="numeric" maxlength="4">
+        <button id="npa-search-btn" class="geoloc-btn" title="Rechercher">&#128269;</button>
+        <button id="geoloc-toggle-btn" class="geoloc-btn" title="Utiliser ma position">&#128205;</button>
+        <button id="geoloc-clear-btn" class="geoloc-btn" title="Revenir a la vue globale" style="display:none;">&times;</button>
+      </div>
+      <p id="geoloc-status" class="geoloc-status" style="display:none;"></p>
+
       <!-- Legende PARTAGEE -- meme texte pour les 4 cartes FWI (memes 5
            degres officiels), pas la peine de la repeter 4 fois. Pour la
            meteo, les 2 legendes (valeurs + IQR) cote a cote. Enveloppee
@@ -220,7 +237,7 @@
         navAggregated: 'Warnstufe', navPixel: 'Detail', navHourly: 'Stündlicher Verlauf',
         aggregatedSectionTitle: 'Warnstufe (aggregiert nach Warnregion)',
         pixelMapsSectionTitle: 'Detailkarten (Rasterdaten)',
-        hourlyMeanLabel: 'Ensemble-Mittel', hourlyMaxLabel: 'Ensemble-Maximum', hourlyKendaLabel: 'KENDA (beobachtet)', hourlyObservedLabel: 'Beobachtung', hourlyForecastLabel: 'Prognose', pixelChartTitle: 'Stündlicher Verlauf (Pixel)', pixelChartNoMetadata: 'Pixelweise Daten nicht verfügbar.', pixelChartUnsupportedIndicator: 'Dieser Indikator wird für die Pixelansicht (Prototyp) noch nicht unterstützt.', pixelChartLoading: 'Berechnung läuft...', pixelChartError: 'Fehler bei der Berechnung -- bitte erneut versuchen.', pixelChartClickInstruction: 'Klicken Sie auf die Karte oben, um den stündlichen Verlauf dieses Pixels anzuzeigen.',
+        hourlyMeanLabel: 'Ensemble-Mittel', hourlyMaxLabel: 'Ensemble-Maximum', hourlyKendaLabel: 'KENDA (beobachtet)', hourlyObservedLabel: 'Beobachtung', hourlyForecastLabel: 'Prognose', pixelChartTitle: 'Stündlicher Verlauf (Pixel)', pixelChartNoMetadata: 'Pixelweise Daten nicht verfügbar.', pixelChartUnsupportedIndicator: 'Dieser Indikator wird für die Pixelansicht (Prototyp) noch nicht unterstützt.', pixelChartLoading: 'Berechnung läuft...', pixelChartError: 'Fehler bei der Berechnung -- bitte erneut versuchen.', pixelChartClickInstruction: 'Klicken Sie auf die Karte oben, um den stündlichen Verlauf dieses Pixels anzuzeigen.', geolocInvalidNpa: 'Bitte eine gültige 4-stellige PLZ eingeben.', geolocSearching: 'Suche läuft...', geolocNpaNotFound: 'PLZ nicht gefunden.', geolocFoundNpa: 'Gefunden', geolocSearchError: 'Fehler bei der Suche.', geolocUnsupported: 'Geolokalisierung wird von diesem Browser nicht unterstützt.', geolocLocating: 'Standort wird ermittelt...', geolocFoundPosition: 'Aktuelle Position verwendet', geolocPermissionDenied: 'Standortzugriff verweigert oder nicht verfügbar.',
       },
       fr: {
         pageTitle: 'Prévision FWI horaire — Suisse',
@@ -253,7 +270,7 @@
         navAggregated: 'Alerte', navPixel: 'Détail', navHourly: 'Évolution horaire',
         aggregatedSectionTitle: 'Niveau d\'alerte (agrégé par région)',
         pixelMapsSectionTitle: 'Cartes détaillées (données pixel)',
-        hourlyMeanLabel: 'Moyenne d\'ensemble', hourlyMaxLabel: 'Maximum d\'ensemble', hourlyKendaLabel: 'KENDA (observe)', hourlyObservedLabel: 'Observation', hourlyForecastLabel: 'Prevision', pixelChartTitle: 'Évolution horaire (pixel)', pixelChartNoMetadata: 'Données par pixel non disponibles.', pixelChartUnsupportedIndicator: 'Cet indicateur n\'est pas encore pris en charge pour la vue par pixel (prototype).', pixelChartLoading: 'Calcul en cours...', pixelChartError: 'Échec du calcul -- réessayez.', pixelChartClickInstruction: 'Cliquez sur la carte ci-dessus pour afficher l\'évolution horaire de ce pixel.',
+        hourlyMeanLabel: 'Moyenne d\'ensemble', hourlyMaxLabel: 'Maximum d\'ensemble', hourlyKendaLabel: 'KENDA (observe)', hourlyObservedLabel: 'Observation', hourlyForecastLabel: 'Prevision', pixelChartTitle: 'Évolution horaire (pixel)', pixelChartNoMetadata: 'Données par pixel non disponibles.', pixelChartUnsupportedIndicator: 'Cet indicateur n\'est pas encore pris en charge pour la vue par pixel (prototype).', pixelChartLoading: 'Calcul en cours...', pixelChartError: 'Échec du calcul -- réessayez.', pixelChartClickInstruction: 'Cliquez sur la carte ci-dessus pour afficher l\'évolution horaire de ce pixel.', geolocInvalidNpa: 'Veuillez saisir un NPA valide a 4 chiffres.', geolocSearching: 'Recherche en cours...', geolocNpaNotFound: 'NPA introuvable.', geolocFoundNpa: 'Trouve', geolocSearchError: 'Echec de la recherche.', geolocUnsupported: 'La geolocalisation n\'est pas prise en charge par ce navigateur.', geolocLocating: 'Localisation en cours...', geolocFoundPosition: 'Position actuelle utilisee', geolocPermissionDenied: 'Acces a la position refuse ou indisponible.',
       },
       it: {
         pageTitle: 'Previsione FWI oraria — Svizzera',
@@ -286,7 +303,7 @@
         navAggregated: 'Allerta', navPixel: 'Dettaglio', navHourly: 'Andamento orario',
         aggregatedSectionTitle: 'Livello di allerta (aggregato per regione)',
         pixelMapsSectionTitle: 'Mappe dettagliate (dati pixel)',
-        hourlyMeanLabel: 'Media dell\'insieme', hourlyMaxLabel: 'Massimo dell\'insieme', hourlyKendaLabel: 'KENDA (osservato)', hourlyObservedLabel: 'Osservazione', hourlyForecastLabel: 'Previsione', pixelChartTitle: 'Andamento orario (pixel)', pixelChartNoMetadata: 'Dati per pixel non disponibili.', pixelChartUnsupportedIndicator: 'Questo indicatore non e ancora supportato per la vista per pixel (prototipo).', pixelChartLoading: 'Calcolo in corso...', pixelChartError: 'Errore nel calcolo -- riprova.', pixelChartClickInstruction: 'Clicca sulla mappa sopra per visualizzare l\'andamento orario di questo pixel.',
+        hourlyMeanLabel: 'Media dell\'insieme', hourlyMaxLabel: 'Massimo dell\'insieme', hourlyKendaLabel: 'KENDA (osservato)', hourlyObservedLabel: 'Osservazione', hourlyForecastLabel: 'Previsione', pixelChartTitle: 'Andamento orario (pixel)', pixelChartNoMetadata: 'Dati per pixel non disponibili.', pixelChartUnsupportedIndicator: 'Questo indicatore non e ancora supportato per la vista per pixel (prototipo).', pixelChartLoading: 'Calcolo in corso...', pixelChartError: 'Errore nel calcolo -- riprova.', pixelChartClickInstruction: 'Clicca sulla mappa sopra per visualizzare l\'andamento orario di questo pixel.', geolocInvalidNpa: 'Inserire un NPA valido a 4 cifre.', geolocSearching: 'Ricerca in corso...', geolocNpaNotFound: 'NPA non trovato.', geolocFoundNpa: 'Trovato', geolocSearchError: 'Errore nella ricerca.', geolocUnsupported: 'La geolocalizzazione non e supportata da questo browser.', geolocLocating: 'Localizzazione in corso...', geolocFoundPosition: 'Posizione attuale utilizzata', geolocPermissionDenied: 'Accesso alla posizione negato o non disponibile.',
       },
       en: {
         pageTitle: 'Hourly FWI forecast — Switzerland',
@@ -319,7 +336,7 @@
         navAggregated: 'Alert', navPixel: 'Detail', navHourly: 'Hourly evolution',
         aggregatedSectionTitle: 'Alert level (aggregated by region)',
         pixelMapsSectionTitle: 'Detailed maps (pixel data)',
-        hourlyMeanLabel: 'Ensemble mean', hourlyMaxLabel: 'Ensemble max', hourlyKendaLabel: 'KENDA (observed)', hourlyObservedLabel: 'Observation', hourlyForecastLabel: 'Forecast', pixelChartTitle: 'Hourly evolution (pixel)', pixelChartNoMetadata: 'Pixel-level data unavailable.', pixelChartUnsupportedIndicator: 'This indicator is not yet supported for the pixel view (prototype).', pixelChartLoading: 'Computing...', pixelChartError: 'Computation failed -- please try again.', pixelChartClickInstruction: 'Click on the map above to display this pixel\'s hourly evolution.',
+        hourlyMeanLabel: 'Ensemble mean', hourlyMaxLabel: 'Ensemble max', hourlyKendaLabel: 'KENDA (observed)', hourlyObservedLabel: 'Observation', hourlyForecastLabel: 'Forecast', pixelChartTitle: 'Hourly evolution (pixel)', pixelChartNoMetadata: 'Pixel-level data unavailable.', pixelChartUnsupportedIndicator: 'This indicator is not yet supported for the pixel view (prototype).', pixelChartLoading: 'Computing...', pixelChartError: 'Computation failed -- please try again.', pixelChartClickInstruction: 'Click on the map above to display this pixel\'s hourly evolution.', geolocInvalidNpa: 'Please enter a valid 4-digit postal code.', geolocSearching: 'Searching...', geolocNpaNotFound: 'Postal code not found.', geolocFoundNpa: 'Found', geolocSearchError: 'Search failed.', geolocUnsupported: 'Geolocation is not supported by this browser.', geolocLocating: 'Locating...', geolocFoundPosition: 'Current position used', geolocPermissionDenied: 'Location access denied or unavailable.',
       },
     };
 
@@ -332,6 +349,9 @@
     let cacheBust = ''; // derive de manifest.run_datetime_utc -- evite qu'un navigateur serve un PNG/JSON en cache d'un run precedent apres un recalcul
     let kendaHourlyData = null; // {indicateur_court: {region_id: [72 valeurs, historique glissant 3 jours]}} -- pour la comparaison prevision/observe sur le graphique horaire
     let pixelMetadata = null; // {height, width, ...} -- dimensions EXACTES de la grille utilisee par la fonction serverless /api/pixel-fwi (prototype graphique par pixel), necessaires pour convertir lat/lng en ligne/colonne de facon coherente avec le backend
+    let geolocHighlightedRegionId = null; // region d'alerte actuellement mise en evidence suite a une recherche NPA/geolocalisation -- null = vue globale, aucune surbrillance
+    let geolocMarker = null; // marqueur ponctuel sur la carte pixels, a la position NPA/geolocalisee -- une seule instance, deplacee plutot que recreee a chaque recherche
+    let geoWatchId = null; // id du watchPosition() navigateur, pour pouvoir l'arreter si l'utilisateur desactive le mode geolocalisation
     let regionThresholds = null; // {indicateur: {code_region_climatique: [seuil_bas, seuil_modere, seuil_eleve, seuil_tresEleve]}}
     let alertRegionData = null; // meme format, codes region d'alerte -- pour savoir sur quelle region l'utilisateur a clique
 
@@ -1024,8 +1044,12 @@
             ctx.aggregatedLayer = L.geoJSON(geojson, {
               style: (feature) => {
                 const info = p80Data[String(feature.properties.region_id)];
+                const isHighlighted = geolocHighlightedRegionId && String(feature.properties.region_id) === geolocHighlightedRegionId;
                 return { fillColor: info ? OFFICIAL_LEVEL_COLORS[info.class] : 'transparent',
-                         fillOpacity: info ? 0.75 : 0, color: '#4a4a4a', weight: 1, opacity: 0.6 };
+                         fillOpacity: info ? 0.75 : 0,
+                         color: isHighlighted ? '#000000' : '#4a4a4a',
+                         weight: isHighlighted ? 4 : 1,
+                         opacity: isHighlighted ? 1 : 0.6 };
               },
               onEachFeature: (feature, layer) => {
                 const info = p80Data[String(feature.properties.region_id)];
@@ -1149,6 +1173,131 @@
         noteEl.style.display = 'block';
         plotEl.style.display = 'none';
       }
+    }
+
+    // GEOLOCALISATION -- vue globale par defaut (aucune surbrillance), ou
+    // localisation par NPA saisi manuellement / position du navigateur.
+    // Logique PARTAGEE (applyGeolocation) entre les 2 sources d'entree
+    // (NPA, position navigateur) -- une fois qu'on a un lat/lng, le
+    // traitement est identique quelle que soit son origine.
+    function applyGeolocation(latlng, statusMessage) {
+      const regionId = pixelValueAtLatLng(latlng, alertRegionData);
+      geolocHighlightedRegionId = regionId ? String(regionId) : null;
+
+      // Met a jour le style de la couche agregee DEJA EN PLACE (pas besoin
+      // de recharger toute la carte) -- parcourt les polygones existants,
+      // applique le style en surbrillance a celui qui correspond.
+      const aggCtx = mapContexts.find(c => c.cardKey === 'aggregated');
+      if (aggCtx?.aggregatedLayer) {
+        aggCtx.aggregatedLayer.eachLayer(layer => {
+          const isHighlighted = geolocHighlightedRegionId && String(layer.feature.properties.region_id) === geolocHighlightedRegionId;
+          layer.setStyle({ color: isHighlighted ? '#000000' : '#4a4a4a', weight: isHighlighted ? 4 : 1, opacity: isHighlighted ? 1 : 0.6 });
+        });
+      }
+
+      // Marqueur ponctuel sur la carte de detail -- deplace l'instance
+      // EXISTANTE plutot que d'en recreer une a chaque recherche.
+      const detailCtx = mapContexts.find(c => c.cardKey !== 'aggregated');
+      if (detailCtx?.map) {
+        if (!geolocMarker) {
+          geolocMarker = L.circleMarker(latlng, { radius: 8, color: '#000', weight: 2, fillColor: '#fff', fillOpacity: 0.9 }).addTo(detailCtx.map);
+        } else {
+          geolocMarker.setLatLng(latlng);
+          if (!detailCtx.map.hasLayer(geolocMarker)) geolocMarker.addTo(detailCtx.map);
+        }
+      }
+
+      if (regionId) selectRegionAndScrollToChart(regionId);
+      loadAndRenderPixelChart(latlng);
+
+      document.getElementById('geoloc-clear-btn').style.display = 'inline-flex';
+      const statusEl = document.getElementById('geoloc-status');
+      statusEl.textContent = statusMessage;
+      statusEl.style.display = 'block';
+    }
+
+    async function searchByNpa() {
+      const npa = document.getElementById('npa-input').value.trim();
+      const statusEl = document.getElementById('geoloc-status');
+      if (!/^\d{4}$/.test(npa)) {
+        statusEl.textContent = t('geolocInvalidNpa');
+        statusEl.style.display = 'block';
+        return;
+      }
+      statusEl.textContent = t('geolocSearching');
+      statusEl.style.display = 'block';
+      try {
+        // API de recherche OFFICIELLE de geo.admin.ch (origins=zipcode) --
+        // en DIRECT, pas de table NPA statique a maintenir (coherent avec
+        // le reste du projet, deja base sur des services swisstopo en
+        // direct). sr=2056 demande les coordonnees en LV95, mais lat/lon
+        // (WGS84) sont AUSSI renvoyes directement -- utilises ici tels
+        // quels, Leaflet travaille nativement en WGS84.
+        const res = await fetch(`https://api3.geo.admin.ch/rest/services/ech/SearchServer?searchText=${npa}&type=locations&origins=zipcode&sr=2056`);
+        const data = await res.json();
+        const result = data.results?.find(r => r.attrs.origin === 'zipcode');
+        if (!result) {
+          statusEl.textContent = t('geolocNpaNotFound');
+          return;
+        }
+        applyGeolocation({ lat: result.attrs.lat, lng: result.attrs.lon }, `${t('geolocFoundNpa')} : ${result.attrs.label.replace(/<\/?b>/g, '')}`);
+      } catch (err) {
+        console.error('Recherche NPA : echec :', err);
+        statusEl.textContent = t('geolocSearchError');
+      }
+    }
+
+    function toggleGeolocation() {
+      const btn = document.getElementById('geoloc-toggle-btn');
+      const statusEl = document.getElementById('geoloc-status');
+      if (geoWatchId !== null) {
+        // Deja actif -- desactive.
+        navigator.geolocation.clearWatch(geoWatchId);
+        geoWatchId = null;
+        btn.classList.remove('active');
+        return;
+      }
+      if (!navigator.geolocation) {
+        statusEl.textContent = t('geolocUnsupported');
+        statusEl.style.display = 'block';
+        return;
+      }
+      btn.classList.add('active');
+      statusEl.textContent = t('geolocLocating');
+      statusEl.style.display = 'block';
+      geoWatchId = navigator.geolocation.watchPosition(
+        (position) => {
+          applyGeolocation({ lat: position.coords.latitude, lng: position.coords.longitude }, t('geolocFoundPosition'));
+        },
+        (err) => {
+          console.error('Geolocalisation navigateur : echec :', err);
+          statusEl.textContent = t('geolocPermissionDenied');
+          btn.classList.remove('active');
+          geoWatchId = null;
+        },
+        { enableHighAccuracy: true },
+      );
+    }
+
+    function clearGeolocation() {
+      geolocHighlightedRegionId = null;
+      if (geoWatchId !== null) { navigator.geolocation.clearWatch(geoWatchId); geoWatchId = null; }
+      document.getElementById('geoloc-toggle-btn').classList.remove('active');
+      document.getElementById('npa-input').value = '';
+      document.getElementById('geoloc-clear-btn').style.display = 'none';
+      document.getElementById('geoloc-status').style.display = 'none';
+      if (geolocMarker) {
+        mapContexts.forEach(ctx => { if (ctx.map?.hasLayer(geolocMarker)) ctx.map.removeLayer(geolocMarker); });
+      }
+      // Restaure la vue globale -- retire la surbrillance de la couche
+      // agregee EXISTANTE (pas besoin de tout recharger).
+      const aggCtx = mapContexts.find(c => c.cardKey === 'aggregated');
+      if (aggCtx?.aggregatedLayer) {
+        aggCtx.aggregatedLayer.eachLayer(layer => layer.setStyle({ color: '#4a4a4a', weight: 1, opacity: 0.6 }));
+      }
+      document.getElementById('pixel-chart-plot').style.display = 'none';
+      document.getElementById('pixel-chart-unavailable-note').textContent = t('pixelChartClickInstruction');
+      document.getElementById('pixel-chart-unavailable-note').style.display = 'block';
     }
 
     function latLngToRowCol(latlng, h, w) {
@@ -1628,6 +1777,11 @@
       currentRunKey = e.target.value;
       loadAllCards();
     });
+
+    document.getElementById('npa-search-btn').addEventListener('click', searchByNpa);
+    document.getElementById('npa-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') searchByNpa(); });
+    document.getElementById('geoloc-toggle-btn').addEventListener('click', toggleGeolocation);
+    document.getElementById('geoloc-clear-btn').addEventListener('click', clearGeolocation);
 
     function updateDateBadge() {
       const badge = document.getElementById('map-date-badge');
