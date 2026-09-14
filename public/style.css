@@ -327,6 +327,28 @@ main {
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
+.group-box {
+  /* Regroupe carte + graphique en UNE SEULE boite visuelle (au lieu de 2
+     cartes empilees avec un espace entre elles) -- rendu plus propre et
+     minimaliste, demande explicitement. Le style de carte (fond, ombre,
+     coins arrondis) migre ICI ; les .chart-block imbriques perdent le
+     leur (juste ci-dessous), remplace par un simple separateur discret. */
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  overflow: hidden; /* les coins arrondis du conteneur restent nets meme si un enfant a un fond oppose */
+}
+
+.group-box .chart-block {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.group-box .chart-block + .chart-block {
+  border-top: 1px solid #e5e5e5; /* separateur discret entre carte et graphique, remplace l'espace/ombre qui les distinguait avant */
+}
+
 .fwi-national-map {
   width: 100%; /* remplit la largeur de sa colonne de grille -- se redimensionne pour tenir dans la boite, plutot qu'une largeur fixe qui forcait la boite a s'elargir ou a deborder */
   aspect-ratio: 1.52;

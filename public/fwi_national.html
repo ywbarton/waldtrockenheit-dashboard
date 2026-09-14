@@ -103,6 +103,7 @@
          region pour temp/precip/etc.) -- la section entiere se cache
          alors, geree en JS. -->
     <section id="aggregated-section" class="page-section">
+      <div class="group-box">
       <div class="chart-block" id="aggregated-chart-block">
         <h2 id="aggregated-section-title" class="section-title"></h2>
         <div id="aggregated-maps-container" class="maps-container"></div>
@@ -121,12 +122,14 @@
         <p id="hourly-chart-unavailable-note" class="chart-note" style="display:none;"></p>
         <div id="hourly-chart-plot"></div>
       </div>
+      </div>
     </section>
 
     <!-- GROUPE 2 -- Detail pixel : controle/moyenne/max pour les indices
          FWI, controle+IQR pour la meteo, suivi du graphique d'evolution
          PAR PIXEL (clic sur la carte) juste en dessous. -->
     <section id="pixel-maps-section" class="page-section">
+      <div class="group-box">
       <div class="chart-block" id="pixel-maps-chart-block">
         <h2 id="pixel-maps-section-title" class="section-title"></h2>
         <div id="pixel-maps-container" class="maps-container">
@@ -166,6 +169,7 @@
         </div>
         <p id="pixel-chart-unavailable-note" class="chart-note"></p>
         <div id="pixel-chart-plot" style="display:none;"></div>
+      </div>
       </div>
     </section>
     </div>
@@ -326,8 +330,6 @@
     let manifest = null;
     let runDate = null; // Date JS, ancre pour tous les calculs de jour/heure (pas "aujourd'hui" du navigateur -- peut differer du jour de generation)
     let cacheBust = ''; // derive de manifest.run_datetime_utc -- evite qu'un navigateur serve un PNG/JSON en cache d'un run precedent apres un recalcul
-    let regionData = null; // { shape:[h,w], values:[...] } -- codes region (1-6), pour afficher le nom au survol
-    let alertRegionDominantClimate = null; // {region_id: code_region_climatique} -- pour savoir quels seuils appliquer aux bandes de fond du graphique
     let kendaHourlyData = null; // {indicateur_court: {region_id: [72 valeurs, historique glissant 3 jours]}} -- pour la comparaison prevision/observe sur le graphique horaire
     let pixelMetadata = null; // {height, width, ...} -- dimensions EXACTES de la grille utilisee par la fonction serverless /api/pixel-fwi (prototype graphique par pixel), necessaires pour convertir lat/lng en ligne/colonne de facon coherente avec le backend
     let regionThresholds = null; // {indicateur: {code_region_climatique: [seuil_bas, seuil_modere, seuil_eleve, seuil_tresEleve]}}
@@ -381,10 +383,14 @@
       // demarrage), PAS une heure locale civile. Affiche directement en
       // convention LST (UTC+1 fixe) -- coherent avec le calcul, pas de
       // conversion vers l'heure civile (qui ajouterait de la confusion
-      // sans gain reel de clarte).
+      // sans gain reel de clarte). Jour abrege INCLUS -- sans lui,
+      // l'heure seule est ambigue puisque la fenetre (midi-a-midi)
+      // couvre systematiquement 2 jours calendaires (signale en
+      // pratique : "14h" ne suffit pas a savoir de quel jour il s'agit).
       const base = new Date(windowStartDate(dayOffset));
       base.setUTCHours(base.getUTCHours() + hourIndex);
-      return `${base.getUTCHours()}h`;
+      const dayLabel = new Intl.DateTimeFormat(LOCALE_BY_LANG[currentLang], { weekday: 'short', timeZone: 'UTC' }).format(base);
+      return `${dayLabel} ${base.getUTCHours()}h`;
     }
 
     function formatMultiDayHourLabel(dayOffset, hourIndex) {
@@ -647,9 +653,11 @@
       const yAxisMin = Math.max(0, curveMinValue - yMargin); // jamais negatif -- tous nos indicateurs FWI sont non-negatifs par definition
       const yAxisMax = curveMaxValue + yMargin;
       const shapes = [];
-      if (regionThresholds?.[currentIndicator] && alertRegionDominantClimate && selectedHourlyRegionId) {
-        const climateCode = alertRegionDominantClimate[selectedHourlyRegionId];
-        const thresholds = regionThresholds[currentIndicator]?.[String(climateCode)];
+      // Seuil NATIONAL UNIQUE par indicateur desormais (plus de
+      // decoupage par region climatique) -- lecture directe, plus besoin
+      // de savoir quelle region climatique dominante s'applique.
+      if (regionThresholds?.[currentIndicator]) {
+        const thresholds = regionThresholds[currentIndicator];
         if (thresholds) {
           const [low, mod, high, vhigh] = thresholds;
           const bands = [
@@ -1279,7 +1287,10 @@
     }
 
     async function initMapInstance(mapElementId, ctx) {
-      ctx.map = L.map(mapElementId, { attributionControl: false, zoomControl: false }).setView([46.8, 8.2], 8);
+      ctx.map = L.map(mapElementId, {
+        attributionControl: false, zoomControl: false,
+        zoomSnap: 0.25, // paliers de zoom plus fins que l'entier par defaut (1) -- permet a fitBounds de trouver un cadrage bien plus precis, au lieu d'etre coince entre deux niveaux entiers (l'un trop loin, l'autre qui coupe la Suisse), signale en pratique. Valeur non nulle (pas de zoom totalement continu) pour garder les tuiles raster nettes.
+      }).setView([46.8, 8.2], 8);
       ctx.zoomControl = L.control.zoom({ position: 'bottomright' }).addTo(ctx.map); // haut-gauche = titre, haut-droite = telechargement (superposes a la carte) -- retire dynamiquement pour la carte agregee (cf. loadAllCards), qui n'a pas de zoom interactif
 
       L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg', {
@@ -1702,21 +1713,15 @@
         if (!manifest.run_date) console.warn('run_date absent du manifeste -- utilise la date du navigateur en secours.');
         cacheBust = manifest.run_datetime_utc || String(Date.now());
 
-        if (manifest.region_values) {
-          const regionRes = await fetch(`data/processed/fwi/${manifest.region_values}?v=${cacheBust}`);
-          regionData = regionRes.ok ? await regionRes.json() : null;
-        }
         if (manifest.alert_region_values) {
           const alertRegionRes = await fetch(`data/processed/fwi/${manifest.alert_region_values}?v=${cacheBust}`);
           alertRegionData = alertRegionRes.ok ? await alertRegionRes.json() : null;
         }
         try {
-          const dominantRes = await fetch(`data/processed/fwi/alert_region_dominant_climate.json?v=${cacheBust}`);
-          alertRegionDominantClimate = dominantRes.ok ? await dominantRes.json() : null;
           const thresholdsRes = await fetch(`data/processed/fwi/region_thresholds.json?v=${cacheBust}`);
           regionThresholds = thresholdsRes.ok ? await thresholdsRes.json() : null;
         } catch (err) {
-          console.warn('Seuils regionaux non charges -- pas de bandes de fond sur le graphique :', err);
+          console.warn('Seuils nationaux non charges -- pas de bandes de fond sur le graphique :', err);
         }
         try {
           const kendaRes = await fetch(`data/processed/fwi/hourly_by_region_kenda.json?v=${cacheBust}`);
