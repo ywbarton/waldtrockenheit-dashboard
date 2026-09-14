@@ -1080,7 +1080,13 @@
       if (sel) sel.value = selectedHourlyRegionId;
       updateHourlyChart();
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.target === 'aggregated-section'));
-      document.getElementById('hourly-chart-block')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // 'nearest' plutot que 'start' -- depuis la fusion carte+graphique
+      // en une seule boite (cf. .group-box), un realignement complet en
+      // haut de l'ecran faisait disparaitre la carte tout juste cliquee,
+      // au lieu du simple ajustement necessaire maintenant que les deux
+      // sont deja adjacents (signale en pratique : le defilement
+      // s'arretait trop bas, en ne montrant plus que le graphique).
+      document.getElementById('hourly-chart-block')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     // PROTOTYPE -- graphique par pixel, calcule A LA DEMANDE cote serveur

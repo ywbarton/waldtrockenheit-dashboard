@@ -75,11 +75,20 @@ jobs:
       # (continue-on-error) : l'archive quotidienne elle-meme (etape
       # precedente) est la sortie PRIORITAIRE de ce workflow, ne doit
       # jamais etre compromise par l'echec d'une fonctionnalite annexe.
+      # if: always() EN PLUS de continue-on-error -- sans lui, cette
+      # etape etait entierement SAUTEE (pas juste tolerante a son PROPRE
+      # echec) des que l'etape precedente (calcul de l'archive) echouait,
+      # meme si CETTE etape-ci a ses propres besoins independants
+      # (fenetre KENDA + spin-up, pas forcement affectes par la meme
+      # cause d'echec) -- constate en pratique : aucune des deux etapes
+      # KENDA horaires ne s'executait des qu'un echec anterieur survenait.
       - name: Calculer le FWI horaire KENDA (historique glissant)
+        if: always()
         continue-on-error: true
         run: python scripts/compute_kenda_hourly_fwi.py
 
       - name: Uploader le FWI horaire KENDA
+        if: always()
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
