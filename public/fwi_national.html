@@ -1689,6 +1689,7 @@
       const tooltipArrowEl = tooltipEl.querySelector('.fwi-tooltip-arrow');
       const ARROW_SIZE = 8;
       const EDGE_MARGIN = 4;
+      const CURSOR_GAP = 14; // ecart supplementaire entre le tooltip et le curseur -- sans lui, la pointe de la fleche se retrouvait directement sur le contour du pixel en surbrillance, les deux se melangeant visuellement (signale en pratique)
 
       ctx.map.on('mousemove', (e) => {
         const text = getTooltipText(e.latlng);
@@ -1706,8 +1707,8 @@
 
         // Vertical : au-dessus par defaut (fleche bas) ; en-dessous si pas
         // assez de place au-dessus (fleche haut, cf. classe .flipped).
-        const flipped = point.y < th + ARROW_SIZE + EDGE_MARGIN;
-        const boxTop = flipped ? point.y + ARROW_SIZE : point.y - th - ARROW_SIZE;
+        const flipped = point.y < th + ARROW_SIZE + CURSOR_GAP + EDGE_MARGIN;
+        const boxTop = flipped ? point.y + ARROW_SIZE + CURSOR_GAP : point.y - th - ARROW_SIZE - CURSOR_GAP;
         tooltipEl.classList.toggle('flipped', flipped);
 
         // Horizontal : centre sur le curseur, nudge en douceur si ca
@@ -1721,7 +1722,8 @@
         // La fleche reste alignee sur le VRAI x du curseur, meme si la
         // boite a ete decalee pour rester dans les limites -- sinon elle
         // semblerait "detachee" du pixel survole.
-        const arrowLeft = Math.max(ARROW_SIZE, Math.min(point.x - boxLeft, tw - ARROW_SIZE));
+        const ARROW_HALF_WIDTH = 11; // doit correspondre a border-left/right de .fwi-tooltip-arrow (elargi en meme temps que la hauteur, cf. CSS)
+        const arrowLeft = Math.max(ARROW_HALF_WIDTH, Math.min(point.x - boxLeft, tw - ARROW_HALF_WIDTH));
         tooltipArrowEl.style.left = `${arrowLeft}px`;
         tooltipArrowEl.style.transform = 'translateX(-50%)';
       });

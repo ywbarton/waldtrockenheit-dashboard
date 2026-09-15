@@ -355,6 +355,17 @@ main {
   border-radius: 6px;
 }
 
+/* Curseur en croix plutot que la main de Leaflet par defaut (deplacement
+   de carte) -- la main obscurcissait le contour du pixel en surbrillance
+   (signale en pratique). Convention plus habituelle pour une selection
+   precise de cellule (SIG, retouche photo). !important necessaire pour
+   depasser les classes internes de Leaflet (.leaflet-grab), appliquees
+   dynamiquement selon l'etat d'interaction. */
+.fwi-national-map.leaflet-grab,
+.fwi-national-map .leaflet-interactive {
+  cursor: crosshair !important;
+}
+
 .fwi-layout {
   display: flex;
   align-items: flex-start;
@@ -721,19 +732,19 @@ main {
 
 .fwi-tooltip-arrow {
   position: absolute;
-  bottom: -8px; /* flèche vers le bas par defaut : la boite est AU-DESSUS du curseur */
+  bottom: -22px; /* etire pour combler le nouvel ecart curseur-boite (cf. CURSOR_GAP cote JS) -- sans ca, un vide serait visible entre la pointe et le curseur */
   width: 0;
   height: 0;
-  border-left: 8px solid transparent;
-  border-right: 8px solid transparent;
-  border-top: 8px solid white;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-top: 22px solid white; /* largeur elargie en proportion de la nouvelle hauteur -- une fleche trop fine et longue ressemblerait a une aiguille plutot qu'un pointeur */
 }
 
 .fwi-tooltip-custom.flipped .fwi-tooltip-arrow {
   bottom: auto;
-  top: -8px;
+  top: -22px;
   border-top: none;
-  border-bottom: 8px solid white; /* flèche vers le haut : la boite est EN-DESSOUS du curseur */
+  border-bottom: 22px solid white; /* flèche vers le haut : la boite est EN-DESSOUS du curseur */
 }
 
 .map-indicator-select {
