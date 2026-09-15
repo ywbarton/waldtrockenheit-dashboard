@@ -1001,6 +1001,22 @@
             sharedMinZoom = ctx.map.getZoom();
             sharedDefaultCenter = ctx.map.getCenter();
             ctx.map.setMinZoom(sharedMinZoom);
+
+            // Recentre AUTOMATIQUEMENT des que le zoom minimum est
+            // atteint, quelle que soit la facon dont on y arrive --
+            // zoomer a la molette centre naturellement sur la position
+            // du curseur (comportement standard de toute carte web), pas
+            // sur le centre geographique de la Suisse -- au zoom
+            // minimum, ca peut laisser la Suisse visiblement decalee.
+            // Force le retour au cadrage d'origine specifiquement a ce
+            // niveau de zoom (n'affecte pas le comportement normal aux
+            // AUTRES niveaux de zoom, ou suivre le curseur reste
+            // attendu).
+            ctx.map.on('zoomend', () => {
+              if (ctx.map.getZoom() === sharedMinZoom) {
+                ctx.map.panTo(sharedDefaultCenter, { animate: true });
+              }
+            });
           } else if (sharedMinZoom !== null) {
             // Reintegre la synchronisation partagee si cet emplacement
             // reprend un role de detail (ex. bascule FWI -> meteo, ce
@@ -1072,6 +1088,11 @@
                 });
                 layer.on('click', () => {
                   geolocHighlightedRegionId = String(feature.properties.region_id);
+                  // Reinitialise TOUTES les regions avant d'appliquer la
+                  // nouvelle surbrillance -- sinon l'ancienne region
+                  // cliquee reste en surbrillance indefiniment (signale
+                  // en pratique).
+                  ctx.aggregatedLayer.eachLayer(l => l.setStyle({ color: '#4a4a4a', weight: 1, opacity: 0.6, lineJoin: 'round' }));
                   layer.setStyle({ color: '#000000', weight: 3, opacity: 1, lineJoin: 'round' });
                   layer.bringToFront();
                   selectRegionAndScrollToChart(feature.properties.region_id);
@@ -1200,7 +1221,7 @@
     // (NPA, position navigateur) -- une fois qu'on a un lat/lng, le
     // traitement est identique quelle que soit son origine.
     function applyGeolocation(latlng, statusMessage) {
-      const regionId = pixelValueAtLatLng(latlng, alertRegionData);
+      const regionId = findNearestValidRegion(latlng, alertRegionData);
       geolocHighlightedRegionId = regionId ? String(regionId) : null;
 
       // Met a jour le style de la couche agregee DEJA EN PLACE (pas besoin
@@ -1215,15 +1236,21 @@
         });
       }
 
-      // Marqueur ponctuel sur la carte de detail -- deplace l'instance
-      // EXISTANTE plutot que d'en recreer une a chaque recherche.
+      // Contour de la cellule pixel correspondante sur la carte de
+      // detail -- deplace l'instance EXISTANTE plutot que d'en recreer
+      // une a chaque recherche. Meme convention que le clic direct
+      // (contour carre aligne sur la grille, pas un marqueur ponctuel).
       const detailCtx = mapContexts.find(c => c.cardKey !== 'aggregated');
-      if (detailCtx?.map) {
-        if (!geolocMarker) {
-          geolocMarker = L.circleMarker(latlng, { radius: 8, color: '#000', weight: 2, fillColor: '#fff', fillOpacity: 0.9 }).addTo(detailCtx.map);
-        } else {
-          geolocMarker.setLatLng(latlng);
-          if (!detailCtx.map.hasLayer(geolocMarker)) geolocMarker.addTo(detailCtx.map);
+      if (detailCtx?.map && pixelMetadata) {
+        const rc = latLngToRowCol(latlng, pixelMetadata.height, pixelMetadata.width);
+        if (rc) {
+          const bounds = rowColToLatLngBounds(rc.row, rc.col, pixelMetadata.height, pixelMetadata.width);
+          if (!geolocMarker) {
+            geolocMarker = L.rectangle(bounds, { color: '#000', weight: 3, fill: false }).addTo(detailCtx.map);
+          } else {
+            geolocMarker.setBounds(bounds);
+            if (!detailCtx.map.hasLayer(geolocMarker)) geolocMarker.addTo(detailCtx.map);
+          }
         }
       }
 
@@ -1330,12 +1357,56 @@
       return { row, col };
     }
 
+    // Inverse de latLngToRowCol -- limites geographiques EXACTES d'un
+    // pixel donne (ligne/colonne), pour dessiner un contour de cellule
+    // (pas juste un point) au survol/clic sur la carte de detail --
+    // convention plus classique pour du raster qu'un marqueur ponctuel.
+    function rowColToLatLngBounds(row, col, h, w) {
+      const { southWest, northEast } = manifest.bounds;
+      const latStep = (northEast[0] - southWest[0]) / h;
+      const lngStep = (northEast[1] - southWest[1]) / w;
+      const north = northEast[0] - row * latStep;
+      const south = north - latStep;
+      const west = southWest[1] + col * lngStep;
+      const east = west + lngStep;
+      return [[south, west], [north, east]];
+    }
+
+
     function pixelValueAtLatLng(latlng, dataObj) {
       if (!dataObj) return null;
       const [h, w] = dataObj.shape;
       const rc = latLngToRowCol(latlng, h, w);
       if (!rc) return null;
       return dataObj.values[rc.row * w + rc.col];
+    }
+
+    // Specifique a la geolocalisation (NPA/position navigateur) -- le
+    // point EXACT d'une localite peut tomber dans une case vide de la
+    // grille des regions d'alerte (ex. localites au bord d'un lac,
+    // comme Vevey, dont le centroide administratif tombe parfois tres
+    // pres du rivage) -- cherche en cercles concentriques croissants
+    // jusqu'a trouver un pixel valide, plutot que d'abandonner
+    // immediatement (signale en pratique : NPA "trouve" cote recherche,
+    // mais aucune region mise en evidence).
+    function findNearestValidRegion(latlng, dataObj, maxRadiusPixels = 5) {
+      if (!dataObj) return null;
+      const [h, w] = dataObj.shape;
+      const rc = latLngToRowCol(latlng, h, w);
+      if (!rc) return null;
+
+      for (let radius = 0; radius <= maxRadiusPixels; radius++) {
+        for (let dRow = -radius; dRow <= radius; dRow++) {
+          for (let dCol = -radius; dCol <= radius; dCol++) {
+            if (Math.max(Math.abs(dRow), Math.abs(dCol)) !== radius) continue; // ne visite que l'anneau EXTERIEUR de ce rayon -- evite de rescanner le centre deja teste aux rayons precedents
+            const row = rc.row + dRow, col = rc.col + dCol;
+            if (row < 0 || row >= h || col < 0 || col >= w) continue;
+            const value = dataObj.values[row * w + col];
+            if (value) return value;
+          }
+        }
+      }
+      return null;
     }
 
     // Cadrage national -- inspire de la carte DiscoCH (vhi.html/app.js),
@@ -1530,15 +1601,18 @@
       // "Detail". Remplace l'ancien comportement (defiler vers le
       // graphique par region, qui vit desormais dans le groupe "Alerte"
       // separement).
-      // Survol -- petit marqueur qui suit la souris, encourage a cliquer
-      // (retire au click permanent, qui garde son propre marqueur separe
-      // via applyGeolocation/loadAndRenderPixelChart).
+      // Survol -- contour de la cellule pixel EXACTE sous la souris
+      // (aligne sur la grille, pas un deplacement lisse) -- convention
+      // plus classique pour du raster qu'un marqueur ponctuel/rond.
       ctx.map.on('mousemove', (e) => {
-        if (ctx.cardKey === 'aggregated') return;
+        if (ctx.cardKey === 'aggregated' || !pixelMetadata) return;
+        const rc = latLngToRowCol(e.latlng, pixelMetadata.height, pixelMetadata.width);
+        if (!rc) { if (ctx.hoverMarker) { ctx.map.removeLayer(ctx.hoverMarker); ctx.hoverMarker = null; } return; }
+        const bounds = rowColToLatLngBounds(rc.row, rc.col, pixelMetadata.height, pixelMetadata.width);
         if (!ctx.hoverMarker) {
-          ctx.hoverMarker = L.circleMarker(e.latlng, { radius: 6, color: '#000', weight: 2, fillColor: '#fff', fillOpacity: 0.7, interactive: false }).addTo(ctx.map);
+          ctx.hoverMarker = L.rectangle(bounds, { color: '#000', weight: 2, fill: false, interactive: false }).addTo(ctx.map);
         } else {
-          ctx.hoverMarker.setLatLng(e.latlng);
+          ctx.hoverMarker.setBounds(bounds);
         }
       });
       ctx.map.on('mouseout', () => {
@@ -1546,11 +1620,14 @@
       });
 
       ctx.map.on('click', (e) => {
-        if (ctx.cardKey === 'aggregated') return; // gere separement (clic sur polygone, pas sur pixel)
+        if (ctx.cardKey === 'aggregated' || !pixelMetadata) return; // gere separement (clic sur polygone, pas sur pixel)
+        const rc = latLngToRowCol(e.latlng, pixelMetadata.height, pixelMetadata.width);
+        if (!rc) return;
+        const bounds = rowColToLatLngBounds(rc.row, rc.col, pixelMetadata.height, pixelMetadata.width);
         if (!geolocMarker) {
-          geolocMarker = L.circleMarker(e.latlng, { radius: 8, color: '#000', weight: 2, fillColor: '#fff', fillOpacity: 0.9 }).addTo(ctx.map);
+          geolocMarker = L.rectangle(bounds, { color: '#000', weight: 3, fill: false }).addTo(ctx.map);
         } else {
-          geolocMarker.setLatLng(e.latlng);
+          geolocMarker.setBounds(bounds);
           if (!ctx.map.hasLayer(geolocMarker)) geolocMarker.addTo(ctx.map);
         }
         loadAndRenderPixelChart(e.latlng);

@@ -8,6 +8,7 @@ pyproj
 shapely
 numpy
 rasterio
+scipy
 
 # cffdrs -- meme source exacte que dans requirements-fwi.txt (pas
 # disponible sous ce nom sur PyPI, doit venir de ce depot Git precis).

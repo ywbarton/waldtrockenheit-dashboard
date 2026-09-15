@@ -9,18 +9,24 @@ data/processed/region_id.tif
 
 # Artefacts locaux
 output.txt
-*.zipT h u m b s . d b 
+*.zip
+Thumbs.db
 
 .discoch_scratch/
 .discoch_tiles_scratch/
+public/data/processed/discoch_cog/
 
-Thumbs.db
-
-Add-Content .gitignore "`npublic/data/processed/discoch_cog/"data/fwi_intermediate/
+# Rasters derives statiques (petits, generes une fois, utiles au
+# pipeline automatise) -- exceptions explicites au sein du dossier
+# intermediaire, sinon ignore par defaut (motif */* obligatoire, pas /
+# seul, pour que les exceptions ! fonctionnent correctement).
 data/fwi_intermediate/*
 !data/fwi_intermediate/fwi_region_id.tif
 !data/fwi_intermediate/alert_region_id.tif
 !data/fwi_intermediate/alert_region_dominant_climate.json
+!data/fwi_intermediate/forest_mask.tif
+!data/fwi_intermediate/country_mask.tif
+
 data/raw/*.tif
 
 .venv/

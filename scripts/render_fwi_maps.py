@@ -317,6 +317,15 @@ def main():
     else:
         print(f"Pas de masque foret trouve ({forest_mask_tif}) -- aucun masquage applique. Lance build_forest_mask.py pour l'activer.")
 
+    country_mask_tif = INPUT_DIR / "country_mask.tif"
+    country_mask_native = None
+    if country_mask_tif.exists():
+        print("Chargement du masque national (Suisse + Liechtenstein)...")
+        country_mask_native = load_raster_native(country_mask_tif)
+    else:
+        print(f"Pas de masque national trouve ({country_mask_tif}) -- pixels hors Suisse/Liechtenstein non masques. "
+              f"Lance build_country_mask.py pour l'activer.")
+
     manifest["region_values"] = None  # conserve la cle pour compatibilite frontend -- plus de raster de regions climatiques (seuils nationaux uniques desormais, cf. classify_fwi_regions.py)
 
     # Regions d'alerte -- necessaire pour l'agregation P80 (carte 2 des
@@ -372,6 +381,12 @@ def main():
                 data_native = np.where(forest_mask_native > 0, data_native, np.nan)
             else:
                 print(f"  ATTENTION : shape masque foret {forest_mask_native.shape} != shape indicateur "
+                      f"{data_native.shape} -- masquage ignore pour {indicator} J{day}.")
+        if country_mask_native is not None:
+            if country_mask_native.shape == data_native.shape:
+                data_native = np.where(country_mask_native > 0, data_native, np.nan)
+            else:
+                print(f"  ATTENTION : shape masque national {country_mask_native.shape} != shape indicateur "
                       f"{data_native.shape} -- masquage ignore pour {indicator} J{day}.")
 
         # Reprojection de la valeur continue -- TOUJOURS necessaire (tooltip),
@@ -458,6 +473,8 @@ def main():
                 ens_native = load_raster_native(ens_tif)
                 if forest_mask_native is not None and forest_mask_native.shape == ens_native.shape:
                     ens_native = np.where(forest_mask_native > 0, ens_native, np.nan)
+                if country_mask_native is not None and country_mask_native.shape == ens_native.shape:
+                    ens_native = np.where(country_mask_native > 0, ens_native, np.nan)
                 if is_fwi_index:
                     ens_class_native = classify_indicator(ens_native, indicator).astype(np.float32)
                     ens_class_3857, _ = reproject_array_to_webmercator(ens_class_native, ens_tif, 0)
@@ -479,6 +496,8 @@ def main():
                 iqr_native = load_raster_native(iqr_tif)
                 if forest_mask_native is not None and forest_mask_native.shape == iqr_native.shape:
                     iqr_native = np.where(forest_mask_native > 0, iqr_native, np.nan)
+                if country_mask_native is not None and country_mask_native.shape == iqr_native.shape:
+                    iqr_native = np.where(country_mask_native > 0, iqr_native, np.nan)
                 iqr_3857, _ = reproject_array_to_webmercator(iqr_native, iqr_tif, np.nan)
                 iqr_png = OUTPUT_DIR / f"{indicator}_iqr_J{day}.png"
                 iqr_json = OUTPUT_DIR / f"{indicator}_iqr_J{day}_values.json"
