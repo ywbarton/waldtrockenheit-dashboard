@@ -609,21 +609,33 @@
       // visualiser l'erreur. Utilise son PROPRE tableau x (pas xLabels,
       // qui reste celui de la prevision seule) -- Plotly n'exige pas que
       // toutes les traces partagent le meme axe x, chacune n'a besoin que
-      // de couvrir sa propre plage. Fenetre KENDA : 3 jours se terminant
-      // exactement a la meme heure ou commence la prevision (J0, midi
-      // LST) -- meme convention de decoupage journalier des deux cotes
-      // (confirme : windowStartDate() cote JS et local_noon_utc() cote
-      // Python), donc les deux segments s'enchainent sans discontinuite.
+      // de couvrir sa propre plage.
+      //
+      // included_days (dates ISO reelles, cf. compute_kenda_hourly_fwi.py)
+      // -- PAS une simple supposition "3 derniers jours consecutifs" :
+      // si un jour a echoue cote pipeline (fenetre KENDA incomplete), il
+      // est absent de cette liste, et les jours restants ne sont PLUS
+      // consecutifs par rapport a aujourd'hui. Etiqueter chaque segment
+      // selon sa VRAIE date (offset calcule individuellement) plutot que
+      // par position dans le tableau evite un decalage silencieux (signale
+      // en pratique : un saut "samedi -> lundi" affiche a tort comme des
+      // jours consecutifs).
       let kendaXLabels = [];
       const kendaKey = HOURLY_KEY_MAP[currentIndicator];
-      const kendaSeries = kendaHourlyData?.[kendaKey]?.[selectedHourlyRegionId];
-      if (kendaSeries && kendaSeries.length > 0) {
-        const kendaDays = Math.ceil(kendaSeries.length / 24);
-        for (let day = 0; day < kendaDays; day++) {
+      const kendaSeries = kendaHourlyData?.data?.[kendaKey]?.[selectedHourlyRegionId];
+      const kendaIncludedDays = kendaHourlyData?.included_days || [];
+      if (kendaSeries && kendaSeries.length > 0 && kendaIncludedDays.length > 0) {
+        const todayDateStr = windowStartDate(0).toISOString().slice(0, 10);
+        kendaIncludedDays.forEach((dayStr, dayIdx) => {
+          // Decalage en JOURS entre cette date et aujourd'hui -- calcule
+          // individuellement pour CHAQUE jour inclus (pas suppose a partir
+          // de sa simple position dans le tableau), pour rester correct
+          // meme si un jour intermediaire a ete saute.
+          const dayOffset = Math.round((new Date(dayStr) - new Date(todayDateStr)) / 86400000);
           for (let h = 0; h < 24 && kendaXLabels.length < kendaSeries.length; h++) {
-            kendaXLabels.push(formatMultiDayHourLabel(day - kendaDays, h));
+            kendaXLabels.push(formatMultiDayHourLabel(dayOffset, h));
           }
-        }
+        });
         const kendaIsPrecip = kendaKey === 'precip';
         traces.push(kendaIsPrecip
           ? { x: kendaXLabels, y: kendaSeries, type: 'bar', name: t('hourlyKendaLabel'), marker: { color: '#16a085', opacity: 0.5 } }
@@ -1013,15 +1025,16 @@
             // AUTRES niveaux de zoom, ou suivre le curseur reste
             // attendu).
             ctx.map.on('zoomend', () => {
-              // Comparaison avec tolerance, PAS une egalite stricte --
-              // zoomSnap:0.25 (paliers non-entiers) rend les valeurs de
-              // zoom sujettes a des imprecisions de virgule flottante
-              // (ex. 7.7500000000001 apres un zoom molette, jamais
-              // strictement egal a 7.75 calcule au chargement initial) --
-              // cause confirmee du recentrage qui ne se declenchait
-              // jamais en pratique.
-              if (Math.abs(ctx.map.getZoom() - sharedMinZoom) < 0.01) {
+              // DIAGNOSTIC temporaire -- 2 tentatives de correction
+              // precedentes n'ont pas suffi, besoin d'un vrai retour de
+              // debogage plutot que de continuer a deviner.
+              const currentZoom = ctx.map.getZoom();
+              const diff = Math.abs(currentZoom - sharedMinZoom);
+              console.log(`[DIAGNOSTIC zoom] currentZoom=${currentZoom}, sharedMinZoom=${sharedMinZoom}, diff=${diff}, recentrage=${diff < 0.01}`);
+              if (diff < 0.01) {
+                console.log('[DIAGNOSTIC zoom] Avant panTo -- centre actuel:', ctx.map.getCenter(), 'cible:', sharedDefaultCenter);
                 ctx.map.panTo(sharedDefaultCenter, { animate: true });
+                console.log('[DIAGNOSTIC zoom] Apres panTo -- centre:', ctx.map.getCenter());
               }
             });
           } else if (sharedMinZoom !== null) {

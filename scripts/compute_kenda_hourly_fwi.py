@@ -76,7 +76,7 @@ def main():
         # pour que le chainage ffmc0/dmc0/dc0 (via le spin-up de la veille
         # de CHAQUE jour) suive l'ordre chronologique naturel.
         combined_hourly = {}  # {indicateur: {region_id: [valeurs concatenees, ordre chronologique]}}
-        days_processed = 0
+        included_days = []  # dates ISO des jours REELLEMENT inclus, dans l'ordre -- necessaire cote frontend pour etiqueter chaque heure correctement si un jour a ete saute (fenetre incomplete), auquel cas les jours restants ne sont PLUS consecutifs par rapport a aujourd'hui (signale en pratique : un saut de jour affichait un mauvais intitule, ex. "samedi" directement suivi de "lundi" sans que le graphique ne le signale)
 
         for day_back in range(HISTORY_DAYS - 1, -1, -1):
             day_date = today - dt.timedelta(days=day_back)
@@ -102,17 +102,17 @@ def main():
                     combined_hourly[key].setdefault(str(rid), [])
                     combined_hourly[key][str(rid)].extend(values)
 
-            days_processed += 1
+            included_days.append(day_date.isoformat())
             log(f"  Jour {day_date} : 24h ajoutees.")
 
-        if days_processed == 0:
+        if not included_days:
             log("ATTENTION : aucun jour complet disponible dans le cache -- fichier de sortie non genere.")
             return
 
         out_path = OUTPUT_DIR / OUTPUT_FILENAME
         with open(out_path, "w") as f:
-            json.dump(combined_hourly, f)
-        log(f"Sauvegarde : {out_path} ({days_processed}/{HISTORY_DAYS} jour(s) inclus).")
+            json.dump({"data": combined_hourly, "included_days": included_days}, f)
+        log(f"Sauvegarde : {out_path} ({len(included_days)}/{HISTORY_DAYS} jour(s) inclus : {included_days}).")
 
         log("Termine.")
 
