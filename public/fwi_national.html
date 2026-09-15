@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prévision FWI horaire — Suisse</title>
   <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.2/proj4.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
@@ -1192,7 +1193,7 @@
         plotEl.style.display = 'none';
         return;
       }
-      const rc = latLngToRowCol(latlng, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds);
+      const rc = latLngToRowColLV95(latlng, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds_lv95);
       if (!rc) return; // clic hors de la grille (ex. pays voisin) -- ignore silencieusement
 
       const resultKey = PIXEL_CHART_SUPPORTED_KEYS[currentIndicator];
@@ -1262,9 +1263,9 @@
       // (contour carre aligne sur la grille, pas un marqueur ponctuel).
       const detailCtx = mapContexts.find(c => c.cardKey !== 'aggregated');
       if (detailCtx?.map && pixelMetadata) {
-        const rc = latLngToRowCol(latlng, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds);
+        const rc = latLngToRowColLV95(latlng, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds_lv95);
         if (rc) {
-          const bounds = rowColToLatLngBounds(rc.row, rc.col, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds);
+          const bounds = rowColToLatLngBoundsLV95(rc.row, rc.col, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds_lv95);
           if (!geolocMarker) {
             geolocMarker = L.rectangle(bounds, { color: '#000', weight: 3, fill: false }).addTo(detailCtx.map);
           } else {
@@ -1390,6 +1391,46 @@
       const west = southWest[1] + col * lngStep;
       const east = west + lngStep;
       return [[south, west], [north, east]];
+    }
+
+    // Definition standard EPSG:2056 (LV95), confirmee par plusieurs
+    // sources independantes -- utilisee UNIQUEMENT pour le cas pixel
+    // (grille native, precision necessaire), pas pour le cas region
+    // d'alerte ci-dessus (manifest.bounds, tolerant a une approximation
+    // lineaire en lat/lng vu la taille bien plus grande d'une region
+    // par rapport a un pixel).
+    proj4.defs("EPSG:2056", "+proj=somerc +lat_0=46.9524055555556 +lon_0=7.43958333333333 +k_0=1 +x_0=2600000 +y_0=1200000 +ellps=bessel +towgs84=674.374,15.056,405.346,0,0,0,0 +units=m +no_defs +type=crs");
+
+    // Versions PRECISES (grille pixel native LV95) de
+    // latLngToRowCol/rowColToLatLngBounds -- la grille est UNIFORME en
+    // METRES LV95 (1km x 1km par construction), PAS en degres de
+    // latitude/longitude (un degre de longitude ne correspond pas a une
+    // distance constante selon la latitude). Une interpolation lineaire
+    // directe en lat/lng produisait un decalage systematique confirme
+    // en pratique (ex. NPA de Vevey place au milieu du lac au lieu du
+    // rivage). Convertit d'abord lat/lng -> LV95 (metres) via proj4,
+    // PUIS fait l'interpolation lineaire dans cet espace ou la grille
+    // est reellement uniforme.
+    function latLngToRowColLV95(latlng, h, w, boundsLv95) {
+      const [x, y] = proj4("EPSG:4326", "EPSG:2056", [latlng.lng, latlng.lat]);
+      const fracX = (x - boundsLv95.xmin) / (boundsLv95.xmax - boundsLv95.xmin);
+      const fracY = (boundsLv95.ymax - y) / (boundsLv95.ymax - boundsLv95.ymin); // nord (ymax) en haut = ligne 0
+      if (fracX < 0 || fracX > 1 || fracY < 0 || fracY > 1) return null;
+      const col = Math.min(Math.floor(fracX * w), w - 1);
+      const row = Math.min(Math.floor(fracY * h), h - 1);
+      return { row, col };
+    }
+
+    function rowColToLatLngBoundsLV95(row, col, h, w, boundsLv95) {
+      const stepX = (boundsLv95.xmax - boundsLv95.xmin) / w;
+      const stepY = (boundsLv95.ymax - boundsLv95.ymin) / h;
+      const xWest = boundsLv95.xmin + col * stepX;
+      const xEast = xWest + stepX;
+      const yNorth = boundsLv95.ymax - row * stepY;
+      const ySouth = yNorth - stepY;
+      const [swLng, swLat] = proj4("EPSG:2056", "EPSG:4326", [xWest, ySouth]);
+      const [neLng, neLat] = proj4("EPSG:2056", "EPSG:4326", [xEast, yNorth]);
+      return [[swLat, swLng], [neLat, neLng]];
     }
 
 
@@ -1626,9 +1667,9 @@
       // plus classique pour du raster qu'un marqueur ponctuel/rond.
       ctx.map.on('mousemove', (e) => {
         if (ctx.cardKey === 'aggregated' || !pixelMetadata) return;
-        const rc = latLngToRowCol(e.latlng, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds);
+        const rc = latLngToRowColLV95(e.latlng, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds_lv95);
         if (!rc) { if (ctx.hoverMarker) { ctx.map.removeLayer(ctx.hoverMarker); ctx.hoverMarker = null; } return; }
-        const bounds = rowColToLatLngBounds(rc.row, rc.col, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds);
+        const bounds = rowColToLatLngBoundsLV95(rc.row, rc.col, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds_lv95);
         if (!ctx.hoverMarker) {
           ctx.hoverMarker = L.rectangle(bounds, { color: '#000', weight: 2, fill: false, interactive: false }).addTo(ctx.map);
         } else {
@@ -1641,9 +1682,9 @@
 
       ctx.map.on('click', (e) => {
         if (ctx.cardKey === 'aggregated' || !pixelMetadata) return; // gere separement (clic sur polygone, pas sur pixel)
-        const rc = latLngToRowCol(e.latlng, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds);
+        const rc = latLngToRowColLV95(e.latlng, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds_lv95);
         if (!rc) return;
-        const bounds = rowColToLatLngBounds(rc.row, rc.col, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds);
+        const bounds = rowColToLatLngBoundsLV95(rc.row, rc.col, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds_lv95);
         if (!geolocMarker) {
           geolocMarker = L.rectangle(bounds, { color: '#000', weight: 3, fill: false }).addTo(ctx.map);
         } else {

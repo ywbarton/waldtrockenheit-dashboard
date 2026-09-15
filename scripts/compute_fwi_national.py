@@ -649,20 +649,19 @@ def main():
         # projection LV95->WGS84 complete en JavaScript, juste besoin de
         # cette petite table de correspondance.
         #
-        # "bounds" ici = les VRAIES limites WGS84 de la grille NATIVE
-        # (LV95, celle que pixel-fwi.py utilise reellement), PAS a
-        # confondre avec manifest.bounds (limites de l'image REPROJETEE
-        # en Web Mercator pour l'affichage carte, cf.
-        # reproject_array_to_webmercator) -- les deux grilles n'ont PAS
-        # le meme rapport lineaire pixel<->degre apres reprojection.
-        # Utiliser manifest.bounds ici aurait produit un decalage
-        # systematique entre le pixel survole/clique et le pixel
-        # effectivement mis en surbrillance (confirme en pratique).
-        from pyproj import Transformer
-        _transformer = Transformer.from_crs("EPSG:2056", "EPSG:4326", always_xy=True)
-        _sw_lon, _sw_lat = _transformer.transform(CH_BOUNDS_LV95["xmin"], CH_BOUNDS_LV95["ymin"])
-        _ne_lon, _ne_lat = _transformer.transform(CH_BOUNDS_LV95["xmax"], CH_BOUNDS_LV95["ymax"])
-
+        # "bounds" ici = les limites LV95 BRUTES (metres), PAS une
+        # approximation WGS84 -- la grille est UNIFORME en metres LV95
+        # (1km x 1km par construction), PAS en degres de latitude/
+        # longitude (un degre de longitude ne correspond pas a une
+        # distance constante selon la latitude, et la projection LV95
+        # elle-meme n'est pas une simple grille lat/lng). Une
+        # interpolation lineaire en lat/lng produisait un decalage
+        # systematique confirme en pratique (ex. NPA de Vevey place au
+        # milieu du lac). La conversion lat/lng -> LV95 se fait
+        # maintenant cote JavaScript via proj4js (bibliotheque etablie,
+        # definition EPSG:2056 standard), PUIS l'interpolation lineaire
+        # dans l'espace LV95 (metres, ou la grille est reellement
+        # uniforme) donne la ligne/colonne correcte.
         import json as _json
         metadata_export_path = Path("public/data/processed/fwi/pixel_metadata.json")
         with open(metadata_export_path, "w") as f:
@@ -670,7 +669,7 @@ def main():
                 "height": lat_grid.shape[0], "width": lat_grid.shape[1],
                 "month": today.month,
                 "lat_by_row": [round(float(lat_grid[row, 0]), 4) for row in range(lat_grid.shape[0])],
-                "bounds": {"southWest": [_sw_lat, _sw_lon], "northEast": [_ne_lat, _ne_lon]},
+                "bounds_lv95": CH_BOUNDS_LV95,
                 "resolution_m": DEFAULT_RESOLUTION_M,
             }, f)
         log(f"  Export prototype pixel (metadonnees) : {metadata_export_path}")
