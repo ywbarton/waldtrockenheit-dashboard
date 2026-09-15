@@ -326,6 +326,24 @@ def main():
         print(f"Pas de masque national trouve ({country_mask_tif}) -- pixels hors Suisse/Liechtenstein non masques. "
               f"Lance build_country_mask.py pour l'activer.")
 
+    # Export du masque COMBINE (foret ET interieur du pays) pour le
+    # PROTOTYPE graphique par pixel -- permet au frontend de limiter le
+    # survol/clic aux seuls pixels valides (foret suisse/liechtensteinoise),
+    # avec recherche du pixel valide le plus proche sinon (evite de
+    # "snapper" en zone non forestiere, hors Suisse, ou en haute montagne
+    # sans donnee, demande explicitement).
+    if forest_mask_native is not None and country_mask_native is not None:
+        if forest_mask_native.shape == country_mask_native.shape:
+            snap_mask = ((forest_mask_native > 0) & (country_mask_native > 0)).astype(int)
+            snap_mask_path = Path("public/data/processed/fwi/pixel_snap_mask.json")
+            snap_mask_path.parent.mkdir(parents=True, exist_ok=True)
+            with open(snap_mask_path, "w") as f:
+                json.dump(snap_mask.flatten().tolist(), f)
+            print(f"  Export prototype pixel (masque de snapping foret+pays) : {snap_mask_path}")
+        else:
+            print(f"  ATTENTION : shapes different entre masque foret {forest_mask_native.shape} et masque "
+                  f"national {country_mask_native.shape} -- masque de snapping non exporte.")
+
     manifest["region_values"] = None  # conserve la cle pour compatibilite frontend -- plus de raster de regions climatiques (seuils nationaux uniques desormais, cf. classify_fwi_regions.py)
 
     # Regions d'alerte -- necessaire pour l'agregation P80 (carte 2 des
