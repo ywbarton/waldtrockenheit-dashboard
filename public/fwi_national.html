@@ -1013,7 +1013,14 @@
             // AUTRES niveaux de zoom, ou suivre le curseur reste
             // attendu).
             ctx.map.on('zoomend', () => {
-              if (ctx.map.getZoom() === sharedMinZoom) {
+              // Comparaison avec tolerance, PAS une egalite stricte --
+              // zoomSnap:0.25 (paliers non-entiers) rend les valeurs de
+              // zoom sujettes a des imprecisions de virgule flottante
+              // (ex. 7.7500000000001 apres un zoom molette, jamais
+              // strictement egal a 7.75 calcule au chargement initial) --
+              // cause confirmee du recentrage qui ne se declenchait
+              // jamais en pratique.
+              if (Math.abs(ctx.map.getZoom() - sharedMinZoom) < 0.01) {
                 ctx.map.panTo(sharedDefaultCenter, { animate: true });
               }
             });
@@ -1172,7 +1179,7 @@
         plotEl.style.display = 'none';
         return;
       }
-      const rc = latLngToRowCol(latlng, pixelMetadata.height, pixelMetadata.width);
+      const rc = latLngToRowCol(latlng, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds);
       if (!rc) return; // clic hors de la grille (ex. pays voisin) -- ignore silencieusement
 
       const resultKey = PIXEL_CHART_SUPPORTED_KEYS[currentIndicator];
@@ -1242,9 +1249,9 @@
       // (contour carre aligne sur la grille, pas un marqueur ponctuel).
       const detailCtx = mapContexts.find(c => c.cardKey !== 'aggregated');
       if (detailCtx?.map && pixelMetadata) {
-        const rc = latLngToRowCol(latlng, pixelMetadata.height, pixelMetadata.width);
+        const rc = latLngToRowCol(latlng, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds);
         if (rc) {
-          const bounds = rowColToLatLngBounds(rc.row, rc.col, pixelMetadata.height, pixelMetadata.width);
+          const bounds = rowColToLatLngBounds(rc.row, rc.col, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds);
           if (!geolocMarker) {
             geolocMarker = L.rectangle(bounds, { color: '#000', weight: 3, fill: false }).addTo(detailCtx.map);
           } else {
@@ -1347,8 +1354,8 @@
       document.getElementById('pixel-chart-unavailable-note').style.display = 'block';
     }
 
-    function latLngToRowCol(latlng, h, w) {
-      const { southWest, northEast } = manifest.bounds;
+    function latLngToRowCol(latlng, h, w, bounds) {
+      const { southWest, northEast } = bounds;
       const fracX = (latlng.lng - southWest[1]) / (northEast[1] - southWest[1]);
       const fracY = (northEast[0] - latlng.lat) / (northEast[0] - southWest[0]); // nord en haut = ligne 0
       if (fracX < 0 || fracX > 1 || fracY < 0 || fracY > 1) return null;
@@ -1361,8 +1368,8 @@
     // pixel donne (ligne/colonne), pour dessiner un contour de cellule
     // (pas juste un point) au survol/clic sur la carte de detail --
     // convention plus classique pour du raster qu'un marqueur ponctuel.
-    function rowColToLatLngBounds(row, col, h, w) {
-      const { southWest, northEast } = manifest.bounds;
+    function rowColToLatLngBounds(row, col, h, w, bounds) {
+      const { southWest, northEast } = bounds;
       const latStep = (northEast[0] - southWest[0]) / h;
       const lngStep = (northEast[1] - southWest[1]) / w;
       const north = northEast[0] - row * latStep;
@@ -1376,7 +1383,7 @@
     function pixelValueAtLatLng(latlng, dataObj) {
       if (!dataObj) return null;
       const [h, w] = dataObj.shape;
-      const rc = latLngToRowCol(latlng, h, w);
+      const rc = latLngToRowCol(latlng, h, w, manifest.bounds);
       if (!rc) return null;
       return dataObj.values[rc.row * w + rc.col];
     }
@@ -1392,7 +1399,7 @@
     function findNearestValidRegion(latlng, dataObj, maxRadiusPixels = 5) {
       if (!dataObj) return null;
       const [h, w] = dataObj.shape;
-      const rc = latLngToRowCol(latlng, h, w);
+      const rc = latLngToRowCol(latlng, h, w, manifest.bounds);
       if (!rc) return null;
 
       for (let radius = 0; radius <= maxRadiusPixels; radius++) {
@@ -1606,9 +1613,9 @@
       // plus classique pour du raster qu'un marqueur ponctuel/rond.
       ctx.map.on('mousemove', (e) => {
         if (ctx.cardKey === 'aggregated' || !pixelMetadata) return;
-        const rc = latLngToRowCol(e.latlng, pixelMetadata.height, pixelMetadata.width);
+        const rc = latLngToRowCol(e.latlng, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds);
         if (!rc) { if (ctx.hoverMarker) { ctx.map.removeLayer(ctx.hoverMarker); ctx.hoverMarker = null; } return; }
-        const bounds = rowColToLatLngBounds(rc.row, rc.col, pixelMetadata.height, pixelMetadata.width);
+        const bounds = rowColToLatLngBounds(rc.row, rc.col, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds);
         if (!ctx.hoverMarker) {
           ctx.hoverMarker = L.rectangle(bounds, { color: '#000', weight: 2, fill: false, interactive: false }).addTo(ctx.map);
         } else {
@@ -1621,9 +1628,9 @@
 
       ctx.map.on('click', (e) => {
         if (ctx.cardKey === 'aggregated' || !pixelMetadata) return; // gere separement (clic sur polygone, pas sur pixel)
-        const rc = latLngToRowCol(e.latlng, pixelMetadata.height, pixelMetadata.width);
+        const rc = latLngToRowCol(e.latlng, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds);
         if (!rc) return;
-        const bounds = rowColToLatLngBounds(rc.row, rc.col, pixelMetadata.height, pixelMetadata.width);
+        const bounds = rowColToLatLngBounds(rc.row, rc.col, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds);
         if (!geolocMarker) {
           geolocMarker = L.rectangle(bounds, { color: '#000', weight: 3, fill: false }).addTo(ctx.map);
         } else {
