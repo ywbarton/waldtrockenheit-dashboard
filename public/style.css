@@ -753,6 +753,7 @@ main {
   gap: 6px;
   align-items: center;
   margin-top: 10px;
+  margin-bottom: 8px;
 }
 
 .npa-input {
@@ -783,7 +784,7 @@ main {
 .geoloc-status {
   font-size: 11px;
   color: #666;
-  margin: 4px 0 0 0;
+  margin: 4px 0 14px 0;
 }
 
 .header-select {

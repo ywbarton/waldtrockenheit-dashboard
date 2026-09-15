@@ -68,8 +68,12 @@
            locale de leurs donnees de reference). -->
       <div class="geoloc-toolbar">
         <input type="text" id="npa-input" class="npa-input" placeholder="NPA (ex. 1700)" inputmode="numeric" maxlength="4">
-        <button id="npa-search-btn" class="geoloc-btn" title="Rechercher">&#128269;</button>
-        <button id="geoloc-toggle-btn" class="geoloc-btn" title="Utiliser ma position">&#128205;</button>
+        <button id="npa-search-btn" class="geoloc-btn" title="Rechercher">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="20" y1="20" x2="15.5" y2="15.5"/></svg>
+        </button>
+        <button id="geoloc-toggle-btn" class="geoloc-btn" title="Utiliser ma position">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-11.5A7 7 0 0 1 19 9.5C19 14.5 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        </button>
         <button id="geoloc-clear-btn" class="geoloc-btn" title="Revenir a la vue globale" style="display:none;">&times;</button>
       </div>
       <p id="geoloc-status" class="geoloc-status" style="display:none;"></p>
@@ -1048,15 +1052,30 @@
                 return { fillColor: info ? OFFICIAL_LEVEL_COLORS[info.class] : 'transparent',
                          fillOpacity: info ? 0.75 : 0,
                          color: isHighlighted ? '#000000' : '#4a4a4a',
-                         weight: isHighlighted ? 4 : 1,
-                         opacity: isHighlighted ? 1 : 0.6 };
+                         weight: isHighlighted ? 3 : 1,
+                         opacity: isHighlighted ? 1 : 0.6,
+                         lineJoin: 'round' }; // evite les pointes en angle (jointure "miter" par defaut), qui pouvaient ressembler a une ombre portee aux coins
               },
               onEachFeature: (feature, layer) => {
                 const info = p80Data[String(feature.properties.region_id)];
                 if (info) {
                   layer.bindTooltip(`${t('indicators')[currentIndicator]} (P80) : ${info.p80}${dayEntry.unit}`);
                 }
-                layer.on('click', () => selectRegionAndScrollToChart(feature.properties.region_id));
+                // Survol ET clic mettent en surbrillance -- le survol se
+                // desactive automatiquement en quittant la souris (sauf
+                // si cette region reste la region GEOLOCALISEE, qui elle
+                // doit rester visible en permanence).
+                layer.on('mouseover', () => { layer.setStyle({ color: '#000000', weight: 3, opacity: 1, lineJoin: 'round' }); layer.bringToFront(); });
+                layer.on('mouseout', () => {
+                  const stillHighlighted = geolocHighlightedRegionId && String(feature.properties.region_id) === geolocHighlightedRegionId;
+                  layer.setStyle({ color: stillHighlighted ? '#000000' : '#4a4a4a', weight: stillHighlighted ? 3 : 1, opacity: stillHighlighted ? 1 : 0.6 });
+                });
+                layer.on('click', () => {
+                  geolocHighlightedRegionId = String(feature.properties.region_id);
+                  layer.setStyle({ color: '#000000', weight: 3, opacity: 1, lineJoin: 'round' });
+                  layer.bringToFront();
+                  selectRegionAndScrollToChart(feature.properties.region_id);
+                });
               },
             }).addTo(ctx.map);
             if (ctx.regionsLayer) ctx.regionsLayer.bringToFront();
@@ -1191,7 +1210,8 @@
       if (aggCtx?.aggregatedLayer) {
         aggCtx.aggregatedLayer.eachLayer(layer => {
           const isHighlighted = geolocHighlightedRegionId && String(layer.feature.properties.region_id) === geolocHighlightedRegionId;
-          layer.setStyle({ color: isHighlighted ? '#000000' : '#4a4a4a', weight: isHighlighted ? 4 : 1, opacity: isHighlighted ? 1 : 0.6 });
+          layer.setStyle({ color: isHighlighted ? '#000000' : '#4a4a4a', weight: isHighlighted ? 3 : 1, opacity: isHighlighted ? 1 : 0.6, lineJoin: 'round' });
+          if (isHighlighted) layer.bringToFront();
         });
       }
 
@@ -1293,7 +1313,7 @@
       // agregee EXISTANTE (pas besoin de tout recharger).
       const aggCtx = mapContexts.find(c => c.cardKey === 'aggregated');
       if (aggCtx?.aggregatedLayer) {
-        aggCtx.aggregatedLayer.eachLayer(layer => layer.setStyle({ color: '#4a4a4a', weight: 1, opacity: 0.6 }));
+        aggCtx.aggregatedLayer.eachLayer(layer => layer.setStyle({ color: '#4a4a4a', weight: 1, opacity: 0.6, lineJoin: 'round' }));
       }
       document.getElementById('pixel-chart-plot').style.display = 'none';
       document.getElementById('pixel-chart-unavailable-note').textContent = t('pixelChartClickInstruction');
@@ -1510,9 +1530,31 @@
       // "Detail". Remplace l'ancien comportement (defiler vers le
       // graphique par region, qui vit desormais dans le groupe "Alerte"
       // separement).
+      // Survol -- petit marqueur qui suit la souris, encourage a cliquer
+      // (retire au click permanent, qui garde son propre marqueur separe
+      // via applyGeolocation/loadAndRenderPixelChart).
+      ctx.map.on('mousemove', (e) => {
+        if (ctx.cardKey === 'aggregated') return;
+        if (!ctx.hoverMarker) {
+          ctx.hoverMarker = L.circleMarker(e.latlng, { radius: 6, color: '#000', weight: 2, fillColor: '#fff', fillOpacity: 0.7, interactive: false }).addTo(ctx.map);
+        } else {
+          ctx.hoverMarker.setLatLng(e.latlng);
+        }
+      });
+      ctx.map.on('mouseout', () => {
+        if (ctx.hoverMarker) { ctx.map.removeLayer(ctx.hoverMarker); ctx.hoverMarker = null; }
+      });
+
       ctx.map.on('click', (e) => {
         if (ctx.cardKey === 'aggregated') return; // gere separement (clic sur polygone, pas sur pixel)
+        if (!geolocMarker) {
+          geolocMarker = L.circleMarker(e.latlng, { radius: 8, color: '#000', weight: 2, fillColor: '#fff', fillOpacity: 0.9 }).addTo(ctx.map);
+        } else {
+          geolocMarker.setLatLng(e.latlng);
+          if (!ctx.map.hasLayer(geolocMarker)) geolocMarker.addTo(ctx.map);
+        }
         loadAndRenderPixelChart(e.latlng);
+        document.getElementById('pixel-chart-block')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
 
       // Pas de window.addEventListener('resize') ici -- centralise une
