@@ -1050,11 +1050,9 @@
                 // Leaflet n'a plus de correction a appliquer PENDANT
                 // notre propre changement de vue.
                 ctx.map.setMaxBounds(null);
-                ctx.map.setView(sharedDefaultCenter, ctx.map.getZoom(), { animate: true });
-                ctx.map.once('moveend', () => {
-                  ctx.map.setMaxBounds(SWISS_MAX_BOUNDS);
-                  console.log('[DIAGNOSTIC zoom] Apres setView (moveend), maxBounds reactive -- centre reel final:', ctx.map.getCenter());
-                });
+                ctx.map.setView(sharedDefaultCenter, ctx.map.getZoom(), { animate: false }); // instantane, pas anime -- une animation laissait une fenetre de temps pendant laquelle un zoom supplementaire (utilisateur continuant a scroller) pouvait interrompre/perturber la correction en cours, expliquant probablement le succes incoherent observe (parfois tres proche de la cible, parfois tres eloigne)
+                ctx.map.setMaxBounds(SWISS_MAX_BOUNDS);
+                console.log('[DIAGNOSTIC zoom] Apres setView instantane, maxBounds reactive -- centre reel final:', ctx.map.getCenter());
               }
             });
           } else if (sharedMinZoom !== null) {
