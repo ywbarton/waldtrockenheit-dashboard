@@ -1042,7 +1042,10 @@
               if (diff < 0.01) {
                 console.log('[DIAGNOSTIC zoom] Avant panTo -- centre actuel:', ctx.map.getCenter(), 'cible:', sharedDefaultCenter);
                 ctx.map.panTo(sharedDefaultCenter, { animate: true });
-                console.log('[DIAGNOSTIC zoom] Apres panTo -- centre:', ctx.map.getCenter());
+                console.log('[DIAGNOSTIC zoom] Juste apres l appel panTo (meme tick, animation pas encore jouee) -- centre:', ctx.map.getCenter());
+                ctx.map.once('moveend', () => {
+                  console.log('[DIAGNOSTIC zoom] APRES la fin de l animation (moveend) -- centre reel final:', ctx.map.getCenter());
+                });
               }
             });
           } else if (sharedMinZoom !== null) {
@@ -1786,7 +1789,7 @@
       const tooltipArrowEl = tooltipEl.querySelector('.fwi-tooltip-arrow');
       const ARROW_SIZE = 6; // doit correspondre a border-top/bottom de .fwi-tooltip-arrow
       const EDGE_MARGIN = 4;
-      const CURSOR_GAP = 0; // boite remise a sa position d'origine (proche du curseur) -- l'ecart n'etait pas la bonne solution, corrige plutot au niveau de la fleche elle-meme (cf. plus bas)
+      const CURSOR_GAP = 18; // ecart entre le tooltip (boite + fleche) et le curseur -- augmente a nouveau, l'ensemble restait trop proche du pixel en surbrillance
 
       ctx.map.on('mousemove', (e) => {
         const text = getTooltipText(e.latlng);
@@ -1819,7 +1822,7 @@
         // La fleche reste alignee sur le VRAI x du curseur, meme si la
         // boite a ete decalee pour rester dans les limites -- sinon elle
         // semblerait "detachee" du pixel survole.
-        const ARROW_HALF_WIDTH = 6; // doit correspondre a border-left/right de .fwi-tooltip-arrow (reduit -- position d'origine, taille minimisee)
+        const ARROW_HALF_WIDTH = 9; // doit correspondre a border-left/right de .fwi-tooltip-arrow
         const arrowLeft = Math.max(ARROW_HALF_WIDTH, Math.min(point.x - boxLeft, tw - ARROW_HALF_WIDTH));
         tooltipArrowEl.style.left = `${arrowLeft}px`;
         tooltipArrowEl.style.transform = 'translateX(-50%)';
