@@ -354,6 +354,7 @@
     let cacheBust = ''; // derive de manifest.run_datetime_utc -- evite qu'un navigateur serve un PNG/JSON en cache d'un run precedent apres un recalcul
     let kendaHourlyData = null; // {indicateur_court: {region_id: [72 valeurs, historique glissant 3 jours]}} -- pour la comparaison prevision/observe sur le graphique horaire
     let pixelMetadata = null; // {height, width, ...} -- dimensions EXACTES de la grille utilisee par la fonction serverless /api/pixel-fwi (prototype graphique par pixel), necessaires pour convertir lat/lng en ligne/colonne de facon coherente avec le backend
+    let pixelSnapMask = null; // tableau plat (0/1) -- foret ET Suisse/Liechtenstein, pour limiter le survol/clic de la carte pixel a des cellules valides (pas de neige/rocher/lac/etranger)
     let geolocHighlightedRegionId = null; // region d'alerte actuellement mise en evidence suite a une recherche NPA/geolocalisation -- null = vue globale, aucune surbrillance
     let geolocMarker = null; // marqueur ponctuel sur la carte pixels, a la position NPA/geolocalisee -- une seule instance, deplacee plutot que recreee a chaque recherche
     let geoWatchId = null; // id du watchPosition() navigateur, pour pouvoir l'arreter si l'utilisateur desactive le mode geolocalisation
@@ -1193,8 +1194,10 @@
         plotEl.style.display = 'none';
         return;
       }
-      const rc = latLngToRowColLV95(latlng, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds_lv95);
-      if (!rc) return; // clic hors de la grille (ex. pays voisin) -- ignore silencieusement
+      const rawRc = latLngToRowColLV95(latlng, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds_lv95);
+      if (!rawRc) return; // clic hors de la grille (ex. pays voisin) -- ignore silencieusement
+      const rc = findNearestValidPixel(rawRc.row, rawRc.col, pixelMetadata.height, pixelMetadata.width);
+      if (!rc) return; // aucun pixel foret/Suisse trouve a proximite (ex. loin en pleine montagne/etranger) -- ignore silencieusement
 
       const resultKey = PIXEL_CHART_SUPPORTED_KEYS[currentIndicator];
       if (!resultKey) {
@@ -1263,7 +1266,8 @@
       // (contour carre aligne sur la grille, pas un marqueur ponctuel).
       const detailCtx = mapContexts.find(c => c.cardKey !== 'aggregated');
       if (detailCtx?.map && pixelMetadata) {
-        const rc = latLngToRowColLV95(latlng, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds_lv95);
+        const rawRc = latLngToRowColLV95(latlng, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds_lv95);
+        const rc = rawRc ? findNearestValidPixel(rawRc.row, rawRc.col, pixelMetadata.height, pixelMetadata.width) : null;
         if (rc) {
           const bounds = rowColToLatLngBoundsLV95(rc.row, rc.col, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds_lv95);
           if (!geolocMarker) {
@@ -1470,6 +1474,30 @@
       return null;
     }
 
+    // Meme principe en anneaux concentriques, mais pour le masque de
+    // snapping pixel (foret ET Suisse/Liechtenstein) -- limite le
+    // survol/clic de la carte de detail aux seules cellules valides
+    // (demande explicitement : pas de neige/rocher/lac/etranger). Prend
+    // directement une ligne/colonne DEJA CALCULEE (pas une lat/lng), et
+    // retourne la POSITION trouvee (pas une valeur) -- besoin de savoir
+    // OU se trouve le pixel valide, pas juste s'il existe.
+    function findNearestValidPixel(row, col, h, w, maxRadiusPixels = 15) {
+      if (!pixelSnapMask) return { row, col }; // masque pas encore charge -- pas de restriction, comportement degrade mais fonctionnel
+      if (pixelSnapMask[row * w + col]) return { row, col }; // deja valide, rien a chercher
+
+      for (let radius = 1; radius <= maxRadiusPixels; radius++) {
+        for (let dRow = -radius; dRow <= radius; dRow++) {
+          for (let dCol = -radius; dCol <= radius; dCol++) {
+            if (Math.max(Math.abs(dRow), Math.abs(dCol)) !== radius) continue;
+            const r = row + dRow, c = col + dCol;
+            if (r < 0 || r >= h || c < 0 || c >= w) continue;
+            if (pixelSnapMask[r * w + c]) return { row: r, col: c };
+          }
+        }
+      }
+      return null; // aucun pixel valide dans le rayon de recherche -- ex. loin en pleine montagne/etranger
+    }
+
     // Cadrage national -- inspire de la carte DiscoCH (vhi.html/app.js),
     // dont l'approche s'est averee fiable en pratique : fitBounds
     // SYNCHRONE (pas de delai/rAF), setMinZoom natif de Leaflet, et
@@ -1667,7 +1695,8 @@
       // plus classique pour du raster qu'un marqueur ponctuel/rond.
       ctx.map.on('mousemove', (e) => {
         if (ctx.cardKey === 'aggregated' || !pixelMetadata) return;
-        const rc = latLngToRowColLV95(e.latlng, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds_lv95);
+        const rawRc = latLngToRowColLV95(e.latlng, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds_lv95);
+        const rc = rawRc ? findNearestValidPixel(rawRc.row, rawRc.col, pixelMetadata.height, pixelMetadata.width) : null;
         if (!rc) { if (ctx.hoverMarker) { ctx.map.removeLayer(ctx.hoverMarker); ctx.hoverMarker = null; } return; }
         const bounds = rowColToLatLngBoundsLV95(rc.row, rc.col, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds_lv95);
         if (!ctx.hoverMarker) {
@@ -1682,8 +1711,9 @@
 
       ctx.map.on('click', (e) => {
         if (ctx.cardKey === 'aggregated' || !pixelMetadata) return; // gere separement (clic sur polygone, pas sur pixel)
-        const rc = latLngToRowColLV95(e.latlng, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds_lv95);
-        if (!rc) return;
+        const rawRc = latLngToRowColLV95(e.latlng, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds_lv95);
+        const rc = rawRc ? findNearestValidPixel(rawRc.row, rawRc.col, pixelMetadata.height, pixelMetadata.width) : null;
+        if (!rc) return; // aucun pixel foret/Suisse a proximite -- ignore silencieusement
         const bounds = rowColToLatLngBoundsLV95(rc.row, rc.col, pixelMetadata.height, pixelMetadata.width, pixelMetadata.bounds_lv95);
         if (!geolocMarker) {
           geolocMarker = L.rectangle(bounds, { color: '#000', weight: 3, fill: false }).addTo(ctx.map);
@@ -2076,6 +2106,12 @@
           pixelMetadata = pixelMetaRes.ok ? await pixelMetaRes.json() : null;
         } catch (err) {
           console.warn('Metadonnees pixel non chargees -- graphique par pixel (prototype) indisponible :', err);
+        }
+        try {
+          const snapMaskRes = await fetch(`data/processed/fwi/pixel_snap_mask.json?v=${cacheBust}`);
+          pixelSnapMask = snapMaskRes.ok ? await snapMaskRes.json() : null;
+        } catch (err) {
+          console.warn('Masque de snapping pixel non charge -- survol/clic non restreint a la foret :', err);
         }
 
         applyStaticTranslations();
