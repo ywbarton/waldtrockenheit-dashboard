@@ -163,7 +163,6 @@
             <div id="fwi-map-0" class="fwi-national-map"></div>
             <div id="fwi-tooltip-0" class="fwi-tooltip-custom" style="display:none;">
               <span class="fwi-tooltip-content"></span>
-              <div class="fwi-tooltip-arrow"></div>
             </div>
           </div>
 
@@ -175,7 +174,6 @@
             <div id="fwi-map-1" class="fwi-national-map"></div>
             <div id="fwi-tooltip-1" class="fwi-tooltip-custom" style="display:none;">
               <span class="fwi-tooltip-content"></span>
-              <div class="fwi-tooltip-arrow"></div>
             </div>
           </div>
         </div>
@@ -1040,11 +1038,18 @@
               const diff = Math.abs(currentZoom - sharedMinZoom);
               console.log(`[DIAGNOSTIC zoom] currentZoom=${currentZoom}, sharedMinZoom=${sharedMinZoom}, diff=${diff}, recentrage=${diff < 0.01}`);
               if (diff < 0.01) {
-                console.log('[DIAGNOSTIC zoom] Avant panTo -- centre actuel:', ctx.map.getCenter(), 'cible:', sharedDefaultCenter);
-                ctx.map.panTo(sharedDefaultCenter, { animate: true });
-                console.log('[DIAGNOSTIC zoom] Juste apres l appel panTo (meme tick, animation pas encore jouee) -- centre:', ctx.map.getCenter());
+                // setView() au lieu de panTo() -- panTo() n'avait
+                // STRICTEMENT AUCUN EFFET en pratique (confirme meme
+                // apres la fin de l'animation, pas juste un probleme de
+                // timing du diagnostic) des que le glisser-depose est
+                // desactive (cf. l'AUTRE gestionnaire zoomend, qui
+                // desactive dragging a ce meme niveau de zoom) --
+                // panTo() semble lie au gestionnaire de glisser-depose
+                // de Leaflet en interne, setView() est plus fondamental
+                // et ne devrait pas en dependre.
+                ctx.map.setView(sharedDefaultCenter, ctx.map.getZoom(), { animate: true });
                 ctx.map.once('moveend', () => {
-                  console.log('[DIAGNOSTIC zoom] APRES la fin de l animation (moveend) -- centre reel final:', ctx.map.getCenter());
+                  console.log('[DIAGNOSTIC zoom] Apres setView (moveend) -- centre reel final:', ctx.map.getCenter());
                 });
               }
             });
@@ -1786,10 +1791,8 @@
     function attachTooltip(ctx, getTooltipText) {
       const tooltipEl = ctx.tooltipEl;
       const tooltipContentEl = tooltipEl.querySelector('.fwi-tooltip-content');
-      const tooltipArrowEl = tooltipEl.querySelector('.fwi-tooltip-arrow');
-      const ARROW_SIZE = 6; // doit correspondre a border-top/bottom de .fwi-tooltip-arrow
+      const CURSOR_GAP = 14; // ecart entre le tooltip et le curseur -- plus de fleche/pointeur (retiree : sa pointe pointait par definition vers le curseur, donc toujours sur le pixel en surbrillance, quelle que soit la distance de la boite -- probleme inherent a ce style de tooltip, pas un simple reglage de position)
       const EDGE_MARGIN = 4;
-      const CURSOR_GAP = 18; // ecart entre le tooltip (boite + fleche) et le curseur -- augmente a nouveau, l'ensemble restait trop proche du pixel en surbrillance
 
       ctx.map.on('mousemove', (e) => {
         const text = getTooltipText(e.latlng);
@@ -1805,10 +1808,10 @@
         const point = ctx.map.latLngToContainerPoint(e.latlng);
         const mapSize = ctx.map.getSize();
 
-        // Vertical : au-dessus par defaut (fleche bas) ; en-dessous si pas
-        // assez de place au-dessus (fleche haut, cf. classe .flipped).
-        const flipped = point.y < th + ARROW_SIZE + CURSOR_GAP + EDGE_MARGIN;
-        const boxTop = flipped ? point.y + ARROW_SIZE + CURSOR_GAP : point.y - th - ARROW_SIZE - CURSOR_GAP;
+        // Vertical : au-dessus par defaut ; en-dessous si pas assez de
+        // place au-dessus.
+        const flipped = point.y < th + CURSOR_GAP + EDGE_MARGIN;
+        const boxTop = flipped ? point.y + CURSOR_GAP : point.y - th - CURSOR_GAP;
         tooltipEl.classList.toggle('flipped', flipped);
 
         // Horizontal : centre sur le curseur, nudge en douceur si ca
@@ -1818,14 +1821,6 @@
 
         tooltipEl.style.left = `${boxLeft}px`;
         tooltipEl.style.top = `${boxTop}px`;
-
-        // La fleche reste alignee sur le VRAI x du curseur, meme si la
-        // boite a ete decalee pour rester dans les limites -- sinon elle
-        // semblerait "detachee" du pixel survole.
-        const ARROW_HALF_WIDTH = 9; // doit correspondre a border-left/right de .fwi-tooltip-arrow
-        const arrowLeft = Math.max(ARROW_HALF_WIDTH, Math.min(point.x - boxLeft, tw - ARROW_HALF_WIDTH));
-        tooltipArrowEl.style.left = `${arrowLeft}px`;
-        tooltipArrowEl.style.transform = 'translateX(-50%)';
       });
       ctx.map.on('mouseout', () => { tooltipEl.style.display = 'none'; });
     }

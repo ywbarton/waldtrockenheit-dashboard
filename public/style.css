@@ -730,23 +730,6 @@ main {
   white-space: nowrap;
 }
 
-.fwi-tooltip-arrow {
-  position: absolute;
-  bottom: -24px; /* etire pour combler le nouvel ecart total curseur-boite (CURSOR_GAP=18 + ARROW_SIZE=6, cf. JS) */
-  width: 0;
-  height: 0;
-  border-left: 9px solid transparent;
-  border-right: 9px solid transparent;
-  border-top: 24px solid white;
-}
-
-.fwi-tooltip-custom.flipped .fwi-tooltip-arrow {
-  bottom: auto;
-  top: -24px;
-  border-top: none;
-  border-bottom: 24px solid white;
-}
-
 .map-indicator-select {
   padding: 5px 8px;
   font-size: 12px;
