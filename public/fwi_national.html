@@ -1038,18 +1038,22 @@
               const diff = Math.abs(currentZoom - sharedMinZoom);
               console.log(`[DIAGNOSTIC zoom] currentZoom=${currentZoom}, sharedMinZoom=${sharedMinZoom}, diff=${diff}, recentrage=${diff < 0.01}`);
               if (diff < 0.01) {
-                // setView() au lieu de panTo() -- panTo() n'avait
-                // STRICTEMENT AUCUN EFFET en pratique (confirme meme
-                // apres la fin de l'animation, pas juste un probleme de
-                // timing du diagnostic) des que le glisser-depose est
-                // desactive (cf. l'AUTRE gestionnaire zoomend, qui
-                // desactive dragging a ce meme niveau de zoom) --
-                // panTo() semble lie au gestionnaire de glisser-depose
-                // de Leaflet en interne, setView() est plus fondamental
-                // et ne devrait pas en dependre.
+                // Desactive TEMPORAIREMENT maxBounds pendant le
+                // recentrage -- un essai precedent de ce meme mecanisme
+                // avait ete abandonne car il entrait en conflit avec la
+                // correction automatique de Leaflet pour maxBounds (cf.
+                // commentaire un peu plus bas, "mecanisme maison
+                // abandonne"), produisant un centre final ni l'ancien ni
+                // le nouveau -- point d'equilibre entre les deux
+                // mecanismes qui se contredisent. En retirant maxBounds
+                // le temps du setView, puis en le remettant juste apres,
+                // Leaflet n'a plus de correction a appliquer PENDANT
+                // notre propre changement de vue.
+                ctx.map.setMaxBounds(null);
                 ctx.map.setView(sharedDefaultCenter, ctx.map.getZoom(), { animate: true });
                 ctx.map.once('moveend', () => {
-                  console.log('[DIAGNOSTIC zoom] Apres setView (moveend) -- centre reel final:', ctx.map.getCenter());
+                  ctx.map.setMaxBounds(SWISS_MAX_BOUNDS);
+                  console.log('[DIAGNOSTIC zoom] Apres setView (moveend), maxBounds reactive -- centre reel final:', ctx.map.getCenter());
                 });
               }
             });
