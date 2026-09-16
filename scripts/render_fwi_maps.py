@@ -88,7 +88,8 @@ def reproject_to_webmercator(tif_path: Path):
     """
     with rasterio.open(tif_path) as src:
         dst_transform, dst_width, dst_height = calculate_default_transform(
-            src.crs, "EPSG:3857", src.width, src.height, *src.bounds
+            src.crs, "EPSG:3857", src.width, src.height, *src.bounds,
+            dst_width=src.width, dst_height=src.height,  # force la meme taille que la grille source -- cf. reproject_array_to_webmercator pour le detail du raisonnement
         )
         dst_array = np.full((dst_height, dst_width), np.nan, dtype=np.float32)
         # src_nodata adapte au type source -- un raster entier (ex.
@@ -240,11 +241,23 @@ def reproject_array_to_webmercator(array: np.ndarray, reference_tif_path: Path, 
     "combiner en natif, reprojeter une seule fois a la fin" (cf. commentaire
     dans main()). Le fichier de reference sert uniquement a recuperer le
     CRS/transform source, PAS les donnees elles-memes.
+
+    dst_width/dst_height FORCES a la taille de la grille source (PAS la
+    taille par defaut choisie automatiquement par calculate_default_transform,
+    qui adapte la resolution au CRS cible et ne correspond PAS forcement
+    a notre grille native) -- teste comme amelioration au decalage
+    signale entre les pixels colores affiches et le contour de
+    surbrillance calcule sur la grille native (meme nombre de pixels des
+    deux cotes, meme si leurs limites exactes different legerement --
+    LV95 et Web Mercator deforment differemment selon la latitude, une
+    correspondance parfaite partout sur la carte n'est pas possible avec
+    une simple reprojection).
     """
     with rasterio.open(reference_tif_path) as src:
         src_transform, src_crs = src.transform, src.crs
         dst_transform, dst_width, dst_height = calculate_default_transform(
-            src_crs, "EPSG:3857", src.width, src.height, *src.bounds
+            src_crs, "EPSG:3857", src.width, src.height, *src.bounds,
+            dst_width=src.width, dst_height=src.height,
         )
 
     dst_array = np.full((dst_height, dst_width), np.nan, dtype=np.float32)

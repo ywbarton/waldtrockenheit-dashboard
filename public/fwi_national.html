@@ -1784,9 +1784,9 @@
       const tooltipEl = ctx.tooltipEl;
       const tooltipContentEl = tooltipEl.querySelector('.fwi-tooltip-content');
       const tooltipArrowEl = tooltipEl.querySelector('.fwi-tooltip-arrow');
-      const ARROW_SIZE = 8;
+      const ARROW_SIZE = 6; // doit correspondre a border-top/bottom de .fwi-tooltip-arrow
       const EDGE_MARGIN = 4;
-      const CURSOR_GAP = 28; // ecart supplementaire entre le tooltip et le curseur -- augmente une seconde fois (14->28), la premiere valeur restait insuffisante en pratique
+      const CURSOR_GAP = 0; // boite remise a sa position d'origine (proche du curseur) -- l'ecart n'etait pas la bonne solution, corrige plutot au niveau de la fleche elle-meme (cf. plus bas)
 
       ctx.map.on('mousemove', (e) => {
         const text = getTooltipText(e.latlng);
@@ -1819,7 +1819,7 @@
         // La fleche reste alignee sur le VRAI x du curseur, meme si la
         // boite a ete decalee pour rester dans les limites -- sinon elle
         // semblerait "detachee" du pixel survole.
-        const ARROW_HALF_WIDTH = 14; // doit correspondre a border-left/right de .fwi-tooltip-arrow (elargi en meme temps que la hauteur, cf. CSS)
+        const ARROW_HALF_WIDTH = 6; // doit correspondre a border-left/right de .fwi-tooltip-arrow (reduit -- position d'origine, taille minimisee)
         const arrowLeft = Math.max(ARROW_HALF_WIDTH, Math.min(point.x - boxLeft, tw - ARROW_HALF_WIDTH));
         tooltipArrowEl.style.left = `${arrowLeft}px`;
         tooltipArrowEl.style.transform = 'translateX(-50%)';

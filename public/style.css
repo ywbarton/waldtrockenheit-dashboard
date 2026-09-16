@@ -732,19 +732,19 @@ main {
 
 .fwi-tooltip-arrow {
   position: absolute;
-  bottom: -36px; /* etire pour combler le nouvel ecart curseur-boite (CURSOR_GAP=28 cote JS) */
+  bottom: -6px; /* boite remise proche du curseur (position d'origine) -- fleche legerement reduite (8px->6px) pour minimiser son empietement visuel sur le contour du pixel en surbrillance */
   width: 0;
   height: 0;
-  border-left: 14px solid transparent;
-  border-right: 14px solid transparent;
-  border-top: 36px solid white;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid white;
 }
 
 .fwi-tooltip-custom.flipped .fwi-tooltip-arrow {
   bottom: auto;
-  top: -36px;
+  top: -6px;
   border-top: none;
-  border-bottom: 36px solid white;
+  border-bottom: 6px solid white;
 }
 
 .map-indicator-select {
