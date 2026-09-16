@@ -884,13 +884,19 @@
       const cardKeys = isFwiType ? FWI_CARD_KEYS : WEATHER_CARD_KEYS;
       const bounds = [manifest.bounds.southWest, manifest.bounds.northEast];
 
-      // La carte agregee n'a de sens que pour les indices FWI -- la
-      // meteo n'a pas de notion d'agregation par region d'alerte. Cachee
-      // SEULEMENT la carte (aggregated-chart-block), PAS la section
-      // entiere -- celle-ci contient aussi le graphique d'evolution par
-      // region depuis la fusion des groupes, qui LUI reste pertinent
-      // pour la meteo (temperature/precipitation dans le temps, etc.).
-      document.getElementById('aggregated-chart-block').style.display = isFwiType ? 'block' : 'none';
+      // La section "Alerte" (carte + graphique par region) n'a de sens
+      // que pour les indices FWI -- la meteo n'a pas de notion
+      // d'agregation par region d'alerte. Cachee ENTIEREMENT pour la
+      // meteo desormais (decision revisee : le graphique par pixel,
+      // disponible depuis, couvre ce besoin -- plus la peine de garder
+      // le graphique par region visible en secours pour la meteo).
+      document.getElementById('aggregated-section').style.display = isFwiType ? 'block' : 'none';
+      const navAggregatedBtn = document.getElementById('nav-aggregated-btn');
+      navAggregatedBtn.style.display = isFwiType ? 'inline-flex' : 'none';
+      if (!isFwiType && navAggregatedBtn.classList.contains('active')) {
+        navAggregatedBtn.classList.remove('active');
+        document.getElementById('nav-pixel-btn')?.classList.add('active');
+      }
       const aggregatedContainer = document.getElementById('aggregated-maps-container');
       const pixelContainer = document.getElementById('pixel-maps-container');
       // Attenue legerement la grille pendant le chargement -- evite
@@ -1780,7 +1786,7 @@
       const tooltipArrowEl = tooltipEl.querySelector('.fwi-tooltip-arrow');
       const ARROW_SIZE = 8;
       const EDGE_MARGIN = 4;
-      const CURSOR_GAP = 14; // ecart supplementaire entre le tooltip et le curseur -- sans lui, la pointe de la fleche se retrouvait directement sur le contour du pixel en surbrillance, les deux se melangeant visuellement (signale en pratique)
+      const CURSOR_GAP = 28; // ecart supplementaire entre le tooltip et le curseur -- augmente une seconde fois (14->28), la premiere valeur restait insuffisante en pratique
 
       ctx.map.on('mousemove', (e) => {
         const text = getTooltipText(e.latlng);
@@ -1813,7 +1819,7 @@
         // La fleche reste alignee sur le VRAI x du curseur, meme si la
         // boite a ete decalee pour rester dans les limites -- sinon elle
         // semblerait "detachee" du pixel survole.
-        const ARROW_HALF_WIDTH = 11; // doit correspondre a border-left/right de .fwi-tooltip-arrow (elargi en meme temps que la hauteur, cf. CSS)
+        const ARROW_HALF_WIDTH = 14; // doit correspondre a border-left/right de .fwi-tooltip-arrow (elargi en meme temps que la hauteur, cf. CSS)
         const arrowLeft = Math.max(ARROW_HALF_WIDTH, Math.min(point.x - boxLeft, tw - ARROW_HALF_WIDTH));
         tooltipArrowEl.style.left = `${arrowLeft}px`;
         tooltipArrowEl.style.transform = 'translateX(-50%)';

@@ -732,19 +732,19 @@ main {
 
 .fwi-tooltip-arrow {
   position: absolute;
-  bottom: -22px; /* etire pour combler le nouvel ecart curseur-boite (cf. CURSOR_GAP cote JS) -- sans ca, un vide serait visible entre la pointe et le curseur */
+  bottom: -36px; /* etire pour combler le nouvel ecart curseur-boite (CURSOR_GAP=28 cote JS) */
   width: 0;
   height: 0;
-  border-left: 11px solid transparent;
-  border-right: 11px solid transparent;
-  border-top: 22px solid white; /* largeur elargie en proportion de la nouvelle hauteur -- une fleche trop fine et longue ressemblerait a une aiguille plutot qu'un pointeur */
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-top: 36px solid white;
 }
 
 .fwi-tooltip-custom.flipped .fwi-tooltip-arrow {
   bottom: auto;
-  top: -22px;
+  top: -36px;
   border-top: none;
-  border-bottom: 22px solid white; /* flèche vers le haut : la boite est EN-DESSOUS du curseur */
+  border-bottom: 36px solid white;
 }
 
 .map-indicator-select {
