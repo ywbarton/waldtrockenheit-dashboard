@@ -253,7 +253,8 @@ def fetch_window_grids_ensemble(collection: str, ref_time: dt.datetime, hours: l
 
 def compute_window_indices_grid_ensemble(window_data: dict, month: int, lat_grid: np.ndarray,
                                           ffmc0: np.ndarray, dmc0: np.ndarray, dc0: np.ndarray,
-                                          alert_region_grid: np.ndarray = None, region_ids: np.ndarray = None) -> dict:
+                                          alert_region_grid: np.ndarray = None, region_ids: np.ndarray = None,
+                                          export_hourly_grids: bool = False) -> dict:
     """
     Version ensemble de compute_window_indices_grid -- meme logique,
     memes formules cffdrs (deja confirme : accepte nativement des
@@ -297,6 +298,14 @@ def compute_window_indices_grid_ensemble(window_data: dict, month: int, lat_grid
         for key in ("ffmc", "isi", "fwi"):
             hourly_by_region[key] = {"mean": {rid: [] for rid in region_masks}, "max": {rid: [] for rid in region_masks}}
 
+    # Pour le graphique par pixel (extension mean/max) -- listes qui
+    # accumulent, HEURE PAR HEURE, la reduction mean/max ENTRE MEMBRES
+    # (2 grilles (H,W) par heure, pas les n_membres grilles individuelles)
+    # -- exportees en binaire compact apres la boucle par le code
+    # appelant (main()), meme principe que le controle.
+    hourly_mean_max = {"ffmc": {"mean": [], "max": []}, "isi": {"mean": [], "max": []},
+                        "fwi": {"mean": [], "max": []}} if export_hourly_grids else None
+
     for h in range(n_hours):
         ffmc_h = cffwis.hourlyFFMC(ffmc0=ffmc_prev, temp=window_data["temp_c"][:, h], rh=window_data["rh"][:, h],
                                     wind=window_data["wind_kmh"][:, h], precip=window_data["precip_hourly"][:, h])
@@ -311,6 +320,16 @@ def compute_window_indices_grid_ensemble(window_data: dict, month: int, lat_grid
             ffmc_max_per_member = np.maximum(ffmc_max_per_member, ffmc_h)
             isi_max_per_member = np.maximum(isi_max_per_member, isi_h)
             fwi_max_per_member = np.maximum(fwi_max_per_member, fwi_h)
+
+        # Reduction mean/max ENTRE MEMBRES a CETTE heure precise (pas de
+        # retention par membre -- juste 2 grilles (H,W) par heure, pas
+        # n_membres x24) -- pour le graphique par pixel (extension
+        # mean/max), qui a besoin de la courbe horaire mean/max, pas
+        # seulement du maximum journalier deja calcule ci-dessus.
+        if hourly_mean_max is not None:
+            for key, grid_h in (("ffmc", ffmc_h), ("isi", isi_h), ("fwi", fwi_h)):
+                hourly_mean_max[key]["mean"].append(grid_h.mean(axis=0))
+                hourly_mean_max[key]["max"].append(grid_h.max(axis=0))
 
         if hourly_by_region is not None:
             for rid, mask_r in region_masks.items():
@@ -366,6 +385,13 @@ def compute_window_indices_grid_ensemble(window_data: dict, month: int, lat_grid
         "wind_max_iqr": iqr(wind_max_per_member),
         "precip_sum_iqr": iqr(precip_sum_per_member),
         "hourly_by_region": hourly_by_region,
+        # Grilles horaires mean/max (24,H,W) par indice, pour le
+        # graphique par pixel -- None si export_hourly_grids=False
+        # (comportement par defaut, cf. discussion sur le cout memoire).
+        "hourly_mean_max_grids": {
+            key: {"mean": np.stack(vals["mean"]), "max": np.stack(vals["max"])}
+            for key, vals in hourly_mean_max.items()
+        } if hourly_mean_max is not None else None,
         # Chainage vers la fenetre suivante : etat PROPRE A CHAQUE MEMBRE
         # (pas agrege) -- la divergence entre membres doit pouvoir
         # s'accumuler jour apres jour, pas etre remise a plat a chaque fenetre.
@@ -628,11 +654,20 @@ def main():
         ffmc0_ens, dmc0_ens, dc0_ens = ffmc0, dmc0, dc0
         log("  Spin-up charge.")
 
-        # PROTOTYPE graphique par pixel (cf. export meteo J0 plus bas) --
-        # le spin-up est necessaire cote fonction serverless pour amorcer
-        # la cascade FFMC/DMC/DC de CE pixel precis. Meme format binaire
-        # compact, ordre fixe (ffmc0, dmc0, dc0).
-        spinup_export_path = Path("public/data/processed/fwi/pixel_spinup.bin")
+        # PROTOTYPE graphique par pixel -- le spin-up est necessaire cote
+        # fonction serverless pour amorcer la cascade FFMC/DMC/DC de CE
+        # pixel precis. Meme format binaire compact, ordre fixe (ffmc0,
+        # dmc0, dc0).
+        #
+        # data/fwi_intermediate/ (PAS public/) -- uploade vers la Release
+        # GitHub par le workflow (meme mecanisme que le cache KENDA), pas
+        # committe dans git. Ce fichier grossit avec l'extension J0-J3 et
+        # contribuait significativement au depassement du quota
+        # "Deployment Storage" de Vercel (chaque commit/deploiement
+        # conservait sa propre copie complete indefiniment, cf.
+        # discussion) -- la Release n'a pas ce probleme, un seul
+        # exemplaire vit a la fois (remplace via --clobber).
+        spinup_export_path = Path("data/fwi_intermediate/pixel_spinup.bin")
         spinup_export_path.parent.mkdir(parents=True, exist_ok=True)
         with open(spinup_export_path, "wb") as f:
             for grid in (ffmc0, dmc0, dc0):
@@ -674,18 +709,6 @@ def main():
             }, f)
         log(f"  Export prototype pixel (metadonnees) : {metadata_export_path}")
 
-        # PROTOTYPE graphique par pixel (cf. export meteo J0 plus bas) --
-        # le spin-up est necessaire cote fonction serverless pour amorcer
-        # la cascade FFMC/DMC/DC de CE pixel precis. Meme format binaire
-        # compact, ordre fixe (ffmc0, dmc0, dc0).
-        spinup_export_path = Path("public/data/processed/fwi/pixel_spinup.bin")
-        spinup_export_path.parent.mkdir(parents=True, exist_ok=True)
-        with open(spinup_export_path, "wb") as f:
-            for grid in (ffmc0, dmc0, dc0):
-                f.write(grid.astype(np.float32).tobytes())
-        log(f"  Export prototype pixel (spin-up) : {spinup_export_path} "
-            f"({spinup_export_path.stat().st_size / 1e6:.1f} Mo)")
-
         log("Etape 3/4 : boucle sur les fenetres d'alerte (4 fenetres)")
         day_sources = {}  # {jour: "CH1-EPS (1km)" ou "CH2-EPS (2.1km)"} -- affiche cote page pour indiquer le modele actif
         for day_offset in range(4):
@@ -709,31 +732,36 @@ def main():
 
             window_data = fetch_window_grids(collection, ref_time, hours, nearest_idx)
 
-            if day_offset == 0:
-                # PROTOTYPE -- graphique par pixel a la demande (calcul
-                # cote serveur au clic, pas de precalcul pour tous les
-                # indices/jours -- beaucoup trop lourd en stockage, cf.
-                # discussion). Exporte la meteo horaire BRUTE (pas les
-                # indices FWI derives) pour J0 uniquement : la fonction
-                # serverless calculera elle-meme la cascade FFMC/ISI/FWI
-                # pour le SEUL pixel clique, a partir de cette donnee +
-                # le spin-up (deja disponible separement via les rasters
-                # d'archive quotidiens).
-                #
-                # Format binaire compact BRUT (pas .npz -- illisible
-                # facilement en JavaScript cote fonction serverless) :
-                # 4 variables (temp_c, rh, wind_kmh, precip_hourly),
-                # chacune (24, H, W) float32, concatenees dans cet ordre
-                # fixe. La forme (H, W) est deductible des constantes
-                # CH_BOUNDS_LV95/DEFAULT_RESOLUTION_M, identiques cote
-                # JS (evite d'avoir a lire un en-tete de fichier).
-                export_path = Path("public/data/processed/fwi/pixel_weather_hourly_J0.bin")
-                export_path.parent.mkdir(parents=True, exist_ok=True)
-                with open(export_path, "wb") as f:
-                    for key in ("temp_c", "rh", "wind_kmh", "precip_hourly"):
-                        f.write(window_data[key].astype(np.float32).tobytes())
-                log(f"  Export prototype pixel (meteo horaire brute J0) : {export_path} "
-                    f"({export_path.stat().st_size / 1e6:.1f} Mo)")
+            # PROTOTYPE -- graphique par pixel a la demande (calcul cote
+            # serveur au clic, pas de precalcul pour tous les indices --
+            # trop lourd en stockage, cf. discussion) pour le CONTROLE.
+            # Exporte la meteo horaire BRUTE (pas les indices FWI
+            # derives) pour CE jour : la fonction serverless calculera
+            # elle-meme la cascade FFMC/ISI/FWI pour le SEUL pixel
+            # clique, a partir de cette donnee + le spin-up (archive
+            # quotidienne pour J0, ou le J0 lui-meme chaine pour J1-J3 --
+            # cf. api/pixel-fwi.py).
+            #
+            # ETENDU a J0-J3 (initialement J0 seul) -- le controle reste
+            # LEGER (un seul membre, ~7.4 Mo/jour), contrairement a
+            # mean/max qui necessiteraient TOUS les membres d'ensemble
+            # (des centaines de Mo), geres separement en precalcule (cf.
+            # discussion).
+            #
+            # Format binaire compact BRUT (pas .npz -- illisible
+            # facilement en JavaScript cote fonction serverless) :
+            # 4 variables (temp_c, rh, wind_kmh, precip_hourly),
+            # chacune (24, H, W) float32, concatenees dans cet ordre
+            # fixe. La forme (H, W) est deductible des constantes
+            # CH_BOUNDS_LV95/DEFAULT_RESOLUTION_M, identiques cote
+            # JS (evite d'avoir a lire un en-tete de fichier).
+            export_path = Path(f"data/fwi_intermediate/pixel_weather_hourly_J{day_offset}.bin")
+            export_path.parent.mkdir(parents=True, exist_ok=True)
+            with open(export_path, "wb") as f:
+                for key in ("temp_c", "rh", "wind_kmh", "precip_hourly"):
+                    f.write(window_data[key].astype(np.float32).tobytes())
+            log(f"  Export prototype pixel (meteo horaire brute J{day_offset}) : {export_path} "
+                f"({export_path.stat().st_size / 1e6:.1f} Mo)")
 
             indices = compute_window_indices_grid(window_data, month, lat_grid, ffmc0, dmc0, dc0,
                                                     alert_region_grid=alert_region_grid, region_ids=alert_region_ids)

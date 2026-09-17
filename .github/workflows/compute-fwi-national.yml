@@ -55,6 +55,28 @@ jobs:
       - name: Calculer la prevision FWI (ICON-CH1/CH2-EPS)
         run: python scripts/compute_fwi_national.py
 
+      # Binaires pixel (meteo horaire J0-J3, spin-up) -- uploades vers la
+      # Release, PAS commites dans git (contrairement au reste de
+      # public/data/processed/fwi/) -- meme mecanisme que le cache KENDA.
+      # Ces fichiers grossissent avec l'extension J0-J3 (~30 Mo/jour pour
+      # la meteo seule) et contribuaient significativement au
+      # depassement du quota "Deployment Storage" de Vercel : chaque
+      # commit/deploiement en conservait sa PROPRE copie indefiniment
+      # (retention 30 jours en place, mais le volume quotidien croissant
+      # la depassait quand meme). La Release ne garde qu'un seul
+      # exemplaire a la fois (remplace via --clobber), pas d'accumulation.
+      - name: Uploader les binaires pixel vers la Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "$FWI_STATE_RELEASE_TAG" \
+            data/fwi_intermediate/pixel_spinup.bin \
+            data/fwi_intermediate/pixel_weather_hourly_J0.bin \
+            data/fwi_intermediate/pixel_weather_hourly_J1.bin \
+            data/fwi_intermediate/pixel_weather_hourly_J2.bin \
+            data/fwi_intermediate/pixel_weather_hourly_J3.bin \
+            --repo ${{ github.repository }} --clobber
+
       - name: Generer les cartes et le manifeste
         run: python scripts/render_fwi_maps.py
 
