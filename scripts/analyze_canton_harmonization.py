@@ -5,44 +5,53 @@ d'alerte ne tire pas vraiment parti d'un decoupage spatial fin -- ce script
 quantifie ca a partir de l'historique quotidien deja produit par le
 pipeline principal (update_waldbrand_pipeline.py).
 
-FILTRE "JOURS ACTIFS" (applique a TOUS les indicateurs ci-dessous) :
-seuls les jours ou au moins une region du canton atteint le niveau
-ACTIVE_DAY_MIN_LEVEL ou plus sont pris en compte. Les longues periodes
-calmes ou tout le canton est au niveau 1 creent un accord/une concordance
-triviale qui ne dit rien de la vraie similarite entre regions pendant les
-episodes qui comptent reellement -- les exclure uniformement evite que
-chaque indicateur ait sa propre notion (incoherente) de "jour pertinent".
+DEFINITION "JOUR ACTIF" (revisee) : un jour ou le canton a REELLEMENT
+PUBLIE une mise a jour (observe=True dans l'historique), meme si le
+niveau resultant est identique a la veille -- PAS une notion de "niveau
+eleve ce jour-la". Les jours combles le week-end (observe=False, simple
+repetition de la derniere valeur connue) sont exclus : ils ne refletent
+aucune decision cantonale, juste l'absence de nouvelle publication.
 
-Metriques calculees PAR CANTON (cantons a >=2 regions et >=5 jours actifs) :
-- concordance_pct       : % de jours actifs ou toutes les regions du
-                          canton ont exactement le meme niveau.
-- n_clusters_proposed   : nombre de groupes proposes par le clustering
-                          hierarchique CONTRAINT SPATIALEMENT (voir plus
-                          bas).
+STRATIFICATION EN 2 CATEGORIES, calculees separement :
+- "all_levels"  : tous les jours actifs (observe=True), quel que soit
+                  le niveau atteint.
+- "high_levels" : parmi les jours actifs, uniquement ceux ou AU MOINS
+                  UNE region du canton atteint le niveau 3 ou plus --
+                  permet de voir si l'harmonisation se comporte
+                  differemment quand la situation devient serieuse.
+
+Chaque categorie a sa PROPRE concordance et son PROPRE clustering
+propose (les groupes de regions qui se ressemblent peuvent differer
+entre "toutes situations confondues" et "uniquement les episodes
+serieux").
+
+POURCENTAGE DE JOURS OUVRES : pour chaque canton, le nombre de jours
+actifs de chaque categorie est aussi exprime en % du nombre total de
+jours ouvres (lundi-vendredi) sur la periode couverte par les donnees
+de CE canton -- donne une idee de la completude des publications (la
+plupart des jours ouvres devraient normalement avoir une publication)
+et permet de comparer des cantons suivis sur des periodes differentes.
 
 Regroupement objectif par region (dans regions{} de chaque canton) :
 - cluster_id / cluster_size : groupe propose par clustering hierarchique
                           CONTRAINT SPATIALEMENT (methode moyenne), sur
-                          une distance = 1 - taux d'accord (jours actifs)
-                          entre paires de regions -- MAIS deux regions ne
-                          peuvent etre fusionnees que si elles sont
-                          effectivement limitrophes (frontieres qui se
-                          touchent). Sans cette contrainte, le clustering
-                          purement statistique peut regrouper des regions
+                          une distance = 1 - taux d'accord (jours actifs
+                          de la categorie consideree) entre paires de
+                          regions -- MAIS deux regions ne peuvent etre
+                          fusionnees que si elles sont effectivement
+                          limitrophes (frontieres qui se touchent). Sans
+                          cette contrainte, le clustering purement
+                          statistique peut regrouper des regions
                           climatiquement et geographiquement tres
                           eloignees qui se ressemblent par coincidence
                           (signal meteo a grande echelle partage), ce qui
                           ne fait aucun sens pour proposer un decoupage
                           administratif alternatif.
 
-Seules les lignes avec observe=True sont utilisees en amont (les jours
-combles le weekend ne sont que des repetitions de la derniere valeur
-connue, region par region independamment -- les inclure gonflerait
-l'echantillon sans apporter de vraie decision cantonale supplementaire).
-
 Sortie : public/data/processed/canton_harmonization.json
 """
 
+import datetime as dt
 import json
 from pathlib import Path
 
@@ -51,23 +60,27 @@ import pandas as pd
 from shapely.geometry import shape
 
 INPUT_CSV = Path("public/data/processed/waldbrand_niveaux_history.csv")
-OUTPUT_JSON = Path("public/data/processed/canton_harmonization.json")
+# api/_protected/, PAS public/data/processed/ -- donnee CONFIDENTIELLE,
+# servie uniquement apres authentification par harmonisation-data.js
+# (cf. son propre avertissement explicite a ce sujet). Ecrire dans
+# public/ la rendrait accessible sans authentification, contournant
+# entierement la protection mise en place.
+OUTPUT_JSON = Path("api/_protected/canton_harmonization.json")
 REGIONS_GEOJSON = Path("public/data/processed/waldbrand_regions.geojson")
 
 MIN_REGIONS_PER_CANTON = 2  # cantons a une seule region exclus (rien a harmoniser)
-MIN_ACTIVE_DAYS = 5  # sous ce seuil, resultats juges trop peu fiables -> canton exclu
+MIN_ACTIVE_DAYS = 5  # sous ce seuil, resultats juges trop peu fiables -> categorie exclue pour ce canton
 
-# Un jour n'est pris en compte pour TOUS les indicateurs que si au moins
-# une region du canton atteint ce niveau ou plus ce jour-la -- exclut les
-# longues periodes calmes ou tout le canton est au niveau 1, qui gonflent
-# artificiellement l'accord/la concordance sans rien dire de la vraie
-# similarite entre regions pendant les episodes qui comptent.
-ACTIVE_DAY_MIN_LEVEL = 2
+# Seuil pour la categorie "high_levels" -- au moins une region du canton
+# doit atteindre ce niveau ou plus ce jour-la pour que le jour soit inclus
+# dans cette categorie (en plus d'etre deja un jour actif, cf. plus haut).
+HIGH_LEVEL_MIN = 3
 
 # Deux regions sont proposees dans le meme groupe si elles recoivent le
-# meme niveau au moins ce pourcentage des jours actifs ET qu'elles sont
-# limitrophes. Seuil ajustable : plus il est BAS, plus le clustering est
-# permissif (propose PLUS de fusions, donc MOINS de groupes).
+# meme niveau au moins ce pourcentage des jours actifs (de la categorie
+# consideree) ET qu'elles sont limitrophes. Seuil ajustable : plus il est
+# BAS, plus le clustering est permissif (propose PLUS de fusions, donc
+# MOINS de groupes).
 AGREEMENT_THRESHOLD = 0.70
 
 # Marge de tolerance (en degres) pour considerer deux polygones comme
@@ -177,10 +190,55 @@ def build_region_clusters(active: pd.DataFrame, connectivity: np.ndarray, method
     return result
 
 
+def count_weekdays(day_strings) -> int:
+    """Nombre de jours ouvres (lundi-vendredi) entre le premier et le
+    dernier jour de la sequence donnee, bornes incluses -- utilise
+    np.busday_count (jours feries suisses NON exclus : la notion de jour
+    ferie varie par canton, une exclusion uniforme serait incorrecte pour
+    certains cantons -- le pourcentage resultant est donc une
+    approximation legerement basse pour les cantons ayant des jours
+    feries cantonaux en semaine, mais coherente et simple)."""
+    if len(day_strings) == 0:
+        return 0
+    first_day = min(day_strings)
+    last_day = max(day_strings)
+    # busday_count : borne de fin EXCLUSIVE -- ajoute un jour pour inclure le dernier jour de la periode
+    end = (dt.date.fromisoformat(last_day) + dt.timedelta(days=1)).isoformat()
+    return int(np.busday_count(first_day, end))
+
+
+def compute_stratum_stats(wide_active: pd.DataFrame, total_weekdays: int, connectivity: np.ndarray):
+    """Calcule concordance/clustering pour UNE categorie (all_levels ou
+    high_levels) deja filtree sur ses propres jours actifs. Retourne None
+    si le nombre de jours actifs de cette categorie est sous le seuil
+    minimal fiable."""
+    n_active_days = len(wide_active)
+    if n_active_days < MIN_ACTIVE_DAYS:
+        return None
+
+    row_max = wide_active.max(axis=1)
+    row_min = wide_active.min(axis=1)
+    concordance_pct = float((row_max == row_min).mean() * 100)
+
+    cluster_labels = build_region_clusters(wide_active, connectivity)
+    n_clusters_proposed = len(set(cluster_labels.values()))
+    cluster_sizes = pd.Series(list(cluster_labels.values())).value_counts().to_dict()
+
+    return {
+        "n_active_days": n_active_days,
+        "active_days_pct_of_weekdays": round(100 * n_active_days / total_weekdays, 1) if total_weekdays > 0 else None,
+        "concordance_pct": round(concordance_pct, 1),
+        "n_clusters_proposed": n_clusters_proposed,
+        "_cluster_labels": cluster_labels,  # prefixe _ -- usage interne (assemblage region_results), retire avant export
+        "_cluster_sizes": cluster_sizes,
+    }
+
+
 def compute_canton_stats(df: pd.DataFrame) -> tuple[dict, dict]:
-    """Calcule les metriques par canton ET par region, sur les jours
-    actifs uniquement. df doit contenir au minimum les colonnes :
-    canton, region_id, day, level, observe.
+    """Calcule les metriques par canton ET par region, stratifiees en 2
+    categories (all_levels / high_levels). df doit contenir au minimum
+    les colonnes : canton, region_id, day, level (deja filtre sur
+    observe=True en amont -- cf. main()).
 
     Retourne (canton_stats, region_stats)."""
     canton_results = {}
@@ -192,48 +250,50 @@ def compute_canton_stats(df: pd.DataFrame) -> tuple[dict, dict]:
         if len(region_ids) < MIN_REGIONS_PER_CANTON:
             continue
 
-        # Tableau large : une ligne par jour, une colonne par region_id
+        # Tableau large : une ligne par jour ACTIF (observe=True, deja
+        # filtre en amont), une colonne par region_id.
         wide = canton_df.pivot_table(index="day", columns="region_id", values="level")
-        wide_complete = wide.dropna()  # jours ou TOUTES les regions du canton ont une valeur
+        wide_complete = wide.dropna()  # jours ou TOUTES les regions du canton ont une valeur publiee ce jour-la
 
         if wide_complete.empty:
             continue
 
-        # --- Filtre jours actifs, applique uniformement a tous les
-        #     indicateurs ci-dessous ---
-        active_mask = (wide_complete >= ACTIVE_DAY_MIN_LEVEL).any(axis=1)
-        active = wide_complete[active_mask]
+        total_weekdays = count_weekdays(list(wide_complete.index))
+        connectivity = build_connectivity(list(wide_complete.columns), geometries)
 
-        if len(active) < MIN_ACTIVE_DAYS:
-            print(f"  {canton}: seulement {len(active)} jour(s) actif(s) (< {MIN_ACTIVE_DAYS}) -> exclu")
-            continue
-
-        # --- Concordance ---
-        row_max = active.max(axis=1)
-        row_min = active.min(axis=1)
-        concordance_pct = float((row_max == row_min).mean() * 100)
-
-        # --- Regroupement objectif par clustering contraint spatialement ---
-        connectivity = build_connectivity(list(active.columns), geometries)
-        cluster_labels = build_region_clusters(active, connectivity)
-        n_clusters_proposed = len(set(cluster_labels.values()))
-        cluster_sizes = pd.Series(list(cluster_labels.values())).value_counts().to_dict()
-
-        canton_results[canton] = {
-            "n_regions": len(region_ids),
-            "n_active_days": int(len(active)),
-            "concordance_pct": round(concordance_pct, 1),
-            "n_clusters_proposed": n_clusters_proposed,
+        strata = {
+            "all_levels": wide_complete,
+            "high_levels": wide_complete[(wide_complete >= HIGH_LEVEL_MIN).any(axis=1)],
         }
 
-        for region_id in active.columns:
-            cid = cluster_labels[region_id]
-            region_results[str(int(region_id))] = {
-                "canton": canton,
-                "n_active_days": int(len(active)),
-                "cluster_id": int(cid),
-                "cluster_size": int(cluster_sizes[cid]),
-            }
+        canton_entry = {"n_regions": len(region_ids)}
+        region_entries_by_stratum = {}
+
+        for stratum_name, wide_stratum in strata.items():
+            stats = compute_stratum_stats(wide_stratum, total_weekdays, connectivity)
+            if stats is None:
+                canton_entry[stratum_name] = None
+                continue
+            cluster_labels = stats.pop("_cluster_labels")
+            cluster_sizes = stats.pop("_cluster_sizes")
+            canton_entry[stratum_name] = stats
+            region_entries_by_stratum[stratum_name] = (cluster_labels, cluster_sizes)
+
+        if not region_entries_by_stratum:
+            print(f"  {canton}: aucune categorie n'atteint le minimum de {MIN_ACTIVE_DAYS} jours actifs -> exclu")
+            continue
+
+        canton_results[canton] = canton_entry
+
+        for region_id in wide_complete.columns:
+            entry = {"canton": canton}
+            for stratum_name, (cluster_labels, cluster_sizes) in region_entries_by_stratum.items():
+                if region_id in cluster_labels:
+                    cid = cluster_labels[region_id]
+                    entry[stratum_name] = {"cluster_id": int(cid), "cluster_size": int(cluster_sizes[cid])}
+                else:
+                    entry[stratum_name] = None
+            region_results[str(int(region_id))] = entry
 
     return canton_results, region_results
 
@@ -246,7 +306,7 @@ def main():
         )
 
     df = pd.read_csv(INPUT_CSV)
-    df = df[df["observe"] == True]  # noqa: E712 -- comparaison explicite plus lisible ici
+    df = df[df["observe"] == True]  # noqa: E712 -- jours ACTIFS (vraie publication), pas de repli week-end ; comparaison explicite plus lisible ici
 
     data_as_of = str(df["day"].max()) if not df.empty else None
 
@@ -255,6 +315,7 @@ def main():
         "meta": {
             "data_as_of": data_as_of,
             "n_cantons_analyzed": len(canton_stats),
+            "high_level_min": HIGH_LEVEL_MIN,
         },
         "cantons": canton_stats,
         "regions": region_stats,
@@ -266,14 +327,19 @@ def main():
 
     print(f"Donnees a jour au : {data_as_of}")
     print(f"{len(canton_stats)} canton(s) analyse(s) (>= {MIN_REGIONS_PER_CANTON} regions).")
-    for canton, s in sorted(canton_stats.items(), key=lambda kv: kv[1]["concordance_pct"]):
-        print(f"  {canton}: concordance={s['concordance_pct']}% ({s['n_active_days']} jours actifs), "
-              f"groupes proposes={s['n_clusters_proposed']}/{s['n_regions']} regions")
-
-    most_grouped = sorted(canton_results_list := canton_stats.items(), key=lambda kv: kv[1]["n_clusters_proposed"] / kv[1]["n_regions"])
-    print("Cantons les plus regroupables (peu de groupes par rapport au nombre de regions) :")
-    for canton, s in most_grouped[:5]:
-        print(f"  {canton}: {s['n_clusters_proposed']}/{s['n_regions']} groupes proposes")
+    for canton, s in sorted(canton_stats.items()):
+        all_l = s.get("all_levels")
+        high_l = s.get("high_levels")
+        line = f"  {canton} ({s['n_regions']} regions): "
+        if all_l:
+            line += f"tous niveaux -- concordance={all_l['concordance_pct']}% ({all_l['n_active_days']} j actifs, {all_l['active_days_pct_of_weekdays']}% des jours ouvres), groupes={all_l['n_clusters_proposed']}"
+        else:
+            line += "tous niveaux -- pas assez de jours actifs"
+        if high_l:
+            line += f" | niveaux 3-5 -- concordance={high_l['concordance_pct']}% ({high_l['n_active_days']} j actifs), groupes={high_l['n_clusters_proposed']}"
+        else:
+            line += " | niveaux 3-5 -- pas assez de jours actifs"
+        print(line)
 
     print(f"Resultats sauvegardes : {OUTPUT_JSON}")
 

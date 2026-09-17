@@ -41,6 +41,12 @@
             <h2 id="overview-title">Indicateurs d'harmonisation cantonale</h2>
             <p id="header-hint" class="header-hint">Survolez une région pour voir la valeur exacte du canton.</p>
           </div>
+          <div class="header-right-group">
+            <select id="stratum-select" class="header-select">
+              <option value="all_levels" id="stratum-option-all">Tous niveaux</option>
+              <option value="high_levels" id="stratum-option-high">Niveaux 3-5</option>
+            </select>
+          </div>
         </div>
 
         <div id="geojson-warning" class="record-banner" style="display:none;"></div>
@@ -81,7 +87,8 @@
         overviewTitle: 'Harmonisierungs-Indikatoren pro Kanton',
         titleConcordance: 'Anteil Tage mit identischer Stufe im ganzen Kanton',
         titleCluster: 'Objektiv vorgeschlagene Gruppierung (häufig identisch behandelte Regionen)',
-        methodologyNote: 'Nur Kantone mit ≥2 Warnregionen berücksichtigt. Beide Indikatoren (Konkordanz, Gruppierung) basieren nur auf "aktiven" Tagen (mindestens eine Region auf Stufe 2 oder höher, keine wochenendbedingt fortgeschriebenen Werte). Kantone mit weniger als 5 aktiven Tagen werden ausgeschlossen. Die vorgeschlagene Gruppierung berücksichtigt zusätzlich die geografische Nachbarschaft — nur tatsächlich angrenzende Regionen können zusammengelegt werden.',
+        methodologyNote: 'Nur Kantone mit ≥2 Warnregionen berücksichtigt. "Aktiver" Tag = der Kanton hat tatsächlich eine Aktualisierung veröffentlicht (keine wochenendbedingt fortgeschriebenen Werte) -- unabhängig davon, ob sich die Stufe geändert hat. Zwei Kategorien: "Alle Stufen" (alle aktiven Tage) und "Stufen 3-5" (nur Tage, an denen mindestens eine Region Stufe 3 oder höher erreicht). Kantone mit weniger als 5 aktiven Tagen in einer Kategorie werden für diese Kategorie ausgeschlossen. Die vorgeschlagene Gruppierung berücksichtigt zusätzlich die geografische Nachbarschaft -- nur tatsächlich angrenzende Regionen können zusammengelegt werden.',
+        ofWeekdaysLabel: 'der Werktage', activeDaysLabel: 'Aktive Tage', stratumAllLevels: 'Alle Stufen', stratumHighLevels: 'Stufen 3-5',
         naLabel: 'Nur 1 Region (nicht analysiert)',
         dataUnavailable: 'Daten nicht verfügbar.',
         dataDate: 'Datenstand:',
@@ -98,7 +105,8 @@
         overviewTitle: "Indicateurs d'harmonisation cantonale",
         titleConcordance: 'Jours avec niveau identique dans tout le canton',
         titleCluster: 'Regroupement objectif proposé (régions souvent identiques)',
-        methodologyNote: "Seuls les cantons avec ≥2 régions d'alerte sont pris en compte. Les deux indicateurs (concordance, regroupement) sont calculés uniquement sur les jours « actifs » (au moins une région au niveau 2 ou plus, hors reconduction de weekend). Les cantons avec moins de 5 jours actifs sont exclus. Le regroupement proposé respecte en plus la contiguïté géographique — seules des régions effectivement voisines peuvent être fusionnées.",
+        methodologyNote: "Seuls les cantons avec ≥2 régions d'alerte sont pris en compte. Jour « actif » = le canton a réellement publié une mise à jour ce jour-là (hors reconduction de weekend), que le niveau ait changé ou non. Deux catégories : « Tous niveaux » (tous les jours actifs) et « Niveaux 3-5 » (uniquement les jours où au moins une région atteint le niveau 3 ou plus). Les cantons avec moins de 5 jours actifs dans une catégorie sont exclus pour cette catégorie. Le regroupement proposé respecte en plus la contiguïté géographique — seules des régions effectivement voisines peuvent être fusionnées.",
+        ofWeekdaysLabel: 'des jours ouvrés', activeDaysLabel: 'Jours actifs', stratumAllLevels: 'Tous niveaux', stratumHighLevels: 'Niveaux 3-5',
         naLabel: '1 seule région (non analysé)',
         dataUnavailable: 'Données indisponibles.',
         dataDate: 'Données au :',
@@ -115,7 +123,8 @@
         overviewTitle: 'Indicatori di armonizzazione cantonale',
         titleConcordance: 'Giorni con livello identico in tutto il cantone',
         titleCluster: 'Raggruppamento oggettivo proposto (regioni spesso identiche)',
-        methodologyNote: 'Sono considerati solo i cantoni con ≥2 regioni di allerta. Entrambi gli indicatori (concordanza, raggruppamento) sono calcolati solo sui giorni "attivi" (almeno una regione al livello 2 o superiore, esclusi i valori riportati nei weekend). I cantoni con meno di 5 giorni attivi sono esclusi. Il raggruppamento proposto rispetta inoltre la contiguità geografica — solo regioni effettivamente confinanti possono essere fuse.',
+        methodologyNote: 'Sono considerati solo i cantoni con ≥2 regioni di allerta. Giorno "attivo" = il cantone ha effettivamente pubblicato un aggiornamento quel giorno (esclusi i valori riportati nei weekend), indipendentemente dal fatto che il livello sia cambiato. Due categorie: "Tutti i livelli" (tutti i giorni attivi) e "Livelli 3-5" (solo i giorni in cui almeno una regione raggiunge il livello 3 o superiore). I cantoni con meno di 5 giorni attivi in una categoria sono esclusi per quella categoria. Il raggruppamento proposto rispetta inoltre la contiguità geografica — solo regioni effettivamente confinanti possono essere fuse.',
+        ofWeekdaysLabel: 'dei giorni feriali', activeDaysLabel: 'Giorni attivi', stratumAllLevels: 'Tutti i livelli', stratumHighLevels: 'Livelli 3-5',
         naLabel: 'Solo 1 regione (non analizzato)',
         dataUnavailable: 'Dati non disponibili.',
         dataDate: 'Dati aggiornati al:',
@@ -132,7 +141,8 @@
         overviewTitle: 'Canton harmonization indicators',
         titleConcordance: 'Days with identical level across the whole canton',
         titleCluster: 'Objective proposed grouping (frequently identical regions)',
-        methodologyNote: 'Only cantons with ≥2 warning regions are considered. Both indicators (concordance, grouping) are computed only on "active" days (at least one region at level 2 or higher, excluding weekend carry-forward values). Cantons with fewer than 5 active days are excluded. The proposed grouping also respects geographic adjacency — only actually neighboring regions can be merged.',
+        methodologyNote: 'Only cantons with ≥2 warning regions are considered. "Active" day = the canton actually published an update that day (excluding weekend carry-forward values), regardless of whether the level changed. Two categories: "All levels" (all active days) and "Levels 3-5" (only days where at least one region reaches level 3 or higher). Cantons with fewer than 5 active days in a category are excluded for that category. The proposed grouping also respects geographic adjacency — only actually neighboring regions can be merged.',
+        ofWeekdaysLabel: 'of weekdays', activeDaysLabel: 'Active days', stratumAllLevels: 'All levels', stratumHighLevels: 'Levels 3-5',
         naLabel: 'Only 1 region (not analyzed)',
         dataUnavailable: 'Data unavailable.',
         dataDate: 'Data as of:',
@@ -255,14 +265,22 @@
       return feat.properties[`name_${currentLang}`] || feat.properties.name_fr || `#${regionId}`;
     }
 
+    // Categorie actuellement affichee -- 'all_levels' (tous niveaux
+    // confondus) ou 'high_levels' (uniquement les jours ou au moins une
+    // region du canton atteint le niveau 3+). Change via le selecteur
+    // (cf. plus bas), restyle toutes les cartes sans les recreer.
+    let currentStratum = 'all_levels';
+
     // 2 des 3 cartes sont par canton (toutes les regions du canton
     // partagent la meme couleur) ; seul "cluster_id" est par region
     // (chaque polygone a sa propre valeur, propre a son canton).
+    // Indexe maintenant dans la categorie courante (all_levels/high_levels)
+    // -- structure imbriquee depuis la stratification des statistiques.
     function statForFeature(feature, metric) {
       if (metric.perRegion) {
-        return regionStats[String(feature.properties.region_id)];
+        return regionStats[String(feature.properties.region_id)]?.[currentStratum];
       }
-      return cantonStats[normCanton(feature.properties.canton)];
+      return cantonStats[normCanton(feature.properties.canton)]?.[currentStratum];
     }
 
     function styleForFeature(feature, metric) {
@@ -287,10 +305,15 @@
           return `<b>${label}</b><br>${t('groupLabel')} ${value} — ${t('aloneLabel')}`;
         }
         const teammates = Object.entries(regionStats)
-          .filter(([rid, s]) => s.canton === feature.properties.canton && s.cluster_id === value
+          .filter(([rid, s]) => s.canton === feature.properties.canton && s[currentStratum]?.cluster_id === value
             && rid !== String(feature.properties.region_id))
           .map(([rid]) => regionNameById(rid));
         return `<b>${label}</b><br>${t('groupLabel')} ${value}<br>${t('withLabel')} ${teammates.join(', ')}`;
+      }
+
+      if (metric.key === 'concordance_pct') {
+        const pctLabel = stat.active_days_pct_of_weekdays !== null ? ` (${stat.active_days_pct_of_weekdays}% ${t('ofWeekdaysLabel')})` : '';
+        return `<b>${label}</b><br>${t(metric.titleKey)}: ${metric.format(stat[metric.key])}<br>${t('activeDaysLabel')}: ${stat.n_active_days}${pctLabel}`;
       }
 
       return `<b>${label}</b><br>${t(metric.titleKey)}: ${metric.format(stat[metric.key])}`;
@@ -506,6 +529,8 @@
       if (langSelect && langSelect.value !== currentLang) langSelect.value = currentLang;
 
       const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+      set('stratum-option-all', t('stratumAllLevels'));
+      set('stratum-option-high', t('stratumHighLevels'));
       set('page-title', t('pageTitle'));
       set('header-hint', t('headerHint'));
       set('overview-title', t('overviewTitle'));
@@ -530,6 +555,11 @@
       currentLang = e.target.value;
       localStorage.setItem('dashboardLang', currentLang);
       applyStaticTranslations();
+      restyleAllMaps();
+    });
+
+    document.getElementById('stratum-select').addEventListener('change', (e) => {
+      currentStratum = e.target.value;
       restyleAllMaps();
     });
 
