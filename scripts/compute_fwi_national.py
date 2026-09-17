@@ -788,7 +788,8 @@ def main():
             window_data_ens = fetch_window_grids_ensemble(collection, ref_time, hours, nearest_idx)
             indices_ens = compute_window_indices_grid_ensemble(window_data_ens, month, lat_grid,
                                                                  ffmc0_ens, dmc0_ens, dc0_ens,
-                                                                 alert_region_grid=alert_region_grid, region_ids=alert_region_ids)
+                                                                 alert_region_grid=alert_region_grid, region_ids=alert_region_ids,
+                                                                 export_hourly_grids=True)
 
             log(f"  FWI ensemble : moyenne={np.nanmean(indices_ens['fwi_max_mean']):.1f}, "
                 f"max={np.nanmax(indices_ens['fwi_max_max']):.1f} "
@@ -800,6 +801,36 @@ def main():
                 with open(hourly_ens_path, "w") as f:
                     json.dump(indices_ens["hourly_by_region"], f)
                 log(f"  Evolution horaire ensemble (moyenne/max) sauvegardee : {hourly_ens_path.name}")
+
+            # PROTOTYPE graphique par pixel -- extension mean/max. Fichiers
+            # SEPARES par jour/indicateur/serie pour FFMC/ISI/FWI (grilles
+            # HORAIRES, ~1.85 Mo chacune) -- l'API ne telecharge QUE le(s)
+            # fichier(s) necessaires a la demande, pas tout d'un coup.
+            # Staging dans data/fwi_intermediate/ (PAS public/) -- uploade
+            # vers la Release par le workflow, meme mecanisme que le
+            # controle (evite de recreer le probleme de quota Vercel
+            # "Deployment Storage" deja rencontre).
+            hourly_grids = indices_ens.get("hourly_mean_max_grids")
+            if hourly_grids is not None:
+                for indicator_key, series_dict in hourly_grids.items():
+                    for series_key, grid_24hw in series_dict.items():
+                        export_path = Path(f"data/fwi_intermediate/pixel_ensemble_hourly_{indicator_key}_{series_key}_J{day_offset}.bin")
+                        export_path.parent.mkdir(parents=True, exist_ok=True)
+                        with open(export_path, "wb") as f:
+                            f.write(grid_24hw.astype(np.float32).tobytes())
+                log(f"  Export prototype pixel (mean/max horaires FFMC/ISI/FWI, J{day_offset}) : "
+                    f"{len(hourly_grids) * 2} fichiers.")
+
+            # DC/DMC/BUI : une SEULE grille par jour (pas horaire) --
+            # bien plus petites (~77 Ko chacune), regroupees en UN SEUL
+            # fichier par jour plutot que 6 fichiers separes (moins de
+            # requetes a la Release pour l'API, pas de gain a les separer
+            # vu leur taille deja negligeable).
+            daily_export_path = Path(f"data/fwi_intermediate/pixel_ensemble_daily_J{day_offset}.bin")
+            with open(daily_export_path, "wb") as f:
+                for key in ("dc_mean", "dc_max", "dmc_mean", "dmc_max", "bui_mean", "bui_max"):
+                    f.write(indices_ens[key].astype(np.float32).tobytes())
+            log(f"  Export prototype pixel (mean/max quotidiens DC/DMC/BUI, J{day_offset}) : {daily_export_path}")
 
             log("  Sauvegarde des GeoTIFF (ensemble)...")
             ens_keys_to_save = ["dc_mean", "dc_max", "dmc_mean", "dmc_max", "bui_mean", "bui_max",

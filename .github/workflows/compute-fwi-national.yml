@@ -36,14 +36,40 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Verifie si la prevision d'AUJOURD'HUI a deja ete produite avec
+      # succes -- necessaire pour pouvoir ajouter un second declenchement
+      # de secours plus tard dans la journee (cf. discussion : le run
+      # ICON-CH1 de minuit peut occasionnellement etre indisponible/
+      # retarde au-dela de l'heure habituelle) SANS risquer un calcul
+      # redondant si le premier essai a deja reussi. Si le manifeste
+      # existant porte deja la date du jour, saute tout le reste du job.
+      - name: Verifier si la prevision du jour existe deja
+        id: check_already_done
+        run: |
+          TODAY=$(date -u +%Y-%m-%d)
+          if [ -f public/data/processed/fwi/manifest.json ]; then
+            MANIFEST_DATE=$(python3 -c "import json; print(json.load(open('public/data/processed/fwi/manifest.json')).get('run_date', ''))" 2>/dev/null || echo "")
+            if [ "$MANIFEST_DATE" == "$TODAY" ]; then
+              echo "Prevision du $TODAY deja presente -- rien a refaire (probablement le premier essai du matin a deja reussi)."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "skip=false" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v5
+        if: steps.check_already_done.outputs.skip != 'true'
         with:
           python-version: '3.11'
 
       - name: Installer les dependances
+        if: steps.check_already_done.outputs.skip != 'true'
         run: pip install -r requirements.txt -r requirements-fwi.txt
 
       - name: Telecharger le spin-up (etat KENDA d'hier)
+        if: steps.check_already_done.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -53,6 +79,7 @@ jobs:
           if [ -f /tmp/fwi-spinup.tar.gz ]; then tar -xzf /tmp/fwi-spinup.tar.gz -C data/raw/; fi
 
       - name: Calculer la prevision FWI (ICON-CH1/CH2-EPS)
+        if: steps.check_already_done.outputs.skip != 'true'
         run: python scripts/compute_fwi_national.py
 
       # Binaires pixel (meteo horaire J0-J3, spin-up) -- uploades vers la
@@ -66,6 +93,7 @@ jobs:
       # la depassait quand meme). La Release ne garde qu'un seul
       # exemplaire a la fois (remplace via --clobber), pas d'accumulation.
       - name: Uploader les binaires pixel vers la Release
+        if: steps.check_already_done.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -75,9 +103,12 @@ jobs:
             data/fwi_intermediate/pixel_weather_hourly_J1.bin \
             data/fwi_intermediate/pixel_weather_hourly_J2.bin \
             data/fwi_intermediate/pixel_weather_hourly_J3.bin \
+            data/fwi_intermediate/pixel_ensemble_hourly_*.bin \
+            data/fwi_intermediate/pixel_ensemble_daily_*.bin \
             --repo ${{ github.repository }} --clobber
 
       - name: Generer les cartes et le manifeste
+        if: steps.check_already_done.outputs.skip != 'true'
         run: python scripts/render_fwi_maps.py
 
       # FWI horaire KENDA (historique glissant, comparaison prevision/
@@ -88,6 +119,7 @@ jobs:
       # service, ou echec de cette etape annexe cote archive) -- la
       # prevision elle-meme ne doit jamais en dependre.
       - name: Recuperer le FWI horaire KENDA (comparaison prevision/observe)
+        if: steps.check_already_done.outputs.skip != 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -101,6 +133,7 @@ jobs:
           fi
 
       - name: Committer et pousser les donnees rendues
+        if: steps.check_already_done.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

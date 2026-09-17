@@ -23,15 +23,21 @@ compute_window_indices_grid() (compute_fwi_national.py), JOUR PAR JOUR :
   DERNIERE valeur horaire calculee la veille (24eme heure de J{n-1}
   devient le ffmc0 de J{n}), coherent avec le pipeline principal.
 
-Seul le CONTROLE est calcule ici (moyenne/max d'ensemble necessiteraient
-tous les membres d'ensemble en entree, bien trop lourd pour un calcul a
-la demande -- geres separement en precalcule, cf. discussion).
+CONTROLE calcule ICI, a la demande (une seule "membre", pas cher).
+MEAN/MAX D'ENSEMBLE lus depuis des fichiers PRECALCULES par le pipeline
+principal (compute_fwi_national.py, export_hourly_grids=True) -- calculer
+mean/max a la demande necessiterait TOUS les membres d'ensemble en
+entree pour CE pixel, bien trop lourd (des centaines de Mo de meteo brute
+par membre). Les fichiers precalcules sont recuperes en PARALLELE (28
+fichiers : 3 indices x 2 series x 4 jours horaires + 4 jours quotidiens
+DC/DMC/BUI groupes) pour garder un temps de reponse raisonnable malgre
+le nombre de fichiers.
 
-Les binaires (spin-up, meteo horaire) vivent sur la Release GitHub
-"fwi-state" (PAS dans public/, ou ils contribuaient significativement au
-depassement du quota Vercel "Deployment Storage" -- chaque
-commit/deploiement en gardait sa propre copie indefiniment). Le depot
-etant PRIVE, telecharger un asset de Release necessite une
+Les binaires (spin-up, meteo horaire, mean/max ensemble) vivent sur la
+Release GitHub "fwi-state" (PAS dans public/, ou ils contribuaient
+significativement au depassement du quota Vercel "Deployment Storage" --
+chaque commit/deploiement en gardait sa propre copie indefiniment). Le
+depot etant PRIVE, telecharger un asset de Release necessite une
 authentification -- GITHUB_TOKEN doit etre configure comme variable
 d'environnement Vercel (Project Settings -> Environment Variables),
 avec un Personal Access Token ayant l'acces en lecture au depot
@@ -43,6 +49,7 @@ Parametres attendus (query string) : ?row=<int>&col=<int>
 """
 
 from http.server import BaseHTTPRequestHandler
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import os
 import urllib.request
@@ -58,8 +65,10 @@ RELEASE_TAG = "fwi-state"
 N_HOURS = 24
 N_DAYS = 4  # J0-J3
 N_WEATHER_VARS = 4  # ordre fixe, doit correspondre exactement a l'export Python : temp_c, rh, wind_kmh, precip_hourly
+ENSEMBLE_HOURLY_INDICATORS = ("ffmc", "isi", "fwi")
+ENSEMBLE_DAILY_KEYS = ("dc_mean", "dc_max", "dmc_mean", "dmc_max", "bui_mean", "bui_max")  # ordre fixe, doit correspondre exactement a l'export Python
 
-_release_assets_cache = None  # {nom_fichier: url_api_asset} -- rempli une fois par invocation (evite 5 appels a la liste de la Release pour 5 fichiers)
+_release_assets_cache = None  # {nom_fichier: url_api_asset} -- rempli une fois par invocation (evite un appel a la liste de la Release par fichier)
 
 
 def fetch_binary(url):
@@ -101,6 +110,50 @@ def fetch_binary_from_release(filename):
     )
     with urllib.request.urlopen(req, timeout=15) as resp:
         return resp.read()
+
+
+def fetch_ensemble_mean_max(row, col, h, w):
+    """
+    Recupere mean/max d'ensemble PRECALCULES pour ce pixel, sur les 4
+    jours -- 28 fichiers au total, recuperes EN PARALLELE (pas
+    sequentiellement) pour garder un temps de reponse raisonnable malgre
+    le nombre de fichiers (chacun individuellement petit).
+    """
+    tasks = {}  # cle descriptive -> nom de fichier
+    for indicator in ENSEMBLE_HOURLY_INDICATORS:
+        for series in ("mean", "max"):
+            for day in range(N_DAYS):
+                tasks[(indicator, series, day)] = f"pixel_ensemble_hourly_{indicator}_{series}_J{day}.bin"
+    for day in range(N_DAYS):
+        tasks[("daily", None, day)] = f"pixel_ensemble_daily_J{day}.bin"
+
+    raw_bytes = {}
+    with ThreadPoolExecutor(max_workers=16) as executor:
+        future_to_key = {executor.submit(fetch_binary_from_release, fname): key for key, fname in tasks.items()}
+        for future in as_completed(future_to_key):
+            key = future_to_key[future]
+            raw_bytes[key] = future.result()
+
+    result = {}
+    for indicator in ENSEMBLE_HOURLY_INDICATORS:
+        for series in ("mean", "max"):
+            values = []
+            for day in range(N_DAYS):
+                flat = np.frombuffer(raw_bytes[(indicator, series, day)], dtype=np.float32)
+                grid_24hw = flat.reshape(N_HOURS, h, w)
+                values.extend(round(float(v), 2) for v in grid_24hw[:, row, col])
+            result[f"{indicator}_{series}"] = values
+
+    daily_by_day = []
+    for day in range(N_DAYS):
+        flat = np.frombuffer(raw_bytes[("daily", None, day)], dtype=np.float32)
+        grids = flat.reshape(len(ENSEMBLE_DAILY_KEYS), h, w)
+        day_values = {key: round(float(grids[i, row, col]), 2) for i, key in enumerate(ENSEMBLE_DAILY_KEYS)}
+        day_values["day"] = day
+        daily_by_day.append(day_values)
+    result["daily_ensemble"] = daily_by_day
+
+    return result
 
 
 def compute_pixel_fwi(row, col, metadata):
@@ -165,11 +218,13 @@ def compute_pixel_fwi(row, col, metadata):
         # ffmc_prev, mis a jour a chaque heure dans la boucle ci-dessus.
         dmc_prev, dc_prev = dmc, dc
 
-    return {
+    result = {
         "ffmc": all_ffmc, "isi": all_isi, "fwi": all_fwi,
         "temp": all_temp, "rh": all_rh, "wind": all_wind, "precip": all_precip,
         "daily_dmc_dc": daily_dmc_dc,
     }
+    result.update(fetch_ensemble_mean_max(row, col, h, w))
+    return result
 
 
 class handler(BaseHTTPRequestHandler):
