@@ -223,7 +223,17 @@ def compute_pixel_fwi(row, col, metadata):
         "temp": all_temp, "rh": all_rh, "wind": all_wind, "precip": all_precip,
         "daily_dmc_dc": daily_dmc_dc,
     }
-    result.update(fetch_ensemble_mean_max(row, col, h, w))
+    # Degrade proprement si les fichiers mean/max ne sont pas encore
+    # disponibles sur la Release (ex. pipeline pas encore execute avec le
+    # nouvel export) -- le CONTROLE (deja calcule ci-dessus, fonctionnel)
+    # ne doit jamais etre perdu a cause d'une fonctionnalite annexe qui
+    # echoue. Sans ce garde-fou, une exception ici faisait echouer TOUTE
+    # la requete (statut 500), cassant meme l'affichage du controle qui
+    # marchait deja (confirme en pratique).
+    try:
+        result.update(fetch_ensemble_mean_max(row, col, h, w))
+    except Exception as err:
+        result["ensemble_error"] = str(err)
     return result
 
 
