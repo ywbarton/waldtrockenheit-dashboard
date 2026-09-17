@@ -1,8 +1,8 @@
 """
-PROTOTYPE -- calcule le systeme FWI (FFMC horaire, ISI/FWI derives,
-DMC/DC quotidiens) pour UN SEUL PIXEL, a la demande (au clic), plutot
-que de precalculer/stocker pour toute la grille -- cf. discussion sur
-l'impact de stockage (bien trop lourd pour tous les pixels x tous les
+Calcule le systeme FWI (FFMC horaire, ISI/FWI derives, DMC/DC
+quotidiens) pour UN SEUL PIXEL, a la demande (au clic), sur les 4 jours
+de prevision (J0-J3) -- plutot que de precalculer/stocker pour toute la
+grille (bien trop lourd en stockage pour tous les pixels x tous les
 indices x tous les jours).
 
 Reutilise directement la bibliotheque cffdrs (deja validee, utilisee
@@ -12,20 +12,39 @@ risque d'erreur subtile dans une reimplementation non testee d'une
 formule complexe.
 
 Reproduit EXACTEMENT la meme recurrence que
-compute_window_indices_grid() (compute_fwi_national.py) : wind_prev
-demarre a l'heure 0 elle-meme (pas decalee), ffmc_prev demarre au
-spin-up -- l'ISI de chaque heure utilise le vent et le FFMC d'AVANT la
-mise a jour de cette heure-la, pas la valeur fraichement calculee.
+compute_window_indices_grid() (compute_fwi_national.py), JOUR PAR JOUR :
+- FFMC horaire : wind_prev demarre a l'heure 0 elle-meme (pas decalee),
+  ffmc_prev demarre au spin-up du jour -- l'ISI de chaque heure utilise
+  le vent et le FFMC d'AVANT la mise a jour de cette heure-la.
+- DMC/DC : mise a jour UNE FOIS par jour (pas horaire), CHAINEE entre
+  jours -- le DMC/DC de fin de J0 sert de point de depart pour J1, etc.
+  -- exactement comme le pipeline principal chaine les 4 fenetres.
+- Le FFMC ENTRE deux jours n'est PAS reinitialise non plus -- reprend la
+  DERNIERE valeur horaire calculee la veille (24eme heure de J{n-1}
+  devient le ffmc0 de J{n}), coherent avec le pipeline principal.
 
-Portee actuelle du prototype : J0 uniquement (cf. l'export cote Python,
-compute_fwi_national.py) -- les fichiers sources n'existent que pour
-aujourd'hui, pas pour J1-J3.
+Seul le CONTROLE est calcule ici (moyenne/max d'ensemble necessiteraient
+tous les membres d'ensemble en entree, bien trop lourd pour un calcul a
+la demande -- geres separement en precalcule, cf. discussion).
+
+Les binaires (spin-up, meteo horaire) vivent sur la Release GitHub
+"fwi-state" (PAS dans public/, ou ils contribuaient significativement au
+depassement du quota Vercel "Deployment Storage" -- chaque
+commit/deploiement en gardait sa propre copie indefiniment). Le depot
+etant PRIVE, telecharger un asset de Release necessite une
+authentification -- GITHUB_TOKEN doit etre configure comme variable
+d'environnement Vercel (Project Settings -> Environment Variables),
+avec un Personal Access Token ayant l'acces en lecture au depot
+(scope "repo" ou, pour un token fin, "Contents: Read-only" au minimum).
+pixel_metadata.json et pixel_snap_mask.json restent eux dans public/
+(petits, le frontend en a directement besoin aussi) -- inchanges.
 
 Parametres attendus (query string) : ?row=<int>&col=<int>
 """
 
 from http.server import BaseHTTPRequestHandler
 import json
+import os
 import urllib.request
 from urllib.parse import urlparse, parse_qs
 
@@ -33,8 +52,14 @@ import numpy as np
 from cffdrs import cffwis
 
 DATA_BASE_URL = "https://waldtrockenheit-dashboard.vercel.app/data/processed/fwi"
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
+GITHUB_REPO = "ywbarton/waldtrockenheit-dashboard"
+RELEASE_TAG = "fwi-state"
 N_HOURS = 24
+N_DAYS = 4  # J0-J3
 N_WEATHER_VARS = 4  # ordre fixe, doit correspondre exactement a l'export Python : temp_c, rh, wind_kmh, precip_hourly
+
+_release_assets_cache = None  # {nom_fichier: url_api_asset} -- rempli une fois par invocation (evite 5 appels a la liste de la Release pour 5 fichiers)
 
 
 def fetch_binary(url):
@@ -47,64 +72,103 @@ def fetch_json(url):
         return json.loads(resp.read())
 
 
+def get_release_assets():
+    global _release_assets_cache
+    if _release_assets_cache is not None:
+        return _release_assets_cache
+    if not GITHUB_TOKEN:
+        raise RuntimeError("GITHUB_TOKEN non configure -- variable d'environnement Vercel requise pour lire la Release "
+                            "GitHub (depot prive). Voir Project Settings -> Environment Variables.")
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{GITHUB_REPO}/releases/tags/{RELEASE_TAG}",
+        headers={"Authorization": f"Bearer {GITHUB_TOKEN}", "Accept": "application/vnd.github+json"},
+    )
+    with urllib.request.urlopen(req, timeout=10) as resp:
+        data = json.loads(resp.read())
+    _release_assets_cache = {asset["name"]: asset["url"] for asset in data["assets"]}
+    return _release_assets_cache
+
+
+def fetch_binary_from_release(filename):
+    assets = get_release_assets()
+    asset_url = assets.get(filename)
+    if not asset_url:
+        raise ValueError(f"Fichier '{filename}' introuvable dans la Release '{RELEASE_TAG}' -- "
+                          f"pipeline pas encore execute avec le nouveau mecanisme d'upload ?")
+    req = urllib.request.Request(
+        asset_url,
+        headers={"Authorization": f"Bearer {GITHUB_TOKEN}", "Accept": "application/octet-stream"},
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return resp.read()
+
+
 def compute_pixel_fwi(row, col, metadata):
     h, w = metadata["height"], metadata["width"]
     if not (0 <= row < h and 0 <= col < w):
         raise ValueError(f"Pixel ({row},{col}) hors de la grille ({h}x{w})")
 
-    weather_bytes = fetch_binary(f"{DATA_BASE_URL}/pixel_weather_hourly_J0.bin")
-    spinup_bytes = fetch_binary(f"{DATA_BASE_URL}/pixel_spinup.bin")
-
-    weather_flat = np.frombuffer(weather_bytes, dtype=np.float32)
-    weather = weather_flat.reshape(N_WEATHER_VARS, N_HOURS, h, w)
-    temp_series = weather[0, :, row, col]
-    rh_series = weather[1, :, row, col]
-    wind_series = weather[2, :, row, col]
-    precip_series = weather[3, :, row, col]
-
+    spinup_bytes = fetch_binary_from_release("pixel_spinup.bin")
     spinup_flat = np.frombuffer(spinup_bytes, dtype=np.float32)
     spinup = spinup_flat.reshape(3, h, w)  # ordre fixe : ffmc0, dmc0, dc0
-    ffmc0_px = float(spinup[0, row, col])
-    dmc0_px = float(spinup[1, row, col])
-    dc0_px = float(spinup[2, row, col])
 
     lat_px = metadata["lat_by_row"][row]
-    month = metadata["month"]
-    precip_total = float(precip_series.sum())
+    base_month = metadata["month"]  # mois de J0 -- suffisant, un changement de mois en cours de fenetre 4 jours a un effet negligeable sur l'ajustement saisonnier DMC/DC
 
-    # DMC/DC : mise a jour QUOTIDIENNE unique (pas horaire), valeurs de
-    # MIDI (indice 0) -- meme convention que compute_window_indices_grid.
-    dmc = float(cffwis.dailyDMC(dmc0=dmc0_px, temp=float(temp_series[0]), rh=float(rh_series[0]),
-                                 precip=precip_total, month=month, lat=lat_px, lat_adjust=True))
-    dc = float(cffwis.dailyDC(dc0=dc0_px, temp=float(temp_series[0]),
-                               precip=precip_total, month=month, lat=lat_px, lat_adjust=True))
-    bui = float(cffwis.dailyBUI(dmc=dmc, dc=dc))
+    # Chainage JOUR PAR JOUR -- J0 part du spin-up archive (veille),
+    # chaque jour suivant part de l'etat (FFMC/DMC/DC) laisse par le jour
+    # precedent -- exactement comme compute_window_indices_grid enchaine
+    # les 4 fenetres dans le pipeline principal.
+    ffmc_prev = float(spinup[0, row, col])
+    dmc_prev = float(spinup[1, row, col])
+    dc_prev = float(spinup[2, row, col])
 
-    # FFMC horaire (cascade) + ISI/FWI derives -- recurrence IDENTIQUE a
-    # compute_window_indices_grid : wind_prev demarre a l'heure 0
-    # elle-meme, ffmc_prev demarre au spin-up (PAS a la valeur
-    # fraichement calculee de la meme heure).
-    ffmc_prev = ffmc0_px
-    wind_prev = float(wind_series[0])
-    ffmc_series, isi_series, fwi_series = [], [], []
-    for hh in range(N_HOURS):
-        ffmc_h = float(cffwis.hourlyFFMC(ffmc0=ffmc_prev, temp=float(temp_series[hh]), rh=float(rh_series[hh]),
-                                          wind=float(wind_series[hh]), precip=float(precip_series[hh])))
-        isi_h = float(cffwis.dailyISI(wind=wind_prev, ffmc=ffmc_prev))
-        fwi_h = float(cffwis.dailyFWI(isi=isi_h, bui=bui))
-        ffmc_series.append(round(ffmc_h, 2))
-        isi_series.append(round(isi_h, 2))
-        fwi_series.append(round(fwi_h, 2))
-        ffmc_prev = ffmc_h
-        wind_prev = float(wind_series[hh])
+    all_ffmc, all_isi, all_fwi = [], [], []
+    all_temp, all_rh, all_wind, all_precip = [], [], [], []
+    daily_dmc_dc = []  # {day, dmc, dc} -- valeur quotidienne unique, utile pour un eventuel affichage separe
+
+    for day in range(N_DAYS):
+        weather_bytes = fetch_binary_from_release(f"pixel_weather_hourly_J{day}.bin")
+        weather_flat = np.frombuffer(weather_bytes, dtype=np.float32)
+        weather = weather_flat.reshape(N_WEATHER_VARS, N_HOURS, h, w)
+        temp_series = weather[0, :, row, col]
+        rh_series = weather[1, :, row, col]
+        wind_series = weather[2, :, row, col]
+        precip_series = weather[3, :, row, col]
+        precip_total = float(precip_series.sum())
+
+        dmc = float(cffwis.dailyDMC(dmc0=dmc_prev, temp=float(temp_series[0]), rh=float(rh_series[0]),
+                                     precip=precip_total, month=base_month, lat=lat_px, lat_adjust=True))
+        dc = float(cffwis.dailyDC(dc0=dc_prev, temp=float(temp_series[0]),
+                                   precip=precip_total, month=base_month, lat=lat_px, lat_adjust=True))
+        bui = float(cffwis.dailyBUI(dmc=dmc, dc=dc))
+        daily_dmc_dc.append({"day": day, "dmc": round(dmc, 2), "dc": round(dc, 2)})
+
+        wind_prev = float(wind_series[0])
+        for hh in range(N_HOURS):
+            ffmc_h = float(cffwis.hourlyFFMC(ffmc0=ffmc_prev, temp=float(temp_series[hh]), rh=float(rh_series[hh]),
+                                              wind=float(wind_series[hh]), precip=float(precip_series[hh])))
+            isi_h = float(cffwis.dailyISI(wind=wind_prev, ffmc=ffmc_prev))
+            fwi_h = float(cffwis.dailyFWI(isi=isi_h, bui=bui))
+            all_ffmc.append(round(ffmc_h, 2))
+            all_isi.append(round(isi_h, 2))
+            all_fwi.append(round(fwi_h, 2))
+            ffmc_prev = ffmc_h
+            wind_prev = float(wind_series[hh])
+
+        all_temp.extend(round(float(v), 1) for v in temp_series)
+        all_rh.extend(round(float(v), 1) for v in rh_series)
+        all_wind.extend(round(float(v), 1) for v in wind_series)
+        all_precip.extend(round(float(v), 2) for v in precip_series)
+
+        # DMC/DC chainent vers le jour suivant -- FFMC chaine deja via
+        # ffmc_prev, mis a jour a chaque heure dans la boucle ci-dessus.
+        dmc_prev, dc_prev = dmc, dc
 
     return {
-        "ffmc": ffmc_series, "isi": isi_series, "fwi": fwi_series,
-        "temp": [round(float(v), 1) for v in temp_series],
-        "rh": [round(float(v), 1) for v in rh_series],
-        "wind": [round(float(v), 1) for v in wind_series],
-        "precip": [round(float(v), 2) for v in precip_series],
-        "dmc": round(dmc, 2), "dc": round(dc, 2),
+        "ffmc": all_ffmc, "isi": all_isi, "fwi": all_fwi,
+        "temp": all_temp, "rh": all_rh, "wind": all_wind, "precip": all_precip,
+        "daily_dmc_dc": daily_dmc_dc,
     }
 
 
