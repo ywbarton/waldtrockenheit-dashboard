@@ -637,9 +637,19 @@
           }
         });
         const kendaIsPrecip = kendaKey === 'precip';
+        // Pour le trace EN LIGNE (pas les barres -- un trou entre barres
+        // est normal/attendu, pas une ligne cassee) : ajoute le PREMIER
+        // point d'ICON a la fin de la serie KENDA, JUSTE pour ce trace
+        // (copie locale, ne modifie pas kendaXLabels/kendaSeries
+        // partages ailleurs) -- Plotly dessine alors une ligne continue
+        // entre les 2 traces au lieu du trou visuel signale en pratique
+        // (KENDA et ICON restent 2 traces distinctes, coloration/legende
+        // inchangees, seul le SEGMENT DE JONCTION devient continu).
+        const kendaLineXLabels = xLabels.length > 0 ? [...kendaXLabels, xLabels[0]] : kendaXLabels;
+        const kendaLineValues = xLabels.length > 0 ? [...kendaSeries, mainValues[0]] : kendaSeries;
         traces.push(kendaIsPrecip
           ? { x: kendaXLabels, y: kendaSeries, type: 'bar', name: t('hourlyKendaLabel'), marker: { color: '#16a085', opacity: 0.5 } }
-          : { x: kendaXLabels, y: kendaSeries, mode: 'lines', name: t('hourlyKendaLabel'), line: { color: '#16a085', width: 2, dash: 'dashdot' } });
+          : { x: kendaLineXLabels, y: kendaLineValues, mode: 'lines', name: t('hourlyKendaLabel'), line: { color: '#16a085', width: 2, dash: 'dashdot' } });
         const kendaFinite = kendaSeries.filter(v => v !== null && !isNaN(v));
         if (kendaFinite.length > 0) {
           curveMaxValue = Math.max(curveMaxValue, ...kendaFinite);
