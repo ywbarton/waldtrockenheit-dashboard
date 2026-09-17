@@ -738,7 +738,17 @@
 
       const layout = {
         margin: { l: 50, r: compareKey ? 50 : 20, t: 30, b: 60 }, // marge haute agrandie (10->30) -- laisse la place aux annotations Observations/Prevision, sinon rognees
-        xaxis: { title: '', tickvals, ticktext, tickangle: -45 },
+        // categoryorder:'array' + categoryarray FORCE l'ordre reel de
+        // l'axe a suivre allTimelineLabels (deja construit dans le bon
+        // ordre chronologique : KENDA/historique PUIS ICON/prevision) --
+        // sans ca, Plotly utilise son ordre PAR DEFAUT pour un axe
+        // categoriel (ordre d'APPARITION entre traces, pas chronologique)
+        // : la trace ICON est ajoutee AVANT la trace KENDA dans le code,
+        // donc ICON etablissait l'ordre en premier, et KENDA (nouvelles
+        // categories non deja presentes) se retrouvait ajoute A LA FIN --
+        // confirme en pratique (donnees KENDA affichees apres la
+        // prevision au lieu d'avant).
+        xaxis: { title: '', tickvals, ticktext, tickangle: -45, categoryorder: 'array', categoryarray: allTimelineLabels },
         yaxis: { title: t('indicators')[currentIndicator], tickformat: '.1f', range: [yAxisMin, yAxisMax], autorange: false }, // autorange:false explicite -- elimine toute ambiguite sur une possible influence des shapes (bandes) sur l'echelle automatique
         legend: { orientation: 'h', y: -0.25 },
         shapes,
