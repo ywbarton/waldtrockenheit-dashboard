@@ -56,25 +56,45 @@ from fetch_kenda_hourly import CACHE_DIR, cache_path_for_hour
 from regrid_icon import CH_BOUNDS_LV95, DEFAULT_RESOLUTION_M, build_target_grid, grid_cell_latlon
 
 
-def load_or_bootstrap_spinup(spinup_date: dt.date, grid_shape: tuple) -> dict:
-    """Charge le spin-up d'hier ; si absent (tout premier lancement de ce
-    mecanisme, ou trou dans l'historique -- cf. avertissement transition
-    dans le README/journal), retombe sur les valeurs de depart standard
-    plutot que de planter -- log un avertissement bien visible dans les
-    deux cas, pour que l'absence ne passe jamais inapercue."""
-    spinup_date_str = spinup_date.strftime("%Y%m%d")
-    result = {}
+def load_or_bootstrap_spinup(spinup_date: dt.date, grid_shape: tuple, max_lookback_days: int = 7) -> dict:
+    """
+    Charge le spin-up le plus RECENT disponible, en remontant jusqu'a
+    max_lookback_days en arriere si necessaire -- PAS uniquement la
+    date demandee (hier). Sans ce recul, un seul jour d'echec en amont
+    (ex. archive KENDA manquante pour UNE journee, quelle qu'en soit la
+    cause) effacait silencieusement toute la memoire accumulee de
+    FFMC/DMC/DC, en repartant du bootstrap generique -- confirme en
+    pratique (trou d'un jour cause par l'indisponibilite ICON, DC/DMC
+    repartis a zero au lieu de continuer depuis l'avant-veille).
+
+    Ne retombe sur les valeurs de depart standard QUE si AUCUN jour
+    valide n'est trouve dans toute la fenetre de recul -- log un
+    avertissement bien visible dans les deux cas (reprise decalee ET
+    repli complet), pour qu'aucune des deux situations ne passe
+    inapercue.
+    """
     starting_values = {"ffmc": FFMC0_START, "dmc": DMC0_START, "dc": DC0_START}
-    for index, start_value in starting_values.items():
-        fpath = ARCHIVE_DIR / SPINUP_FILENAME_TEMPLATE.format(index=index, date=spinup_date_str)
-        if fpath.exists():
-            result[index] = resample_raster_to_target_grid(fpath)
-        else:
-            log(f"ATTENTION : spin-up '{index}' introuvable pour {spinup_date_str} ({fpath}) -- "
-                f"repli sur la valeur de depart standard ({start_value}). Normal UNIQUEMENT au tout "
-                f"premier lancement de ce mecanisme ; sinon, verifier pourquoi l'archive de la veille manque.")
-            result[index] = np.full(grid_shape, start_value, dtype=np.float32)
-    return result
+
+    for days_back in range(max_lookback_days + 1):
+        candidate_date = spinup_date - dt.timedelta(days=days_back)
+        candidate_date_str = candidate_date.strftime("%Y%m%d")
+        paths = {index: ARCHIVE_DIR / SPINUP_FILENAME_TEMPLATE.format(index=index, date=candidate_date_str)
+                 for index in starting_values}
+        if all(p.exists() for p in paths.values()):
+            if days_back > 0:
+                log(f"ATTENTION : spin-up de {spinup_date.strftime('%Y%m%d')} introuvable -- "
+                    f"reprise depuis {candidate_date_str} ({days_back} jour(s) en arriere) plutot que "
+                    f"de reinitialiser au bootstrap generique. Verifier pourquoi l'archive de "
+                    f"{spinup_date.strftime('%Y%m%d')} manque (cf. logs de compute_kenda_archive.py "
+                    f"de ce jour-la).")
+            return {index: resample_raster_to_target_grid(p) for index, p in paths.items()}
+
+    log(f"ATTENTION : aucun spin-up valide trouve dans les {max_lookback_days} derniers jours "
+        f"(jusqu'a {spinup_date.strftime('%Y%m%d')} inclus) -- repli sur les valeurs de depart standard. "
+        f"Normal UNIQUEMENT au tout premier lancement de ce mecanisme ; sinon, une panne "
+        f"prolongee est probable, a investiguer en priorite (perte de {max_lookback_days}+ jours "
+        f"d'accumulation reelle FFMC/DMC/DC).")
+    return {index: np.full(grid_shape, start_value, dtype=np.float32) for index, start_value in starting_values.items()}
 
 
 def load_kenda_window_from_cache(window_start: dt.datetime, window_end: dt.datetime) -> dict:

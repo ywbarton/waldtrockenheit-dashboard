@@ -435,43 +435,48 @@ def resample_raster_to_target_grid(tif_path: Path, bounds: dict = CH_BOUNDS_LV95
     return dst_array
 
 
-def load_spinup_grids(spinup_date: dt.date) -> dict:
-    """Charge le spin-up d'un jour donne ; si absent, retombe sur des
-    valeurs de depart standard plutot que de planter -- important
-    pendant la transition vers le nouveau mecanisme KENDA
-    (compute_kenda_archive.py) : le tout premier jour peut avoir un trou
-    (fenetre incomplete, cf. son propre avertissement), et une prevision
-    qui plante completement serait pire qu'une prevision demarree avec
-    un etat de depart neutre par defaut. Log un avertissement bien
-    visible dans ce cas, pour que l'absence ne passe jamais inapercue."""
-    date_str = spinup_date.strftime("%Y%m%d")
+def load_spinup_grids(spinup_date: dt.date, max_lookback_days: int = 7) -> dict:
+    """
+    Charge le spin-up le plus RECENT disponible, en remontant jusqu'a
+    max_lookback_days en arriere si necessaire -- PAS uniquement la
+    date demandee (hier). Sans ce recul, un seul jour d'echec en amont
+    (ex. archive KENDA manquante pour UNE journee) effacait
+    silencieusement toute la memoire accumulee de FFMC/DMC/DC, en
+    repartant du bootstrap generique -- confirme en pratique (trou d'un
+    jour cause par l'indisponibilite ICON, DC/DMC repartis a zero au
+    lieu de continuer depuis l'avant-veille).
+
+    Ne retombe sur les valeurs de depart standard QUE si AUCUN jour
+    valide n'est trouve dans toute la fenetre de recul (ex. tout premier
+    lancement du mecanisme, ou panne prolongee) -- log un avertissement
+    bien visible dans les deux cas, pour qu'aucune des deux situations
+    ne passe inapercue.
+    """
     starting_values = {"ffmc": FFMC0_START, "dmc": DMC0_START, "dc": DC0_START}
-    grids = {}
-    for index, start_value in starting_values.items():
-        fpath = ARCHIVE_DIR / SPINUP_FILENAME_TEMPLATE.format(index=index, date=date_str)
-        if fpath.exists():
-            grids[index] = resample_raster_to_target_grid(fpath)
-        else:
-            log(f"ATTENTION : spin-up '{index}' introuvable pour {date_str} ({fpath}) -- "
-                f"repli sur la valeur de depart standard ({start_value}). Peut arriver pendant "
-                f"la transition vers le mecanisme KENDA (compute_kenda_archive.py) ; si persistant "
-                f"au-dela de quelques jours, verifier pourquoi l'archive ne se genere pas.")
-            grids[index] = None  # cree APRES la boucle, une fois qu'on connait la forme de grille via un autre index deja charge
-    # Deuxieme passe : remplace les None par un tableau uniforme, une fois
-    # qu'on connait la forme de grille cible (besoin d'au moins un fichier
-    # charge avec succes pour la deduire -- fallback ultime si LES TROIS
-    # manquent, cf. juste en dessous).
-    known_shape = next((g.shape for g in grids.values() if g is not None), None)
-    if known_shape is None:
-        # Les trois manquent -- deduit la forme directement des bornes/
-        # resolution cibles, sans dependre d'un fichier existant.
-        from regrid_icon import CH_BOUNDS_LV95, DEFAULT_RESOLUTION_M
-        known_shape = (int((CH_BOUNDS_LV95["ymax"] - CH_BOUNDS_LV95["ymin"]) / DEFAULT_RESOLUTION_M),
-                       int((CH_BOUNDS_LV95["xmax"] - CH_BOUNDS_LV95["xmin"]) / DEFAULT_RESOLUTION_M))
-    for index, start_value in starting_values.items():
-        if grids[index] is None:
-            grids[index] = np.full(known_shape, start_value, dtype=np.float32)
-    return grids
+
+    for days_back in range(max_lookback_days + 1):
+        candidate_date = spinup_date - dt.timedelta(days=days_back)
+        candidate_date_str = candidate_date.strftime("%Y%m%d")
+        paths = {index: ARCHIVE_DIR / SPINUP_FILENAME_TEMPLATE.format(index=index, date=candidate_date_str)
+                 for index in starting_values}
+        if all(p.exists() for p in paths.values()):
+            if days_back > 0:
+                log(f"ATTENTION : spin-up de {spinup_date.strftime('%Y%m%d')} introuvable -- "
+                    f"reprise depuis {candidate_date_str} ({days_back} jour(s) en arriere) plutot que "
+                    f"de reinitialiser au bootstrap generique. Verifier pourquoi l'archive de "
+                    f"{spinup_date.strftime('%Y%m%d')} manque (cf. logs de compute_kenda_archive.py "
+                    f"de ce jour-la).")
+            return {index: resample_raster_to_target_grid(p) for index, p in paths.items()}
+
+    log(f"ATTENTION : aucun spin-up valide trouve dans les {max_lookback_days} derniers jours "
+        f"(jusqu'a {spinup_date.strftime('%Y%m%d')} inclus) -- repli sur les valeurs de depart standard. "
+        f"Normal UNIQUEMENT au tout premier lancement de ce mecanisme (ou pendant la transition vers "
+        f"KENDA) ; sinon, une panne prolongee est probable, a investiguer en priorite (perte de "
+        f"{max_lookback_days}+ jours d'accumulation reelle FFMC/DMC/DC).")
+    from regrid_icon import CH_BOUNDS_LV95, DEFAULT_RESOLUTION_M
+    known_shape = (int((CH_BOUNDS_LV95["ymax"] - CH_BOUNDS_LV95["ymin"]) / DEFAULT_RESOLUTION_M),
+                   int((CH_BOUNDS_LV95["xmax"] - CH_BOUNDS_LV95["xmin"]) / DEFAULT_RESOLUTION_M))
+    return {index: np.full(known_shape, start_value, dtype=np.float32) for index, start_value in starting_values.items()}
 
 
 def compute_window_indices_grid(window_data: dict, month: int, lat_grid: np.ndarray,
