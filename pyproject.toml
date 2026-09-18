@@ -1,0 +1,21 @@
+[project]
+name = "waldtrockenheit-dashboard-api"
+version = "0.1.0"
+requires-python = ">=3.11"
+# Dependances MINIMALES pour les fonctions serverless Python (api/*.py)
+# UNIQUEMENT -- PAS les dependances du pipeline complet (celles-la
+# restent dans requirements.txt/requirements-fwi.txt, utilises
+# explicitement par GitHub Actions via "pip install -r ...", inchange).
+#
+# Vercel priorise pyproject.toml SUR requirements.txt quand les deux
+# existent (cf. documentation officielle) -- ce fichier permet donc de
+# NE PAS embarquer rasterio/scipy/pandas/shapely/pyproj (des centaines
+# de Mo, notamment rasterio qui embarque GDAL) dans le paquet de la
+# fonction serverless, qui n'en a strictement aucun besoin (seuls
+# numpy et cffdrs sont importes par api/pixel-fwi.py). Cause confirmee
+# d'un bundle de 414 Mo par deploiement, contribuant significativement
+# au dépassement du quota Vercel "Deployment Storage".
+dependencies = [
+    "numpy",
+    "cffdrs @ git+https://github.com/gagreene/cffdrs.git",
+]
