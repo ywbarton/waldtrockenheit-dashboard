@@ -30,6 +30,7 @@ horaire existant, moyennant l'ajout d'une trace supplementaire cote JS.
 
 import datetime as dt
 import json
+from pathlib import Path
 
 import numpy as np
 import rasterio
@@ -77,6 +78,7 @@ def main():
         # de CHAQUE jour) suive l'ordre chronologique naturel.
         combined_hourly = {}  # {indicateur: {region_id: [valeurs concatenees, ordre chronologique]}}
         included_days = []  # dates ISO des jours REELLEMENT inclus, dans l'ordre -- necessaire cote frontend pour etiqueter chaque heure correctement si un jour a ete saute (fenetre incomplete), auquel cas les jours restants ne sont PLUS consecutifs par rapport a aujourd'hui (signale en pratique : un saut de jour affichait un mauvais intitule, ex. "samedi" directement suivi de "lundi" sans que le graphique ne le signale)
+        pixel_grids_by_indicator = {"ffmc": [], "isi": [], "fwi": []}  # {indicateur: [grille (24,H,W) jour1, grille jour2, ...]} -- concatene en (nb_jours*24,H,W) a la fin
 
         for day_back in range(HISTORY_DAYS - 1, -1, -1):
             day_date = today - dt.timedelta(days=day_back)
@@ -94,6 +96,7 @@ def main():
                 window_data, day_date.month, lat_grid,
                 spinup["ffmc"], spinup["dmc"], spinup["dc"],
                 alert_region_grid=alert_region_grid, region_ids=alert_region_ids,
+                export_pixel_grids=True,
             )
 
             for key, by_region in result["hourly_by_region"].items():
@@ -101,6 +104,9 @@ def main():
                 for rid, values in by_region.items():
                     combined_hourly[key].setdefault(str(rid), [])
                     combined_hourly[key][str(rid)].extend(values)
+
+            for key, grid_24hw in result["pixel_grids"].items():
+                pixel_grids_by_indicator[key].append(grid_24hw)
 
             included_days.append(day_date.isoformat())
             log(f"  Jour {day_date} : 24h ajoutees.")
@@ -113,6 +119,24 @@ def main():
         with open(out_path, "w") as f:
             json.dump({"data": combined_hourly, "included_days": included_days}, f)
         log(f"Sauvegarde : {out_path} ({len(included_days)}/{HISTORY_DAYS} jour(s) inclus : {included_days}).")
+
+        # Export PAR PIXEL (binaire compact) -- pour le graphique pixel,
+        # separement du JSON par region ci-dessus. OUTPUT_DIR
+        # (data/fwi_intermediate/, PAS public/) -- uploade vers la
+        # Release par le workflow, meme mecanisme que les autres binaires
+        # pixel (evite de recreer le probleme de quota Vercel "Deployment
+        # Storage" deja rencontre). Concatene sur les jours REELLEMENT
+        # inclus uniquement (peut etre < HISTORY_DAYS si un jour a ete
+        # saute) -- coherent avec combined_hourly/included_days ci-dessus.
+        for key, day_grids in pixel_grids_by_indicator.items():
+            if not day_grids:
+                continue
+            concatenated = np.concatenate(day_grids, axis=0)  # (nb_jours_inclus*24, H, W)
+            export_path = OUTPUT_DIR / f"pixel_kenda_hourly_{key}.bin"
+            with open(export_path, "wb") as f:
+                f.write(concatenated.astype(np.float32).tobytes())
+            log(f"  Export prototype pixel (KENDA horaire {key}) : {export_path} "
+                f"({export_path.stat().st_size / 1e6:.1f} Mo, {concatenated.shape[0]} heures).")
 
         log("Termine.")
 

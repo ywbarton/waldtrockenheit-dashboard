@@ -1211,18 +1211,22 @@
       document.getElementById('hourly-chart-block')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    // PROTOTYPE -- graphique par pixel, calcule A LA DEMANDE cote serveur
-    // (pas de precalcul pour tous les pixels -- bien trop lourd en
-    // stockage, cf. discussion). Portee actuelle : J0 uniquement, et
-    // seuls FFMC/ISI/FWI + les 4 parametres meteo sont disponibles (pas
-    // DC/DMC/BUI, qui sont des mises a jour quotidiennes uniques, pas
-    // une cascade horaire -- moins pertinents pour ce prototype).
-    const PIXEL_CHART_SUPPORTED_KEYS = { fwi_max: 'fwi', isi_max: 'isi', ffmc_max: 'ffmc',
-                                          temp_max: 'temp', rh_min: 'rh', wind_max: 'wind', precip_sum: 'precip' };
-
     async function loadAndRenderPixelChart(latlng) {
+      const titleEl = document.getElementById('pixel-chart-title');
       const plotEl = document.getElementById('pixel-chart-plot');
       const noteEl = document.getElementById('pixel-chart-unavailable-note');
+      if (titleEl) titleEl.textContent = t('pixelChartTitle');
+
+      if (!HOURLY_KEY_MAP[currentIndicator]) {
+        // DC/DMC/BUI : valeur journaliere unique, pas de courbe horaire --
+        // meme comportement que le graphique agrege, pour une coherence
+        // complete entre les deux (demande explicitement : "exactement
+        // pareil que le graphique agrege, mais par pixel").
+        noteEl.textContent = t('hourlyChartDailyOnly');
+        noteEl.style.display = 'block';
+        plotEl.style.display = 'none';
+        return;
+      }
 
       if (!pixelMetadata) {
         noteEl.textContent = t('pixelChartNoMetadata');
@@ -1235,14 +1239,6 @@
       const rc = findNearestValidPixel(rawRc.row, rawRc.col, pixelMetadata.height, pixelMetadata.width);
       if (!rc) return; // aucun pixel foret/Suisse trouve a proximite (ex. loin en pleine montagne/etranger) -- ignore silencieusement
 
-      const resultKey = PIXEL_CHART_SUPPORTED_KEYS[currentIndicator];
-      if (!resultKey) {
-        noteEl.textContent = t('pixelChartUnsupportedIndicator');
-        noteEl.style.display = 'block';
-        plotEl.style.display = 'none';
-        return;
-      }
-
       noteEl.textContent = t('pixelChartLoading');
       noteEl.style.display = 'block';
       plotEl.style.display = 'none';
@@ -1253,22 +1249,151 @@
         const data = await res.json();
         if (data.error) throw new Error(data.error);
 
-        const values = data[resultKey];
-        const hourLabels = values.map((_, h) => formatMultiDayHourLabel(0, h)); // PROTOTYPE J0 uniquement -- meme convention d'etiquette que le graphique par region
+        const mainKey = HOURLY_KEY_MAP[currentIndicator];
+        const mainValues = data[mainKey];
+        if (!mainValues || mainValues.length === 0) {
+          Plotly.newPlot(plotEl, [], { annotations: [{ text: t('dataUnavailable'), showarrow: false, xref: 'paper', yref: 'paper', x: 0.5, y: 0.5 }] });
+          noteEl.style.display = 'none';
+          plotEl.style.display = 'block';
+          return;
+        }
 
-        Plotly.newPlot(plotEl, [{
-          x: hourLabels, y: values, mode: 'lines', line: { color: '#2980b9', width: 2 },
-          hovertemplate: '%{x} : %{y:.1f}<extra></extra>',
-        }], {
-          margin: { l: 50, r: 20, t: 10, b: 60 },
-          xaxis: { title: '', tickangle: -45 },
-          yaxis: { title: t('indicators')[currentIndicator], tickformat: '.1f' },
-        }, { responsive: true, displayModeBar: false });
+        // xLabels : J0-J3 concatenes (jusqu'a 96h) -- meme convention que
+        // le graphique agrege (formatMultiDayHourLabel), l'API renvoie
+        // deja les 4 jours enchaines dans l'ordre chronologique.
+        const xLabels = mainValues.map((_, i) => formatMultiDayHourLabel(Math.floor(i / 24), i % 24));
+
+        let curveMaxValue = Math.max(...mainValues.filter(v => v !== null && !isNaN(v)));
+        let curveMinValue = Math.min(...mainValues.filter(v => v !== null && !isNaN(v)));
+
+        const isPrecip = mainKey === 'precip';
+        const traces = [isPrecip
+          ? { x: xLabels, y: mainValues, type: 'bar', name: t('indicators')[currentIndicator], marker: { color: '#2980b9' } }
+          : { x: xLabels, y: mainValues, mode: 'lines', name: t('indicators')[currentIndicator], line: { color: '#c0392b', width: 2 } }];
+
+        // Moyenne/max d'ensemble -- disponibles uniquement pour FFMC/ISI/
+        // FWI (meme restriction que le graphique agrege, cf.
+        // ENSEMBLE_HOURLY_INDICATORS -- l'agregation ensemble n'existe
+        // pas pour la meteo).
+        if (ENSEMBLE_HOURLY_INDICATORS.includes(currentIndicator)) {
+          const meanValues = data[`${mainKey}_mean`];
+          const maxValues = data[`${mainKey}_max`];
+          if (meanValues?.length === xLabels.length) {
+            traces.push({ x: xLabels, y: meanValues, mode: 'lines', name: t('hourlyMeanLabel'),
+                          line: { color: '#e67e22', width: 2, dash: 'dash' } });
+            const meanFinite = meanValues.filter(v => v !== null && !isNaN(v));
+            curveMaxValue = Math.max(curveMaxValue, ...meanFinite);
+            curveMinValue = Math.min(curveMinValue, ...meanFinite);
+          }
+          if (maxValues?.length === xLabels.length) {
+            traces.push({ x: xLabels, y: maxValues, mode: 'lines', name: t('hourlyMaxLabel'),
+                          line: { color: '#8e44ad', width: 2, dash: 'dot' } });
+            const maxFinite = maxValues.filter(v => v !== null && !isNaN(v));
+            curveMaxValue = Math.max(curveMaxValue, ...maxFinite);
+            curveMinValue = Math.min(curveMinValue, ...maxFinite);
+          }
+        }
+
+        // Historique KENDA (observe) par pixel -- meme logique de
+        // jonction/etiquetage que le graphique agrege (included_days deja
+        // charge globalement pour le graphique par region, reutilise ici
+        // tel quel -- meme jours, meme pipeline).
+        let kendaXLabels = [];
+        const kendaSeries = data.kenda?.[mainKey];
+        const kendaIncludedDays = kendaHourlyData?.included_days || [];
+        if (kendaSeries && kendaSeries.length > 0 && kendaIncludedDays.length > 0) {
+          const todayDateStr = windowStartDate(0).toISOString().slice(0, 10);
+          kendaIncludedDays.forEach((dayStr) => {
+            const dayOffset = Math.round((new Date(dayStr) - new Date(todayDateStr)) / 86400000);
+            for (let h = 0; h < 24 && kendaXLabels.length < kendaSeries.length; h++) {
+              kendaXLabels.push(formatMultiDayHourLabel(dayOffset, h));
+            }
+          });
+          const kendaLineXLabels = xLabels.length > 0 ? [...kendaXLabels, xLabels[0]] : kendaXLabels;
+          const kendaLineValues = xLabels.length > 0 ? [...kendaSeries, mainValues[0]] : kendaSeries;
+          traces.push(isPrecip
+            ? { x: kendaXLabels, y: kendaSeries, type: 'bar', name: t('hourlyKendaLabel'), marker: { color: '#16a085', opacity: 0.5 } }
+            : { x: kendaLineXLabels, y: kendaLineValues, mode: 'lines', name: t('hourlyKendaLabel'), line: { color: '#16a085', width: 2, dash: 'dashdot' } });
+          const kendaFinite = kendaSeries.filter(v => v !== null && !isNaN(v));
+          if (kendaFinite.length > 0) {
+            curveMaxValue = Math.max(curveMaxValue, ...kendaFinite);
+            curveMinValue = Math.min(curveMinValue, ...kendaFinite);
+          }
+        }
+
+        traces.forEach(tr => { tr.hovertemplate = '%{x} : %{y:.1f}<extra></extra>'; });
+
+        const allTimelineLabels = [...kendaXLabels, ...xLabels];
+        const targetTickCount = 16;
+        const tickStep = Math.max(1, Math.round(allTimelineLabels.length / targetTickCount));
+        const tickvals = [], ticktext = [];
+        for (let i = 0; i < allTimelineLabels.length; i += tickStep) {
+          tickvals.push(allTimelineLabels[i]);
+          ticktext.push(allTimelineLabels[i]);
+        }
+
+        // Bandes de fond + reperes -- IDENTIQUE au graphique agrege (meme
+        // seuils nationaux, meme marge proportionnelle, meme repere
+        // observation/prevision).
+        const curveSpan = curveMaxValue - curveMinValue;
+        const yMargin = curveSpan > 0 ? curveSpan * 0.1 : Math.max(curveMaxValue * 0.1, 1);
+        const yAxisMin = Math.max(0, curveMinValue - yMargin);
+        const yAxisMax = curveMaxValue + yMargin;
+        const shapes = [];
+        if (regionThresholds?.[currentIndicator]) {
+          const thresholds = regionThresholds[currentIndicator];
+          if (thresholds) {
+            const [low, mod, high, vhigh] = thresholds;
+            const bands = [
+              { from: 0, to: low, level: 1 },
+              { from: low, to: mod, level: 2 },
+              { from: mod, to: high, level: 3 },
+              { from: high, to: vhigh, level: 4 },
+              { from: vhigh, to: yAxisMax, level: 5 },
+            ];
+            bands.forEach(b => {
+              if (b.from >= yAxisMax || b.to <= yAxisMin) return;
+              shapes.push({
+                type: 'rect', xref: 'paper', x0: 0, x1: 1,
+                yref: 'y', y0: Math.max(b.from, yAxisMin), y1: Math.min(b.to, yAxisMax),
+                fillcolor: OFFICIAL_LEVEL_COLORS[b.level], opacity: 0.75,
+                line: { width: 0 }, layer: 'below',
+              });
+            });
+          }
+        }
+
+        const annotations = [];
+        if (kendaXLabels.length > 0) {
+          const boundaryX = xLabels[0];
+          shapes.push({
+            type: 'line', xref: 'x', x0: boundaryX, x1: boundaryX,
+            yref: 'paper', y0: 0, y1: 1,
+            line: { color: '#333333', width: 1, dash: 'dot' },
+          });
+          annotations.push(
+            { x: boundaryX, y: 1.08, yref: 'paper', xref: 'x', text: `\u2190 ${t('hourlyObservedLabel')}`,
+              showarrow: false, xanchor: 'right', font: { size: 11, color: '#555555' } },
+            { x: boundaryX, y: 1.08, yref: 'paper', xref: 'x', text: `${t('hourlyForecastLabel')} \u2192`,
+              showarrow: false, xanchor: 'left', font: { size: 11, color: '#555555' } },
+          );
+        }
+
+        const layout = {
+          margin: { l: 50, r: 20, t: 30, b: 60 },
+          xaxis: { title: '', tickvals, ticktext, tickangle: -45, categoryorder: 'array', categoryarray: allTimelineLabels },
+          yaxis: { title: t('indicators')[currentIndicator], tickformat: '.1f', range: [yAxisMin, yAxisMax], autorange: false },
+          legend: { orientation: 'h', y: -0.25 },
+          shapes,
+          annotations,
+        };
+
+        Plotly.newPlot(plotEl, traces, layout, { responsive: true, displayModeBar: false });
 
         noteEl.style.display = 'none';
         plotEl.style.display = 'block';
       } catch (err) {
-        console.error('Graphique par pixel (prototype) : echec du calcul cote serveur :', err);
+        console.error('Graphique par pixel : echec du calcul cote serveur :', err);
         noteEl.textContent = t('pixelChartError');
         noteEl.style.display = 'block';
         plotEl.style.display = 'none';

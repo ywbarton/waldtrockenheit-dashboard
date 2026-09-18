@@ -481,7 +481,8 @@ def load_spinup_grids(spinup_date: dt.date, max_lookback_days: int = 7) -> dict:
 
 def compute_window_indices_grid(window_data: dict, month: int, lat_grid: np.ndarray,
                                  ffmc0: np.ndarray, dmc0: np.ndarray, dc0: np.ndarray,
-                                 alert_region_grid: np.ndarray = None, region_ids: np.ndarray = None) -> dict:
+                                 alert_region_grid: np.ndarray = None, region_ids: np.ndarray = None,
+                                 export_pixel_grids: bool = False) -> dict:
     """Version grille de compute_window_indices (compute_fwi_5day.py) --
     meme logique, vectorisee sur des tableaux 2D/3D plutot que des scalaires.
 
@@ -491,7 +492,15 @@ def compute_window_indices_grid(window_data: dict, month: int, lat_grid: np.ndar
     graphique d'evolution horaire par region, calcule ICI (dans la boucle
     deja existante) plutot que de retenir les 24 grilles completes en
     memoire pour un post-traitement separe (aurait annule l'optimisation
-    memoire deja en place, cf. commentaire plus bas)."""
+    memoire deja en place, cf. commentaire plus bas).
+
+    export_pixel_grids=True retient EN PLUS les 24 grilles horaires
+    completes (ffmc/isi/fwi) -- necessaire pour l'export KENDA par pixel
+    (compute_kenda_hourly_fwi.py), qui a besoin de la valeur PAR PIXEL
+    (pas seulement l'agregat P80 par region). False par defaut : la
+    boucle principale de PREVISION (compute_fwi_national.py, appelee 4x/
+    jour pour J0-J3) n'en a PAS besoin et beneficie de l'optimisation
+    memoire existante (maximum courant, pas de retention complete)."""
     log("Calcul DC/DMC/BUI (grille)...")
     dmc = cffwis.dailyDMC(dmc0=dmc0, temp=window_data["temp_c"][0], rh=window_data["rh"][0],
                            precip=window_data["precip_window_total"], month=month, lat=lat_grid, lat_adjust=True)
@@ -521,6 +530,8 @@ def compute_window_indices_grid(window_data: dict, month: int, lat_grid: np.ndar
         for key in ("ffmc", "isi", "fwi"):
             hourly_by_region[key] = {rid: [] for rid in region_masks}
 
+    pixel_grids = {"ffmc": [], "isi": [], "fwi": []} if export_pixel_grids else None
+
     for h in range(n_hours):
         ffmc_h = cffwis.hourlyFFMC(ffmc0=ffmc_prev, temp=window_data["temp_c"][h], rh=window_data["rh"][h],
                                     wind=window_data["wind_kmh"][h], precip=window_data["precip_hourly"][h])
@@ -547,6 +558,11 @@ def compute_window_indices_grid(window_data: dict, month: int, lat_grid: np.ndar
                 hourly_by_region["ffmc"][rid].append(float(np.nanpercentile(ffmc_h[mask_r], 80)))
                 hourly_by_region["isi"][rid].append(float(np.nanpercentile(isi_h[mask_r], 80)))
                 hourly_by_region["fwi"][rid].append(float(np.nanpercentile(fwi_h[mask_r], 80)))
+
+        if pixel_grids is not None:
+            pixel_grids["ffmc"].append(ffmc_h.copy())
+            pixel_grids["isi"].append(isi_h.copy())
+            pixel_grids["fwi"].append(fwi_h.copy())
 
         ffmc_end_of_window = ffmc_h
         ffmc_prev = ffmc_h
@@ -583,6 +599,11 @@ def compute_window_indices_grid(window_data: dict, month: int, lat_grid: np.ndar
         "fwi_max": fwi_max, "fwi_max_hour": fwi_max_hour,
         "ffmc_end_of_window": ffmc_end_of_window,
         "hourly_by_region": hourly_by_region,
+        # Grilles horaires completes (24,H,W) par indice, pour l'export
+        # KENDA par pixel -- None si export_pixel_grids=False (defaut,
+        # cf. discussion sur le cout memoire pour la boucle de prevision
+        # principale, qui n'en a pas besoin).
+        "pixel_grids": {key: np.stack(vals) for key, vals in pixel_grids.items()} if pixel_grids is not None else None,
         "temp_max": temp_stack.max(axis=0), "temp_max_hour": temp_stack.argmax(axis=0),
         "rh_min": rh_stack.min(axis=0), "rh_min_hour": rh_stack.argmin(axis=0),
         "wind_max": wind_stack.max(axis=0), "wind_max_hour": wind_stack.argmax(axis=0),

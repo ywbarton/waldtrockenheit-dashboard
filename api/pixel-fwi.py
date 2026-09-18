@@ -156,6 +156,32 @@ def fetch_ensemble_mean_max(row, col, h, w):
     return result
 
 
+def fetch_kenda_pixel_series(row, col, h, w):
+    """
+    Recupere l'historique KENDA (observe) PAR PIXEL, en parallele (3
+    fichiers : ffmc/isi/fwi horaires, tous les jours REELLEMENT inclus
+    concatenes -- cf. compute_kenda_hourly_fwi.py). Peut echouer/etre
+    absent (ex. pipeline pas encore execute avec ce nouvel export, ou
+    aucun jour KENDA disponible ce jour-la) -- gere par l'appelant
+    (compute_pixel_fwi), qui degrade proprement sans casser le controle.
+    """
+    tasks = {key: f"pixel_kenda_hourly_{key}.bin" for key in ENSEMBLE_HOURLY_INDICATORS}
+    raw_bytes = {}
+    with ThreadPoolExecutor(max_workers=3) as executor:
+        future_to_key = {executor.submit(fetch_binary_from_release, fname): key for key, fname in tasks.items()}
+        for future in as_completed(future_to_key):
+            key = future_to_key[future]
+            raw_bytes[key] = future.result()
+
+    result = {}
+    for key, data in raw_bytes.items():
+        flat = np.frombuffer(data, dtype=np.float32)
+        n_hours_total = flat.size // (h * w)
+        grid = flat.reshape(n_hours_total, h, w)
+        result[key] = [round(float(v), 2) for v in grid[:, row, col]]
+    return result
+
+
 def compute_pixel_fwi(row, col, metadata):
     h, w = metadata["height"], metadata["width"]
     if not (0 <= row < h and 0 <= col < w):
@@ -234,6 +260,16 @@ def compute_pixel_fwi(row, col, metadata):
         result.update(fetch_ensemble_mean_max(row, col, h, w))
     except Exception as err:
         result["ensemble_error"] = str(err)
+
+    # KENDA par pixel -- meme logique de degradation : un echec ici (ex.
+    # pipeline pas encore execute avec ce nouvel export, ou aucun jour
+    # KENDA disponible) ne doit jamais casser le controle/mean/max deja
+    # calcules ci-dessus.
+    try:
+        result["kenda"] = fetch_kenda_pixel_series(row, col, h, w)
+    except Exception as err:
+        result["kenda_error"] = str(err)
+
     return result
 
 
