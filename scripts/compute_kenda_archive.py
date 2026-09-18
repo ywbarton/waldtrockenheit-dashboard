@@ -56,6 +56,23 @@ from fetch_kenda_hourly import CACHE_DIR, cache_path_for_hour
 from regrid_icon import CH_BOUNDS_LV95, DEFAULT_RESOLUTION_M, build_target_grid, grid_cell_latlon
 
 
+def find_most_recent_spinup_date(target_date: dt.date, max_lookback_days: int = 7):
+    """Renvoie la date la plus recente (<=target_date) pour laquelle les
+    3 fichiers de spin-up existent, en reculant jusqu'a max_lookback_days
+    -- ou None si rien n'est trouve dans cette fenetre. Utilise pour
+    determiner de COMBIEN DE JOURS il faut rattraper le calcul (cf.
+    boucle dans main()), separement du chargement effectif des grilles
+    (load_or_bootstrap_spinup)."""
+    for days_back in range(max_lookback_days + 1):
+        candidate_date = target_date - dt.timedelta(days=days_back)
+        candidate_date_str = candidate_date.strftime("%Y%m%d")
+        paths = [ARCHIVE_DIR / SPINUP_FILENAME_TEMPLATE.format(index=index, date=candidate_date_str)
+                 for index in ("ffmc", "dmc", "dc")]
+        if all(p.exists() for p in paths):
+            return candidate_date
+    return None
+
+
 def load_or_bootstrap_spinup(spinup_date: dt.date, grid_shape: tuple, max_lookback_days: int = 7) -> dict:
     """
     Charge le spin-up le plus RECENT disponible, en remontant jusqu'a
@@ -163,40 +180,75 @@ def main():
 
         now_utc = dt.datetime.now(dt.timezone.utc)
         today = now_utc.astimezone(LST_OFFSET).date()
-        window_end = local_noon_utc(today)  # cloture de la fenetre : midi LST aujourd'hui
-        window_start = local_noon_utc(today - dt.timedelta(days=1))  # ouverture : midi LST hier
 
-        log(f"Fenetre : {window_start.isoformat()} -> {window_end.isoformat()} (24 cycles KENDA attendus)")
+        # Determine a partir de QUELLE date reprendre -- PAS forcement
+        # "hier" : si un ou plusieurs jours ont ete manques (ex. panne
+        # d'une execution precedente), rattrape CHAQUE jour manquant
+        # SEQUENTIELLEMENT plutot que de sauter directement a
+        # aujourd'hui avec une fenetre unique "hier->aujourd'hui" -- ca
+        # aurait pour effet d'omettre DEFINITIVEMENT la meteo reelle des
+        # jours sautes de toute contribution a l'evolution FFMC/DMC/DC
+        # (constate en pratique : un trou d'un jour cause par
+        # l'indisponibilite ICON aurait aussi fait sauter la meteo KENDA
+        # de ce jour-la, sans ce rattrapage).
+        #
+        # Contrainte IMPORTANTE : le cache horaire (fetch_kenda_hourly.py)
+        # ne garde que ~30h glissantes -- un jour manque depuis TROP
+        # longtemps devient irrecuperable (ses donnees horaires brutes
+        # ont deja ete purgees), meme avec ce mecanisme de rattrapage.
+        # Le rattrapage ne peut reussir qui si on agit rapidement apres
+        # la panne (dans la fenetre de retention du cache).
+        last_good_date = find_most_recent_spinup_date(today - dt.timedelta(days=1))
+        if last_good_date is None:
+            log("ATTENTION : aucun spin-up recent trouve -- traitement d'une seule journee "
+                "avec repli sur le bootstrap generique (cf. load_or_bootstrap_spinup).")
+            days_to_process = [today]
+        else:
+            n_missing = (today - last_good_date).days - 1
+            if n_missing > 0:
+                log(f"Rattrapage : {n_missing} jour(s) manquant(s) depuis le dernier spin-up valide "
+                    f"({last_good_date.strftime('%Y%m%d')}) -- traitement sequentiel de chaque jour, "
+                    f"PAS un simple saut a aujourd'hui (evite de perdre la meteo reelle des jours sautes).")
+            days_to_process = [last_good_date + dt.timedelta(days=d + 1) for d in range(n_missing + 1)]
 
-        # Grille cible -- calculee directement depuis les bornes/resolution,
-        # AUCUN appel API necessaire ici (contrairement a la version
-        # precedente) : le mapping natif->cible a deja ete fait une fois
-        # par fetch_kenda_hourly.py au moment de peupler le cache, les
-        # donnees y sont deja regridees.
         grid_x, grid_y, _, _ = build_target_grid(CH_BOUNDS_LV95, DEFAULT_RESOLUTION_M)
         lat_grid, _ = grid_cell_latlon(grid_x, grid_y)
 
-        window_data = load_kenda_window_from_cache(window_start, window_end)
+        any_success = False
+        for process_date in days_to_process:
+            window_end = local_noon_utc(process_date)
+            window_start = local_noon_utc(process_date - dt.timedelta(days=1))
+            log(f"--- Jour a traiter : {process_date.isoformat()} "
+                f"(fenetre {window_start.isoformat()} -> {window_end.isoformat()}) ---")
 
-        log("Chargement du spin-up d'hier (etat de depart)...")
-        spinup_date = today - dt.timedelta(days=1)
-        spinup = load_or_bootstrap_spinup(spinup_date, grid_shape=lat_grid.shape)
-        ffmc0, dmc0, dc0 = spinup["ffmc"], spinup["dmc"], spinup["dc"]
+            try:
+                window_data = load_kenda_window_from_cache(window_start, window_end)
+            except RuntimeError as err:
+                log(f"  Fenetre incomplete pour {process_date.isoformat()} -- ignore : {err}")
+                continue  # essaie quand meme le(s) jour(s) suivant(s) si plusieurs jours a rattraper
 
-        archive = compute_daily_archive(window_data, today.month, lat_grid, ffmc0, dmc0, dc0)
+            spinup = load_or_bootstrap_spinup(process_date - dt.timedelta(days=1), grid_shape=lat_grid.shape)
+            ffmc0, dmc0, dc0 = spinup["ffmc"], spinup["dmc"], spinup["dc"]
 
-        today_str = today.strftime("%Y%m%d")
-        for index, grid in archive.items():
-            out_path = ARCHIVE_DIR / SPINUP_FILENAME_TEMPLATE.format(index=index, date=today_str)
-            save_grid_geotiff(grid, out_path, nodata=np.nan)
-            log(f"  Sauvegarde : {out_path}")
+            archive = compute_daily_archive(window_data, process_date.month, lat_grid, ffmc0, dmc0, dc0)
 
-        # Nettoyage -- seul le spin-up d'HIER est jamais necessaire
-        # (cf. spinup_date = today - 1 jour dans compute_fwi_national.py).
-        # Sans ca, data/raw/ accumule indefiniment un fichier par jour --
-        # petite marge de securite (3 jours) plutot que juste "hier",
-        # au cas ou une execution serait retardée.
-        cutoff_date = today - dt.timedelta(days=3)
+            date_str = process_date.strftime("%Y%m%d")
+            for index, grid in archive.items():
+                out_path = ARCHIVE_DIR / SPINUP_FILENAME_TEMPLATE.format(index=index, date=date_str)
+                save_grid_geotiff(grid, out_path, nodata=np.nan)
+                log(f"  Sauvegarde : {out_path}")
+            any_success = True
+
+        if not any_success:
+            raise RuntimeError("Aucun jour n'a pu etre traite (fenetres toutes incompletes) -- "
+                                "archive non mise a jour.")
+
+        # Nettoyage -- une marge de securite de 7 jours (coherente avec
+        # max_lookback_days de load_or_bootstrap_spinup) plutot que 3 --
+        # un rattrapage multi-jours (cf. ci-dessus) a besoin que les
+        # fichiers plus anciens restent disponibles plus longtemps que
+        # le strict necessaire au jour le jour.
+        cutoff_date = today - dt.timedelta(days=7)
         for f in ARCHIVE_DIR.glob("*.tif"):
             for index in ("ffmc", "dmc", "dc"):
                 if f.name.startswith(index) and len(f.stem) == len(index) + 8:
