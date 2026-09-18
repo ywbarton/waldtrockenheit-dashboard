@@ -98,12 +98,11 @@ jobs:
           else
             echo "Fichier hourly_by_region_kenda.json non genere -- rien a uploader (cf. etape precedente pour la cause)."
           fi
-          # Grilles par pixel (ffmc/isi/fwi horaires KENDA) -- pour le
-          # graphique pixel, en plus de l'agregat par region ci-dessus.
-          # Motif generique -- 3 fichiers si tout a reussi, moins si
-          # certains jours ont ete sautes (cf. compute_kenda_hourly_fwi.py).
-          if ls data/fwi_intermediate/pixel_kenda_hourly_*.bin 1> /dev/null 2>&1; then
-            gh release upload "$FWI_STATE_RELEASE_TAG" data/fwi_intermediate/pixel_kenda_hourly_*.bin --repo ${{ github.repository }} --clobber
+          # Grilles par pixel (ffmc/isi/fwi horaires KENDA, groupees en
+          # UN SEUL fichier) -- pour le graphique pixel, en plus de
+          # l'agregat par region ci-dessus.
+          if [ -f data/fwi_intermediate/pixel_kenda_hourly.bin ]; then
+            gh release upload "$FWI_STATE_RELEASE_TAG" data/fwi_intermediate/pixel_kenda_hourly.bin --repo ${{ github.repository }} --clobber
           else
-            echo "Aucun fichier pixel_kenda_hourly_*.bin genere -- rien a uploader."
+            echo "Fichier pixel_kenda_hourly.bin non genere -- rien a uploader."
           fi

@@ -36,6 +36,7 @@ import numpy as np
 import rasterio
 
 from compute_fwi_national import (
+    ENSEMBLE_HOURLY_INDICATOR_ORDER,
     LST_OFFSET,
     OUTPUT_DIR,
     compute_window_indices_grid,
@@ -121,22 +122,26 @@ def main():
         log(f"Sauvegarde : {out_path} ({len(included_days)}/{HISTORY_DAYS} jour(s) inclus : {included_days}).")
 
         # Export PAR PIXEL (binaire compact) -- pour le graphique pixel,
-        # separement du JSON par region ci-dessus. OUTPUT_DIR
-        # (data/fwi_intermediate/, PAS public/) -- uploade vers la
-        # Release par le workflow, meme mecanisme que les autres binaires
-        # pixel (evite de recreer le probleme de quota Vercel "Deployment
-        # Storage" deja rencontre). Concatene sur les jours REELLEMENT
-        # inclus uniquement (peut etre < HISTORY_DAYS si un jour a ete
-        # saute) -- coherent avec combined_hourly/included_days ci-dessus.
-        for key, day_grids in pixel_grids_by_indicator.items():
-            if not day_grids:
-                continue
-            concatenated = np.concatenate(day_grids, axis=0)  # (nb_jours_inclus*24, H, W)
-            export_path = OUTPUT_DIR / f"pixel_kenda_hourly_{key}.bin"
+        # separement du JSON par region ci-dessus. UN SEUL fichier (pas
+        # 3) -- ordre fixe (ffmc, isi, fwi), meme raisonnement que pour
+        # l'ensemble (reduit le nombre de requetes reseau cote API,
+        # cause confirmee de timeouts intermittents sur Vercel Hobby).
+        # OUTPUT_DIR (data/fwi_intermediate/, PAS public/) -- uploade
+        # vers la Release par le workflow. Concatene sur les jours
+        # REELLEMENT inclus uniquement (peut etre < HISTORY_DAYS si un
+        # jour a ete saute) -- coherent avec combined_hourly/
+        # included_days ci-dessus.
+        if any(pixel_grids_by_indicator[key] for key in ENSEMBLE_HOURLY_INDICATOR_ORDER):
+            export_path = OUTPUT_DIR / "pixel_kenda_hourly.bin"
             with open(export_path, "wb") as f:
-                f.write(concatenated.astype(np.float32).tobytes())
-            log(f"  Export prototype pixel (KENDA horaire {key}) : {export_path} "
-                f"({export_path.stat().st_size / 1e6:.1f} Mo, {concatenated.shape[0]} heures).")
+                for key in ENSEMBLE_HOURLY_INDICATOR_ORDER:
+                    day_grids = pixel_grids_by_indicator[key]
+                    if not day_grids:
+                        continue
+                    concatenated = np.concatenate(day_grids, axis=0)  # (nb_jours_inclus*24, H, W)
+                    f.write(concatenated.astype(np.float32).tobytes())
+            log(f"  Export prototype pixel (KENDA horaire, groupe) : {export_path} "
+                f"({export_path.stat().st_size / 1e6:.1f} Mo).")
 
         log("Termine.")
 

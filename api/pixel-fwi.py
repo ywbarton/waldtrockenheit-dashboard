@@ -115,70 +115,73 @@ def fetch_binary_from_release(filename):
 def fetch_ensemble_mean_max(row, col, h, w):
     """
     Recupere mean/max d'ensemble PRECALCULES pour ce pixel, sur les 4
-    jours -- 28 fichiers au total, recuperes EN PARALLELE (pas
-    sequentiellement) pour garder un temps de reponse raisonnable malgre
-    le nombre de fichiers (chacun individuellement petit).
+    jours -- 8 fichiers au total (4 horaires groupes + 4 quotidiens
+    groupes), recuperes EN PARALLELE. REDUIT de 28 a 8 fichiers (fichier
+    horaire desormais UN SEUL par jour, regroupant les 3 indicateurs x 2
+    series au lieu d'un fichier separe par combinaison) -- cause
+    confirmee de timeouts intermittents sur Vercel (limite stricte de
+    10s sur le plan Hobby), chaque fichier impliquant un aller-retour
+    supplementaire via une URL signee GitHub (redirection).
     """
-    tasks = {}  # cle descriptive -> nom de fichier
-    for indicator in ENSEMBLE_HOURLY_INDICATORS:
-        for series in ("mean", "max"):
-            for day in range(N_DAYS):
-                tasks[(indicator, series, day)] = f"pixel_ensemble_hourly_{indicator}_{series}_J{day}.bin"
-    for day in range(N_DAYS):
-        tasks[("daily", None, day)] = f"pixel_ensemble_daily_J{day}.bin"
+    hourly_tasks = {day: f"pixel_ensemble_hourly_J{day}.bin" for day in range(N_DAYS)}
+    daily_tasks = {day: f"pixel_ensemble_daily_J{day}.bin" for day in range(N_DAYS)}
+    all_tasks = {("hourly", day): fname for day, fname in hourly_tasks.items()}
+    all_tasks.update({("daily", day): fname for day, fname in daily_tasks.items()})
 
     raw_bytes = {}
-    with ThreadPoolExecutor(max_workers=16) as executor:
-        future_to_key = {executor.submit(fetch_binary_from_release, fname): key for key, fname in tasks.items()}
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        future_to_key = {executor.submit(fetch_binary_from_release, fname): key for key, fname in all_tasks.items()}
         for future in as_completed(future_to_key):
             key = future_to_key[future]
             raw_bytes[key] = future.result()
 
-    result = {}
-    for indicator in ENSEMBLE_HOURLY_INDICATORS:
-        for series in ("mean", "max"):
-            values = []
-            for day in range(N_DAYS):
-                flat = np.frombuffer(raw_bytes[(indicator, series, day)], dtype=np.float32)
-                grid_24hw = flat.reshape(N_HOURS, h, w)
-                values.extend(round(float(v), 2) for v in grid_24hw[:, row, col])
-            result[f"{indicator}_{series}"] = values
+    # Fichier horaire groupe : ordre fixe ENSEMBLE_HOURLY_INDICATORS x
+    # (mean, max), chacun (24,H,W) -- doit correspondre exactement a
+    # l'ordre d'ecriture cote compute_fwi_national.py.
+    series_values = {f"{indicator}_{series}": [] for indicator in ENSEMBLE_HOURLY_INDICATORS for series in ("mean", "max")}
+    n_per_grid = N_HOURS * h * w
+    for day in range(N_DAYS):
+        flat = np.frombuffer(raw_bytes[("hourly", day)], dtype=np.float32)
+        offset = 0
+        for indicator in ENSEMBLE_HOURLY_INDICATORS:
+            for series in ("mean", "max"):
+                grid_24hw = flat[offset:offset + n_per_grid].reshape(N_HOURS, h, w)
+                offset += n_per_grid
+                series_values[f"{indicator}_{series}"].extend(round(float(v), 2) for v in grid_24hw[:, row, col])
 
     daily_by_day = []
     for day in range(N_DAYS):
-        flat = np.frombuffer(raw_bytes[("daily", None, day)], dtype=np.float32)
+        flat = np.frombuffer(raw_bytes[("daily", day)], dtype=np.float32)
         grids = flat.reshape(len(ENSEMBLE_DAILY_KEYS), h, w)
         day_values = {key: round(float(grids[i, row, col]), 2) for i, key in enumerate(ENSEMBLE_DAILY_KEYS)}
         day_values["day"] = day
         daily_by_day.append(day_values)
-    result["daily_ensemble"] = daily_by_day
+    series_values["daily_ensemble"] = daily_by_day
 
-    return result
+    return series_values
 
 
 def fetch_kenda_pixel_series(row, col, h, w):
     """
-    Recupere l'historique KENDA (observe) PAR PIXEL, en parallele (3
-    fichiers : ffmc/isi/fwi horaires, tous les jours REELLEMENT inclus
-    concatenes -- cf. compute_kenda_hourly_fwi.py). Peut echouer/etre
-    absent (ex. pipeline pas encore execute avec ce nouvel export, ou
-    aucun jour KENDA disponible ce jour-la) -- gere par l'appelant
-    (compute_pixel_fwi), qui degrade proprement sans casser le controle.
+    Recupere l'historique KENDA (observe) PAR PIXEL -- UN SEUL fichier
+    (pas 3), ordre fixe ENSEMBLE_HOURLY_INDICATORS (ffmc, isi, fwi),
+    tous les jours REELLEMENT inclus concatenes -- cf.
+    compute_kenda_hourly_fwi.py. Peut echouer/etre absent (ex. pipeline
+    pas encore execute avec ce nouvel export, ou aucun jour KENDA
+    disponible) -- gere par l'appelant (compute_pixel_fwi), qui degrade
+    proprement sans casser le controle.
     """
-    tasks = {key: f"pixel_kenda_hourly_{key}.bin" for key in ENSEMBLE_HOURLY_INDICATORS}
-    raw_bytes = {}
-    with ThreadPoolExecutor(max_workers=3) as executor:
-        future_to_key = {executor.submit(fetch_binary_from_release, fname): key for key, fname in tasks.items()}
-        for future in as_completed(future_to_key):
-            key = future_to_key[future]
-            raw_bytes[key] = future.result()
+    raw = fetch_binary_from_release("pixel_kenda_hourly.bin")
+    flat = np.frombuffer(raw, dtype=np.float32)
+    n_hours_total = flat.size // (len(ENSEMBLE_HOURLY_INDICATORS) * h * w)
+    n_per_indicator = n_hours_total * h * w
 
     result = {}
-    for key, data in raw_bytes.items():
-        flat = np.frombuffer(data, dtype=np.float32)
-        n_hours_total = flat.size // (h * w)
-        grid = flat.reshape(n_hours_total, h, w)
-        result[key] = [round(float(v), 2) for v in grid[:, row, col]]
+    offset = 0
+    for indicator in ENSEMBLE_HOURLY_INDICATORS:
+        grid = flat[offset:offset + n_per_indicator].reshape(n_hours_total, h, w)
+        offset += n_per_indicator
+        result[indicator] = [round(float(v), 2) for v in grid[:, row, col]]
     return result
 
 
@@ -206,9 +209,20 @@ def compute_pixel_fwi(row, col, metadata):
     all_temp, all_rh, all_wind, all_precip = [], [], [], []
     daily_dmc_dc = []  # {day, dmc, dc} -- valeur quotidienne unique, utile pour un eventuel affichage separe
 
+    # Recupere les 4 fichiers meteo EN PARALLELE -- le CALCUL doit rester
+    # SEQUENTIEL (chainage FFMC/DMC/DC entre jours), mais rien n'empeche
+    # de TELECHARGER les 4 fichiers en meme temps avant de les traiter
+    # dans l'ordre -- reduit le temps total (4 aller-retours reseau en
+    # parallele plutot qu'en serie).
+    weather_bytes_by_day = {}
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        future_to_day = {executor.submit(fetch_binary_from_release, f"pixel_weather_hourly_J{day}.bin"): day
+                          for day in range(N_DAYS)}
+        for future in as_completed(future_to_day):
+            weather_bytes_by_day[future_to_day[future]] = future.result()
+
     for day in range(N_DAYS):
-        weather_bytes = fetch_binary_from_release(f"pixel_weather_hourly_J{day}.bin")
-        weather_flat = np.frombuffer(weather_bytes, dtype=np.float32)
+        weather_flat = np.frombuffer(weather_bytes_by_day[day], dtype=np.float32)
         weather = weather_flat.reshape(N_WEATHER_VARS, N_HOURS, h, w)
         temp_series = weather[0, :, row, col]
         rh_series = weather[1, :, row, col]

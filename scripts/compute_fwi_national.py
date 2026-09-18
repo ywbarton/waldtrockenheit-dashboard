@@ -82,6 +82,11 @@ DC0_START = 15.0
 
 OUTPUT_DIR = Path("data/fwi_intermediate")
 
+# Ordre FIXE des indicateurs dans le fichier ensemble groupe par jour
+# (pixel_ensemble_hourly_J{day}.bin) -- DOIT correspondre exactement a
+# l'ordre attendu cote api/pixel-fwi.py lors de la lecture.
+ENSEMBLE_HOURLY_INDICATOR_ORDER = ("ffmc", "isi", "fwi")
+
 
 def local_noon_utc(date: dt.date) -> dt.datetime:
     """Midi LST (UTC+1 fixe pour la Suisse, PAS l'heure civile qui
@@ -836,16 +841,22 @@ def main():
             # vers la Release par le workflow, meme mecanisme que le
             # controle (evite de recreer le probleme de quota Vercel
             # "Deployment Storage" deja rencontre).
+            # PROTOTYPE graphique par pixel -- extension mean/max. UN SEUL
+            # fichier PAR JOUR (pas 6 -- 3 indicateurs x 2 series), ordre
+            # fixe (ffmc_mean, ffmc_max, isi_mean, isi_max, fwi_mean,
+            # fwi_max) -- reduit le nombre de requetes reseau necessaires
+            # cote API (24 fichiers -> 4, cause confirmee de timeouts
+            # intermittents sur Vercel Hobby, limite stricte de 10s).
             hourly_grids = indices_ens.get("hourly_mean_max_grids")
             if hourly_grids is not None:
-                for indicator_key, series_dict in hourly_grids.items():
-                    for series_key, grid_24hw in series_dict.items():
-                        export_path = Path(f"data/fwi_intermediate/pixel_ensemble_hourly_{indicator_key}_{series_key}_J{day_offset}.bin")
-                        export_path.parent.mkdir(parents=True, exist_ok=True)
-                        with open(export_path, "wb") as f:
-                            f.write(grid_24hw.astype(np.float32).tobytes())
-                log(f"  Export prototype pixel (mean/max horaires FFMC/ISI/FWI, J{day_offset}) : "
-                    f"{len(hourly_grids) * 2} fichiers.")
+                export_path = Path(f"data/fwi_intermediate/pixel_ensemble_hourly_J{day_offset}.bin")
+                export_path.parent.mkdir(parents=True, exist_ok=True)
+                with open(export_path, "wb") as f:
+                    for indicator_key in ENSEMBLE_HOURLY_INDICATOR_ORDER:
+                        for series_key in ("mean", "max"):
+                            f.write(hourly_grids[indicator_key][series_key].astype(np.float32).tobytes())
+                log(f"  Export prototype pixel (mean/max horaires FFMC/ISI/FWI, J{day_offset}) : {export_path} "
+                    f"({export_path.stat().st_size / 1e6:.1f} Mo).")
 
             # DC/DMC/BUI : une SEULE grille par jour (pas horaire) --
             # bien plus petites (~77 Ko chacune), regroupees en UN SEUL
