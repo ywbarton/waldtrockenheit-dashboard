@@ -87,6 +87,7 @@ def reproject_to_webmercator(tif_path: Path):
     Retourne (tableau reprojete, bounds WGS84 {southWest, northEast}).
     """
     with rasterio.open(tif_path) as src:
+        src_crs, src_bounds = src.crs, src.bounds
         dst_transform, dst_width, dst_height = calculate_default_transform(
             src.crs, "EPSG:3857", src.width, src.height, *src.bounds,
             dst_width=src.width, dst_height=src.height,  # force la meme taille que la grille source -- cf. reproject_array_to_webmercator pour le detail du raisonnement
@@ -109,13 +110,15 @@ def reproject_to_webmercator(tif_path: Path):
             resampling=Resampling.nearest,
         )
 
-    left, top = dst_transform.c, dst_transform.f
-    right = left + dst_width * dst_transform.a
-    bottom = top + dst_height * dst_transform.e  # dst_transform.e est negatif
-
-    transformer = Transformer.from_crs("EPSG:3857", "EPSG:4326", always_xy=True)
-    lon_w, lat_s = transformer.transform(left, bottom)
-    lon_e, lat_n = transformer.transform(right, top)
+    # Conversion DIRECTE des 4 coins LV95 natifs -- PAS via dst_transform
+    # (calculate_default_transform echantillonne toute la frontiere en
+    # interne, resultat legerement different d'une conversion directe) --
+    # cf. reproject_array_to_webmercator pour le detail complet du
+    # raisonnement (cause confirmee d'un decalage persistant entre image
+    # affichee et surbrillance).
+    transformer = Transformer.from_crs(src_crs, "EPSG:4326", always_xy=True)
+    lon_w, lat_s = transformer.transform(src_bounds.left, src_bounds.bottom)
+    lon_e, lat_n = transformer.transform(src_bounds.right, src_bounds.top)
     bounds_wgs84 = {"southWest": [lat_s, lon_w], "northEast": [lat_n, lon_e]}
 
     return dst_array, bounds_wgs84
@@ -254,7 +257,7 @@ def reproject_array_to_webmercator(array: np.ndarray, reference_tif_path: Path, 
     une simple reprojection).
     """
     with rasterio.open(reference_tif_path) as src:
-        src_transform, src_crs = src.transform, src.crs
+        src_transform, src_crs, src_bounds = src.transform, src.crs, src.bounds
         dst_transform, dst_width, dst_height = calculate_default_transform(
             src_crs, "EPSG:3857", src.width, src.height, *src.bounds,
             dst_width=src.width, dst_height=src.height,
@@ -273,12 +276,21 @@ def reproject_array_to_webmercator(array: np.ndarray, reference_tif_path: Path, 
         resampling=Resampling.nearest,
     )
 
-    left, top = dst_transform.c, dst_transform.f
-    right = left + dst_width * dst_transform.a
-    bottom = top + dst_height * dst_transform.e
-    transformer = Transformer.from_crs("EPSG:3857", "EPSG:4326", always_xy=True)
-    lon_w, lat_s = transformer.transform(left, bottom)
-    lon_e, lat_n = transformer.transform(right, top)
+    # bounds_wgs84 calcule via conversion DIRECTE des 4 coins de la
+    # grille source (LV95 natif) -- PAS via dst_transform (issu de
+    # calculate_default_transform, qui echantillonne toute la frontiere
+    # en interne pour tenir compte de sa courbure sous la reprojection,
+    # et peut donc legerement elargir les limites resultantes). Cette
+    # difference, meme minime, causait un DECALAGE persistant entre
+    # l'image affichee (positionnee via CES bounds) et le contour de
+    # surbrillance calcule cote JS (qui utilise lui une conversion DIRECTE
+    # des coins LV95 natifs, cf. pixel_metadata.bounds_lv95 + proj4) --
+    # confirme en pratique malgre les correctifs precedents. Utiliser
+    # ICI la MEME methode simple garantit que l'image et la surbrillance
+    # s'accordent exactement sur les memes limites geographiques.
+    transformer_direct = Transformer.from_crs(src_crs, "EPSG:4326", always_xy=True)
+    lon_w, lat_s = transformer_direct.transform(src_bounds.left, src_bounds.bottom)
+    lon_e, lat_n = transformer_direct.transform(src_bounds.right, src_bounds.top)
     bounds_wgs84 = {"southWest": [lat_s, lon_w], "northEast": [lat_n, lon_e]}
 
     return dst_array, bounds_wgs84

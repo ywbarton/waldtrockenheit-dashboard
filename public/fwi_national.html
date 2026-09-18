@@ -355,6 +355,7 @@
     let pixelSnapMask = null; // tableau plat (0/1) -- foret ET Suisse/Liechtenstein, pour limiter le survol/clic de la carte pixel a des cellules valides (pas de neige/rocher/lac/etranger)
     let geolocHighlightedRegionId = null; // region d'alerte actuellement mise en evidence suite a une recherche NPA/geolocalisation -- null = vue globale, aucune surbrillance
     let geolocMarker = null; // marqueur ponctuel sur la carte pixels, a la position NPA/geolocalisee -- une seule instance, deplacee plutot que recreee a chaque recherche
+    let lastClickedPixelLatLng = null; // dernier pixel clique/geolocalise -- permet de recharger le graphique pixel automatiquement quand l'indicateur change, sans devoir recliquer
     let geoWatchId = null; // id du watchPosition() navigateur, pour pouvoir l'arreter si l'utilisateur desactive le mode geolocalisation
     let regionThresholds = null; // {indicateur: {code_region_climatique: [seuil_bas, seuil_modere, seuil_eleve, seuil_tresEleve]}}
     let alertRegionData = null; // meme format, codes region d'alerte -- pour savoir sur quelle region l'utilisateur a clique
@@ -1441,6 +1442,7 @@
       }
 
       if (regionId) selectRegionAndScrollToChart(regionId);
+      lastClickedPixelLatLng = latlng; // memorise pour permettre un rechargement automatique si l'indicateur change ensuite
       loadAndRenderPixelChart(latlng);
 
       document.getElementById('geoloc-clear-btn').style.display = 'inline-flex';
@@ -1882,6 +1884,7 @@
           geolocMarker.setBounds(bounds);
           if (!ctx.map.hasLayer(geolocMarker)) geolocMarker.addTo(ctx.map);
         }
+        lastClickedPixelLatLng = e.latlng; // memorise pour permettre un rechargement automatique si l'indicateur change ensuite
         loadAndRenderPixelChart(e.latlng);
         document.getElementById('pixel-chart-block')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
@@ -2134,6 +2137,7 @@
       loadAllCards();
       buildHourlyCompareSelect();
       updateHourlyChart();
+      if (lastClickedPixelLatLng) loadAndRenderPixelChart(lastClickedPixelLatLng);
     });
 
     document.getElementById('run-selector').addEventListener('change', (e) => {
