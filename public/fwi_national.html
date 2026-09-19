@@ -1242,7 +1242,7 @@
 
       noteEl.textContent = t('pixelChartLoading');
       noteEl.style.display = 'block';
-      plotEl.style.display = 'none';
+      plotEl.style.display = 'block'; // visible DES MAINTENANT, pas seulement apres le rendu -- Plotly mesure la largeur du conteneur AU MOMENT de newPlot(), un conteneur encore cache (display:none) donnait parfois une largeur de zero (signale en pratique : graphique n'occupant pas toute la largeur)
 
       try {
         const res = await fetch(`/api/pixel-fwi?row=${rc.row}&col=${rc.col}`);
@@ -1390,6 +1390,15 @@
         };
 
         Plotly.newPlot(plotEl, traces, layout, { responsive: true, displayModeBar: false });
+        // Force un recalcul explicite de la taille juste apres -- meme
+        // avec le conteneur deja visible avant newPlot (cf. plus haut),
+        // Plotly mesurait parfois une largeur incorrecte au moment
+        // precis du premier rendu (fonctionnait correctement seulement
+        // apres un redimensionnement manuel de la fenetre, signale en
+        // pratique) -- un leger delai (prochain repaint du navigateur)
+        // laisse le temps a la mise en page de se stabiliser avant de
+        // mesurer.
+        requestAnimationFrame(() => Plotly.Plots.resize(plotEl));
 
         noteEl.style.display = 'none';
         plotEl.style.display = 'block';

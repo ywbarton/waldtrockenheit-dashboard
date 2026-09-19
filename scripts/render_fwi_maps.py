@@ -88,10 +88,19 @@ def reproject_to_webmercator(tif_path: Path):
     """
     with rasterio.open(tif_path) as src:
         src_crs, src_bounds = src.crs, src.bounds
-        dst_transform, dst_width, dst_height = calculate_default_transform(
-            src.crs, "EPSG:3857", src.width, src.height, *src.bounds,
-            dst_width=src.width, dst_height=src.height,  # force la meme taille que la grille source -- cf. reproject_array_to_webmercator pour le detail du raisonnement
-        )
+        dst_width, dst_height = src.width, src.height
+
+        # dst_transform CONSTRUIT MANUELLEMENT a partir d'une conversion
+        # DIRECTE des 4 coins LV95 -- cf. reproject_array_to_webmercator
+        # pour le detail complet du raisonnement (l'image et ses limites
+        # declarees doivent deriver de la MEME geometrie, sinon l'image
+        # entiere est etiree/comprimee de facon incoherente -- cause
+        # confirmee d'un decalage variable selon la position).
+        to_3857 = Transformer.from_crs(src_crs, "EPSG:3857", always_xy=True)
+        merc_left, merc_bottom = to_3857.transform(src_bounds.left, src_bounds.bottom)
+        merc_right, merc_top = to_3857.transform(src_bounds.right, src_bounds.top)
+        dst_transform = rasterio.transform.from_bounds(merc_left, merc_bottom, merc_right, merc_top, dst_width, dst_height)
+
         dst_array = np.full((dst_height, dst_width), np.nan, dtype=np.float32)
         # src_nodata adapte au type source -- un raster entier (ex.
         # fwi_region_id.tif, uint8) ne peut pas utiliser NaN comme valeur
@@ -110,12 +119,6 @@ def reproject_to_webmercator(tif_path: Path):
             resampling=Resampling.nearest,
         )
 
-    # Conversion DIRECTE des 4 coins LV95 natifs -- PAS via dst_transform
-    # (calculate_default_transform echantillonne toute la frontiere en
-    # interne, resultat legerement different d'une conversion directe) --
-    # cf. reproject_array_to_webmercator pour le detail complet du
-    # raisonnement (cause confirmee d'un decalage persistant entre image
-    # affichee et surbrillance).
     transformer = Transformer.from_crs(src_crs, "EPSG:4326", always_xy=True)
     lon_w, lat_s = transformer.transform(src_bounds.left, src_bounds.bottom)
     lon_e, lat_n = transformer.transform(src_bounds.right, src_bounds.top)
@@ -246,22 +249,37 @@ def reproject_array_to_webmercator(array: np.ndarray, reference_tif_path: Path, 
     CRS/transform source, PAS les donnees elles-memes.
 
     dst_width/dst_height FORCES a la taille de la grille source (PAS la
-    taille par defaut choisie automatiquement par calculate_default_transform,
-    qui adapte la resolution au CRS cible et ne correspond PAS forcement
-    a notre grille native) -- teste comme amelioration au decalage
-    signale entre les pixels colores affiches et le contour de
-    surbrillance calcule sur la grille native (meme nombre de pixels des
-    deux cotes, meme si leurs limites exactes different legerement --
-    LV95 et Web Mercator deforment differemment selon la latitude, une
-    correspondance parfaite partout sur la carte n'est pas possible avec
-    une simple reprojection).
+    taille par defaut choisie automatiquement par calculate_default_transform).
+
+    dst_transform CONSTRUIT MANUELLEMENT a partir d'une conversion
+    DIRECTE des 4 coins LV95 natifs (PAS calculate_default_transform,
+    qui echantillonne toute la frontiere en interne pour tenir compte de
+    sa courbure sous la reprojection -- une transformation legerement
+    DIFFERENTE de celle utilisee pour bounds_wgs84 ci-dessous). Sans
+    cette coherence, l'IMAGE elle-meme etait reprojetee selon UNE
+    geometrie (GDAL), mais Leaflet recevait des limites de placement
+    calculees selon une AUTRE geometrie (conversion directe) -- deux
+    references DIFFERENTES pour la MEME image, ce qui etirait/comprimait
+    l'image entiere de facon incoherente et produisait un decalage qui
+    VARIAIT selon la position (pire au nord ou au sud selon les cas) --
+    confirme en pratique. Construire dst_transform ICI a partir de la
+    MEME conversion directe que bounds_wgs84 elimine cette incoherence
+    par construction : l'image et ses limites declarees proviennent
+    desormais TOUJOURS de la meme geometrie.
     """
     with rasterio.open(reference_tif_path) as src:
         src_transform, src_crs, src_bounds = src.transform, src.crs, src.bounds
-        dst_transform, dst_width, dst_height = calculate_default_transform(
-            src_crs, "EPSG:3857", src.width, src.height, *src.bounds,
-            dst_width=src.width, dst_height=src.height,
-        )
+        dst_width, dst_height = src.width, src.height
+
+    # Conversion DIRECTE des 4 coins LV95 -> Web Mercator (pour la
+    # reprojection elle-meme) ET -> WGS84 (pour bounds_wgs84, ce que
+    # Leaflet utilise pour placer l'image) -- LA MEME transformation de
+    # base (les 4 coins LV95 natifs) alimente les deux, garantissant leur
+    # coherence par construction.
+    to_3857 = Transformer.from_crs(src_crs, "EPSG:3857", always_xy=True)
+    merc_left, merc_bottom = to_3857.transform(src_bounds.left, src_bounds.bottom)
+    merc_right, merc_top = to_3857.transform(src_bounds.right, src_bounds.top)
+    dst_transform = rasterio.transform.from_bounds(merc_left, merc_bottom, merc_right, merc_top, dst_width, dst_height)
 
     dst_array = np.full((dst_height, dst_width), np.nan, dtype=np.float32)
     reproject(
@@ -276,21 +294,9 @@ def reproject_array_to_webmercator(array: np.ndarray, reference_tif_path: Path, 
         resampling=Resampling.nearest,
     )
 
-    # bounds_wgs84 calcule via conversion DIRECTE des 4 coins de la
-    # grille source (LV95 natif) -- PAS via dst_transform (issu de
-    # calculate_default_transform, qui echantillonne toute la frontiere
-    # en interne pour tenir compte de sa courbure sous la reprojection,
-    # et peut donc legerement elargir les limites resultantes). Cette
-    # difference, meme minime, causait un DECALAGE persistant entre
-    # l'image affichee (positionnee via CES bounds) et le contour de
-    # surbrillance calcule cote JS (qui utilise lui une conversion DIRECTE
-    # des coins LV95 natifs, cf. pixel_metadata.bounds_lv95 + proj4) --
-    # confirme en pratique malgre les correctifs precedents. Utiliser
-    # ICI la MEME methode simple garantit que l'image et la surbrillance
-    # s'accordent exactement sur les memes limites geographiques.
-    transformer_direct = Transformer.from_crs(src_crs, "EPSG:4326", always_xy=True)
-    lon_w, lat_s = transformer_direct.transform(src_bounds.left, src_bounds.bottom)
-    lon_e, lat_n = transformer_direct.transform(src_bounds.right, src_bounds.top)
+    to_4326 = Transformer.from_crs(src_crs, "EPSG:4326", always_xy=True)
+    lon_w, lat_s = to_4326.transform(src_bounds.left, src_bounds.bottom)
+    lon_e, lat_n = to_4326.transform(src_bounds.right, src_bounds.top)
     bounds_wgs84 = {"southWest": [lat_s, lon_w], "northEast": [lat_n, lon_e]}
 
     return dst_array, bounds_wgs84
