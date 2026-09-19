@@ -34,6 +34,7 @@ import datetime as dt
 import gc
 import json
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import earthkit.data as ekd
 import numpy as np
@@ -139,23 +140,45 @@ def fetch_window_grids(collection: str, ref_time: dt.datetime, hours: list, near
     sur la grille cible. Retourne des tableaux 3D (heure, y, x).
     """
     log("Recuperation des 5 variables meteo pour cette fenetre...")
-    ds_t = fetch_variable_full(collection, "T_2M", ref_time, hours)
-    ds_td = fetch_variable_full(collection, "TD_2M", ref_time, hours)
-    ds_u = fetch_variable_full(collection, "U_10M", ref_time, hours)
-    ds_v = fetch_variable_full(collection, "V_10M", ref_time, hours)
-
-    # TOT_PREC est CUMULATIF DEPUIS LE DEBUT DU RUN (pas depuis le debut
-    # de CETTE fenetre) -- toutes les fenetres partagent la MEME reference
-    # de run (ref_time fixe), seules les heures d'echeance different
-    # (window_lead_hours). Pour les fenetres qui demarrent a une echeance
-    # elevee (J+1, J+2, J+3), le compteur cumule N'EST PAS a zero au debut
-    # -- supposer prepend=0 (version precedente) attribuait a tort TOUT
-    # le cumul depuis le debut du run a la "premiere heure" de la fenetre,
-    # creant un pic artificiel a chaque frontiere de fenetre (bug reel,
-    # confirme en pratique). Fix : recupere UNE heure supplementaire AVANT
-    # le debut officiel de la fenetre, sert de reference de diff correcte.
+    # Recuperees EN PARALLELE (threads) -- les 5 variables sont
+    # completement independantes les unes des autres, et chaque appel
+    # est domine par de l'attente reseau (telechargement GRIB), qui
+    # LIBERE le GIL Python -- le threading est donc reellement efficace
+    # ici, contrairement a du calcul CPU pur. Reduit significativement
+    # le temps total de l'etape (cause identifiee d'une consommation
+    # excessive de minutes GitHub Actions : 34 min sur 40 min totales
+    # d'une execution reussie, en grande partie des attentes reseau
+    # sequentielles evitables).
+    #
+    # ATTENTION -- hypothese non verifiee en conditions reelles : risque
+    # theorique que l'API MeteoSwiss applique une limitation de debit
+    # aux requetes concurrentes. 5 requetes simultanees reste modeste,
+    # mais si des erreurs de limitation apparaissent, revenir a une
+    # recuperation sequentielle serait la premiere chose a essayer.
     precip_hours = ([hours[0] - 1] + list(hours)) if hours[0] > 0 else list(hours)
-    ds_p = fetch_variable_full(collection, "TOT_PREC", ref_time, precip_hours)
+    with ThreadPoolExecutor(max_workers=5) as executor:
+        future_t = executor.submit(fetch_variable_full, collection, "T_2M", ref_time, hours)
+        future_td = executor.submit(fetch_variable_full, collection, "TD_2M", ref_time, hours)
+        future_u = executor.submit(fetch_variable_full, collection, "U_10M", ref_time, hours)
+        future_v = executor.submit(fetch_variable_full, collection, "V_10M", ref_time, hours)
+        # TOT_PREC est CUMULATIF DEPUIS LE DEBUT DU RUN (pas depuis le
+        # debut de CETTE fenetre) -- cf. commentaire original conserve :
+        # toutes les fenetres partagent la MEME reference de run (ref_time
+        # fixe), seules les heures d'echeance different. Pour les
+        # fenetres qui demarrent a une echeance elevee (J+1, J+2, J+3),
+        # le compteur cumule N'EST PAS a zero au debut -- prepend=0
+        # attribuerait a tort tout le cumul depuis le debut du run a la
+        # "premiere heure" de la fenetre (bug reel, confirme en
+        # pratique). Fix : recupere UNE heure supplementaire AVANT le
+        # debut officiel de la fenetre, sert de reference de diff
+        # correcte (precip_hours deja calcule ci-dessus).
+        future_p = executor.submit(fetch_variable_full, collection, "TOT_PREC", ref_time, precip_hours)
+
+        ds_t = future_t.result()
+        ds_td = future_td.result()
+        ds_u = future_u.result()
+        ds_v = future_v.result()
+        ds_p = future_p.result()
     n_precip_hours = len(precip_hours)
 
     var_t, var_td = list(ds_t.data_vars)[0], list(ds_td.data_vars)[0]
@@ -206,16 +229,27 @@ def fetch_window_grids_ensemble(collection: str, ref_time: dt.datetime, hours: l
     tete : (membre, heure, y, x) au lieu de (heure, y, x).
     """
     log("Recuperation des 5 variables meteo pour cette fenetre (ENSEMBLE, tous membres)...")
-    ds_t = fetch_variable_full(collection, "T_2M", ref_time, hours, perturbed=True)
-    ds_td = fetch_variable_full(collection, "TD_2M", ref_time, hours, perturbed=True)
-    ds_u = fetch_variable_full(collection, "U_10M", ref_time, hours, perturbed=True)
-    ds_v = fetch_variable_full(collection, "V_10M", ref_time, hours, perturbed=True)
-
-    # Meme correctif que fetch_window_grids (cf. commentaire detaille
-    # la-bas) -- TOT_PREC cumule depuis le debut du run, pas depuis le
-    # debut de CETTE fenetre.
+    # Parallelisation EN THREADS -- meme raisonnement que
+    # fetch_window_grids (cf. son commentaire pour le detail complet) :
+    # 5 variables independantes, attente reseau dominante (GIL libere),
+    # threading efficace. Charge de donnees PLUS LOURDE ici (tous les
+    # membres perturbes, pas juste le controle) -- le gain de temps
+    # devrait etre proportionnellement encore plus important.
     precip_hours = ([hours[0] - 1] + list(hours)) if hours[0] > 0 else list(hours)
-    ds_p = fetch_variable_full(collection, "TOT_PREC", ref_time, precip_hours, perturbed=True)
+    with ThreadPoolExecutor(max_workers=5) as executor:
+        future_t = executor.submit(fetch_variable_full, collection, "T_2M", ref_time, hours, True)
+        future_td = executor.submit(fetch_variable_full, collection, "TD_2M", ref_time, hours, True)
+        future_u = executor.submit(fetch_variable_full, collection, "U_10M", ref_time, hours, True)
+        future_v = executor.submit(fetch_variable_full, collection, "V_10M", ref_time, hours, True)
+        # TOT_PREC cumulatif -- meme correctif que fetch_window_grids
+        # (cf. son commentaire pour le detail complet).
+        future_p = executor.submit(fetch_variable_full, collection, "TOT_PREC", ref_time, precip_hours, True)
+
+        ds_t = future_t.result()
+        ds_td = future_td.result()
+        ds_u = future_u.result()
+        ds_v = future_v.result()
+        ds_p = future_p.result()
     n_precip_hours = len(precip_hours)
 
     var_t, var_td = list(ds_t.data_vars)[0], list(ds_td.data_vars)[0]
