@@ -1,0 +1,1644 @@
+{
+  "bounds": {
+    "southWest": [
+      45.816873313890305,
+      5.959163477520825
+    ],
+    "northEast": [
+      47.77228067691869,
+      10.574388883658788
+    ]
+  },
+  "run_date": "2026-09-19",
+  "run_datetime_utc": "2026-09-19T00:00:00+00:00",
+  "day_sources": {
+    "0": {
+      "source": "CH2-EPS (2.1km)",
+      "n_members": 20
+    },
+    "1": {
+      "source": "CH2-EPS (2.1km)",
+      "n_members": 20
+    },
+    "2": {
+      "source": "CH2-EPS (2.1km)",
+      "n_members": 20
+    },
+    "3": {
+      "source": "CH2-EPS (2.1km)",
+      "n_members": 20
+    }
+  },
+  "days": {
+    "0": {
+      "bui": {
+        "png": "bui_J0.png",
+        "values": "bui_J0_values.json",
+        "vmin": 0,
+        "vmax": 100,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "bui_aggregated_J0.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "bui_mean_J0.png",
+            "values": "bui_mean_J0_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "bui_max_J0.png",
+            "values": "bui_max_J0_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        }
+      },
+      "dc": {
+        "png": "dc_J0.png",
+        "values": "dc_J0_values.json",
+        "vmin": 0,
+        "vmax": 800,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "dc_aggregated_J0.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "dc_mean_J0.png",
+            "values": "dc_mean_J0_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "dc_max_J0.png",
+            "values": "dc_max_J0_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        }
+      },
+      "dmc": {
+        "png": "dmc_J0.png",
+        "values": "dmc_J0_values.json",
+        "vmin": 0,
+        "vmax": 100,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "dmc_aggregated_J0.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "dmc_mean_J0.png",
+            "values": "dmc_mean_J0_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "dmc_max_J0.png",
+            "values": "dmc_max_J0_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        }
+      },
+      "ffmc_max": {
+        "png": "ffmc_max_J0.png",
+        "values": "ffmc_max_J0_values.json",
+        "vmin": 60,
+        "vmax": 100,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "ffmc_max_aggregated_J0.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "ffmc_max_mean_J0.png",
+            "values": "ffmc_max_mean_J0_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "ffmc_max_max_J0.png",
+            "values": "ffmc_max_max_J0_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        },
+        "hour_values": "ffmc_max_hour_J0_values.json"
+      },
+      "fwi_max": {
+        "png": "fwi_max_J0.png",
+        "values": "fwi_max_J0_values.json",
+        "vmin": 0,
+        "vmax": 30,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "fwi_max_aggregated_J0.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "fwi_max_mean_J0.png",
+            "values": "fwi_max_mean_J0_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "fwi_max_max_J0.png",
+            "values": "fwi_max_max_J0_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        },
+        "hour_values": "fwi_max_hour_J0_values.json"
+      },
+      "isi_max": {
+        "png": "isi_max_J0.png",
+        "values": "isi_max_J0_values.json",
+        "vmin": 0,
+        "vmax": 20,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "isi_max_aggregated_J0.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "isi_max_mean_J0.png",
+            "values": "isi_max_mean_J0_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "isi_max_max_J0.png",
+            "values": "isi_max_max_J0_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        },
+        "hour_values": "isi_max_hour_J0_values.json"
+      },
+      "precip_sum": {
+        "png": "precip_sum_J0.png",
+        "values": "precip_sum_J0_values.json",
+        "vmin": 0,
+        "vmax": 30,
+        "unit": "mm",
+        "discrete": true,
+        "classification_type": "weather_bins",
+        "cards": {
+          "aggregated": null,
+          "mean": null,
+          "max": null,
+          "iqr": {
+            "png": "precip_sum_iqr_J0.png",
+            "values": "precip_sum_iqr_J0_values.json",
+            "unit": "mm",
+            "discrete_bounds": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "discrete_colors": [
+              "#440154",
+              "#414487",
+              "#2a788e",
+              "#22a884",
+              "#7ad151",
+              "#fde725"
+            ]
+          }
+        },
+        "weather_legend": {
+          "labels": [
+            "< 0.2",
+            "0.2 - 2",
+            "2 - 6",
+            "6 - 10",
+            "10 - 20",
+            "20 - 30",
+            "30 - 40",
+            "40 - 60",
+            "60 - 100",
+            "100 - 150",
+            "150 - 200",
+            "> 200"
+          ],
+          "colors": [
+            "#ffffff",
+            "#eff3ff",
+            "#c6dbef",
+            "#9ecae1",
+            "#6baed6",
+            "#4292c6",
+            "#2171b5",
+            "#08519c",
+            "#08306b",
+            "#88419d",
+            "#c51b8a",
+            "#fbb4ae"
+          ]
+        }
+      },
+      "rh_min": {
+        "png": "rh_min_J0.png",
+        "values": "rh_min_J0_values.json",
+        "vmin": 10,
+        "vmax": 100,
+        "unit": "%",
+        "discrete": true,
+        "classification_type": "weather_bins",
+        "cards": {
+          "aggregated": null,
+          "mean": null,
+          "max": null,
+          "iqr": {
+            "png": "rh_min_iqr_J0.png",
+            "values": "rh_min_iqr_J0_values.json",
+            "unit": "%",
+            "discrete_bounds": [
+              3.05,
+              6.1,
+              9.15,
+              12.2,
+              15.26
+            ],
+            "discrete_colors": [
+              "#440154",
+              "#414487",
+              "#2a788e",
+              "#22a884",
+              "#7ad151",
+              "#fde725"
+            ]
+          }
+        },
+        "weather_legend": {
+          "labels": [
+            "< 20",
+            "20 - 40",
+            "40 - 60",
+            "60 - 80",
+            "80 - 95",
+            "> 95"
+          ],
+          "colors": [
+            "#8c510a",
+            "#d8b365",
+            "#f6e8c3",
+            "#c7eae5",
+            "#5ab4ac",
+            "#01665e"
+          ]
+        },
+        "hour_values": "rh_min_hour_J0_values.json"
+      },
+      "temp_max": {
+        "png": "temp_max_J0.png",
+        "values": "temp_max_J0_values.json",
+        "vmin": -5,
+        "vmax": 35,
+        "unit": "\u00b0C",
+        "discrete": true,
+        "classification_type": "weather_bins",
+        "cards": {
+          "aggregated": null,
+          "mean": null,
+          "max": null,
+          "iqr": {
+            "png": "temp_max_iqr_J0.png",
+            "values": "temp_max_iqr_J0_values.json",
+            "unit": "\u00b0C",
+            "discrete_bounds": [
+              0.26,
+              0.51,
+              0.77,
+              1.02,
+              1.28
+            ],
+            "discrete_colors": [
+              "#440154",
+              "#414487",
+              "#2a788e",
+              "#22a884",
+              "#7ad151",
+              "#fde725"
+            ]
+          }
+        },
+        "weather_legend": {
+          "labels": [
+            "< -30",
+            "-30 - -10",
+            "-10 - -5",
+            "-5 - 0",
+            "0 - 5",
+            "5 - 10",
+            "10 - 15",
+            "15 - 20",
+            "20 - 25",
+            "25 - 30",
+            "30 - 35",
+            "35 - 40",
+            "> 40"
+          ],
+          "colors": [
+            "#ff4da6",
+            "#54278f",
+            "#2166ac",
+            "#4393c3",
+            "#1b7837",
+            "#66bd63",
+            "#d9ef8b",
+            "#ffee32",
+            "#ffd60a",
+            "#fdae61",
+            "#f46d43",
+            "#4d0000",
+            "#ffffff"
+          ]
+        },
+        "hour_values": "temp_max_hour_J0_values.json"
+      },
+      "wind_max": {
+        "png": "wind_max_J0.png",
+        "values": "wind_max_J0_values.json",
+        "vmin": 0,
+        "vmax": 60,
+        "unit": "km/h",
+        "discrete": true,
+        "classification_type": "weather_bins",
+        "cards": {
+          "aggregated": null,
+          "mean": null,
+          "max": null,
+          "iqr": {
+            "png": "wind_max_iqr_J0.png",
+            "values": "wind_max_iqr_J0_values.json",
+            "unit": "km/h",
+            "discrete_bounds": [
+              0.99,
+              1.98,
+              2.97,
+              3.96,
+              4.94
+            ],
+            "discrete_colors": [
+              "#440154",
+              "#414487",
+              "#2a788e",
+              "#22a884",
+              "#7ad151",
+              "#fde725"
+            ]
+          }
+        },
+        "weather_legend": {
+          "labels": [
+            "< 10",
+            "10 - 20",
+            "20 - 30",
+            "30 - 40",
+            "40 - 60",
+            "60 - 80",
+            "80 - 100",
+            "> 100"
+          ],
+          "colors": [
+            "#1a9850",
+            "#91cf60",
+            "#d9ef8b",
+            "#fee08b",
+            "#fc8d59",
+            "#d73027",
+            "#7f0000",
+            "#4d004b"
+          ]
+        },
+        "hour_values": "wind_max_hour_J0_values.json"
+      }
+    },
+    "1": {
+      "bui": {
+        "png": "bui_J1.png",
+        "values": "bui_J1_values.json",
+        "vmin": 0,
+        "vmax": 100,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "bui_aggregated_J1.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "bui_mean_J1.png",
+            "values": "bui_mean_J1_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "bui_max_J1.png",
+            "values": "bui_max_J1_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        }
+      },
+      "dc": {
+        "png": "dc_J1.png",
+        "values": "dc_J1_values.json",
+        "vmin": 0,
+        "vmax": 800,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "dc_aggregated_J1.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "dc_mean_J1.png",
+            "values": "dc_mean_J1_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "dc_max_J1.png",
+            "values": "dc_max_J1_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        }
+      },
+      "dmc": {
+        "png": "dmc_J1.png",
+        "values": "dmc_J1_values.json",
+        "vmin": 0,
+        "vmax": 100,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "dmc_aggregated_J1.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "dmc_mean_J1.png",
+            "values": "dmc_mean_J1_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "dmc_max_J1.png",
+            "values": "dmc_max_J1_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        }
+      },
+      "ffmc_max": {
+        "png": "ffmc_max_J1.png",
+        "values": "ffmc_max_J1_values.json",
+        "vmin": 60,
+        "vmax": 100,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "ffmc_max_aggregated_J1.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "ffmc_max_mean_J1.png",
+            "values": "ffmc_max_mean_J1_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "ffmc_max_max_J1.png",
+            "values": "ffmc_max_max_J1_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        },
+        "hour_values": "ffmc_max_hour_J1_values.json"
+      },
+      "fwi_max": {
+        "png": "fwi_max_J1.png",
+        "values": "fwi_max_J1_values.json",
+        "vmin": 0,
+        "vmax": 30,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "fwi_max_aggregated_J1.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "fwi_max_mean_J1.png",
+            "values": "fwi_max_mean_J1_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "fwi_max_max_J1.png",
+            "values": "fwi_max_max_J1_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        },
+        "hour_values": "fwi_max_hour_J1_values.json"
+      },
+      "isi_max": {
+        "png": "isi_max_J1.png",
+        "values": "isi_max_J1_values.json",
+        "vmin": 0,
+        "vmax": 20,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "isi_max_aggregated_J1.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "isi_max_mean_J1.png",
+            "values": "isi_max_mean_J1_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "isi_max_max_J1.png",
+            "values": "isi_max_max_J1_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        },
+        "hour_values": "isi_max_hour_J1_values.json"
+      },
+      "precip_sum": {
+        "png": "precip_sum_J1.png",
+        "values": "precip_sum_J1_values.json",
+        "vmin": 0,
+        "vmax": 30,
+        "unit": "mm",
+        "discrete": true,
+        "classification_type": "weather_bins",
+        "cards": {
+          "aggregated": null,
+          "mean": null,
+          "max": null,
+          "iqr": {
+            "png": "precip_sum_iqr_J1.png",
+            "values": "precip_sum_iqr_J1_values.json",
+            "unit": "mm",
+            "discrete_bounds": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.01
+            ],
+            "discrete_colors": [
+              "#440154",
+              "#414487",
+              "#2a788e",
+              "#22a884",
+              "#7ad151",
+              "#fde725"
+            ]
+          }
+        },
+        "weather_legend": {
+          "labels": [
+            "< 0.2",
+            "0.2 - 2",
+            "2 - 6",
+            "6 - 10",
+            "10 - 20",
+            "20 - 30",
+            "30 - 40",
+            "40 - 60",
+            "60 - 100",
+            "100 - 150",
+            "150 - 200",
+            "> 200"
+          ],
+          "colors": [
+            "#ffffff",
+            "#eff3ff",
+            "#c6dbef",
+            "#9ecae1",
+            "#6baed6",
+            "#4292c6",
+            "#2171b5",
+            "#08519c",
+            "#08306b",
+            "#88419d",
+            "#c51b8a",
+            "#fbb4ae"
+          ]
+        }
+      },
+      "rh_min": {
+        "png": "rh_min_J1.png",
+        "values": "rh_min_J1_values.json",
+        "vmin": 10,
+        "vmax": 100,
+        "unit": "%",
+        "discrete": true,
+        "classification_type": "weather_bins",
+        "cards": {
+          "aggregated": null,
+          "mean": null,
+          "max": null,
+          "iqr": {
+            "png": "rh_min_iqr_J1.png",
+            "values": "rh_min_iqr_J1_values.json",
+            "unit": "%",
+            "discrete_bounds": [
+              2.9,
+              5.8,
+              8.7,
+              11.61,
+              14.51
+            ],
+            "discrete_colors": [
+              "#440154",
+              "#414487",
+              "#2a788e",
+              "#22a884",
+              "#7ad151",
+              "#fde725"
+            ]
+          }
+        },
+        "weather_legend": {
+          "labels": [
+            "< 20",
+            "20 - 40",
+            "40 - 60",
+            "60 - 80",
+            "80 - 95",
+            "> 95"
+          ],
+          "colors": [
+            "#8c510a",
+            "#d8b365",
+            "#f6e8c3",
+            "#c7eae5",
+            "#5ab4ac",
+            "#01665e"
+          ]
+        },
+        "hour_values": "rh_min_hour_J1_values.json"
+      },
+      "temp_max": {
+        "png": "temp_max_J1.png",
+        "values": "temp_max_J1_values.json",
+        "vmin": -5,
+        "vmax": 35,
+        "unit": "\u00b0C",
+        "discrete": true,
+        "classification_type": "weather_bins",
+        "cards": {
+          "aggregated": null,
+          "mean": null,
+          "max": null,
+          "iqr": {
+            "png": "temp_max_iqr_J1.png",
+            "values": "temp_max_iqr_J1_values.json",
+            "unit": "\u00b0C",
+            "discrete_bounds": [
+              0.31,
+              0.62,
+              0.93,
+              1.24,
+              1.54
+            ],
+            "discrete_colors": [
+              "#440154",
+              "#414487",
+              "#2a788e",
+              "#22a884",
+              "#7ad151",
+              "#fde725"
+            ]
+          }
+        },
+        "weather_legend": {
+          "labels": [
+            "< -30",
+            "-30 - -10",
+            "-10 - -5",
+            "-5 - 0",
+            "0 - 5",
+            "5 - 10",
+            "10 - 15",
+            "15 - 20",
+            "20 - 25",
+            "25 - 30",
+            "30 - 35",
+            "35 - 40",
+            "> 40"
+          ],
+          "colors": [
+            "#ff4da6",
+            "#54278f",
+            "#2166ac",
+            "#4393c3",
+            "#1b7837",
+            "#66bd63",
+            "#d9ef8b",
+            "#ffee32",
+            "#ffd60a",
+            "#fdae61",
+            "#f46d43",
+            "#4d0000",
+            "#ffffff"
+          ]
+        },
+        "hour_values": "temp_max_hour_J1_values.json"
+      },
+      "wind_max": {
+        "png": "wind_max_J1.png",
+        "values": "wind_max_J1_values.json",
+        "vmin": 0,
+        "vmax": 60,
+        "unit": "km/h",
+        "discrete": true,
+        "classification_type": "weather_bins",
+        "cards": {
+          "aggregated": null,
+          "mean": null,
+          "max": null,
+          "iqr": {
+            "png": "wind_max_iqr_J1.png",
+            "values": "wind_max_iqr_J1_values.json",
+            "unit": "km/h",
+            "discrete_bounds": [
+              1.78,
+              3.56,
+              5.34,
+              7.12,
+              8.89
+            ],
+            "discrete_colors": [
+              "#440154",
+              "#414487",
+              "#2a788e",
+              "#22a884",
+              "#7ad151",
+              "#fde725"
+            ]
+          }
+        },
+        "weather_legend": {
+          "labels": [
+            "< 10",
+            "10 - 20",
+            "20 - 30",
+            "30 - 40",
+            "40 - 60",
+            "60 - 80",
+            "80 - 100",
+            "> 100"
+          ],
+          "colors": [
+            "#1a9850",
+            "#91cf60",
+            "#d9ef8b",
+            "#fee08b",
+            "#fc8d59",
+            "#d73027",
+            "#7f0000",
+            "#4d004b"
+          ]
+        },
+        "hour_values": "wind_max_hour_J1_values.json"
+      }
+    },
+    "2": {
+      "bui": {
+        "png": "bui_J2.png",
+        "values": "bui_J2_values.json",
+        "vmin": 0,
+        "vmax": 100,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "bui_aggregated_J2.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "bui_mean_J2.png",
+            "values": "bui_mean_J2_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "bui_max_J2.png",
+            "values": "bui_max_J2_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        }
+      },
+      "dc": {
+        "png": "dc_J2.png",
+        "values": "dc_J2_values.json",
+        "vmin": 0,
+        "vmax": 800,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "dc_aggregated_J2.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "dc_mean_J2.png",
+            "values": "dc_mean_J2_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "dc_max_J2.png",
+            "values": "dc_max_J2_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        }
+      },
+      "dmc": {
+        "png": "dmc_J2.png",
+        "values": "dmc_J2_values.json",
+        "vmin": 0,
+        "vmax": 100,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "dmc_aggregated_J2.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "dmc_mean_J2.png",
+            "values": "dmc_mean_J2_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "dmc_max_J2.png",
+            "values": "dmc_max_J2_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        }
+      },
+      "ffmc_max": {
+        "png": "ffmc_max_J2.png",
+        "values": "ffmc_max_J2_values.json",
+        "vmin": 60,
+        "vmax": 100,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "ffmc_max_aggregated_J2.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "ffmc_max_mean_J2.png",
+            "values": "ffmc_max_mean_J2_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "ffmc_max_max_J2.png",
+            "values": "ffmc_max_max_J2_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        },
+        "hour_values": "ffmc_max_hour_J2_values.json"
+      },
+      "fwi_max": {
+        "png": "fwi_max_J2.png",
+        "values": "fwi_max_J2_values.json",
+        "vmin": 0,
+        "vmax": 30,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "fwi_max_aggregated_J2.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "fwi_max_mean_J2.png",
+            "values": "fwi_max_mean_J2_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "fwi_max_max_J2.png",
+            "values": "fwi_max_max_J2_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        },
+        "hour_values": "fwi_max_hour_J2_values.json"
+      },
+      "isi_max": {
+        "png": "isi_max_J2.png",
+        "values": "isi_max_J2_values.json",
+        "vmin": 0,
+        "vmax": 20,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "isi_max_aggregated_J2.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "isi_max_mean_J2.png",
+            "values": "isi_max_mean_J2_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "isi_max_max_J2.png",
+            "values": "isi_max_max_J2_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        },
+        "hour_values": "isi_max_hour_J2_values.json"
+      },
+      "precip_sum": {
+        "png": "precip_sum_J2.png",
+        "values": "precip_sum_J2_values.json",
+        "vmin": 0,
+        "vmax": 30,
+        "unit": "mm",
+        "discrete": true,
+        "classification_type": "weather_bins",
+        "cards": {
+          "aggregated": null,
+          "mean": null,
+          "max": null,
+          "iqr": {
+            "png": "precip_sum_iqr_J2.png",
+            "values": "precip_sum_iqr_J2_values.json",
+            "unit": "mm",
+            "discrete_bounds": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "discrete_colors": [
+              "#440154",
+              "#414487",
+              "#2a788e",
+              "#22a884",
+              "#7ad151",
+              "#fde725"
+            ]
+          }
+        },
+        "weather_legend": {
+          "labels": [
+            "< 0.2",
+            "0.2 - 2",
+            "2 - 6",
+            "6 - 10",
+            "10 - 20",
+            "20 - 30",
+            "30 - 40",
+            "40 - 60",
+            "60 - 100",
+            "100 - 150",
+            "150 - 200",
+            "> 200"
+          ],
+          "colors": [
+            "#ffffff",
+            "#eff3ff",
+            "#c6dbef",
+            "#9ecae1",
+            "#6baed6",
+            "#4292c6",
+            "#2171b5",
+            "#08519c",
+            "#08306b",
+            "#88419d",
+            "#c51b8a",
+            "#fbb4ae"
+          ]
+        }
+      },
+      "rh_min": {
+        "png": "rh_min_J2.png",
+        "values": "rh_min_J2_values.json",
+        "vmin": 10,
+        "vmax": 100,
+        "unit": "%",
+        "discrete": true,
+        "classification_type": "weather_bins",
+        "cards": {
+          "aggregated": null,
+          "mean": null,
+          "max": null,
+          "iqr": {
+            "png": "rh_min_iqr_J2.png",
+            "values": "rh_min_iqr_J2_values.json",
+            "unit": "%",
+            "discrete_bounds": [
+              5.59,
+              11.17,
+              16.76,
+              22.35,
+              27.94
+            ],
+            "discrete_colors": [
+              "#440154",
+              "#414487",
+              "#2a788e",
+              "#22a884",
+              "#7ad151",
+              "#fde725"
+            ]
+          }
+        },
+        "weather_legend": {
+          "labels": [
+            "< 20",
+            "20 - 40",
+            "40 - 60",
+            "60 - 80",
+            "80 - 95",
+            "> 95"
+          ],
+          "colors": [
+            "#8c510a",
+            "#d8b365",
+            "#f6e8c3",
+            "#c7eae5",
+            "#5ab4ac",
+            "#01665e"
+          ]
+        },
+        "hour_values": "rh_min_hour_J2_values.json"
+      },
+      "temp_max": {
+        "png": "temp_max_J2.png",
+        "values": "temp_max_J2_values.json",
+        "vmin": -5,
+        "vmax": 35,
+        "unit": "\u00b0C",
+        "discrete": true,
+        "classification_type": "weather_bins",
+        "cards": {
+          "aggregated": null,
+          "mean": null,
+          "max": null,
+          "iqr": {
+            "png": "temp_max_iqr_J2.png",
+            "values": "temp_max_iqr_J2_values.json",
+            "unit": "\u00b0C",
+            "discrete_bounds": [
+              0.52,
+              1.03,
+              1.55,
+              2.06,
+              2.58
+            ],
+            "discrete_colors": [
+              "#440154",
+              "#414487",
+              "#2a788e",
+              "#22a884",
+              "#7ad151",
+              "#fde725"
+            ]
+          }
+        },
+        "weather_legend": {
+          "labels": [
+            "< -30",
+            "-30 - -10",
+            "-10 - -5",
+            "-5 - 0",
+            "0 - 5",
+            "5 - 10",
+            "10 - 15",
+            "15 - 20",
+            "20 - 25",
+            "25 - 30",
+            "30 - 35",
+            "35 - 40",
+            "> 40"
+          ],
+          "colors": [
+            "#ff4da6",
+            "#54278f",
+            "#2166ac",
+            "#4393c3",
+            "#1b7837",
+            "#66bd63",
+            "#d9ef8b",
+            "#ffee32",
+            "#ffd60a",
+            "#fdae61",
+            "#f46d43",
+            "#4d0000",
+            "#ffffff"
+          ]
+        },
+        "hour_values": "temp_max_hour_J2_values.json"
+      },
+      "wind_max": {
+        "png": "wind_max_J2.png",
+        "values": "wind_max_J2_values.json",
+        "vmin": 0,
+        "vmax": 60,
+        "unit": "km/h",
+        "discrete": true,
+        "classification_type": "weather_bins",
+        "cards": {
+          "aggregated": null,
+          "mean": null,
+          "max": null,
+          "iqr": {
+            "png": "wind_max_iqr_J2.png",
+            "values": "wind_max_iqr_J2_values.json",
+            "unit": "km/h",
+            "discrete_bounds": [
+              2.51,
+              5.02,
+              7.53,
+              10.03,
+              12.54
+            ],
+            "discrete_colors": [
+              "#440154",
+              "#414487",
+              "#2a788e",
+              "#22a884",
+              "#7ad151",
+              "#fde725"
+            ]
+          }
+        },
+        "weather_legend": {
+          "labels": [
+            "< 10",
+            "10 - 20",
+            "20 - 30",
+            "30 - 40",
+            "40 - 60",
+            "60 - 80",
+            "80 - 100",
+            "> 100"
+          ],
+          "colors": [
+            "#1a9850",
+            "#91cf60",
+            "#d9ef8b",
+            "#fee08b",
+            "#fc8d59",
+            "#d73027",
+            "#7f0000",
+            "#4d004b"
+          ]
+        },
+        "hour_values": "wind_max_hour_J2_values.json"
+      }
+    },
+    "3": {
+      "bui": {
+        "png": "bui_J3.png",
+        "values": "bui_J3_values.json",
+        "vmin": 0,
+        "vmax": 100,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "bui_aggregated_J3.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "bui_mean_J3.png",
+            "values": "bui_mean_J3_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "bui_max_J3.png",
+            "values": "bui_max_J3_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        }
+      },
+      "dc": {
+        "png": "dc_J3.png",
+        "values": "dc_J3_values.json",
+        "vmin": 0,
+        "vmax": 800,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "dc_aggregated_J3.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "dc_mean_J3.png",
+            "values": "dc_mean_J3_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "dc_max_J3.png",
+            "values": "dc_max_J3_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        }
+      },
+      "dmc": {
+        "png": "dmc_J3.png",
+        "values": "dmc_J3_values.json",
+        "vmin": 0,
+        "vmax": 100,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "dmc_aggregated_J3.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "dmc_mean_J3.png",
+            "values": "dmc_mean_J3_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "dmc_max_J3.png",
+            "values": "dmc_max_J3_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        }
+      },
+      "ffmc_max": {
+        "png": "ffmc_max_J3.png",
+        "values": "ffmc_max_J3_values.json",
+        "vmin": 60,
+        "vmax": 100,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "ffmc_max_aggregated_J3.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "ffmc_max_mean_J3.png",
+            "values": "ffmc_max_mean_J3_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "ffmc_max_max_J3.png",
+            "values": "ffmc_max_max_J3_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        },
+        "hour_values": "ffmc_max_hour_J3_values.json"
+      },
+      "fwi_max": {
+        "png": "fwi_max_J3.png",
+        "values": "fwi_max_J3_values.json",
+        "vmin": 0,
+        "vmax": 30,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "fwi_max_aggregated_J3.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "fwi_max_mean_J3.png",
+            "values": "fwi_max_mean_J3_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "fwi_max_max_J3.png",
+            "values": "fwi_max_max_J3_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        },
+        "hour_values": "fwi_max_hour_J3_values.json"
+      },
+      "isi_max": {
+        "png": "isi_max_J3.png",
+        "values": "isi_max_J3_values.json",
+        "vmin": 0,
+        "vmax": 20,
+        "unit": "",
+        "discrete": true,
+        "classification_type": "danger_levels",
+        "cards": {
+          "aggregated": {
+            "values": "isi_max_aggregated_J3.json",
+            "unit": ""
+          },
+          "mean": {
+            "png": "isi_max_mean_J3.png",
+            "values": "isi_max_mean_J3_values.json",
+            "unit": ""
+          },
+          "max": {
+            "png": "isi_max_max_J3.png",
+            "values": "isi_max_max_J3_values.json",
+            "unit": ""
+          },
+          "iqr": null
+        },
+        "hour_values": "isi_max_hour_J3_values.json"
+      },
+      "precip_sum": {
+        "png": "precip_sum_J3.png",
+        "values": "precip_sum_J3_values.json",
+        "vmin": 0,
+        "vmax": 30,
+        "unit": "mm",
+        "discrete": true,
+        "classification_type": "weather_bins",
+        "cards": {
+          "aggregated": null,
+          "mean": null,
+          "max": null,
+          "iqr": {
+            "png": "precip_sum_iqr_J3.png",
+            "values": "precip_sum_iqr_J3_values.json",
+            "unit": "mm",
+            "discrete_bounds": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "discrete_colors": [
+              "#440154",
+              "#414487",
+              "#2a788e",
+              "#22a884",
+              "#7ad151",
+              "#fde725"
+            ]
+          }
+        },
+        "weather_legend": {
+          "labels": [
+            "< 0.2",
+            "0.2 - 2",
+            "2 - 6",
+            "6 - 10",
+            "10 - 20",
+            "20 - 30",
+            "30 - 40",
+            "40 - 60",
+            "60 - 100",
+            "100 - 150",
+            "150 - 200",
+            "> 200"
+          ],
+          "colors": [
+            "#ffffff",
+            "#eff3ff",
+            "#c6dbef",
+            "#9ecae1",
+            "#6baed6",
+            "#4292c6",
+            "#2171b5",
+            "#08519c",
+            "#08306b",
+            "#88419d",
+            "#c51b8a",
+            "#fbb4ae"
+          ]
+        }
+      },
+      "rh_min": {
+        "png": "rh_min_J3.png",
+        "values": "rh_min_J3_values.json",
+        "vmin": 10,
+        "vmax": 100,
+        "unit": "%",
+        "discrete": true,
+        "classification_type": "weather_bins",
+        "cards": {
+          "aggregated": null,
+          "mean": null,
+          "max": null,
+          "iqr": {
+            "png": "rh_min_iqr_J3.png",
+            "values": "rh_min_iqr_J3_values.json",
+            "unit": "%",
+            "discrete_bounds": [
+              6.12,
+              12.24,
+              18.36,
+              24.49,
+              30.61
+            ],
+            "discrete_colors": [
+              "#440154",
+              "#414487",
+              "#2a788e",
+              "#22a884",
+              "#7ad151",
+              "#fde725"
+            ]
+          }
+        },
+        "weather_legend": {
+          "labels": [
+            "< 20",
+            "20 - 40",
+            "40 - 60",
+            "60 - 80",
+            "80 - 95",
+            "> 95"
+          ],
+          "colors": [
+            "#8c510a",
+            "#d8b365",
+            "#f6e8c3",
+            "#c7eae5",
+            "#5ab4ac",
+            "#01665e"
+          ]
+        },
+        "hour_values": "rh_min_hour_J3_values.json"
+      },
+      "temp_max": {
+        "png": "temp_max_J3.png",
+        "values": "temp_max_J3_values.json",
+        "vmin": -5,
+        "vmax": 35,
+        "unit": "\u00b0C",
+        "discrete": true,
+        "classification_type": "weather_bins",
+        "cards": {
+          "aggregated": null,
+          "mean": null,
+          "max": null,
+          "iqr": {
+            "png": "temp_max_iqr_J3.png",
+            "values": "temp_max_iqr_J3_values.json",
+            "unit": "\u00b0C",
+            "discrete_bounds": [
+              0.61,
+              1.22,
+              1.84,
+              2.45,
+              3.06
+            ],
+            "discrete_colors": [
+              "#440154",
+              "#414487",
+              "#2a788e",
+              "#22a884",
+              "#7ad151",
+              "#fde725"
+            ]
+          }
+        },
+        "weather_legend": {
+          "labels": [
+            "< -30",
+            "-30 - -10",
+            "-10 - -5",
+            "-5 - 0",
+            "0 - 5",
+            "5 - 10",
+            "10 - 15",
+            "15 - 20",
+            "20 - 25",
+            "25 - 30",
+            "30 - 35",
+            "35 - 40",
+            "> 40"
+          ],
+          "colors": [
+            "#ff4da6",
+            "#54278f",
+            "#2166ac",
+            "#4393c3",
+            "#1b7837",
+            "#66bd63",
+            "#d9ef8b",
+            "#ffee32",
+            "#ffd60a",
+            "#fdae61",
+            "#f46d43",
+            "#4d0000",
+            "#ffffff"
+          ]
+        },
+        "hour_values": "temp_max_hour_J3_values.json"
+      },
+      "wind_max": {
+        "png": "wind_max_J3.png",
+        "values": "wind_max_J3_values.json",
+        "vmin": 0,
+        "vmax": 60,
+        "unit": "km/h",
+        "discrete": true,
+        "classification_type": "weather_bins",
+        "cards": {
+          "aggregated": null,
+          "mean": null,
+          "max": null,
+          "iqr": {
+            "png": "wind_max_iqr_J3.png",
+            "values": "wind_max_iqr_J3_values.json",
+            "unit": "km/h",
+            "discrete_bounds": [
+              2.45,
+              4.9,
+              7.35,
+              9.8,
+              12.25
+            ],
+            "discrete_colors": [
+              "#440154",
+              "#414487",
+              "#2a788e",
+              "#22a884",
+              "#7ad151",
+              "#fde725"
+            ]
+          }
+        },
+        "weather_legend": {
+          "labels": [
+            "< 10",
+            "10 - 20",
+            "20 - 30",
+            "30 - 40",
+            "40 - 60",
+            "60 - 80",
+            "80 - 100",
+            "> 100"
+          ],
+          "colors": [
+            "#1a9850",
+            "#91cf60",
+            "#d9ef8b",
+            "#fee08b",
+            "#fc8d59",
+            "#d73027",
+            "#7f0000",
+            "#4d004b"
+          ]
+        },
+        "hour_values": "wind_max_hour_J3_values.json"
+      }
+    }
+  },
+  "region_values": null,
+  "alert_region_values": "alert_region_values.json"
+}
