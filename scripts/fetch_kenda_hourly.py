@@ -41,7 +41,7 @@ CACHE_FILENAME_TEMPLATE = "kenda_{hour_str}.npz"
 # Marge au-dela des 24h reellement utiles (fenetre midi-a-midi) -- laisse
 # une heure ou deux de tampon avant de considerer un fichier comme
 # definitivement inutile, sans pour autant accumuler indefiniment.
-CACHE_RETENTION_HOURS = 30
+CACHE_RETENTION_HOURS = 78  # 3 jours (72h) + marge de securite de 6h -- l'ancienne valeur (30h) ne pouvait STRUCTURELLEMENT jamais fournir assez de recul pour calculer l'historique 3 jours de compute_kenda_hourly_fwi.py (HISTORY_DAYS=3, besoin de 72h), quelles que soient les conditions -- confirme en pratique (les jours les plus anciens etaient systematiquement incomplets, pas seulement lors des pannes MeteoSwiss).
 
 # Nombre d'heures en arriere verifiees a CHAQUE execution pour combler
 # d'eventuels trous -- aligne sur CACHE_RETENTION_HOURS (verifier une
