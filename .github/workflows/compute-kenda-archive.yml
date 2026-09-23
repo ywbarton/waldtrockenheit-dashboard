@@ -41,14 +41,52 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Verifie si l'archive d'AUJOURD'HUI existe deja -- AVANT
+      # d'installer Python/les dependances (rasterio/scipy/pandas,
+      # couteux meme avec le cache pip). Contrairement a
+      # compute-fwi-national.yml, ce workflow n'avait jusqu'ici AUCUN
+      # mecanisme de saut precoce -- ses 24 declenchements horaires
+      # payaient systematiquement le cout complet d'installation, meme
+      # quand l'archive du jour avait deja reussi plus tot (identifie
+      # comme contributeur majeur a la consommation de minutes GitHub
+      # Actions, cf. discussion sur le depassement du forfait gratuit).
+      # N'utilise que `gh` (preinstalle sur les executeurs GitHub-hosted,
+      # aucune dependance Python necessaire pour cette seule verification).
+      - name: Verifier si l'archive du jour existe deja
+        id: check_already_done
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TODAY=$(date -u +%Y%m%d)
+          mkdir -p /tmp/spinup_check
+          if gh release download "$FWI_STATE_RELEASE_TAG" --repo ${{ github.repository }} \
+               --pattern "fwi-spinup.tar.gz" --dir /tmp/spinup_check --clobber 2>/dev/null; then
+            tar -tzf /tmp/spinup_check/fwi-spinup.tar.gz 2>/dev/null | grep -q "dc${TODAY}.tif" && FOUND=true || FOUND=false
+          else
+            FOUND=false
+          fi
+          if [ "$FOUND" = "true" ]; then
+            echo "Archive du $TODAY deja presente -- rien a refaire (probablement une execution precedente a deja reussi)."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v5
+        if: steps.check_already_done.outputs.skip != 'true'
         with:
           python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: |
+            requirements.txt
+            requirements-fwi.txt
 
       - name: Installer les dependances
+        if: steps.check_already_done.outputs.skip != 'true'
         run: pip install -r requirements.txt -r requirements-fwi.txt
 
       - name: Telecharger le cache KENDA et le spin-up existants
+        if: steps.check_already_done.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -61,9 +99,11 @@ jobs:
           if [ -f /tmp/fwi-spinup.tar.gz ]; then tar -xzf /tmp/fwi-spinup.tar.gz -C data/raw/; fi
 
       - name: Calculer l'archive journaliere
+        if: steps.check_already_done.outputs.skip != 'true'
         run: python scripts/compute_kenda_archive.py
 
       - name: Reuploader le spin-up mis a jour
+        if: steps.check_already_done.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -82,13 +122,17 @@ jobs:
       # (fenetre KENDA + spin-up, pas forcement affectes par la meme
       # cause d'echec) -- constate en pratique : aucune des deux etapes
       # KENDA horaires ne s'executait des qu'un echec anterieur survenait.
+      # COMBINE avec le saut precoce (skip != 'true') -- si l'archive du
+      # jour existait deja AVANT meme de commencer, il n'y a rien de
+      # nouveau a calculer ici non plus (deja fait par l'execution
+      # precedente qui avait reussi).
       - name: Calculer le FWI horaire KENDA (historique glissant)
-        if: always()
+        if: always() && steps.check_already_done.outputs.skip != 'true'
         continue-on-error: true
         run: python scripts/compute_kenda_hourly_fwi.py
 
       - name: Uploader le FWI horaire KENDA
-        if: always()
+        if: always() && steps.check_already_done.outputs.skip != 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
