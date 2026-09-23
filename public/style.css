@@ -834,6 +834,8 @@ main {
 
 #chart-container {
   min-height: 460px;
+  width: 100%; /* meme raisonnement que .chart-wrapper -- enfant flex, sans ca peut se dimensionner selon le contenu Plotly plutot que l'espace disponible */
+  min-width: 0;
 }
 
 .regional-grid {
@@ -908,6 +910,8 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%; /* SANS ca, un enfant flex peut se dimensionner selon la largeur intrinseque de son contenu (le graphique Plotly) plutot que de respecter l'espace disponible dans sa colonne -- cause du debordement signale quand les 2 graphiques de l'analyse regionale sont juxtaposes sur une ligne */
+  min-width: 0; /* necessaire en complement de width:100% -- un enfant flex a min-width:auto par defaut, qui peut forcer un debordement si le contenu (SVG Plotly) a sa propre largeur minimale intrinseque superieure a l'espace disponible */
   /* Centre le contenu (carte) dans son enveloppe -- si un ecart mineur
      de dimensionnement subsiste entre la carte (contrainte par
      aspect-ratio) et son conteneur, le flux de bloc normal l'aurait
