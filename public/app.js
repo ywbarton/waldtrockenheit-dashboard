@@ -1206,6 +1206,14 @@ function updateExtremeDaysBarplot() {
     hoverlabel: { bgcolor: '#f5f5f5', bordercolor: '#333333', font: { color: '#333333' } },
   };
   Plotly.react('extreme-days-barplot', [trace], layout, { responsive: true, displayModeBar: false });
+  // Force un recalcul explicite de la taille juste apres -- Plotly peut
+  // mesurer le conteneur AVANT que la mise en page flexbox (.chart-wrapper)
+  // ne soit stabilisee, le rendant a sa largeur "naturelle" plutot que
+  // l'espace reellement disponible -- symptome observe : le graphique de
+  // droite debordait des deux cotes, comme centre autour d'une largeur
+  // trop grande. Meme correctif deja valide sur fwi_national.html pour
+  // la meme classe de probleme.
+  requestAnimationFrame(() => Plotly.Plots.resize('extreme-days-barplot'));
 }
 
 // =================================================================
@@ -1395,6 +1403,9 @@ function updateDeficitChart() {
   };
 
   Plotly.react('deficit-chart', traces, layout, { responsive: true });
+  // Meme correctif que extreme-days-barplot (cf. son commentaire pour
+  // le detail complet du raisonnement).
+  requestAnimationFrame(() => Plotly.Plots.resize('deficit-chart'));
 
   const noteEl = document.getElementById('deficit-chart-note');
   if (noteEl) {
