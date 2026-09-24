@@ -858,6 +858,8 @@ main {
 .extreme-days-barplot {
   min-height: 220px;
   margin-top: 10px;
+  width: 100%; /* enfant flex DIRECT de .chart-wrapper (contrairement a deficit-chart, qui a #chart-container jouant ce role) -- meme raisonnement, piece manquante qui expliquait pourquoi ce graphique-ci restait en debordement malgre la correction de .chart-wrapper lui-meme */
+  min-width: 0;
 }
 
 /* Grille des 4 mini-cartes (vue d'ensemble) : 2x2 sur ecran moyen, 4 en
