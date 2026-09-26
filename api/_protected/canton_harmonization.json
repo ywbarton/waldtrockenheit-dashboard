@@ -1,6 +1,6 @@
 {
   "meta": {
-    "data_as_of": "2026-09-25",
+    "data_as_of": "2026-09-26",
     "n_cantons_analyzed": 10,
     "high_level_min": 3
   },
@@ -8,22 +8,22 @@
     "Bern": {
       "n_regions": 48,
       "all_levels": {
-        "n_active_days": 1648,
-        "active_days_pct_of_weekdays": 139.8,
+        "n_active_days": 1649,
+        "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 85.0,
         "n_clusters_proposed": 1
       },
       "high_levels": {
-        "n_active_days": 256,
-        "active_days_pct_of_weekdays": 21.7,
-        "concordance_pct": 42.2,
+        "n_active_days": 257,
+        "active_days_pct_of_weekdays": 21.8,
+        "concordance_pct": 42.0,
         "n_clusters_proposed": 4
       }
     },
     "Freiburg": {
       "n_regions": 7,
       "all_levels": {
-        "n_active_days": 1649,
+        "n_active_days": 1650,
         "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 95.5,
         "n_clusters_proposed": 1
@@ -38,14 +38,14 @@
     "Graubünden": {
       "n_regions": 20,
       "all_levels": {
-        "n_active_days": 1646,
-        "active_days_pct_of_weekdays": 139.6,
+        "n_active_days": 1647,
+        "active_days_pct_of_weekdays": 139.7,
         "concordance_pct": 23.1,
         "n_clusters_proposed": 9
       },
       "high_levels": {
-        "n_active_days": 645,
-        "active_days_pct_of_weekdays": 54.7,
+        "n_active_days": 646,
+        "active_days_pct_of_weekdays": 54.8,
         "concordance_pct": 1.4,
         "n_clusters_proposed": 12
       }
@@ -53,7 +53,7 @@
     "Jura": {
       "n_regions": 3,
       "all_levels": {
-        "n_active_days": 1649,
+        "n_active_days": 1650,
         "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 99.6,
         "n_clusters_proposed": 1
@@ -68,89 +68,89 @@
     "Neuenburg": {
       "n_regions": 4,
       "all_levels": {
-        "n_active_days": 1649,
+        "n_active_days": 1650,
         "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 92.4,
         "n_clusters_proposed": 1
       },
       "high_levels": {
-        "n_active_days": 206,
-        "active_days_pct_of_weekdays": 17.5,
-        "concordance_pct": 67.0,
+        "n_active_days": 207,
+        "active_days_pct_of_weekdays": 17.6,
+        "concordance_pct": 67.1,
         "n_clusters_proposed": 2
       }
     },
     "Solothurn": {
       "n_regions": 6,
       "all_levels": {
-        "n_active_days": 1649,
+        "n_active_days": 1650,
         "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 96.8,
         "n_clusters_proposed": 1
       },
       "high_levels": {
-        "n_active_days": 257,
-        "active_days_pct_of_weekdays": 21.8,
-        "concordance_pct": 80.5,
+        "n_active_days": 258,
+        "active_days_pct_of_weekdays": 21.9,
+        "concordance_pct": 80.6,
         "n_clusters_proposed": 1
       }
     },
     "St. Gallen": {
       "n_regions": 9,
       "all_levels": {
-        "n_active_days": 1648,
-        "active_days_pct_of_weekdays": 139.8,
+        "n_active_days": 1649,
+        "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 76.6,
         "n_clusters_proposed": 1
       },
       "high_levels": {
-        "n_active_days": 297,
-        "active_days_pct_of_weekdays": 25.2,
-        "concordance_pct": 63.0,
+        "n_active_days": 298,
+        "active_days_pct_of_weekdays": 25.3,
+        "concordance_pct": 62.8,
         "n_clusters_proposed": 2
       }
     },
     "Tessin": {
       "n_regions": 3,
       "all_levels": {
-        "n_active_days": 1649,
+        "n_active_days": 1650,
         "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 78.8,
         "n_clusters_proposed": 1
       },
       "high_levels": {
-        "n_active_days": 416,
-        "active_days_pct_of_weekdays": 35.3,
-        "concordance_pct": 42.8,
+        "n_active_days": 417,
+        "active_days_pct_of_weekdays": 35.4,
+        "concordance_pct": 42.7,
         "n_clusters_proposed": 2
       }
     },
     "Waadt": {
       "n_regions": 3,
       "all_levels": {
-        "n_active_days": 1649,
+        "n_active_days": 1650,
         "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 91.0,
         "n_clusters_proposed": 1
       },
       "high_levels": {
-        "n_active_days": 252,
-        "active_days_pct_of_weekdays": 21.4,
-        "concordance_pct": 57.5,
+        "n_active_days": 253,
+        "active_days_pct_of_weekdays": 21.5,
+        "concordance_pct": 57.3,
         "n_clusters_proposed": 2
       }
     },
     "Wallis": {
       "n_regions": 23,
       "all_levels": {
-        "n_active_days": 1648,
-        "active_days_pct_of_weekdays": 139.8,
+        "n_active_days": 1649,
+        "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 44.5,
         "n_clusters_proposed": 5
       },
       "high_levels": {
-        "n_active_days": 720,
-        "active_days_pct_of_weekdays": 61.1,
+        "n_active_days": 721,
+        "active_days_pct_of_weekdays": 61.2,
         "concordance_pct": 0.8,
         "n_clusters_proposed": 11
       }
