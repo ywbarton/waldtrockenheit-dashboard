@@ -33,6 +33,17 @@ env:
 jobs:
   forecast:
     runs-on: ubuntu-latest
+    # Filet de securite CRITIQUE -- sans limite explicite, GitHub applique
+    # sa propre limite par defaut (6h), bien trop genereuse : un incident
+    # reseau transitoire cote MeteoSwiss (503) a declenche un mecanisme
+    # de reessai INTERNE a earthkit (jusqu'a 500 tentatives, 120s
+    # d'intervalle) completement independant de notre propre logique de
+    # reprise horaire -- un run bloque a brule 361 minutes avant d'etre
+    # tue par cette limite par defaut (confirme en pratique, cause
+    # principale d'un pic de 1828 minutes en une seule journee). Une
+    # execution reussie normale prend ~10 min -- 20 min laisse une marge
+    # confortable sans jamais retomber dans ce piege.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 

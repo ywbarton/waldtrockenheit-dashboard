@@ -38,6 +38,12 @@ env:
 jobs:
   archive:
     runs-on: ubuntu-latest
+    # Filet de securite -- cf. compute-fwi-national.yml pour le detail
+    # complet du raisonnement (incident confirme : un reessai interne a
+    # earthkit, independant de notre propre reprise horaire, a brule 361
+    # minutes sur un seul run avant d'etre tue par la limite par defaut
+    # de GitHub, 6h).
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
