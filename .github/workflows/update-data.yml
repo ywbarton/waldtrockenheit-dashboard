@@ -7,7 +7,15 @@ on:
 
 jobs:
   update:
-    runs-on: ubuntu-latest
+    # Runner auto-heberge (Beelink, Ubuntu) -- evite de consommer le quota de
+    # minutes GitHub-hosted. Pour revenir sur les runners GitHub : remettre
+    # `ubuntu-latest` et retablir l'etape actions/cache des rasters statiques
+    # (cle static-rasters-v1) a la place de l'etape "Preparer les rasters".
+    runs-on: self-hosted
+    # Valeur d'origine conservee (duree reelle sur le runner auto-heberge pas
+    # encore mesuree) -- a resserrer a ~2x la duree mesuree. Attention : un
+    # runner unique traite UN job a la fois, ce job bloque donc les workflows
+    # horaires pendant toute sa duree.
     timeout-minutes: 90
 
     steps:
@@ -23,27 +31,41 @@ jobs:
         run: pip install -r requirements.txt
 
       # waldmischungsgrad.tif (~170 Mo) et region_id.tif ne sont jamais
-      # committes dans git (trop lourds) -- mis en cache une fois pour
-      # toutes entre les executions. La premiere execution les telecharge
-      # depuis un Release GitHub, les suivantes restaurent instantanement
-      # depuis le cache.
-      - name: Cache static rasters
-        id: cache-rasters
-        uses: actions/cache@v4
-        with:
-          path: |
-            data/raw/waldmischungsgrad.tif
-            data/processed/region_id.tif
-          key: static-rasters-v1
-
-      - name: Download and build static rasters (premiere execution uniquement)
-        if: steps.cache-rasters.outputs.cache-hit != 'true'
+      # committes dans git (trop lourds). Sur un runner PERMANENT, ils sont
+      # gardes dans un dossier local HORS du workspace : le checkout supprime
+      # les fichiers ignores par git (git clean -x) a CHAQUE job de ce depot,
+      # y compris ceux des autres workflows, qui partagent le meme dossier de
+      # travail -- les laisser dans data/ ne survivrait donc pas. Une copie
+      # locale de 170 Mo prend une seconde ; l'ancienne etape actions/cache
+      # les retelechargeait depuis GitHub a chaque execution.
+      #
+      # Pour forcer une reconstruction (ex. regions modifiees) : incrementer
+      # v1 -> v2 ci-dessous, ou supprimer ~/.cache/waldtrockenheit-static/ sur
+      # le runner. Premiere execution : telecharge le raster depuis la Release
+      # data-v1 puis construit region_id.tif.
+      - name: Preparer les rasters statiques (dossier local persistant du runner)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          mkdir -p data/raw data/processed
-          gh release download data-v1 --repo ${{ github.repository }} --pattern "waldmischungsgrad.tif" --dir data/raw/
-          python scripts/build_region_raster.py
+          STATIC_DIR="$HOME/.cache/waldtrockenheit-static/v1"
+          mkdir -p "$STATIC_DIR" data/raw data/processed
+
+          if [ -f "$STATIC_DIR/waldmischungsgrad.tif" ] && [ -f "$STATIC_DIR/region_id.tif" ]; then
+            echo "Rasters statiques trouves dans $STATIC_DIR -- copie locale."
+            cp "$STATIC_DIR/waldmischungsgrad.tif" data/raw/
+            cp "$STATIC_DIR/region_id.tif" data/processed/
+          else
+            echo "Rasters statiques absents -- telechargement + construction (premiere execution)."
+            gh release download data-v1 --repo ${{ github.repository }} --pattern "waldmischungsgrad.tif" --dir data/raw/ --clobber
+            python scripts/build_region_raster.py
+            # Ecriture atomique (copie temporaire puis renommage) : un run tue
+            # en plein milieu ne doit pas laisser un raster tronque en place.
+            for f in data/raw/waldmischungsgrad.tif data/processed/region_id.tif; do
+              name=$(basename "$f")
+              cp "$f" "$STATIC_DIR/$name.tmp"
+              mv "$STATIC_DIR/$name.tmp" "$STATIC_DIR/$name"
+            done
+          fi
 
       - name: Run update pipeline
         run: python scripts/update_pipeline.py
@@ -54,4 +76,8 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add public/data/processed/*.json data/processed/vhi_csv_timeseries.csv data/processed/vhi_stratified_daily.csv
           git diff --cached --quiet || git commit -m "Mise a jour automatique des donnees VHI ($(date -u +%Y-%m-%d))"
+          # Rebase avant le push : ce job peut durer longtemps, et d'autres
+          # workflows (prevision FWI, waldbrand) committent sur main pendant ce
+          # temps -- sans cela, le push serait rejete.
+          git pull --rebase
           git push
