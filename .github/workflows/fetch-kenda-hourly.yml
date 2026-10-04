@@ -39,9 +39,15 @@ jobs:
     # ete confirme bloque 361 minutes (run #498, 1er octobre) a cause
     # d'un reessai interne a earthkit sur une erreur 503 transitoire
     # (jusqu'a 500 tentatives, 120s d'intervalle), tue uniquement par la
-    # limite par defaut de GitHub (6h). Une execution normale prend 1-2
-    # minutes -- 10 min laisse une marge tres confortable.
-    timeout-minutes: 10
+    # limite par defaut de GitHub (6h). Une execution normale (1 heure a
+    # ajouter) prend 1-2 minutes ; un RATTRAPAGE apres interruption (jusqu'a
+    # ~24h a recuperer, seule fenetre disponible chez MeteoSwiss) prend ~7
+    # minutes pour les telechargements (mesure : 24h en 6 min 50 s sur un
+    # runner GitHub) plus l'installation. Un run tue en cours de route perd
+    # les heures deja recuperees (le cache n'est reuploade qu'a la derniere
+    # etape), d'ou une limite genereuse (30 min) plutot que serree (10 min,
+    # insuffisant pour un rattrapage complet).
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 

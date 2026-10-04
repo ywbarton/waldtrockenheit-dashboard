@@ -45,9 +45,11 @@ jobs:
     # reprise horaire -- un run bloque a brule 361 minutes avant d'etre
     # tue par cette limite par defaut (confirme en pratique, cause
     # principale d'un pic de 1828 minutes en une seule journee). Une
-    # execution reussie normale prend ~10 min -- 20 min laisse une marge
-    # confortable sans jamais retomber dans ce piege.
-    timeout-minutes: 20
+    # execution reussie prend ~10 min sur un runner GitHub ; la vitesse du
+    # runner auto-heberge n'est pas encore mesuree (processeur probablement
+    # plus lent). 45 min est une valeur de depart LARGE, a resserrer a ~2x la
+    # duree reelle apres quelques runs reussis.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 

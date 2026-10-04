@@ -46,8 +46,10 @@ jobs:
     # complet du raisonnement (incident confirme : un reessai interne a
     # earthkit, independant de notre propre reprise horaire, a brule 361
     # minutes sur un seul run avant d'etre tue par la limite par defaut
-    # de GitHub, 6h).
-    timeout-minutes: 15
+    # de GitHub, 6h). 40 min est une valeur de depart LARGE pour le runner
+    # auto-heberge (vitesse pas encore mesuree, rattrapage multi-jours
+    # possible) -- a resserrer a ~2x la duree reelle apres quelques runs.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
