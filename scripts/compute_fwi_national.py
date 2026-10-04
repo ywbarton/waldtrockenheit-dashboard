@@ -58,6 +58,30 @@ def log(msg: str):
     print(f"[{dt.datetime.now().strftime('%H:%M:%S')}] {msg}", flush=True)
 
 
+def sanitize_for_json(obj):
+    """
+    Remplace recursivement NaN par None dans un dict/liste imbrique,
+    avant json.dump(). Python ecrit NaN TEL QUEL par defaut (un nombre
+    flottant special, PAS un token JSON valide) -- JSON.parse() cote
+    JavaScript REJETTE ce token, provoquant une erreur de syntaxe pure
+    et simple (confirme en pratique : messages "Daten nicht verfuegbar"
+    sur fwi_national.html, traces jusqu'a des valeurs NaN -- issues de
+    pixels/heures invalides suite aux trous ICON/KENDA recents --
+    ecrites sans nettoyage dans les exports hourly_by_region).
+    None est le choix correct : json.dump() le serialise en `null`,
+    valide en JSON, et Plotly affiche naturellement un trou dans la
+    courbe pour une valeur null (comportement deja voulu ailleurs dans
+    le pipeline pour les donnees manquantes).
+    """
+    if isinstance(obj, float) and np.isnan(obj):
+        return None
+    if isinstance(obj, dict):
+        return {k: sanitize_for_json(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [sanitize_for_json(v) for v in obj]
+    return obj
+
+
 # "LST" (Local Standard Time) en meteorologie designe une heure FIXE,
 # jamais ajustee pour l'heure d'ete -- contrairement a l'heure civile
 # suisse (Europe/Zurich, qui bascule UTC+1/+2). Les seuils de classification
@@ -845,7 +869,7 @@ def main():
             if indices.get("hourly_by_region") is not None:
                 hourly_path = OUTPUT_DIR / f"hourly_by_region_control_J{day_offset}.json"
                 with open(hourly_path, "w") as f:
-                    json.dump(indices["hourly_by_region"], f)
+                    json.dump(sanitize_for_json(indices["hourly_by_region"]), f)
                 log(f"  Evolution horaire par region sauvegardee : {hourly_path.name}")
 
             # --- Ensemble : meme fenetre, tous les membres perturbes ---
@@ -864,7 +888,7 @@ def main():
             if indices_ens.get("hourly_by_region") is not None:
                 hourly_ens_path = OUTPUT_DIR / f"hourly_by_region_ensemble_J{day_offset}.json"
                 with open(hourly_ens_path, "w") as f:
-                    json.dump(indices_ens["hourly_by_region"], f)
+                    json.dump(sanitize_for_json(indices_ens["hourly_by_region"]), f)
                 log(f"  Evolution horaire ensemble (moyenne/max) sauvegardee : {hourly_ens_path.name}")
 
             # PROTOTYPE graphique par pixel -- extension mean/max. Fichiers

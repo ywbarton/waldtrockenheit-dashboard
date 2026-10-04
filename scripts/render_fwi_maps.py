@@ -34,6 +34,7 @@ from regrid_icon import CH_BOUNDS_LV95
 from classify_fwi_regions import (classify_indicator, aggregate_p80_by_alert_region_dict, OFFICIAL_LEVEL_NAMES,
                                     OFFICIAL_LEVEL_COLORS, THRESHOLDS as REGION_THRESHOLDS)
 from classify_weather import classify_weather, WEATHER_CLASSIFICATIONS
+from compute_fwi_national import sanitize_for_json
 
 INPUT_DIR = Path("data/fwi_intermediate")
 OUTPUT_DIR = Path("public/data/processed/fwi")
@@ -500,7 +501,7 @@ def main():
                     )
                     p80_json = OUTPUT_DIR / f"{indicator}_aggregated_J{day}.json"
                     with open(p80_json, "w") as f:
-                        json.dump(p80_dict, f)
+                        json.dump(sanitize_for_json(p80_dict), f)
                     cards["aggregated"] = {"values": p80_json.name, "unit": config["unit"]}
                 else:
                     print(f"  ATTENTION : shapes incompatibles pour l'agregation P80 -- "

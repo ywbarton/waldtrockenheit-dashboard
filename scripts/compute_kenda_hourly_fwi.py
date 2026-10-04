@@ -42,6 +42,7 @@ from compute_fwi_national import (
     compute_window_indices_grid,
     local_noon_utc,
     log,
+    sanitize_for_json,
 )
 from compute_kenda_archive import load_kenda_window_from_cache, load_or_bootstrap_spinup
 from regrid_icon import CH_BOUNDS_LV95, DEFAULT_RESOLUTION_M, build_target_grid, grid_cell_latlon
@@ -118,7 +119,7 @@ def main():
 
         out_path = OUTPUT_DIR / OUTPUT_FILENAME
         with open(out_path, "w") as f:
-            json.dump({"data": combined_hourly, "included_days": included_days}, f)
+            json.dump({"data": sanitize_for_json(combined_hourly), "included_days": included_days}, f)
         log(f"Sauvegarde : {out_path} ({len(included_days)}/{HISTORY_DAYS} jour(s) inclus : {included_days}).")
 
         # Export PAR PIXEL (binaire compact) -- pour le graphique pixel,
