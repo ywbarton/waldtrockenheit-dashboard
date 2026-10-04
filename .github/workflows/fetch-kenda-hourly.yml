@@ -30,7 +30,11 @@ env:
 
 jobs:
   fetch:
-    runs-on: ubuntu-latest
+    # Runner auto-heberge (Beelink, Ubuntu) -- evite de consommer le quota de
+    # minutes GitHub-hosted (2000/mois, epuise le 3 octobre apres un incident
+    # de run bloque). Pour revenir sur les runners GitHub : remettre
+    # `ubuntu-latest` (et eventuellement `cache: 'pip'` sur setup-python).
+    runs-on: self-hosted
     # Filet de securite CRITIQUE -- c'est PRECISEMENT ce workflow qui a
     # ete confirme bloque 361 minutes (run #498, 1er octobre) a cause
     # d'un reessai interne a earthkit sur une erreur 503 transitoire
@@ -44,10 +48,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: 'pip'
-          cache-dependency-path: |
-            requirements.txt
-            requirements-fwi.txt
 
       - name: Installer les dependances
         run: pip install -r requirements.txt -r requirements-fwi.txt

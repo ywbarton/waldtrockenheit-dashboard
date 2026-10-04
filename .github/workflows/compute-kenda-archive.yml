@@ -37,7 +37,11 @@ env:
 
 jobs:
   archive:
-    runs-on: ubuntu-latest
+    # Runner auto-heberge (Beelink, Ubuntu) -- evite de consommer le quota de
+    # minutes GitHub-hosted (2000/mois, epuise le 3 octobre apres un incident
+    # de run bloque). Pour revenir sur les runners GitHub : remettre
+    # `ubuntu-latest` (et eventuellement `cache: 'pip'` sur setup-python).
+    runs-on: self-hosted
     # Filet de securite -- cf. compute-fwi-national.yml pour le detail
     # complet du raisonnement (incident confirme : un reessai interne a
     # earthkit, independant de notre propre reprise horaire, a brule 361
@@ -82,10 +86,6 @@ jobs:
         if: steps.check_already_done.outputs.skip != 'true'
         with:
           python-version: '3.11'
-          cache: 'pip'
-          cache-dependency-path: |
-            requirements.txt
-            requirements-fwi.txt
 
       - name: Installer les dependances
         if: steps.check_already_done.outputs.skip != 'true'

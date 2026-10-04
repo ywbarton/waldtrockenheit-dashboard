@@ -10,7 +10,11 @@ on:
 
 jobs:
   update:
-    runs-on: ubuntu-latest
+    # Runner auto-heberge (Beelink, Ubuntu) -- evite de consommer le quota de
+    # minutes GitHub-hosted (2000/mois, epuise le 3 octobre apres un incident
+    # de run bloque). Pour revenir sur les runners GitHub : remettre
+    # `ubuntu-latest` (et eventuellement `cache: 'pip'` sur setup-python).
+    runs-on: self-hosted
     timeout-minutes: 30
 
     steps:
