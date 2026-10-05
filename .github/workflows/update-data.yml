@@ -1,9 +1,13 @@
 name: Update VHI Dashboard Data
 
 on:
-  schedule:
-    - cron: '0 7 * * *'   # tous les jours a 7h UTC -- apres la fenetre de publication STAC observee (3h-6h UTC), marge de securite incluse
-  workflow_dispatch:        # permet aussi un declenchement manuel depuis l'onglet Actions
+  # Declenche par cron-job.org (appel workflow_dispatch via l'API GitHub),
+  # tous les jours a 7h UTC -- apres la fenetre de publication STAC observee
+  # (3h-6h UTC), marge de securite incluse. Plus de `schedule:` GitHub : il
+  # doublonnerait cron-job.org (double execution, ce workflow n'ayant pas de
+  # controle "deja fait") et peut etre retarde aux heures de forte charge.
+  # Declenchement manuel aussi possible depuis l'onglet Actions.
+  workflow_dispatch:
 
 jobs:
   update:
@@ -57,6 +61,13 @@ jobs:
           else
             echo "Rasters statiques absents -- telechargement + construction (premiere execution)."
             gh release download data-v1 --repo ${{ github.repository }} --pattern "waldmischungsgrad.tif" --dir data/raw/ --clobber
+            # build_region_raster.py a besoin de geopandas, absent de
+            # requirements.txt (volontairement leger : partage avec Windows et
+            # les autres workflows). Installe ici car cette branche ne s'execute
+            # qu'UNE fois (rasters ensuite gardes en local). L'ancienne etape
+            # actions/cache avait probablement masque ce manque : cache present,
+            # donc le build ne tournait plus en CI depuis la 1re execution.
+            pip install geopandas
             python scripts/build_region_raster.py
             # Ecriture atomique (copie temporaire puis renommage) : un run tue
             # en plein milieu ne doit pas laisser un raster tronque en place.

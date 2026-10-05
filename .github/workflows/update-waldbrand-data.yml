@@ -1,11 +1,13 @@
 name: Update Waldbrand Dashboard Data
 
 on:
-  schedule:
-    # 11:30 UTC = 13:30 CEST / 12:30 CET -- marge de securite apres la
-    # publication quotidienne du niveau de danger (peu apres 12h00, heure
-    # suisse locale, quelle que soit l'heure d'ete/hiver).
-    - cron: '30 11 * * *'
+  # Declenche par cron-job.org (appel workflow_dispatch via l'API GitHub),
+  # tous les jours a 11:30 UTC (= 13:30 CEST / 12:30 CET) -- marge de
+  # securite apres la publication quotidienne du niveau de danger (peu apres
+  # 12h00, heure suisse locale, quelle que soit l'heure d'ete/hiver).
+  # Plus de `schedule:` GitHub : il doublonnerait cron-job.org (double
+  # execution, ce workflow n'ayant pas de controle "deja fait") et peut etre
+  # retarde aux heures de forte charge.
   workflow_dispatch:
 
 jobs:
