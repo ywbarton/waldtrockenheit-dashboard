@@ -33,7 +33,7 @@
     "0": {
       "bui": {
         "png": "bui_J0.png",
-        "values": "bui_J0_values.json",
+        "values": "bui_J0_values.bin",
         "vmin": 0,
         "vmax": 100,
         "unit": "",
@@ -46,12 +46,12 @@
           },
           "mean": {
             "png": "bui_mean_J0.png",
-            "values": "bui_mean_J0_values.json",
+            "values": "bui_mean_J0_values.bin",
             "unit": ""
           },
           "max": {
             "png": "bui_max_J0.png",
-            "values": "bui_max_J0_values.json",
+            "values": "bui_max_J0_values.bin",
             "unit": ""
           },
           "iqr": null
@@ -59,7 +59,7 @@
       },
       "dc": {
         "png": "dc_J0.png",
-        "values": "dc_J0_values.json",
+        "values": "dc_J0_values.bin",
         "vmin": 0,
         "vmax": 800,
         "unit": "",
@@ -72,12 +72,12 @@
           },
           "mean": {
             "png": "dc_mean_J0.png",
-            "values": "dc_mean_J0_values.json",
+            "values": "dc_mean_J0_values.bin",
             "unit": ""
           },
           "max": {
             "png": "dc_max_J0.png",
-            "values": "dc_max_J0_values.json",
+            "values": "dc_max_J0_values.bin",
             "unit": ""
           },
           "iqr": null
@@ -85,7 +85,7 @@
       },
       "dmc": {
         "png": "dmc_J0.png",
-        "values": "dmc_J0_values.json",
+        "values": "dmc_J0_values.bin",
         "vmin": 0,
         "vmax": 100,
         "unit": "",
@@ -98,12 +98,12 @@
           },
           "mean": {
             "png": "dmc_mean_J0.png",
-            "values": "dmc_mean_J0_values.json",
+            "values": "dmc_mean_J0_values.bin",
             "unit": ""
           },
           "max": {
             "png": "dmc_max_J0.png",
-            "values": "dmc_max_J0_values.json",
+            "values": "dmc_max_J0_values.bin",
             "unit": ""
           },
           "iqr": null
@@ -111,7 +111,7 @@
       },
       "ffmc_max": {
         "png": "ffmc_max_J0.png",
-        "values": "ffmc_max_J0_values.json",
+        "values": "ffmc_max_J0_values.bin",
         "vmin": 60,
         "vmax": 100,
         "unit": "",
@@ -124,21 +124,21 @@
           },
           "mean": {
             "png": "ffmc_max_mean_J0.png",
-            "values": "ffmc_max_mean_J0_values.json",
+            "values": "ffmc_max_mean_J0_values.bin",
             "unit": ""
           },
           "max": {
             "png": "ffmc_max_max_J0.png",
-            "values": "ffmc_max_max_J0_values.json",
+            "values": "ffmc_max_max_J0_values.bin",
             "unit": ""
           },
           "iqr": null
         },
-        "hour_values": "ffmc_max_hour_J0_values.json"
+        "hour_values": "ffmc_max_hour_J0_values.bin"
       },
       "fwi_max": {
         "png": "fwi_max_J0.png",
-        "values": "fwi_max_J0_values.json",
+        "values": "fwi_max_J0_values.bin",
         "vmin": 0,
         "vmax": 30,
         "unit": "",
@@ -151,21 +151,21 @@
           },
           "mean": {
             "png": "fwi_max_mean_J0.png",
-            "values": "fwi_max_mean_J0_values.json",
+            "values": "fwi_max_mean_J0_values.bin",
             "unit": ""
           },
           "max": {
             "png": "fwi_max_max_J0.png",
-            "values": "fwi_max_max_J0_values.json",
+            "values": "fwi_max_max_J0_values.bin",
             "unit": ""
           },
           "iqr": null
         },
-        "hour_values": "fwi_max_hour_J0_values.json"
+        "hour_values": "fwi_max_hour_J0_values.bin"
       },
       "isi_max": {
         "png": "isi_max_J0.png",
-        "values": "isi_max_J0_values.json",
+        "values": "isi_max_J0_values.bin",
         "vmin": 0,
         "vmax": 20,
         "unit": "",
@@ -178,21 +178,21 @@
           },
           "mean": {
             "png": "isi_max_mean_J0.png",
-            "values": "isi_max_mean_J0_values.json",
+            "values": "isi_max_mean_J0_values.bin",
             "unit": ""
           },
           "max": {
             "png": "isi_max_max_J0.png",
-            "values": "isi_max_max_J0_values.json",
+            "values": "isi_max_max_J0_values.bin",
             "unit": ""
           },
           "iqr": null
         },
-        "hour_values": "isi_max_hour_J0_values.json"
+        "hour_values": "isi_max_hour_J0_values.bin"
       },
       "precip_sum": {
         "png": "precip_sum_J0.png",
-        "values": "precip_sum_J0_values.json",
+        "values": "precip_sum_J0_values.bin",
         "vmin": 0,
         "vmax": 30,
         "unit": "mm",
@@ -204,7 +204,7 @@
           "max": null,
           "iqr": {
             "png": "precip_sum_iqr_J0.png",
-            "values": "precip_sum_iqr_J0_values.json",
+            "values": "precip_sum_iqr_J0_values.bin",
             "unit": "mm",
             "discrete_bounds": [
               4.6,
@@ -256,7 +256,7 @@
       },
       "rh_min": {
         "png": "rh_min_J0.png",
-        "values": "rh_min_J0_values.json",
+        "values": "rh_min_J0_values.bin",
         "vmin": 10,
         "vmax": 100,
         "unit": "%",
@@ -268,7 +268,7 @@
           "max": null,
           "iqr": {
             "png": "rh_min_iqr_J0.png",
-            "values": "rh_min_iqr_J0_values.json",
+            "values": "rh_min_iqr_J0_values.bin",
             "unit": "%",
             "discrete_bounds": [
               3.75,
@@ -305,11 +305,11 @@
             "#01665e"
           ]
         },
-        "hour_values": "rh_min_hour_J0_values.json"
+        "hour_values": "rh_min_hour_J0_values.bin"
       },
       "temp_max": {
         "png": "temp_max_J0.png",
-        "values": "temp_max_J0_values.json",
+        "values": "temp_max_J0_values.bin",
         "vmin": -5,
         "vmax": 35,
         "unit": "\u00b0C",
@@ -321,7 +321,7 @@
           "max": null,
           "iqr": {
             "png": "temp_max_iqr_J0.png",
-            "values": "temp_max_iqr_J0_values.json",
+            "values": "temp_max_iqr_J0_values.bin",
             "unit": "\u00b0C",
             "discrete_bounds": [
               0.38,
@@ -372,11 +372,11 @@
             "#ffffff"
           ]
         },
-        "hour_values": "temp_max_hour_J0_values.json"
+        "hour_values": "temp_max_hour_J0_values.bin"
       },
       "wind_max": {
         "png": "wind_max_J0.png",
-        "values": "wind_max_J0_values.json",
+        "values": "wind_max_J0_values.bin",
         "vmin": 0,
         "vmax": 60,
         "unit": "km/h",
@@ -388,7 +388,7 @@
           "max": null,
           "iqr": {
             "png": "wind_max_iqr_J0.png",
-            "values": "wind_max_iqr_J0_values.json",
+            "values": "wind_max_iqr_J0_values.bin",
             "unit": "km/h",
             "discrete_bounds": [
               4.77,
@@ -429,13 +429,13 @@
             "#4d004b"
           ]
         },
-        "hour_values": "wind_max_hour_J0_values.json"
+        "hour_values": "wind_max_hour_J0_values.bin"
       }
     },
     "1": {
       "bui": {
         "png": "bui_J1.png",
-        "values": "bui_J1_values.json",
+        "values": "bui_J1_values.bin",
         "vmin": 0,
         "vmax": 100,
         "unit": "",
@@ -448,12 +448,12 @@
           },
           "mean": {
             "png": "bui_mean_J1.png",
-            "values": "bui_mean_J1_values.json",
+            "values": "bui_mean_J1_values.bin",
             "unit": ""
           },
           "max": {
             "png": "bui_max_J1.png",
-            "values": "bui_max_J1_values.json",
+            "values": "bui_max_J1_values.bin",
             "unit": ""
           },
           "iqr": null
@@ -461,7 +461,7 @@
       },
       "dc": {
         "png": "dc_J1.png",
-        "values": "dc_J1_values.json",
+        "values": "dc_J1_values.bin",
         "vmin": 0,
         "vmax": 800,
         "unit": "",
@@ -474,12 +474,12 @@
           },
           "mean": {
             "png": "dc_mean_J1.png",
-            "values": "dc_mean_J1_values.json",
+            "values": "dc_mean_J1_values.bin",
             "unit": ""
           },
           "max": {
             "png": "dc_max_J1.png",
-            "values": "dc_max_J1_values.json",
+            "values": "dc_max_J1_values.bin",
             "unit": ""
           },
           "iqr": null
@@ -487,7 +487,7 @@
       },
       "dmc": {
         "png": "dmc_J1.png",
-        "values": "dmc_J1_values.json",
+        "values": "dmc_J1_values.bin",
         "vmin": 0,
         "vmax": 100,
         "unit": "",
@@ -500,12 +500,12 @@
           },
           "mean": {
             "png": "dmc_mean_J1.png",
-            "values": "dmc_mean_J1_values.json",
+            "values": "dmc_mean_J1_values.bin",
             "unit": ""
           },
           "max": {
             "png": "dmc_max_J1.png",
-            "values": "dmc_max_J1_values.json",
+            "values": "dmc_max_J1_values.bin",
             "unit": ""
           },
           "iqr": null
@@ -513,7 +513,7 @@
       },
       "ffmc_max": {
         "png": "ffmc_max_J1.png",
-        "values": "ffmc_max_J1_values.json",
+        "values": "ffmc_max_J1_values.bin",
         "vmin": 60,
         "vmax": 100,
         "unit": "",
@@ -526,21 +526,21 @@
           },
           "mean": {
             "png": "ffmc_max_mean_J1.png",
-            "values": "ffmc_max_mean_J1_values.json",
+            "values": "ffmc_max_mean_J1_values.bin",
             "unit": ""
           },
           "max": {
             "png": "ffmc_max_max_J1.png",
-            "values": "ffmc_max_max_J1_values.json",
+            "values": "ffmc_max_max_J1_values.bin",
             "unit": ""
           },
           "iqr": null
         },
-        "hour_values": "ffmc_max_hour_J1_values.json"
+        "hour_values": "ffmc_max_hour_J1_values.bin"
       },
       "fwi_max": {
         "png": "fwi_max_J1.png",
-        "values": "fwi_max_J1_values.json",
+        "values": "fwi_max_J1_values.bin",
         "vmin": 0,
         "vmax": 30,
         "unit": "",
@@ -553,21 +553,21 @@
           },
           "mean": {
             "png": "fwi_max_mean_J1.png",
-            "values": "fwi_max_mean_J1_values.json",
+            "values": "fwi_max_mean_J1_values.bin",
             "unit": ""
           },
           "max": {
             "png": "fwi_max_max_J1.png",
-            "values": "fwi_max_max_J1_values.json",
+            "values": "fwi_max_max_J1_values.bin",
             "unit": ""
           },
           "iqr": null
         },
-        "hour_values": "fwi_max_hour_J1_values.json"
+        "hour_values": "fwi_max_hour_J1_values.bin"
       },
       "isi_max": {
         "png": "isi_max_J1.png",
-        "values": "isi_max_J1_values.json",
+        "values": "isi_max_J1_values.bin",
         "vmin": 0,
         "vmax": 20,
         "unit": "",
@@ -580,21 +580,21 @@
           },
           "mean": {
             "png": "isi_max_mean_J1.png",
-            "values": "isi_max_mean_J1_values.json",
+            "values": "isi_max_mean_J1_values.bin",
             "unit": ""
           },
           "max": {
             "png": "isi_max_max_J1.png",
-            "values": "isi_max_max_J1_values.json",
+            "values": "isi_max_max_J1_values.bin",
             "unit": ""
           },
           "iqr": null
         },
-        "hour_values": "isi_max_hour_J1_values.json"
+        "hour_values": "isi_max_hour_J1_values.bin"
       },
       "precip_sum": {
         "png": "precip_sum_J1.png",
-        "values": "precip_sum_J1_values.json",
+        "values": "precip_sum_J1_values.bin",
         "vmin": 0,
         "vmax": 30,
         "unit": "mm",
@@ -606,7 +606,7 @@
           "max": null,
           "iqr": {
             "png": "precip_sum_iqr_J1.png",
-            "values": "precip_sum_iqr_J1_values.json",
+            "values": "precip_sum_iqr_J1_values.bin",
             "unit": "mm",
             "discrete_bounds": [
               5.84,
@@ -658,7 +658,7 @@
       },
       "rh_min": {
         "png": "rh_min_J1.png",
-        "values": "rh_min_J1_values.json",
+        "values": "rh_min_J1_values.bin",
         "vmin": 10,
         "vmax": 100,
         "unit": "%",
@@ -670,7 +670,7 @@
           "max": null,
           "iqr": {
             "png": "rh_min_iqr_J1.png",
-            "values": "rh_min_iqr_J1_values.json",
+            "values": "rh_min_iqr_J1_values.bin",
             "unit": "%",
             "discrete_bounds": [
               7.01,
@@ -707,11 +707,11 @@
             "#01665e"
           ]
         },
-        "hour_values": "rh_min_hour_J1_values.json"
+        "hour_values": "rh_min_hour_J1_values.bin"
       },
       "temp_max": {
         "png": "temp_max_J1.png",
-        "values": "temp_max_J1_values.json",
+        "values": "temp_max_J1_values.bin",
         "vmin": -5,
         "vmax": 35,
         "unit": "\u00b0C",
@@ -723,7 +723,7 @@
           "max": null,
           "iqr": {
             "png": "temp_max_iqr_J1.png",
-            "values": "temp_max_iqr_J1_values.json",
+            "values": "temp_max_iqr_J1_values.bin",
             "unit": "\u00b0C",
             "discrete_bounds": [
               0.91,
@@ -774,11 +774,11 @@
             "#ffffff"
           ]
         },
-        "hour_values": "temp_max_hour_J1_values.json"
+        "hour_values": "temp_max_hour_J1_values.bin"
       },
       "wind_max": {
         "png": "wind_max_J1.png",
-        "values": "wind_max_J1_values.json",
+        "values": "wind_max_J1_values.bin",
         "vmin": 0,
         "vmax": 60,
         "unit": "km/h",
@@ -790,7 +790,7 @@
           "max": null,
           "iqr": {
             "png": "wind_max_iqr_J1.png",
-            "values": "wind_max_iqr_J1_values.json",
+            "values": "wind_max_iqr_J1_values.bin",
             "unit": "km/h",
             "discrete_bounds": [
               3.78,
@@ -831,13 +831,13 @@
             "#4d004b"
           ]
         },
-        "hour_values": "wind_max_hour_J1_values.json"
+        "hour_values": "wind_max_hour_J1_values.bin"
       }
     },
     "2": {
       "bui": {
         "png": "bui_J2.png",
-        "values": "bui_J2_values.json",
+        "values": "bui_J2_values.bin",
         "vmin": 0,
         "vmax": 100,
         "unit": "",
@@ -850,12 +850,12 @@
           },
           "mean": {
             "png": "bui_mean_J2.png",
-            "values": "bui_mean_J2_values.json",
+            "values": "bui_mean_J2_values.bin",
             "unit": ""
           },
           "max": {
             "png": "bui_max_J2.png",
-            "values": "bui_max_J2_values.json",
+            "values": "bui_max_J2_values.bin",
             "unit": ""
           },
           "iqr": null
@@ -863,7 +863,7 @@
       },
       "dc": {
         "png": "dc_J2.png",
-        "values": "dc_J2_values.json",
+        "values": "dc_J2_values.bin",
         "vmin": 0,
         "vmax": 800,
         "unit": "",
@@ -876,12 +876,12 @@
           },
           "mean": {
             "png": "dc_mean_J2.png",
-            "values": "dc_mean_J2_values.json",
+            "values": "dc_mean_J2_values.bin",
             "unit": ""
           },
           "max": {
             "png": "dc_max_J2.png",
-            "values": "dc_max_J2_values.json",
+            "values": "dc_max_J2_values.bin",
             "unit": ""
           },
           "iqr": null
@@ -889,7 +889,7 @@
       },
       "dmc": {
         "png": "dmc_J2.png",
-        "values": "dmc_J2_values.json",
+        "values": "dmc_J2_values.bin",
         "vmin": 0,
         "vmax": 100,
         "unit": "",
@@ -902,12 +902,12 @@
           },
           "mean": {
             "png": "dmc_mean_J2.png",
-            "values": "dmc_mean_J2_values.json",
+            "values": "dmc_mean_J2_values.bin",
             "unit": ""
           },
           "max": {
             "png": "dmc_max_J2.png",
-            "values": "dmc_max_J2_values.json",
+            "values": "dmc_max_J2_values.bin",
             "unit": ""
           },
           "iqr": null
@@ -915,7 +915,7 @@
       },
       "ffmc_max": {
         "png": "ffmc_max_J2.png",
-        "values": "ffmc_max_J2_values.json",
+        "values": "ffmc_max_J2_values.bin",
         "vmin": 60,
         "vmax": 100,
         "unit": "",
@@ -928,21 +928,21 @@
           },
           "mean": {
             "png": "ffmc_max_mean_J2.png",
-            "values": "ffmc_max_mean_J2_values.json",
+            "values": "ffmc_max_mean_J2_values.bin",
             "unit": ""
           },
           "max": {
             "png": "ffmc_max_max_J2.png",
-            "values": "ffmc_max_max_J2_values.json",
+            "values": "ffmc_max_max_J2_values.bin",
             "unit": ""
           },
           "iqr": null
         },
-        "hour_values": "ffmc_max_hour_J2_values.json"
+        "hour_values": "ffmc_max_hour_J2_values.bin"
       },
       "fwi_max": {
         "png": "fwi_max_J2.png",
-        "values": "fwi_max_J2_values.json",
+        "values": "fwi_max_J2_values.bin",
         "vmin": 0,
         "vmax": 30,
         "unit": "",
@@ -955,21 +955,21 @@
           },
           "mean": {
             "png": "fwi_max_mean_J2.png",
-            "values": "fwi_max_mean_J2_values.json",
+            "values": "fwi_max_mean_J2_values.bin",
             "unit": ""
           },
           "max": {
             "png": "fwi_max_max_J2.png",
-            "values": "fwi_max_max_J2_values.json",
+            "values": "fwi_max_max_J2_values.bin",
             "unit": ""
           },
           "iqr": null
         },
-        "hour_values": "fwi_max_hour_J2_values.json"
+        "hour_values": "fwi_max_hour_J2_values.bin"
       },
       "isi_max": {
         "png": "isi_max_J2.png",
-        "values": "isi_max_J2_values.json",
+        "values": "isi_max_J2_values.bin",
         "vmin": 0,
         "vmax": 20,
         "unit": "",
@@ -982,21 +982,21 @@
           },
           "mean": {
             "png": "isi_max_mean_J2.png",
-            "values": "isi_max_mean_J2_values.json",
+            "values": "isi_max_mean_J2_values.bin",
             "unit": ""
           },
           "max": {
             "png": "isi_max_max_J2.png",
-            "values": "isi_max_max_J2_values.json",
+            "values": "isi_max_max_J2_values.bin",
             "unit": ""
           },
           "iqr": null
         },
-        "hour_values": "isi_max_hour_J2_values.json"
+        "hour_values": "isi_max_hour_J2_values.bin"
       },
       "precip_sum": {
         "png": "precip_sum_J2.png",
-        "values": "precip_sum_J2_values.json",
+        "values": "precip_sum_J2_values.bin",
         "vmin": 0,
         "vmax": 30,
         "unit": "mm",
@@ -1008,7 +1008,7 @@
           "max": null,
           "iqr": {
             "png": "precip_sum_iqr_J2.png",
-            "values": "precip_sum_iqr_J2_values.json",
+            "values": "precip_sum_iqr_J2_values.bin",
             "unit": "mm",
             "discrete_bounds": [
               2.27,
@@ -1060,7 +1060,7 @@
       },
       "rh_min": {
         "png": "rh_min_J2.png",
-        "values": "rh_min_J2_values.json",
+        "values": "rh_min_J2_values.bin",
         "vmin": 10,
         "vmax": 100,
         "unit": "%",
@@ -1072,7 +1072,7 @@
           "max": null,
           "iqr": {
             "png": "rh_min_iqr_J2.png",
-            "values": "rh_min_iqr_J2_values.json",
+            "values": "rh_min_iqr_J2_values.bin",
             "unit": "%",
             "discrete_bounds": [
               9.47,
@@ -1109,11 +1109,11 @@
             "#01665e"
           ]
         },
-        "hour_values": "rh_min_hour_J2_values.json"
+        "hour_values": "rh_min_hour_J2_values.bin"
       },
       "temp_max": {
         "png": "temp_max_J2.png",
-        "values": "temp_max_J2_values.json",
+        "values": "temp_max_J2_values.bin",
         "vmin": -5,
         "vmax": 35,
         "unit": "\u00b0C",
@@ -1125,7 +1125,7 @@
           "max": null,
           "iqr": {
             "png": "temp_max_iqr_J2.png",
-            "values": "temp_max_iqr_J2_values.json",
+            "values": "temp_max_iqr_J2_values.bin",
             "unit": "\u00b0C",
             "discrete_bounds": [
               0.74,
@@ -1176,11 +1176,11 @@
             "#ffffff"
           ]
         },
-        "hour_values": "temp_max_hour_J2_values.json"
+        "hour_values": "temp_max_hour_J2_values.bin"
       },
       "wind_max": {
         "png": "wind_max_J2.png",
-        "values": "wind_max_J2_values.json",
+        "values": "wind_max_J2_values.bin",
         "vmin": 0,
         "vmax": 60,
         "unit": "km/h",
@@ -1192,7 +1192,7 @@
           "max": null,
           "iqr": {
             "png": "wind_max_iqr_J2.png",
-            "values": "wind_max_iqr_J2_values.json",
+            "values": "wind_max_iqr_J2_values.bin",
             "unit": "km/h",
             "discrete_bounds": [
               3.45,
@@ -1233,13 +1233,13 @@
             "#4d004b"
           ]
         },
-        "hour_values": "wind_max_hour_J2_values.json"
+        "hour_values": "wind_max_hour_J2_values.bin"
       }
     },
     "3": {
       "bui": {
         "png": "bui_J3.png",
-        "values": "bui_J3_values.json",
+        "values": "bui_J3_values.bin",
         "vmin": 0,
         "vmax": 100,
         "unit": "",
@@ -1252,12 +1252,12 @@
           },
           "mean": {
             "png": "bui_mean_J3.png",
-            "values": "bui_mean_J3_values.json",
+            "values": "bui_mean_J3_values.bin",
             "unit": ""
           },
           "max": {
             "png": "bui_max_J3.png",
-            "values": "bui_max_J3_values.json",
+            "values": "bui_max_J3_values.bin",
             "unit": ""
           },
           "iqr": null
@@ -1265,7 +1265,7 @@
       },
       "dc": {
         "png": "dc_J3.png",
-        "values": "dc_J3_values.json",
+        "values": "dc_J3_values.bin",
         "vmin": 0,
         "vmax": 800,
         "unit": "",
@@ -1278,12 +1278,12 @@
           },
           "mean": {
             "png": "dc_mean_J3.png",
-            "values": "dc_mean_J3_values.json",
+            "values": "dc_mean_J3_values.bin",
             "unit": ""
           },
           "max": {
             "png": "dc_max_J3.png",
-            "values": "dc_max_J3_values.json",
+            "values": "dc_max_J3_values.bin",
             "unit": ""
           },
           "iqr": null
@@ -1291,7 +1291,7 @@
       },
       "dmc": {
         "png": "dmc_J3.png",
-        "values": "dmc_J3_values.json",
+        "values": "dmc_J3_values.bin",
         "vmin": 0,
         "vmax": 100,
         "unit": "",
@@ -1304,12 +1304,12 @@
           },
           "mean": {
             "png": "dmc_mean_J3.png",
-            "values": "dmc_mean_J3_values.json",
+            "values": "dmc_mean_J3_values.bin",
             "unit": ""
           },
           "max": {
             "png": "dmc_max_J3.png",
-            "values": "dmc_max_J3_values.json",
+            "values": "dmc_max_J3_values.bin",
             "unit": ""
           },
           "iqr": null
@@ -1317,7 +1317,7 @@
       },
       "ffmc_max": {
         "png": "ffmc_max_J3.png",
-        "values": "ffmc_max_J3_values.json",
+        "values": "ffmc_max_J3_values.bin",
         "vmin": 60,
         "vmax": 100,
         "unit": "",
@@ -1330,21 +1330,21 @@
           },
           "mean": {
             "png": "ffmc_max_mean_J3.png",
-            "values": "ffmc_max_mean_J3_values.json",
+            "values": "ffmc_max_mean_J3_values.bin",
             "unit": ""
           },
           "max": {
             "png": "ffmc_max_max_J3.png",
-            "values": "ffmc_max_max_J3_values.json",
+            "values": "ffmc_max_max_J3_values.bin",
             "unit": ""
           },
           "iqr": null
         },
-        "hour_values": "ffmc_max_hour_J3_values.json"
+        "hour_values": "ffmc_max_hour_J3_values.bin"
       },
       "fwi_max": {
         "png": "fwi_max_J3.png",
-        "values": "fwi_max_J3_values.json",
+        "values": "fwi_max_J3_values.bin",
         "vmin": 0,
         "vmax": 30,
         "unit": "",
@@ -1357,21 +1357,21 @@
           },
           "mean": {
             "png": "fwi_max_mean_J3.png",
-            "values": "fwi_max_mean_J3_values.json",
+            "values": "fwi_max_mean_J3_values.bin",
             "unit": ""
           },
           "max": {
             "png": "fwi_max_max_J3.png",
-            "values": "fwi_max_max_J3_values.json",
+            "values": "fwi_max_max_J3_values.bin",
             "unit": ""
           },
           "iqr": null
         },
-        "hour_values": "fwi_max_hour_J3_values.json"
+        "hour_values": "fwi_max_hour_J3_values.bin"
       },
       "isi_max": {
         "png": "isi_max_J3.png",
-        "values": "isi_max_J3_values.json",
+        "values": "isi_max_J3_values.bin",
         "vmin": 0,
         "vmax": 20,
         "unit": "",
@@ -1384,21 +1384,21 @@
           },
           "mean": {
             "png": "isi_max_mean_J3.png",
-            "values": "isi_max_mean_J3_values.json",
+            "values": "isi_max_mean_J3_values.bin",
             "unit": ""
           },
           "max": {
             "png": "isi_max_max_J3.png",
-            "values": "isi_max_max_J3_values.json",
+            "values": "isi_max_max_J3_values.bin",
             "unit": ""
           },
           "iqr": null
         },
-        "hour_values": "isi_max_hour_J3_values.json"
+        "hour_values": "isi_max_hour_J3_values.bin"
       },
       "precip_sum": {
         "png": "precip_sum_J3.png",
-        "values": "precip_sum_J3_values.json",
+        "values": "precip_sum_J3_values.bin",
         "vmin": 0,
         "vmax": 30,
         "unit": "mm",
@@ -1410,7 +1410,7 @@
           "max": null,
           "iqr": {
             "png": "precip_sum_iqr_J3.png",
-            "values": "precip_sum_iqr_J3_values.json",
+            "values": "precip_sum_iqr_J3_values.bin",
             "unit": "mm",
             "discrete_bounds": [
               5.9,
@@ -1462,7 +1462,7 @@
       },
       "rh_min": {
         "png": "rh_min_J3.png",
-        "values": "rh_min_J3_values.json",
+        "values": "rh_min_J3_values.bin",
         "vmin": 10,
         "vmax": 100,
         "unit": "%",
@@ -1474,7 +1474,7 @@
           "max": null,
           "iqr": {
             "png": "rh_min_iqr_J3.png",
-            "values": "rh_min_iqr_J3_values.json",
+            "values": "rh_min_iqr_J3_values.bin",
             "unit": "%",
             "discrete_bounds": [
               7.27,
@@ -1511,11 +1511,11 @@
             "#01665e"
           ]
         },
-        "hour_values": "rh_min_hour_J3_values.json"
+        "hour_values": "rh_min_hour_J3_values.bin"
       },
       "temp_max": {
         "png": "temp_max_J3.png",
-        "values": "temp_max_J3_values.json",
+        "values": "temp_max_J3_values.bin",
         "vmin": -5,
         "vmax": 35,
         "unit": "\u00b0C",
@@ -1527,7 +1527,7 @@
           "max": null,
           "iqr": {
             "png": "temp_max_iqr_J3.png",
-            "values": "temp_max_iqr_J3_values.json",
+            "values": "temp_max_iqr_J3_values.bin",
             "unit": "\u00b0C",
             "discrete_bounds": [
               0.75,
@@ -1578,11 +1578,11 @@
             "#ffffff"
           ]
         },
-        "hour_values": "temp_max_hour_J3_values.json"
+        "hour_values": "temp_max_hour_J3_values.bin"
       },
       "wind_max": {
         "png": "wind_max_J3.png",
-        "values": "wind_max_J3_values.json",
+        "values": "wind_max_J3_values.bin",
         "vmin": 0,
         "vmax": 60,
         "unit": "km/h",
@@ -1594,7 +1594,7 @@
           "max": null,
           "iqr": {
             "png": "wind_max_iqr_J3.png",
-            "values": "wind_max_iqr_J3_values.json",
+            "values": "wind_max_iqr_J3_values.bin",
             "unit": "km/h",
             "discrete_bounds": [
               3.75,
@@ -1635,10 +1635,10 @@
             "#4d004b"
           ]
         },
-        "hour_values": "wind_max_hour_J3_values.json"
+        "hour_values": "wind_max_hour_J3_values.bin"
       }
     }
   },
   "region_values": null,
-  "alert_region_values": "alert_region_values.json"
+  "alert_region_values": "alert_region_values.bin"
 }
