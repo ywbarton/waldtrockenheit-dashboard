@@ -1174,10 +1174,10 @@
         // l'un de l'autre -- lances en parallele plutot qu'en sequence.
         const fetchPromises = [];
         fetchPromises.push(cardData.values
-          ? fetch(`data/processed/fwi/${cardData.values}?v=${cacheBust}`).then(r => r.ok ? r.json() : null)
+          ? fetchValuesGrid(cardData.values)
           : Promise.resolve(null));
         fetchPromises.push((cardKey === 'main' && dayEntry.hour_values)
-          ? fetch(`data/processed/fwi/${dayEntry.hour_values}?v=${cacheBust}`).then(r => r.ok ? r.json() : null)
+          ? fetchValuesGrid(dayEntry.hour_values)
           : Promise.resolve(null));
         const [valuesData, hourData] = await Promise.all(fetchPromises);
         ctx.currentValuesData = valuesData;
@@ -1694,6 +1694,42 @@
     // partage en premier. Sa geometrie REELLE sert de reference pour le
     // cadrage (plus fiable qu'un rectangle lat/lng devine a la main).
     let regionsGeojsonPromise = null;
+    // Fichiers de valeurs par pixel : format binaire compact (.bin, cf.
+    // export_raw_values dans render_fwi_maps.py) OU ancien JSON (.json) --
+    // les deux sont acceptes, ce qui rend la transition sans coupure (la page
+    // peut etre deployee avant que le pipeline ne regenere les donnees).
+    // Structure du .bin (little-endian) : "GRD1" | hauteur uint16 | largeur
+    // uint16 | echelle float32 | hauteur*largeur int16 (-32768 = pas de donnee).
+    // Retourne le meme objet que l'ancien JSON : { shape: [h, w], values: [...] }
+    // avec null pour "pas de donnee" -- les consommateurs n'ont pas change.
+    function decodeValuesGrid(buffer) {
+      const view = new DataView(buffer);
+      if (view.getUint32(0, false) !== 0x47524431) { // "GRD1"
+        throw new Error('Format de grille inconnu');
+      }
+      const height = view.getUint16(4, true);
+      const width = view.getUint16(6, true);
+      const scale = view.getFloat32(8, true);
+      const n = height * width;
+      const values = new Array(n);
+      for (let i = 0; i < n; i++) {
+        const raw = view.getInt16(12 + 2 * i, true);
+        values[i] = raw === -32768 ? null : raw / scale;
+      }
+      return { shape: [height, width], values };
+    }
+
+    async function fetchValuesGrid(fileName) {
+      try {
+        const res = await fetch(`data/processed/fwi/${fileName}?v=${cacheBust}`);
+        if (!res.ok) return null;
+        return fileName.endsWith('.bin') ? decodeValuesGrid(await res.arrayBuffer()) : await res.json();
+      } catch (err) {
+        console.warn(`Fichier de valeurs illisible (${fileName}) :`, err);
+        return null;
+      }
+    }
+
     function loadRegionsGeojsonOnce() {
       if (!regionsGeojsonPromise) {
         regionsGeojsonPromise = fetch('data/processed/waldbrand_regions.geojson')
@@ -2250,8 +2286,7 @@
         cacheBust = manifest.run_datetime_utc || String(Date.now());
 
         if (manifest.alert_region_values) {
-          const alertRegionRes = await fetch(`data/processed/fwi/${manifest.alert_region_values}?v=${cacheBust}`);
-          alertRegionData = alertRegionRes.ok ? await alertRegionRes.json() : null;
+          alertRegionData = await fetchValuesGrid(manifest.alert_region_values);
         }
         try {
           const thresholdsRes = await fetch(`data/processed/fwi/region_thresholds.json?v=${cacheBust}`);

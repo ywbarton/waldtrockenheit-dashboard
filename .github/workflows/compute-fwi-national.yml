@@ -26,6 +26,11 @@ name: Compute and render FWI national forecast
 
 on:
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Regenerer meme si la prevision du jour existe deja (ex. apres un changement de format des donnees)"
+        type: boolean
+        default: false
 
 env:
   FWI_STATE_RELEASE_TAG: fwi-state
@@ -63,6 +68,15 @@ jobs:
       - name: Verifier si la prevision du jour existe deja
         id: check_already_done
         run: |
+          # Regeneration forcee (entree `force` du declenchement manuel) : evite de
+          # supprimer manifest.json, ce qui laissait le site sans donnees pendant tout
+          # le calcul. Les declenchements automatiques (cron-job.org) n'envoient pas
+          # d'entree : `inputs.force` est alors vide et le controle normal s'applique.
+          if [ "${{ inputs.force }}" = "true" ]; then
+            echo "Regeneration forcee -- controle 'deja fait' ignore."
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           TODAY=$(date -u +%Y-%m-%d)
           if [ -f public/data/processed/fwi/manifest.json ]; then
             MANIFEST_DATE=$(python3 -c "import json; print(json.load(open('public/data/processed/fwi/manifest.json')).get('run_date', ''))" 2>/dev/null || echo "")

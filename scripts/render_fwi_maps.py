@@ -22,6 +22,7 @@ Installation :
 
 import json
 import shutil
+import struct
 from pathlib import Path
 
 import numpy as np
@@ -227,17 +228,50 @@ def render_indicator(data: np.ndarray, config: dict, out_png: Path):
     Image.fromarray(rgba, mode="RGBA").save(out_png)
 
 
-def export_raw_values(data: np.ndarray, out_json: Path, decimals: int = 1):
-    """Exporte les valeurs brutes par pixel (arrondies, NaN -> null) --
-    necessaire pour afficher la vraie valeur au survol (la couleur seule
-    ne permet pas de la retrouver a partir d'une image). Prend le tableau
-    DEJA reprojete en Web Mercator, pour garantir un alignement pixel a
-    pixel exact avec l'image PNG affichee."""
-    out_json.parent.mkdir(parents=True, exist_ok=True)
-    rounded = np.round(data, decimals)
-    values_list = [None if np.isnan(v) else float(v) for v in rounded.flatten()]
-    with open(out_json, "w") as f:
-        json.dump({"shape": list(data.shape), "values": values_list}, f, separators=(",", ":"))
+GRID_MAGIC = b"GRD1"
+
+
+def export_raw_values(data: np.ndarray, out_path: Path, decimals: int = 1):
+    """Exporte les valeurs brutes par pixel -- necessaire pour afficher la
+    vraie valeur au survol (la couleur seule ne permet pas de la retrouver a
+    partir d'une image). Prend le tableau DEJA reprojete en Web Mercator, pour
+    garantir un alignement pixel a pixel exact avec l'image PNG affichee.
+
+    FORMAT BINAIRE COMPACT (.bin), a la place de l'ancien JSON : un JSON de
+    221x350 valeurs pesait ~390 Ko (chaque valeur ou "null" ecrite en texte),
+    contre ~155 Ko ici, et il y en a plus de 200 dans chaque deploiement Vercel
+    (limite Hobby de 10 Go de "Deployment Storage", depassee).
+
+    Structure (little-endian) :
+      octets 0-3  : magic "GRD1"
+      octets 4-5  : hauteur (uint16)
+      octets 6-7  : largeur (uint16)
+      octets 8-11 : echelle (float32) -- valeur reelle = entier / echelle
+      octets 12.. : hauteur*largeur entiers int16, ligne par ligne ; -32768 = pas
+                    de donnee (NaN)
+    L'echelle part de 10**decimals ; si une valeur ne tient pas dans un int16
+    (|valeur|*echelle > 32767), l'echelle est reduite d'un facteur 10 jusqu'a ce
+    que ca tienne -- precision reduite plutot que debordement. Le decodeur JS
+    (decodeValuesGrid dans fwi_national.html) lit l'echelle dans l'en-tete.
+    """
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    height, width = data.shape
+    valid = np.isfinite(data)
+    scale = 10 ** decimals
+    if valid.any():
+        max_abs = float(np.abs(data[valid]).max())
+        while scale > 1 and max_abs * scale > 32767:
+            scale //= 10
+    scaled = np.full(data.shape, -32768, dtype=np.int32)
+    scaled[valid] = np.clip(np.round(data[valid] * scale), -32767, 32767).astype(np.int32)
+    with open(out_path, "wb") as f:
+        f.write(GRID_MAGIC + struct.pack("<HHf", height, width, float(scale)))
+        f.write(scaled.astype("<i2").tobytes())
+    # Supprime l'ancien fichier JSON du meme nom : sinon il resterait dans
+    # public/ (donc dans chaque deploiement) alors qu'aucun code ne le lit plus.
+    legacy_json = out_path.with_suffix(".json")
+    if legacy_json.exists():
+        legacy_json.unlink()
 
 
 def reproject_array_to_webmercator(array: np.ndarray, reference_tif_path: Path, nodata_value):
@@ -393,7 +427,7 @@ def main():
         # (controle/moyenne/max), afin de faire defiler vers le
         # graphique et y selectionner automatiquement la bonne region.
         alert_region_3857, _ = reproject_array_to_webmercator(alert_region_grid_native, alert_region_tif, 0)
-        alert_region_json = OUTPUT_DIR / "alert_region_values.json"
+        alert_region_json = OUTPUT_DIR / "alert_region_values.bin"
         export_raw_values(alert_region_3857, alert_region_json, decimals=0)
         alert_region_values_filename = alert_region_json.name
     else:
@@ -421,7 +455,7 @@ def main():
 
         config = INDICATOR_CONFIG[indicator]
         png_path = OUTPUT_DIR / f"{indicator}_J{day}.png"
-        json_path = OUTPUT_DIR / f"{indicator}_J{day}_values.json"
+        json_path = OUTPUT_DIR / f"{indicator}_J{day}_values.bin"
 
         print(f"Rendu {indicator} J{day}...")
         data_native = load_raster_native(tif_path)
@@ -535,7 +569,7 @@ def main():
                     # pour un tooltip utile (jusqu'ici, ces 2 cartes n'avaient
                     # aucune valeur consultable au survol).
                     ens_3857, _ = reproject_array_to_webmercator(ens_native, ens_tif, np.nan)
-                    ens_json = OUTPUT_DIR / f"{indicator}_{card_key}_J{day}_values.json"
+                    ens_json = OUTPUT_DIR / f"{indicator}_{card_key}_J{day}_values.bin"
                     export_raw_values(ens_3857, ens_json)
                     cards[card_key] = {"png": ens_png.name, "values": ens_json.name, "unit": config["unit"]}
                 else:
@@ -550,7 +584,7 @@ def main():
                     iqr_native = np.where(country_mask_native > 0, iqr_native, np.nan)
                 iqr_3857, _ = reproject_array_to_webmercator(iqr_native, iqr_tif, np.nan)
                 iqr_png = OUTPUT_DIR / f"{indicator}_iqr_J{day}.png"
-                iqr_json = OUTPUT_DIR / f"{indicator}_iqr_J{day}_values.json"
+                iqr_json = OUTPUT_DIR / f"{indicator}_iqr_J{day}_values.bin"
                 # Discretise en 7 classes egales, palette Viridis -- plus
                 # lisible qu'un degrade continu mono-teinte (signale comme
                 # difficile a lire). Bornes calculees DYNAMIQUEMENT (le
@@ -585,7 +619,7 @@ def main():
         if hour_key:
             hour_tif = INPUT_DIR / f"{hour_key}_J{day}.tif"
             if hour_tif.exists():
-                hour_json = OUTPUT_DIR / f"{hour_key}_J{day}_values.json"
+                hour_json = OUTPUT_DIR / f"{hour_key}_J{day}_values.bin"
                 hour_data_3857, _ = reproject_to_webmercator(hour_tif)
                 export_raw_values(hour_data_3857, hour_json, decimals=0)
                 entry["hour_values"] = hour_json.name
