@@ -10,6 +10,21 @@
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet-image@0.4.0/leaflet-image.js"></script>
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Tooltips des cartes : Leaflet impose white-space:nowrap, donc un tooltip
+       long (ex. la liste "Avec :" d'un groupe de nombreuses regions) restait sur
+       une seule ligne et sortait de la carte -- ou disparaissait, le conteneur
+       de la carte coupant ce qui depasse. width:max-content donne au texte sa
+       largeur naturelle, plafonnee par --tooltip-max-width (fixee en JS selon la
+       place disponible a cote de la region survolee). */
+    .leaflet-tooltip.harmonisation-tooltip {
+      white-space: normal;
+      width: max-content;
+      max-width: var(--tooltip-max-width, 220px);
+      overflow-wrap: anywhere;
+      line-height: 1.35;
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -371,7 +386,21 @@
       const layerGroup = L.geoJSON(regionsGeoJSON, {
         style: (feature) => styleForFeature(feature, metric),
         onEachFeature: (feature, layer) => {
-          layer.bindTooltip(() => buildTooltip(feature, metric));
+          // Largeur max du tooltip = place disponible du cote ou Leaflet va
+          // l'ouvrir (direction 'auto' : a DROITE de l'ancre si elle est dans la
+          // moitie gauche de la carte, a GAUCHE sinon) -- il reste ainsi dans la
+          // carte. A enregistrer AVANT bindTooltip : les ecouteurs d'un meme
+          // evenement s'executent dans l'ordre d'enregistrement, et Leaflet
+          // mesure le tooltip a son ouverture (la largeur doit deja etre fixee).
+          layer.on('mouseover click', () => {
+            const container = map.getContainer();
+            const anchor = layer.getCenter ? layer.getCenter() : layer.getBounds().getCenter();
+            const x = map.latLngToContainerPoint(anchor).x;
+            const room = x < container.clientWidth / 2 ? container.clientWidth - x : x;
+            const maxWidth = Math.max(110, Math.min(360, Math.floor(room) - 32)); // -32 : padding, bordure, decalage et fleche du cadre Leaflet (le texte n'est pas seul a occuper de la place)
+            container.style.setProperty('--tooltip-max-width', `${maxWidth}px`);
+          });
+          layer.bindTooltip(() => buildTooltip(feature, metric), { className: 'harmonisation-tooltip' });
           layer.on('mouseover', () => layer.setStyle({ weight: 2 }));
           layer.on('mouseout', () => layer.setStyle(styleForFeature(feature, metric)));
         },
