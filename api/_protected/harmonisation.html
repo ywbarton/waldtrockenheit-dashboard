@@ -315,8 +315,13 @@
         if (size <= 1) {
           return `<b>${label}</b><br>${t('groupLabel')} ${value} — ${t('aloneLabel')}`;
         }
+        // Cantons compares APRES normalisation : regionStats garde le nom brut
+        // de l'API ("Wallis", "Waadt"...) alors que le GeoJSON porte le code a
+        // 2 lettres ("VS", "VD") -- sans normalisation, la comparaison ne
+        // correspondait jamais et la liste "Avec :" restait vide.
+        const thisCanton = normCanton(feature.properties.canton);
         const teammates = Object.entries(regionStats)
-          .filter(([rid, s]) => s.canton === feature.properties.canton && s[currentStratum]?.cluster_id === value
+          .filter(([rid, s]) => normCanton(s.canton) === thisCanton && s[currentStratum]?.cluster_id === value
             && rid !== String(feature.properties.region_id))
           .map(([rid]) => regionNameById(rid));
         return `<b>${label}</b><br>${t('groupLabel')} ${value}<br>${t('withLabel')} ${teammates.join(', ')}`;
