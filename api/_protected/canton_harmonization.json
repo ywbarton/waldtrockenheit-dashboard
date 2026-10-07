@@ -119,9 +119,9 @@
         "n_clusters_proposed": 1
       },
       "high_levels": {
-        "n_active_days": 427,
-        "active_days_pct_of_weekdays": 36.0,
-        "concordance_pct": 41.7,
+        "n_active_days": 426,
+        "active_days_pct_of_weekdays": 35.9,
+        "concordance_pct": 41.8,
         "n_clusters_proposed": 2
       }
     },
@@ -130,13 +130,13 @@
       "all_levels": {
         "n_active_days": 1661,
         "active_days_pct_of_weekdays": 139.9,
-        "concordance_pct": 91.0,
+        "concordance_pct": 90.9,
         "n_clusters_proposed": 1
       },
       "high_levels": {
         "n_active_days": 264,
         "active_days_pct_of_weekdays": 22.2,
-        "concordance_pct": 58.7,
+        "concordance_pct": 58.3,
         "n_clusters_proposed": 2
       }
     },

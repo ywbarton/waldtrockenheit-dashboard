@@ -121251,7 +121251,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2100,Nordtessin (TI),Nordtessin (TI),Haut Tessin (TI),Alto Ticino (TI),Northern Ticino (TI),Tessin,3,2026-10-04,True,False
 2100,Nordtessin (TI),Nordtessin (TI),Haut Tessin (TI),Alto Ticino (TI),Northern Ticino (TI),Tessin,3,2026-10-05,True,False
 2100,Nordtessin (TI),Nordtessin (TI),Haut Tessin (TI),Alto Ticino (TI),Northern Ticino (TI),Tessin,3,2026-10-06,True,False
-2100,Nordtessin (TI),Nordtessin (TI),Haut Tessin (TI),Alto Ticino (TI),Northern Ticino (TI),Tessin,3,2026-10-07,True,False
+2100,Nordtessin (TI),Nordtessin (TI),Haut Tessin (TI),Alto Ticino (TI),Northern Ticino (TI),Tessin,2,2026-10-07,True,True
 333,Nördlich Brienzersee (BE),Nördlich Brienzersee (BE),Brienzersee nord (BE),Brienzersee nord (BE),Nördlich Brienzersee (BE),Bern,3,2022-03-22,True,
 333,Nördlich Brienzersee (BE),Nördlich Brienzersee (BE),Brienzersee nord (BE),Brienzersee nord (BE),Nördlich Brienzersee (BE),Bern,3,2022-03-23,True,False
 333,Nördlich Brienzersee (BE),Nördlich Brienzersee (BE),Brienzersee nord (BE),Brienzersee nord (BE),Nördlich Brienzersee (BE),Bern,3,2022-03-24,True,False
@@ -156132,7 +156132,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1608,Rheintal (SG),Rheintal (SG),Vallée du Rhin (SG,Valle del Reno (SG,Rheintal (SG),St. Gallen,3,2026-10-04,True,False
 1608,Rheintal (SG),Rheintal (SG),Vallée du Rhin (SG,Valle del Reno (SG,Rheintal (SG),St. Gallen,3,2026-10-05,True,False
 1608,Rheintal (SG),Rheintal (SG),Vallée du Rhin (SG,Valle del Reno (SG,Rheintal (SG),St. Gallen,3,2026-10-06,True,False
-1608,Rheintal (SG),Rheintal (SG),Vallée du Rhin (SG,Valle del Reno (SG,Rheintal (SG),St. Gallen,3,2026-10-07,True,False
+1608,Rheintal (SG),Rheintal (SG),Vallée du Rhin (SG,Valle del Reno (SG,Rheintal (SG),St. Gallen,4,2026-10-07,True,True
 1006,Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Graubünden,1,2022-03-22,True,
 1006,Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Graubünden,1,2022-03-23,True,False
 1006,Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Graubünden,1,2022-03-24,True,False
@@ -224233,7 +224233,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2302,Waadtländische Alpen (VD),Waadtländische Alpen (VD),Alpes vaudoises (VD),Alpi vodesi (VD),Vaudoises Alps (VD),Waadt,3,2026-10-04,True,False
 2302,Waadtländische Alpen (VD),Waadtländische Alpen (VD),Alpes vaudoises (VD),Alpi vodesi (VD),Vaudoises Alps (VD),Waadt,3,2026-10-05,True,False
 2302,Waadtländische Alpen (VD),Waadtländische Alpen (VD),Alpes vaudoises (VD),Alpi vodesi (VD),Vaudoises Alps (VD),Waadt,3,2026-10-06,True,False
-2302,Waadtländische Alpen (VD),Waadtländische Alpen (VD),Alpes vaudoises (VD),Alpi vodesi (VD),Vaudoises Alps (VD),Waadt,3,2026-10-07,True,False
+2302,Waadtländische Alpen (VD),Waadtländische Alpen (VD),Alpes vaudoises (VD),Alpi vodesi (VD),Vaudoises Alps (VD),Waadt,2,2026-10-07,True,True
 2301,Waadtländisches Mittelland (VD),Waadtländisches Mittelland (VD),Plateau vaudois (VD),Pianura vodese (VD),Plateau vaudois (VD),Waadt,2,2022-03-22,True,
 2301,Waadtländisches Mittelland (VD),Waadtländisches Mittelland (VD),Plateau vaudois (VD),Pianura vodese (VD),Plateau vaudois (VD),Waadt,2,2022-03-23,True,False
 2301,Waadtländisches Mittelland (VD),Waadtländisches Mittelland (VD),Plateau vaudois (VD),Pianura vodese (VD),Plateau vaudois (VD),Waadt,2,2022-03-24,True,False
@@ -225894,7 +225894,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2301,Waadtländisches Mittelland (VD),Waadtländisches Mittelland (VD),Plateau vaudois (VD),Pianura vodese (VD),Plateau vaudois (VD),Waadt,3,2026-10-04,True,False
 2301,Waadtländisches Mittelland (VD),Waadtländisches Mittelland (VD),Plateau vaudois (VD),Pianura vodese (VD),Plateau vaudois (VD),Waadt,3,2026-10-05,True,False
 2301,Waadtländisches Mittelland (VD),Waadtländisches Mittelland (VD),Plateau vaudois (VD),Pianura vodese (VD),Plateau vaudois (VD),Waadt,3,2026-10-06,True,False
-2301,Waadtländisches Mittelland (VD),Waadtländisches Mittelland (VD),Plateau vaudois (VD),Pianura vodese (VD),Plateau vaudois (VD),Waadt,3,2026-10-07,True,False
+2301,Waadtländisches Mittelland (VD),Waadtländisches Mittelland (VD),Plateau vaudois (VD),Pianura vodese (VD),Plateau vaudois (VD),Waadt,2,2026-10-07,True,True
 1605,Walensee (SG),Walensee (SG),Lac de Walenstadt (SG),Lago di Walsenstadt (SG),Lake Walsenstadt (SG),St. Gallen,3,2022-03-22,True,
 1605,Walensee (SG),Walensee (SG),Lac de Walenstadt (SG),Lago di Walsenstadt (SG),Lake Walsenstadt (SG),St. Gallen,3,2022-03-23,True,False
 1605,Walensee (SG),Walensee (SG),Lac de Walenstadt (SG),Lago di Walsenstadt (SG),Lake Walsenstadt (SG),St. Gallen,3,2022-03-24,True,False
@@ -229216,7 +229216,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1606,Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),St. Gallen,3,2026-10-04,True,False
 1606,Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),St. Gallen,3,2026-10-05,True,False
 1606,Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),St. Gallen,3,2026-10-06,True,False
-1606,Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),St. Gallen,3,2026-10-07,True,False
+1606,Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),St. Gallen,4,2026-10-07,True,True
 1600,Wil (SG),Wil (SG),Wil (SG),Wil (SG),Wil (SG),St. Gallen,2,2022-03-22,True,
 1600,Wil (SG),Wil (SG),Wil (SG),Wil (SG),Wil (SG),St. Gallen,2,2022-03-23,True,False
 1600,Wil (SG),Wil (SG),Wil (SG),Wil (SG),Wil (SG),St. Gallen,2,2022-03-24,True,False
@@ -234199,7 +234199,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2101,Zentraltessin (TI),Zentraltessin (TI),Tessin central (TI),Ticino centrale (TI),Central Ticino (TI),Tessin,2,2026-10-04,True,False
 2101,Zentraltessin (TI),Zentraltessin (TI),Tessin central (TI),Ticino centrale (TI),Central Ticino (TI),Tessin,3,2026-10-05,True,True
 2101,Zentraltessin (TI),Zentraltessin (TI),Tessin central (TI),Ticino centrale (TI),Central Ticino (TI),Tessin,3,2026-10-06,True,False
-2101,Zentraltessin (TI),Zentraltessin (TI),Tessin central (TI),Ticino centrale (TI),Central Ticino (TI),Tessin,3,2026-10-07,True,False
+2101,Zentraltessin (TI),Zentraltessin (TI),Tessin central (TI),Ticino centrale (TI),Central Ticino (TI),Tessin,1,2026-10-07,True,True
 1014,Zernez (GR),Zernez (GR),Zernez (GR),Zernez (GR),Zernez (GR),Graubünden,2,2022-03-22,True,
 1014,Zernez (GR),Zernez (GR),Zernez (GR),Zernez (GR),Zernez (GR),Graubünden,2,2022-03-23,True,False
 1014,Zernez (GR),Zernez (GR),Zernez (GR),Zernez (GR),Zernez (GR),Graubünden,2,2022-03-24,True,False
