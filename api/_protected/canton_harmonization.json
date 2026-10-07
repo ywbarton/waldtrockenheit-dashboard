@@ -1,6 +1,6 @@
 {
   "meta": {
-    "data_as_of": "2026-10-06",
+    "data_as_of": "2026-10-07",
     "n_cantons_analyzed": 10,
     "high_level_min": 3
   },
@@ -8,23 +8,23 @@
     "Bern": {
       "n_regions": 48,
       "all_levels": {
-        "n_active_days": 1659,
-        "active_days_pct_of_weekdays": 139.9,
+        "n_active_days": 1660,
+        "active_days_pct_of_weekdays": 139.8,
         "concordance_pct": 84.4,
         "n_clusters_proposed": 1
       },
       "high_levels": {
-        "n_active_days": 267,
-        "active_days_pct_of_weekdays": 22.5,
-        "concordance_pct": 40.4,
+        "n_active_days": 268,
+        "active_days_pct_of_weekdays": 22.6,
+        "concordance_pct": 40.3,
         "n_clusters_proposed": 4
       }
     },
     "Freiburg": {
       "n_regions": 7,
       "all_levels": {
-        "n_active_days": 1660,
-        "active_days_pct_of_weekdays": 140.0,
+        "n_active_days": 1661,
+        "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 95.5,
         "n_clusters_proposed": 1
       },
@@ -38,13 +38,13 @@
     "Graubünden": {
       "n_regions": 20,
       "all_levels": {
-        "n_active_days": 1657,
+        "n_active_days": 1658,
         "active_days_pct_of_weekdays": 139.7,
         "concordance_pct": 22.9,
         "n_clusters_proposed": 9
       },
       "high_levels": {
-        "n_active_days": 656,
+        "n_active_days": 657,
         "active_days_pct_of_weekdays": 55.3,
         "concordance_pct": 1.4,
         "n_clusters_proposed": 13
@@ -53,14 +53,14 @@
     "Jura": {
       "n_regions": 3,
       "all_levels": {
-        "n_active_days": 1660,
-        "active_days_pct_of_weekdays": 140.0,
+        "n_active_days": 1661,
+        "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 99.6,
         "n_clusters_proposed": 1
       },
       "high_levels": {
-        "n_active_days": 215,
-        "active_days_pct_of_weekdays": 18.1,
+        "n_active_days": 216,
+        "active_days_pct_of_weekdays": 18.2,
         "concordance_pct": 99.1,
         "n_clusters_proposed": 1
       }
@@ -68,8 +68,8 @@
     "Neuenburg": {
       "n_regions": 4,
       "all_levels": {
-        "n_active_days": 1660,
-        "active_days_pct_of_weekdays": 140.0,
+        "n_active_days": 1661,
+        "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 92.4,
         "n_clusters_proposed": 1
       },
@@ -83,74 +83,74 @@
     "Solothurn": {
       "n_regions": 6,
       "all_levels": {
-        "n_active_days": 1660,
-        "active_days_pct_of_weekdays": 140.0,
+        "n_active_days": 1661,
+        "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 96.8,
         "n_clusters_proposed": 1
       },
       "high_levels": {
-        "n_active_days": 268,
-        "active_days_pct_of_weekdays": 22.6,
-        "concordance_pct": 81.3,
+        "n_active_days": 269,
+        "active_days_pct_of_weekdays": 22.7,
+        "concordance_pct": 81.4,
         "n_clusters_proposed": 1
       }
     },
     "St. Gallen": {
       "n_regions": 9,
       "all_levels": {
-        "n_active_days": 1659,
-        "active_days_pct_of_weekdays": 139.9,
+        "n_active_days": 1660,
+        "active_days_pct_of_weekdays": 139.8,
         "concordance_pct": 76.1,
         "n_clusters_proposed": 1
       },
       "high_levels": {
-        "n_active_days": 308,
+        "n_active_days": 309,
         "active_days_pct_of_weekdays": 26.0,
-        "concordance_pct": 60.7,
+        "concordance_pct": 60.5,
         "n_clusters_proposed": 2
       }
     },
     "Tessin": {
       "n_regions": 3,
       "all_levels": {
-        "n_active_days": 1660,
-        "active_days_pct_of_weekdays": 140.0,
-        "concordance_pct": 78.4,
+        "n_active_days": 1661,
+        "active_days_pct_of_weekdays": 139.9,
+        "concordance_pct": 78.3,
         "n_clusters_proposed": 1
       },
       "high_levels": {
-        "n_active_days": 426,
-        "active_days_pct_of_weekdays": 35.9,
-        "concordance_pct": 41.8,
+        "n_active_days": 427,
+        "active_days_pct_of_weekdays": 36.0,
+        "concordance_pct": 41.7,
         "n_clusters_proposed": 2
       }
     },
     "Waadt": {
       "n_regions": 3,
       "all_levels": {
-        "n_active_days": 1660,
-        "active_days_pct_of_weekdays": 140.0,
+        "n_active_days": 1661,
+        "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 91.0,
         "n_clusters_proposed": 1
       },
       "high_levels": {
-        "n_active_days": 263,
+        "n_active_days": 264,
         "active_days_pct_of_weekdays": 22.2,
-        "concordance_pct": 58.6,
+        "concordance_pct": 58.7,
         "n_clusters_proposed": 2
       }
     },
     "Wallis": {
       "n_regions": 23,
       "all_levels": {
-        "n_active_days": 1659,
-        "active_days_pct_of_weekdays": 139.9,
+        "n_active_days": 1660,
+        "active_days_pct_of_weekdays": 139.8,
         "concordance_pct": 44.2,
         "n_clusters_proposed": 5
       },
       "high_levels": {
-        "n_active_days": 731,
-        "active_days_pct_of_weekdays": 61.6,
+        "n_active_days": 732,
+        "active_days_pct_of_weekdays": 61.7,
         "concordance_pct": 0.8,
         "n_clusters_proposed": 11
       }
@@ -161,1386 +161,1638 @@
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "302": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "303": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "304": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "305": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "306": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "307": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "308": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "309": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "310": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "311": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 19
+        "cluster_size": 19,
+        "color_idx": 0
       }
     },
     "312": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "313": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 19
+        "cluster_size": 19,
+        "color_idx": 0
       }
     },
     "314": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "315": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "316": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "317": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "318": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 3,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 1
       }
     },
     "319": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 3,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 1
       }
     },
     "320": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 19
+        "cluster_size": 19,
+        "color_idx": 0
       }
     },
     "321": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 19
+        "cluster_size": 19,
+        "color_idx": 0
       }
     },
     "322": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 19
+        "cluster_size": 19,
+        "color_idx": 0
       }
     },
     "323": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 19
+        "cluster_size": 19,
+        "color_idx": 0
       }
     },
     "324": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 3,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 1
       }
     },
     "325": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 19
+        "cluster_size": 19,
+        "color_idx": 0
       }
     },
     "326": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 19
+        "cluster_size": 19,
+        "color_idx": 0
       }
     },
     "327": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 19
+        "cluster_size": 19,
+        "color_idx": 0
       }
     },
     "328": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 4,
-        "cluster_size": 1
+        "cluster_size": 1,
+        "color_idx": 1
       }
     },
     "329": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 19
+        "cluster_size": 19,
+        "color_idx": 0
       }
     },
     "330": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 19
+        "cluster_size": 19,
+        "color_idx": 0
       }
     },
     "331": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "332": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 19
+        "cluster_size": 19,
+        "color_idx": 0
       }
     },
     "333": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "334": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "335": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 3,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 1
       }
     },
     "336": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "337": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 19
+        "cluster_size": 19,
+        "color_idx": 0
       }
     },
     "338": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 19
+        "cluster_size": 19,
+        "color_idx": 0
       }
     },
     "339": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "340": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 19
+        "cluster_size": 19,
+        "color_idx": 0
       }
     },
     "341": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 19
+        "cluster_size": 19,
+        "color_idx": 0
       }
     },
     "342": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 19
+        "cluster_size": 19,
+        "color_idx": 0
       }
     },
     "343": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 19
+        "cluster_size": 19,
+        "color_idx": 0
       }
     },
     "344": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "345": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "346": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "347": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 24
+        "cluster_size": 24,
+        "color_idx": 2
       }
     },
     "350": {
       "canton": "Bern",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 48
+        "cluster_size": 48,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 19
+        "cluster_size": 19,
+        "color_idx": 0
       }
     },
     "700": {
       "canton": "Freiburg",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 7
+        "cluster_size": 7,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 7
+        "cluster_size": 7,
+        "color_idx": 3
       }
     },
     "701": {
       "canton": "Freiburg",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 7
+        "cluster_size": 7,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 7
+        "cluster_size": 7,
+        "color_idx": 3
       }
     },
     "702": {
       "canton": "Freiburg",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 7
+        "cluster_size": 7,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 7
+        "cluster_size": 7,
+        "color_idx": 3
       }
     },
     "703": {
       "canton": "Freiburg",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 7
+        "cluster_size": 7,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 7
+        "cluster_size": 7,
+        "color_idx": 3
       }
     },
     "704": {
       "canton": "Freiburg",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 7
+        "cluster_size": 7,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 7
+        "cluster_size": 7,
+        "color_idx": 3
       }
     },
     "705": {
       "canton": "Freiburg",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 7
+        "cluster_size": 7,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 7
+        "cluster_size": 7,
+        "color_idx": 3
       }
     },
     "706": {
       "canton": "Freiburg",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 7
+        "cluster_size": 7,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 7
+        "cluster_size": 7,
+        "color_idx": 3
       }
     },
     "1000": {
       "canton": "Graubünden",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 5
+        "cluster_size": 5,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 1
       }
     },
     "1001": {
       "canton": "Graubünden",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 5
+        "cluster_size": 5,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 2
       }
     },
     "1002": {
       "canton": "Graubünden",
       "all_levels": {
         "cluster_id": 2,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 3,
-        "cluster_size": 1
+        "cluster_size": 1,
+        "color_idx": 1
       }
     },
     "1003": {
       "canton": "Graubünden",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 5
+        "cluster_size": 5,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 2
       }
     },
     "1004": {
       "canton": "Graubünden",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 5
+        "cluster_size": 5,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 1
       }
     },
     "1005": {
       "canton": "Graubünden",
       "all_levels": {
         "cluster_id": 3,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 3
       },
       "high_levels": {
         "cluster_id": 4,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 0
       }
     },
     "1006": {
       "canton": "Graubünden",
       "all_levels": {
         "cluster_id": 4,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 5,
-        "cluster_size": 1
+        "cluster_size": 1,
+        "color_idx": 2
       }
     },
     "1007": {
       "canton": "Graubünden",
       "all_levels": {
         "cluster_id": 3,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 3
       },
       "high_levels": {
         "cluster_id": 4,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 0
       }
     },
     "1008": {
       "canton": "Graubünden",
       "all_levels": {
         "cluster_id": 3,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 3
       },
       "high_levels": {
         "cluster_id": 4,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 0
       }
     },
     "1009": {
       "canton": "Graubünden",
       "all_levels": {
         "cluster_id": 5,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 6,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 1
       }
     },
     "1010": {
       "canton": "Graubünden",
       "all_levels": {
         "cluster_id": 5,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 6,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 1
       }
     },
     "1011": {
       "canton": "Graubünden",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 5
+        "cluster_size": 5,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 1
       }
     },
     "1012": {
       "canton": "Graubünden",
       "all_levels": {
         "cluster_id": 6,
-        "cluster_size": 1
+        "cluster_size": 1,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 7,
-        "cluster_size": 1
+        "cluster_size": 1,
+        "color_idx": 2
       }
     },
     "1013": {
       "canton": "Graubünden",
       "all_levels": {
         "cluster_id": 7,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 8,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 0
       }
     },
     "1014": {
       "canton": "Graubünden",
       "all_levels": {
         "cluster_id": 7,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 8,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 0
       }
     },
     "1015": {
       "canton": "Graubünden",
       "all_levels": {
         "cluster_id": 2,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 9,
-        "cluster_size": 1
+        "cluster_size": 1,
+        "color_idx": 2
       }
     },
     "1016": {
       "canton": "Graubünden",
       "all_levels": {
         "cluster_id": 4,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 10,
-        "cluster_size": 1
+        "cluster_size": 1,
+        "color_idx": 1
       }
     },
     "1017": {
       "canton": "Graubünden",
       "all_levels": {
         "cluster_id": 8,
-        "cluster_size": 1
+        "cluster_size": 1,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 11,
-        "cluster_size": 1
+        "cluster_size": 1,
+        "color_idx": 0
       }
     },
     "1018": {
       "canton": "Graubünden",
       "all_levels": {
         "cluster_id": 7,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 12,
-        "cluster_size": 1
+        "cluster_size": 1,
+        "color_idx": 1
       }
     },
     "1019": {
       "canton": "Graubünden",
       "all_levels": {
         "cluster_id": 9,
-        "cluster_size": 1
+        "cluster_size": 1,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 13,
-        "cluster_size": 1
+        "cluster_size": 1,
+        "color_idx": 1
       }
     },
     "1100": {
       "canton": "Jura",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 3
       }
     },
     "1101": {
       "canton": "Jura",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 3
       }
     },
     "1102": {
       "canton": "Jura",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 3
       }
     },
     "1300": {
       "canton": "Neuenburg",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 1
+        "cluster_size": 1,
+        "color_idx": 2
       }
     },
     "1301": {
       "canton": "Neuenburg",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 0
       }
     },
     "1302": {
       "canton": "Neuenburg",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 0
       }
     },
     "1303": {
       "canton": "Neuenburg",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 0
       }
     },
     "1800": {
       "canton": "Solothurn",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 6
+        "cluster_size": 6,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 6
+        "cluster_size": 6,
+        "color_idx": 2
       }
     },
     "1801": {
       "canton": "Solothurn",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 6
+        "cluster_size": 6,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 6
+        "cluster_size": 6,
+        "color_idx": 2
       }
     },
     "1802": {
       "canton": "Solothurn",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 6
+        "cluster_size": 6,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 6
+        "cluster_size": 6,
+        "color_idx": 2
       }
     },
     "1803": {
       "canton": "Solothurn",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 6
+        "cluster_size": 6,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 6
+        "cluster_size": 6,
+        "color_idx": 2
       }
     },
     "1804": {
       "canton": "Solothurn",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 6
+        "cluster_size": 6,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 6
+        "cluster_size": 6,
+        "color_idx": 2
       }
     },
     "1805": {
       "canton": "Solothurn",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 6
+        "cluster_size": 6,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 6
+        "cluster_size": 6,
+        "color_idx": 2
       }
     },
     "1600": {
       "canton": "St. Gallen",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 9
+        "cluster_size": 9,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 5
+        "cluster_size": 5,
+        "color_idx": 1
       }
     },
     "1601": {
       "canton": "St. Gallen",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 9
+        "cluster_size": 9,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 5
+        "cluster_size": 5,
+        "color_idx": 1
       }
     },
     "1602": {
       "canton": "St. Gallen",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 9
+        "cluster_size": 9,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 5
+        "cluster_size": 5,
+        "color_idx": 1
       }
     },
     "1603": {
       "canton": "St. Gallen",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 9
+        "cluster_size": 9,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 5
+        "cluster_size": 5,
+        "color_idx": 1
       }
     },
     "1604": {
       "canton": "St. Gallen",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 9
+        "cluster_size": 9,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 5
+        "cluster_size": 5,
+        "color_idx": 1
       }
     },
     "1605": {
       "canton": "St. Gallen",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 9
+        "cluster_size": 9,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 0
       }
     },
     "1606": {
       "canton": "St. Gallen",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 9
+        "cluster_size": 9,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 0
       }
     },
     "1607": {
       "canton": "St. Gallen",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 9
+        "cluster_size": 9,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 0
       }
     },
     "1608": {
       "canton": "St. Gallen",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 9
+        "cluster_size": 9,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 0
       }
     },
     "2100": {
       "canton": "Tessin",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 1
+        "cluster_size": 1,
+        "color_idx": 0
       }
     },
     "2101": {
       "canton": "Tessin",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 2
       }
     },
     "2102": {
       "canton": "Tessin",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 2
       }
     },
     "2300": {
       "canton": "Waadt",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 1
+        "cluster_size": 1,
+        "color_idx": 3
       }
     },
     "2301": {
       "canton": "Waadt",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 1
       }
     },
     "2302": {
       "canton": "Waadt",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 1
       }
     },
     "2420": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 1
       }
     },
     "2421": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 2,
-        "cluster_size": 1
+        "cluster_size": 1,
+        "color_idx": 0
       }
     },
     "2422": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 3,
-        "cluster_size": 1
+        "cluster_size": 1,
+        "color_idx": 3
       }
     },
     "2423": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 2,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 4,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 2
       }
     },
     "2424": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 3,
-        "cluster_size": 8
+        "cluster_size": 8,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 5,
-        "cluster_size": 1
+        "cluster_size": 1,
+        "color_idx": 1
       }
     },
     "2425": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 2,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 4,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 2
       }
     },
     "2426": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 3,
-        "cluster_size": 8
+        "cluster_size": 8,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 6,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 0
       }
     },
     "2427": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 3,
-        "cluster_size": 8
+        "cluster_size": 8,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 6,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 0
       }
     },
     "2428": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 3,
-        "cluster_size": 8
+        "cluster_size": 8,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 7,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 1
       }
     },
     "2429": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 1,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 1,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 1
       }
     },
     "2430": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 2,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 4,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 2
       }
     },
     "2431": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 4,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 8,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 0
       }
     },
     "2432": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 2,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 4,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 2
       }
     },
     "2433": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 3,
-        "cluster_size": 8
+        "cluster_size": 8,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 7,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 1
       }
     },
     "2434": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 3,
-        "cluster_size": 8
+        "cluster_size": 8,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 7,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 1
       }
     },
     "2435": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 4,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 8,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 0
       }
     },
     "2436": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 4,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 8,
-        "cluster_size": 3
+        "cluster_size": 3,
+        "color_idx": 0
       }
     },
     "2437": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 3,
-        "cluster_size": 8
+        "cluster_size": 8,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 9,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 3
       }
     },
     "2438": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 3,
-        "cluster_size": 8
+        "cluster_size": 8,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 9,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 3
       }
     },
     "2439": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 5,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 10,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 2
       }
     },
     "2440": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 5,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 10,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 2
       }
     },
     "2441": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 5,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 11,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 0
       }
     },
     "2442": {
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 5,
-        "cluster_size": 4
+        "cluster_size": 4,
+        "color_idx": 0
       },
       "high_levels": {
         "cluster_id": 11,
-        "cluster_size": 2
+        "cluster_size": 2,
+        "color_idx": 0
       }
     }
   }
