@@ -48,7 +48,11 @@ Regroupement objectif par region (dans regions{} de chaque canton) :
                           ne fait aucun sens pour proposer un decoupage
                           administratif alternatif.
 
-Sortie : public/data/processed/canton_harmonization.json
+COULEURS DE LA CARTE DES GROUPES : chaque region recoit aussi un indice
+"color_idx" (par categorie) calcule par coloration de graphe -- deux groupes
+limitrophes, meme de cantons differents, n'ont jamais le meme indice.
+
+Sortie : api/_protected/canton_harmonization.json
 """
 
 import datetime as dt
@@ -234,6 +238,93 @@ def compute_stratum_stats(wide_active: pd.DataFrame, total_weekdays: int, connec
     }
 
 
+def assign_group_colors(region_results: dict, geometries: dict) -> dict:
+    """
+    Attribue a chaque groupe propose (canton, cluster_id) un indice de couleur
+    "color_idx", de sorte que DEUX GROUPES LIMITROPHES N'AIENT JAMAIS LA MEME
+    COULEUR -- y compris de part et d'autre d'une frontiere cantonale (le
+    clustering est independant par canton : sans cette etape, le groupe n°1
+    de deux cantons voisins se retrouvait souvent de la meme couleur, ce qui
+    donnait l'impression trompeuse d'un groupe commun).
+
+    Probleme de coloration de graphe (noeuds = groupes, aretes = groupes dont
+    au moins deux regions se touchent), resolu par l'heuristique DSATUR : tres
+    efficace sur des graphes planaires comme celui-ci (4 a 5 couleurs en
+    pratique). Les couleurs sont calculees separement pour chaque categorie
+    (all_levels / high_levels), dont les regroupements different.
+
+    Ecrit region_results[region_id][stratum]["color_idx"] (modifie en place).
+    Retourne {stratum: nombre de couleurs utilisees}.
+    """
+    # Memes cles que region_results (str(int(region_id))) et meme tolerance
+    # geometrique que build_connectivity (reprojection EPSG:2056 -> 4326).
+    raw = {}
+    for key, geom in geometries.items():
+        try:
+            raw[str(int(float(key)))] = geom
+        except (TypeError, ValueError):
+            continue
+    buffered = {rid: geom.buffer(ADJACENCY_BUFFER_DEG) for rid, geom in raw.items()}
+
+    colors_used = {}
+    for stratum in ("all_levels", "high_levels"):
+        region_group = {}
+        for rid, entry in region_results.items():
+            stats = entry.get(stratum)
+            if stats is not None:
+                region_group[rid] = (entry["canton"], stats["cluster_id"])
+        if not region_group:
+            continue
+
+        groups = sorted(set(region_group.values()))
+        neighbors = {g: set() for g in groups}
+        rids = sorted(region_group)
+        n_without_geometry = 0
+        for i, rid_i in enumerate(rids):
+            if rid_i not in buffered:
+                n_without_geometry += 1
+                continue
+            for rid_j in rids[i + 1:]:
+                gi, gj = region_group[rid_i], region_group[rid_j]
+                if gi == gj or gj in neighbors[gi] or rid_j not in raw:
+                    continue
+                if buffered[rid_i].intersects(raw[rid_j]):
+                    neighbors[gi].add(gj)
+                    neighbors[gj].add(gi)
+        if n_without_geometry:
+            print(f"  ATTENTION ({stratum}) : {n_without_geometry} region(s) sans geometrie -- aucune contrainte de couleur pour elles.")
+
+        # DSATUR : on colorie en priorite le groupe dont les voisins deja
+        # coloris utilisent le plus de couleurs differentes (puis le plus de
+        # voisins) ; ordre deterministe pour des resultats reproductibles.
+        order = {g: n for n, g in enumerate(groups)}
+        color_of = {}
+        uncolored = set(groups)
+        while uncolored:
+            def priority(g):
+                taken = {color_of[n] for n in neighbors[g] if n in color_of}
+                return (len(taken), len(neighbors[g]), -order[g])
+            chosen = max(uncolored, key=priority)
+            taken = {color_of[n] for n in neighbors[chosen] if n in color_of}
+            color = 0
+            while color in taken:
+                color += 1
+            color_of[chosen] = color
+            uncolored.remove(chosen)
+
+        # Verification : aucune arete ne doit relier deux groupes de meme couleur.
+        for g, ns in neighbors.items():
+            for n in ns:
+                assert color_of[g] != color_of[n], f"Conflit de couleur entre {g} et {n} ({stratum})"
+
+        for rid, g in region_group.items():
+            region_results[rid][stratum]["color_idx"] = color_of[g]
+        colors_used[stratum] = max(color_of.values()) + 1
+        n_edges = sum(len(ns) for ns in neighbors.values()) // 2
+        print(f"  Coloration des groupes ({stratum}) : {len(groups)} groupes, {n_edges} paires limitrophes, {colors_used[stratum]} couleurs.")
+    return colors_used
+
+
 def compute_canton_stats(df: pd.DataFrame) -> tuple[dict, dict]:
     """Calcule les metriques par canton ET par region, stratifiees en 2
     categories (all_levels / high_levels). df doit contenir au minimum
@@ -295,6 +386,7 @@ def compute_canton_stats(df: pd.DataFrame) -> tuple[dict, dict]:
                     entry[stratum_name] = None
             region_results[str(int(region_id))] = entry
 
+    assign_group_colors(region_results, geometries)
     return canton_results, region_results
 
 

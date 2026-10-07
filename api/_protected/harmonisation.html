@@ -93,7 +93,7 @@
         dataUnavailable: 'Daten nicht verfügbar.',
         dataDate: 'Datenstand:',
         groupLabel: 'Gruppe', aloneLabel: 'allein (keine Fusion vorgeschlagen)', withLabel: 'Mit:',
-        clusterLegendNote: 'Gleiche Farbe = gleiche vorgeschlagene Gruppe (Farben nicht zwischen Kantonen vergleichbar).',
+        clusterLegendNote: 'Benachbarte Gruppen: immer verschiedene Farben (anderswo wiederverwendet).',
         mapExportError: 'Kartenexport nicht möglich (evtl. CORS-Einschränkung der Hintergrundkarte).',
         footerSource: 'Datenquelle: eigene Analyse auf Basis der API waldbrandgefahr.ch (inoffiziell) | Warnregionen: © Bundesamt für Umwelt (BAFU), geo.admin.ch | Kartenhintergrund: © swisstopo | Kartografie: Leaflet',
         footerDisclaimer: 'Diese Analyse ist ein persönliches, exploratives Werkzeug — keine offizielle Publikation des BAFU.',
@@ -111,7 +111,7 @@
         dataUnavailable: 'Données indisponibles.',
         dataDate: 'Données au :',
         groupLabel: 'Groupe', aloneLabel: 'seule (aucune fusion proposée)', withLabel: 'Avec :',
-        clusterLegendNote: "Même couleur = même groupe proposé (couleurs non comparables entre cantons).",
+        clusterLegendNote: "Groupes voisins : couleurs toujours différentes (réutilisées plus loin).",
         mapExportError: "Export de la carte impossible (probablement une restriction CORS du fond de carte).",
         footerSource: "Source des données : analyse propre basée sur l'API waldbrandgefahr.ch (non officielle) | Régions d'alerte : © Office fédéral de l'environnement (OFEV), geo.admin.ch | Fond de carte : © swisstopo | Cartographie : Leaflet",
         footerDisclaimer: "Cette analyse est un outil personnel et exploratoire — elle ne constitue pas une publication officielle de l'OFEV.",
@@ -129,7 +129,7 @@
         dataUnavailable: 'Dati non disponibili.',
         dataDate: 'Dati aggiornati al:',
         groupLabel: 'Gruppo', aloneLabel: 'da sola (nessuna fusione proposta)', withLabel: 'Con:',
-        clusterLegendNote: 'Stesso colore = stesso gruppo proposto (colori non comparabili tra cantoni).',
+        clusterLegendNote: 'Gruppi confinanti: colori sempre diversi (riutilizzati altrove).',
         mapExportError: 'Esportazione mappa non riuscita (probabile restrizione CORS dello sfondo).',
         footerSource: "Fonte dei dati: analisi propria basata sull'API waldbrandgefahr.ch (non ufficiale) | Regioni di allerta: © Ufficio federale dell'ambiente (UFAM), geo.admin.ch | Sfondo mappa: © swisstopo | Cartografia: Leaflet",
         footerDisclaimer: "Questa analisi è uno strumento personale ed esplorativo — non è una pubblicazione ufficiale dell'UFAM.",
@@ -147,7 +147,7 @@
         dataUnavailable: 'Data unavailable.',
         dataDate: 'Data as of:',
         groupLabel: 'Group', aloneLabel: 'alone (no merge proposed)', withLabel: 'With:',
-        clusterLegendNote: 'Same color = same proposed group (colors not comparable across cantons).',
+        clusterLegendNote: 'Neighboring groups: always different colors (reused elsewhere).',
         mapExportError: 'Map export failed (likely a CORS restriction on the basemap).',
         footerSource: 'Data source: own analysis based on the waldbrandgefahr.ch API (unofficial) | Warning regions: © Federal Office for the Environment (FOEN), geo.admin.ch | Basemap: © swisstopo | Mapping: Leaflet',
         footerDisclaimer: 'This analysis is a personal, exploratory tool — it is not an official FOEN publication.',
@@ -233,25 +233,36 @@
         ],
         format: (v) => v === null ? 'n/d' : `${v.toFixed(1)}%` },
       { key: 'cluster_id', perRegion: true, categorical: true, mapId: 'map-cluster', legendId: 'legend-cluster', titleId: 'map-title-cluster', titleKey: 'titleCluster',
-        colorScale: (v, feature) => colorForCluster(feature.properties.canton, v),
+        colorScale: (v, feature) => colorForCluster(feature, v),
         format: (v) => v === null ? 'n/d' : `${t('groupLabel')} ${v}` },
     ];
 
     const mapsState = {};
     const NA_COLOR = '#e0e0e0';
 
-    // Palette cyclique pour le regroupement propose -- les couleurs n'ont
-    // de sens qu'AU SEIN d'un canton (cluster_id est numerote localement
-    // par canton), jamais entre cantons differents.
-    const CLUSTER_PALETTE = ['#2f6f8e', '#c0532c', '#5a9367', '#8659a6', '#c9a227', '#4a7fbd', '#c25b8f', '#4f9d9d'];
-    // Base sur un hash canton+cluster plutot qu'un simple index cyclique
-    // -- sinon le cluster n°1 de chaque canton retombe systematiquement
-    // sur la meme couleur (souvent le plus gros groupe), donnant
-    // l'impression trompeuse d'un groupe partage entre cantons alors que
-    // le clustering est strictement independant par canton.
-    function colorForCluster(canton, clusterId) {
+    // Palette de la carte des groupes proposes. Les premiers indices sont les
+    // plus utilises (la coloration attribue toujours le plus petit indice
+    // libre) : ils sont donc choisis les plus distincts les uns des autres.
+    const CLUSTER_PALETTE = ['#2f6f8e', '#c0532c', '#5a9367', '#8659a6', '#c9a227', '#c25b8f', '#4a7fbd', '#4f9d9d'];
+
+    // La couleur d'un groupe vient de "color_idx", calcule par le script
+    // d'analyse (analyze_canton_harmonization.py) par coloration de graphe :
+    // deux groupes LIMITROPHES -- y compris de cantons differents -- n'ont
+    // jamais le meme indice. Avant, la couleur etait un hash canton+groupe
+    // modulo 8, ce qui pouvait donner la meme couleur a deux groupes voisins
+    // (signale : difficile de distinguer les regroupements a une frontiere
+    // cantonale). Une meme couleur peut en revanche se repeter pour des
+    // groupes NON limitrophes.
+    function colorForCluster(feature, clusterId) {
       if (clusterId === null || clusterId === undefined) return NA_COLOR;
-      const key = `${canton}-${clusterId}`;
+      const idx = regionStats[String(feature.properties.region_id)]?.[currentStratum]?.color_idx;
+      if (typeof idx === 'number') {
+        return idx < CLUSTER_PALETTE.length ? CLUSTER_PALETTE[idx] : `hsl(${(idx * 137.5) % 360}, 55%, 48%)`;
+      }
+      // Repli : JSON genere avant l'introduction de color_idx -- ancien hash
+      // canton+groupe (sans garantie sur les groupes limitrophes), jusqu'a la
+      // prochaine execution de l'analyse.
+      const key = `${feature.properties.canton}-${clusterId}`;
       let hash = 0;
       for (let i = 0; i < key.length; i++) {
         hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
