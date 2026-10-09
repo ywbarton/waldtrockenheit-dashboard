@@ -1,3 +1,18 @@
+/* ===== Design tokens ===== */
+:root {
+  --accent-drought: #B59567;
+  --accent-fire: #D6845B;
+  --card-accent: var(--accent-fire);
+  --card-radius: 14px;
+  --card-bg: #fff;
+  --card-shadow: 0 1px 2px rgba(20,30,25,.06), 0 4px 14px rgba(20,30,25,.07);
+  --card-shadow-hover: 0 2px 4px rgba(20,30,25,.08), 0 14px 32px rgba(20,30,25,.14);
+  --ease-out: cubic-bezier(.22,.8,.3,1);
+  --ease-spring: cubic-bezier(.34,1.4,.5,1);
+}
+body.theme-drought { --card-accent: var(--accent-drought); }
+body.theme-fire { --card-accent: var(--accent-fire); }
+
 html {
   scroll-behavior: smooth;
 }
@@ -11,10 +26,10 @@ body {
 }
 
 header {
-  background: white;
-  padding: 10px 20px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  background: var(--card-bg);
+  padding: 10px clamp(14px, 2vw, 20px);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
   margin-bottom: 12px;
 }
 
@@ -68,7 +83,7 @@ h1 {
 }
 
 .landing-wrapper {
-  max-width: 720px;
+  max-width: 1040px;
   width: 100%;
 }
 
@@ -98,20 +113,22 @@ h1 {
 }
 
 .landing-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(14px, 2.2vw, 24px);
+}
+
+.landing-grid > .landing-box {
+  flex: 1 1 clamp(260px, 30%, 100%);
+  min-width: 0;
 }
 
 .landing-grid-single {
-  grid-template-columns: minmax(0, 360px);
   justify-content: center;
 }
 
-@media (max-width: 640px) {
-  .landing-grid {
-    grid-template-columns: 1fr;
-  }
+.landing-grid-single > .landing-box {
+  flex: 0 1 380px;
 }
 
 /* Regroupement visuel des produits par categorie (secheresse / feu) sur
@@ -150,27 +167,58 @@ h1 {
 .landing-box {
   position: relative;
   display: block;
-  background: white;
-  border-radius: 12px;
-  padding: 28px 24px;
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  padding: clamp(20px, 3vw, 28px) clamp(18px, 2.6vw, 24px);
   text-decoration: none;
   color: inherit;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: var(--card-shadow);
+  transition: transform .35s var(--ease-spring), box-shadow .35s var(--ease-out);
   border-top: 4px solid transparent;
+  overflow: hidden;
+  isolation: isolate;
 }
 
 .landing-box-drought {
-  border-top-color: #2f6f8e;
+  border-top-color: var(--accent-drought);
+  --card-accent: var(--accent-drought);
 }
 
 .landing-box-fire {
-  border-top-color: #c0532c;
+  border-top-color: var(--accent-fire);
+  --card-accent: var(--accent-fire);
 }
 
-.landing-box:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+/* Halo de couleur d'accent qui apparait au survol */
+.landing-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--card-accent) 16%, transparent), transparent 60%);
+  opacity: 0;
+  transition: opacity .4s var(--ease-out);
+}
+
+.landing-box:hover,
+.landing-box:focus-visible {
+  transform: translateY(-5px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.landing-box:hover::before,
+.landing-box:focus-visible::before {
+  opacity: 1;
+}
+
+.landing-box:active {
+  transform: translateY(-1px) scale(.99);
+  transition-duration: .1s;
+}
+
+.landing-box:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--card-accent) 55%, transparent);
+  outline-offset: 3px;
 }
 
 .landing-badge {
@@ -286,10 +334,12 @@ main {
   background: #f4f6f8;
   color: #333;
   cursor: pointer;
+  transition: background .2s var(--ease-out), color .2s, transform .2s var(--ease-spring);
 }
 
 .nav-btn:hover {
   background: #e0e4e8;
+  transform: translateY(-1px);
 }
 
 .nav-btn.active {
@@ -321,10 +371,16 @@ main {
 }
 
 .chart-block {
-  background: white;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  background: var(--card-bg);
+  padding: clamp(14px, 2vw, 22px);
+  border-radius: var(--card-radius);
+  border-top: 4px solid var(--card-accent);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow .35s var(--ease-out);
+}
+
+.chart-block:hover {
+  box-shadow: var(--card-shadow-hover);
 }
 
 .group-box {
@@ -333,16 +389,23 @@ main {
      minimaliste, demande explicitement. Le style de carte (fond, ombre,
      coins arrondis) migre ICI ; les .chart-block imbriques perdent le
      leur (juste ci-dessous), remplace par un simple separateur discret. */
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  border-top: 4px solid var(--card-accent);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow .35s var(--ease-out);
   overflow: hidden; /* les coins arrondis du conteneur restent nets meme si un enfant a un fond oppose */
+}
+
+.group-box:hover {
+  box-shadow: var(--card-shadow-hover);
 }
 
 .group-box .chart-block {
   background: none;
   box-shadow: none;
   border-radius: 0;
+  border-top: none; /* l'accent est porte par la boite englobante */
 }
 
 .group-box .chart-block + .chart-block {
@@ -678,7 +741,10 @@ main {
   color: #333;
   cursor: pointer;
   box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+  transition: background .2s var(--ease-out), color .2s, transform .2s var(--ease-spring);
 }
+
+.day-btn:active { transform: scale(.94); }
 
 .day-btn:hover {
   background: white;
@@ -839,19 +905,14 @@ main {
 }
 
 .regional-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
   gap: 16px;
-  align-items: start;
-}
-
-@media (max-width: 900px) {
-  .regional-grid {
-    grid-template-columns: 1fr;
-  }
+  align-items: flex-start;
 }
 
 .regional-col {
+  flex: 1 1 min(100%, 440px);
   min-width: 0;
 }
 
@@ -865,25 +926,20 @@ main {
 /* Grille des 4 mini-cartes (vue d'ensemble) : 2x2 sur ecran moyen, 4 en
    ligne sur tres grand ecran, empilees sur mobile */
 .maps-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 14px;
 }
 
-@media (min-width: 1400px) {
-  .maps-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 600px) {
-  .maps-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 .mini-map-panel {
+  flex: 1 1 clamp(240px, calc(50% - 14px), 100%);
   min-width: 0;
+}
+
+@media (min-width: 1400px) {
+  .mini-map-panel {
+    flex-basis: calc(25% - 11px);
+  }
 }
 
 .mini-map-title {
@@ -951,14 +1007,11 @@ main {
 }
 
 #harmonisation-maps-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important; /* annule la regle partagee a 4 colonnes (pensee pour vhi.html) -- seulement 2 cartes ici, agrandies plutot que compressees a 25% */
   max-width: 1400px;
 }
 
-@media (max-width: 700px) {
-  #harmonisation-maps-grid {
-    grid-template-columns: 1fr !important; /* empile verticalement -- 2 colonnes devient trop etroit pour rester lisible en dessous de ce seuil */
-  }
+#harmonisation-maps-grid > .mini-map-panel {
+  flex-basis: clamp(300px, calc(50% - 14px), 100%); /* seulement 2 cartes ici : on les garde grandes plutot que 4 a 25% */
 }
 
 #harmonisation-maps-grid .mini-map {
@@ -1136,4 +1189,54 @@ main {
 .app-footer .footer-version {
   color: #bbb;
   margin-top: 6px;
+}
+
+/* ===== Animations d'entree =====
+   fill-mode "backwards" (et non "both") : une fois l'animation finie,
+   aucune transformation residuelle ne reste sur l'element -- evite de
+   creer un contexte d'empilement permanent autour des cartes Leaflet. */
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(18px) scale(.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+.landing-category-title,
+.landing-box,
+main > .chart-block,
+main > .group-box,
+main > .page-section,
+header,
+.sticky-nav {
+  animation: card-in .6s var(--ease-out) backwards;
+}
+
+.landing-box:nth-child(1), main > :nth-child(1) { animation-delay: .05s; }
+.landing-box:nth-child(2), main > :nth-child(2) { animation-delay: .13s; }
+.landing-box:nth-child(3), main > :nth-child(3) { animation-delay: .21s; }
+.landing-box:nth-child(4), main > :nth-child(4) { animation-delay: .29s; }
+main > :nth-child(n+5) { animation-delay: .35s; }
+.landing-category:nth-of-type(2) .landing-box { animation-delay: .25s; }
+
+.mini-map-panel { animation: card-in .5s var(--ease-out) backwards; }
+.mini-map-panel:nth-child(2) { animation-delay: .08s; }
+.mini-map-panel:nth-child(3) { animation-delay: .16s; }
+.mini-map-panel:nth-child(4) { animation-delay: .24s; }
+
+.mini-map { transition: box-shadow .3s var(--ease-out), transform .3s var(--ease-spring); }
+.mini-map:hover { box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+
+@media (max-width: 600px) {
+  body { padding: 12px; }
+  .sticky-nav { overflow-x: auto; padding: 8px 12px; scrollbar-width: none; }
+  .sticky-nav::-webkit-scrollbar { display: none; }
+  .nav-btn { white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-delay: 0s !important;
+    transition-duration: .001ms !important;
+  }
+  html { scroll-behavior: auto; }
 }
