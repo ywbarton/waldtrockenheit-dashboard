@@ -1253,3 +1253,175 @@ main > :nth-child(n+5) { animation-delay: .35s; }
   }
   html { scroll-behavior: auto; }
 }
+
+
+/* ===== Interrupteur clair / sombre (injecte par theme.js) ===== */
+.theme-switch {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 3000;
+  width: 58px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid rgba(128,128,128,.35);
+  border-radius: 999px;
+  background: #e9edea;
+  color: #6b7570;
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  transition: background-color .35s var(--ease-out), border-color .35s, transform .2s var(--ease-spring), box-shadow .3s;
+  -webkit-tap-highlight-color: transparent;
+}
+.theme-switch:hover { transform: scale(1.06); box-shadow: var(--card-shadow-hover); }
+.theme-switch:active { transform: scale(.95); }
+.theme-switch:focus-visible { outline: 3px solid color-mix(in srgb, var(--card-accent) 60%, transparent); outline-offset: 2px; }
+.theme-switch .ts-icon { position: absolute; top: 7px; }
+.theme-switch .ts-sun { left: 8px; color: #e8a33d; }
+.theme-switch .ts-moon { right: 8px; color: #8a948f; }
+.theme-switch .ts-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,.3);
+  transition: transform .4s var(--ease-spring), background-color .3s;
+}
+html[data-theme="dark"] .theme-switch { background: #2a3431; border-color: #46504d; }
+html[data-theme="dark"] .theme-switch .ts-knob { transform: translateX(28px); background: #cfd8d3; }
+html[data-theme="dark"] .theme-switch .ts-sun { color: #8a948f; }
+html[data-theme="dark"] .theme-switch .ts-moon { color: #f2d27a; }
+
+/* ===== Mode sombre ===== */
+html { color-scheme: light; }
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --card-bg: #1b2220;
+  --card-shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.35);
+  --card-shadow-hover: 0 2px 4px rgba(0,0,0,.5), 0 14px 32px rgba(0,0,0,.55);
+  --d-bg: #121715;
+  --d-surface-2: #242d2a;
+  --d-border: #323c38;
+  --d-text: #e3e7e4;
+  --d-muted: #a9b3ae;
+  --d-faint: #7f8b86;
+  --d-green: #6fbf8a;
+}
+
+body, header, .sticky-nav, .chart-block, .group-box, .app-footer, .landing-box, .nav-btn, select, .map-legend {
+  transition-property: background-color, color, border-color, box-shadow, transform;
+  transition-duration: .3s;
+}
+.landing-box { transition: transform .35s var(--ease-spring), box-shadow .35s var(--ease-out), background-color .3s, color .3s; }
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] .landing-body { background-color: var(--d-bg); color: var(--d-text); }
+html[data-theme="dark"] .sticky-nav { background: var(--card-bg); }
+html[data-theme="dark"] .nav-btn { background: var(--d-surface-2); color: var(--d-text); }
+html[data-theme="dark"] .nav-btn:hover { background: #2f3a36; }
+html[data-theme="dark"] .nav-btn.active { background: #2d5f3e; color: #fff; }
+html[data-theme="dark"] .home-link { color: var(--d-green); }
+html[data-theme="dark"] .home-link:hover { background: var(--d-surface-2); }
+
+html[data-theme="dark"] .landing-header h1 { color: var(--d-text); }
+html[data-theme="dark"] .landing-subtitle,
+html[data-theme="dark"] .landing-category-title,
+html[data-theme="dark"] .chart-note,
+html[data-theme="dark"] .barplot-resolution-note,
+html[data-theme="dark"] .discoch-time-ticks-row,
+html[data-theme="dark"] .discoch-legend-ticks,
+html[data-theme="dark"] .app-footer .footer-sources,
+html[data-theme="dark"] .app-footer .footer-disclaimer { color: var(--d-faint); }
+html[data-theme="dark"] .app-footer .footer-version { color: #5f6b66; }
+html[data-theme="dark"] .landing-tagline,
+html[data-theme="dark"] .mini-map-title,
+html[data-theme="dark"] .legend-info-summary,
+html[data-theme="dark"] .map-legend,
+html[data-theme="dark"] .discoch-legend-title,
+html[data-theme="dark"] .app-footer,
+html[data-theme="dark"] .geoloc-status,
+html[data-theme="dark"] .chart-subtitle,
+html[data-theme="dark"] .header-hint,
+html[data-theme="dark"] .model-source-badge { color: var(--d-muted); }
+html[data-theme="dark"] .landing-box h2,
+html[data-theme="dark"] .section-title,
+html[data-theme="dark"] .app-footer .footer-publisher { color: var(--d-green); }
+
+html[data-theme="dark"] .map-date-badge-header { color: #8fd3a8; background: #17352a; border-color: #2a5a43; }
+html[data-theme="dark"] .beta-badge { color: #f0b45c; background: #3b2a12; border-color: #8a5a1c; }
+html[data-theme="dark"] .record-banner { color: #f3a7a4; background: #3a1a19; border-color: #a33a38; }
+
+html[data-theme="dark"] select,
+html[data-theme="dark"] .lang-select,
+html[data-theme="dark"] .npa-input,
+html[data-theme="dark"] .geoloc-btn,
+html[data-theme="dark"] .back-button,
+html[data-theme="dark"] .discoch-play-btn {
+  background-color: var(--d-surface-2);
+  color: var(--d-text);
+  border-color: #46504d;
+}
+html[data-theme="dark"] .back-button:hover,
+html[data-theme="dark"] .discoch-play-btn:hover { background: #2f3a36; }
+html[data-theme="dark"] .geoloc-btn.active { background: #2980b9; border-color: #2980b9; color: #fff; }
+
+html[data-theme="dark"] .group-box .chart-block + .chart-block { border-top-color: var(--d-border); }
+html[data-theme="dark"] .shared-legend-area,
+html[data-theme="dark"] .model-source-badge { background: rgba(255,255,255,.05); }
+html[data-theme="dark"] .discoch-time-box { background: var(--d-surface-2); border-color: var(--d-border); }
+html[data-theme="dark"] .discoch-time-date { color: var(--d-text); }
+
+/* Controles flottants sur les cartes */
+html[data-theme="dark"] .map-card-title,
+html[data-theme="dark"] .map-run-selector,
+html[data-theme="dark"] .map-indicator-select,
+html[data-theme="dark"] .day-btn,
+html[data-theme="dark"] .download-btn,
+html[data-theme="dark"] .discoch-legend-overlay {
+  background: rgba(27,34,32,.92);
+  color: var(--d-text);
+}
+html[data-theme="dark"] .day-btn:hover,
+html[data-theme="dark"] .download-btn:hover { background: #2a3431; }
+html[data-theme="dark"] .day-btn.active { background: #2d5f3e; color: #fff; }
+
+/* Tooltips et popups */
+html[data-theme="dark"] .fwi-tooltip-custom,
+html[data-theme="dark"] .leaflet-tooltip,
+html[data-theme="dark"] .leaflet-popup-content-wrapper,
+html[data-theme="dark"] .leaflet-popup-tip {
+  background: #232c29;
+  color: var(--d-text);
+  border-color: var(--d-border);
+}
+html[data-theme="dark"] .leaflet-tooltip-top:before { border-top-color: #232c29; }
+html[data-theme="dark"] .leaflet-tooltip-bottom:before { border-bottom-color: #232c29; }
+html[data-theme="dark"] .leaflet-tooltip-left:before { border-left-color: #232c29; }
+html[data-theme="dark"] .leaflet-tooltip-right:before { border-right-color: #232c29; }
+html[data-theme="dark"] .leaflet-bar a,
+html[data-theme="dark"] .leaflet-bar a:hover { background: #232c29; color: var(--d-text); border-bottom-color: var(--d-border); }
+
+/* Cartes : fond et fond de tuiles (le raster FWI et les polygones ne sont pas touches) */
+html[data-theme="dark"] .leaflet-container,
+html[data-theme="dark"] #fwi-map { background: #1a201f; }
+html[data-theme="dark"] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.92) contrast(.92); }
+html[data-theme="dark"] .mini-map:hover { box-shadow: 0 4px 14px rgba(0,0,0,.6); }
+html[data-theme="dark"] .legend-swatch { border-color: rgba(255,255,255,.2); }
+
+/* Curseur de plage de dates (waldbrand) */
+html[data-theme="dark"] .range-slider-track-bg { background: #38433f; }
+html[data-theme="dark"] .range-slider-labels { color: var(--d-muted); }
+html[data-theme="dark"] .range-slider-wrapper input[type="range"]::-webkit-slider-thumb { border-color: #1b2220; }
+html[data-theme="dark"] .range-slider-wrapper input[type="range"]::-moz-range-thumb { border-color: #1b2220; }
+
+/* Graphiques Plotly : texte et fonds adaptes par theme.js ; ici le reste */
+html[data-theme="dark"] .js-plotly-plot .modebar-btn path { fill: var(--d-muted); }
+html[data-theme="dark"] .js-plotly-plot .modebar-btn:hover path { fill: var(--d-text); }
+html[data-theme="dark"] .js-plotly-plot .modebar { background: transparent !important; }
+
+@media (max-width: 600px) {
+  .theme-switch { right: 10px; bottom: 10px; }
+}
