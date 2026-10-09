@@ -131,6 +131,21 @@ h1 {
   flex: 0 1 380px;
 }
 
+/* Variante a largeur de carte FIXE : ajouter la classe "landing-grid-fixed"
+   a un .landing-grid. Chaque carte fait --card-width (340px par defaut) ;
+   elle ne retrecit que si l'ecran est plus etroit que cette largeur
+   (mini ecrans), et ne s'etire jamais. Retirer la classe pour revenir
+   aux cartes fluides qui se partagent la ligne. */
+.landing-grid-fixed {
+  --card-width: 340px;
+  justify-content: center;
+}
+
+.landing-grid-fixed > .landing-box {
+  flex: 0 1 var(--card-width);
+  max-width: 100%;
+}
+
 /* Regroupement visuel des produits par categorie (secheresse / feu) sur
    la page d'accueil -- sous-titre discret + bandeau de couleur en haut
    de chaque carte pour un repérage rapide, sans surcharger le design. */
@@ -165,6 +180,7 @@ h1 {
 }
 
 .landing-box {
+  box-sizing: border-box;
   position: relative;
   display: block;
   background: var(--card-bg);
@@ -374,7 +390,6 @@ main {
   background: var(--card-bg);
   padding: clamp(14px, 2vw, 22px);
   border-radius: var(--card-radius);
-  border-top: 4px solid var(--card-accent);
   box-shadow: var(--card-shadow);
   transition: box-shadow .35s var(--ease-out);
 }
@@ -391,7 +406,6 @@ main {
      leur (juste ci-dessous), remplace par un simple separateur discret. */
   background: var(--card-bg);
   border-radius: var(--card-radius);
-  border-top: 4px solid var(--card-accent);
   box-shadow: var(--card-shadow);
   transition: box-shadow .35s var(--ease-out);
   overflow: hidden; /* les coins arrondis du conteneur restent nets meme si un enfant a un fond oppose */
@@ -1159,11 +1173,10 @@ main {
 
 .app-footer {
   margin-top: 20px;
-  padding: 18px 20px;
-  background: white;
-  border-radius: 8px;
-  border-top: 3px solid #2d5f3e;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 18px clamp(14px, 2vw, 20px);
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
   font-size: 11px;
   color: #666;
   line-height: 1.7;
