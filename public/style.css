@@ -1022,9 +1022,12 @@ main {
 
 #harmonisation-maps-grid {
   max-width: 1400px;
+  margin-inline: auto;
+  justify-content: center; /* cartes centrees, y compris la derniere seule sur sa ligne */
 }
 
 #harmonisation-maps-grid > .mini-map-panel {
+  flex-grow: 0; /* largeur fixe par la base : une carte seule sur sa ligne reste centree, ne s'etire pas */
   flex-basis: clamp(300px, calc(50% - 14px), 100%); /* seulement 2 cartes ici : on les garde grandes plutot que 4 a 25% */
 }
 
@@ -1035,13 +1038,7 @@ main {
 }
 
 #harmonisation-maps-grid .mini-map {
-  aspect-ratio: 14 / 10; /* legerement plus haut que la base partagee, pour des cartes visiblement plus grandes */
-}
-
-@media (min-width: 900px) {
-  #harmonisation-maps-grid .mini-map {
-    aspect-ratio: 4 / 3; /* encore plus genereux sur grand ecran */
-  }
+  aspect-ratio: 8 / 5; /* proportions de l'emprise de la Suisse (~1,6) : la carte colle aux limites sans marges vides */
 }
 
 .discoch-map {

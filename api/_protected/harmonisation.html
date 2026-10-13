@@ -522,6 +522,7 @@
         zoomControl: false, scrollWheelZoom: false, dragging: false,
         touchZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false,
         attributionControl: false,
+        zoomSnap: 0, // zoom fractionnaire : la Suisse remplit la carte au lieu d'etre calee sur un niveau entier (marges enormes)
         preferCanvas: true, // requis par leaflet-image pour capturer les couches vectorielles
       }).setView([46.8, 8.2], 8);
 
@@ -571,8 +572,8 @@
       function fitBoundsRobust(map, targetBounds, padding) {
         map.fitBounds(targetBounds, { padding, animate: false }); // animate:false essentiel -- sinon getBounds() juste apres peut lire un etat intermediaire, pas le resultat final (meme piege deja rencontre et corrige ailleurs, oublie ici)
         let safety = 0;
-        while (!map.getBounds().contains(targetBounds) && safety < 10) {
-          map.setZoom(map.getZoom() - 1, { animate: false });
+        while (!map.getBounds().contains(targetBounds) && safety < 40) {
+          map.setZoom(map.getZoom() - 0.05, { animate: false }); // pas fin : le zoom est fractionnaire (zoomSnap: 0)
           safety++;
         }
       }
@@ -583,7 +584,7 @@
         const dataBounds = layerGroup.getBounds();
         console.log(`[DIAGNOSTIC ${metric.mapId}] Taille conteneur : ${size.x}x${size.y} (ratio ${(size.x/size.y).toFixed(3)})`);
         console.log(`[DIAGNOSTIC ${metric.mapId}] Bornes des donnees (regions) :`, dataBounds.toBBoxString());
-        fitBoundsRobust(map, dataBounds, [30, 30]);
+        fitBoundsRobust(map, dataBounds, [6, 6]);
         console.log(`[DIAGNOSTIC ${metric.mapId}] Zoom final : ${map.getZoom()}, bornes REELLEMENT visibles :`, map.getBounds().toBBoxString());
         console.log(`[DIAGNOSTIC ${metric.mapId}] Bornes demandees entierement contenues ?`, map.getBounds().contains(dataBounds));
       }));
@@ -596,11 +597,11 @@
       // grille de tuiles (contourne un eventuel arrondi de bord).
       window.addEventListener('load', () => {
         map.invalidateSize();
-        fitBoundsRobust(map, layerGroup.getBounds(), [30, 30]);
+        fitBoundsRobust(map, layerGroup.getBounds(), [6, 6]);
       });
       window.addEventListener('resize', () => {
         map.invalidateSize();
-        fitBoundsRobust(map, layerGroup.getBounds(), [30, 30]);
+        fitBoundsRobust(map, layerGroup.getBounds(), [6, 6]);
       });
 
       mapsState[metric.key] = { map, layerGroup };
