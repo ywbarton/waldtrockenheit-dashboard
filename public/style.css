@@ -1028,6 +1028,12 @@ main {
   flex-basis: clamp(300px, calc(50% - 14px), 100%); /* seulement 2 cartes ici : on les garde grandes plutot que 4 a 25% */
 }
 
+@media (min-width: 1100px) {
+  #harmonisation-maps-grid > .mini-map-panel {
+    flex-basis: calc(33.333% - 10px); /* 3 cartes cote a cote sur grand ecran */
+  }
+}
+
 #harmonisation-maps-grid .mini-map {
   aspect-ratio: 14 / 10; /* legerement plus haut que la base partagee, pour des cartes visiblement plus grandes */
 }

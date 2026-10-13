@@ -84,6 +84,14 @@
             </div>
             <div id="legend-cluster" class="map-legend"></div>
           </div>
+          <div class="mini-map-panel">
+            <p id="map-title-groups" class="mini-map-title">Nombre de groupes proposés par canton</p>
+            <div class="mini-map-wrapper">
+              <div id="map-groups" class="mini-map"></div>
+              <button class="download-btn" data-metric="n_clusters_proposed" data-name="nb-groupes" title="Télécharger">&#8681;</button>
+            </div>
+            <div id="legend-groups" class="map-legend"></div>
+          </div>
         </div>
 
         <p id="methodology-note" class="chart-note"></p>
@@ -99,6 +107,10 @@
           </div>
           <div class="header-right-group">
             <select id="fusion-select" class="header-select"></select>
+            <select id="fusion-stratum-select" class="header-select">
+              <option value="all_levels" id="fusion-stratum-option-all">Tous niveaux</option>
+              <option value="high_levels" id="fusion-stratum-option-high">Niveaux 3-5</option>
+            </select>
             <label class="header-hint" style="display:flex;align-items:center;gap:.4em;"><input type="checkbox" id="fusion-changes-only" checked><span id="fusion-changes-label"></span></label>
             <button id="fusion-csv" class="geoloc-btn" type="button"></button>
           </div>
@@ -131,6 +143,7 @@
         overviewTitle: 'Harmonisierungs-Indikatoren pro Kanton',
         titleConcordance: 'Anteil Tage mit identischer Stufe im ganzen Kanton',
         titleCluster: 'Objektiv vorgeschlagene Gruppierung (häufig identisch behandelte Regionen)',
+        titleGroups: 'Anzahl vorgeschlagener Gruppen pro Kanton',
         methodologyNote: 'Nur Kantone mit ≥2 Warnregionen berücksichtigt. "Aktiver" Tag = der Kanton hat tatsächlich eine Aktualisierung veröffentlicht (keine wochenendbedingt fortgeschriebenen Werte) -- unabhängig davon, ob sich die Stufe geändert hat. Zwei Kategorien: "Alle Stufen" (alle aktiven Tage) und "Stufen 3-5" (nur Tage, an denen mindestens eine Region Stufe 3 oder höher erreicht). Kantone mit weniger als 5 aktiven Tagen in einer Kategorie werden für diese Kategorie ausgeschlossen. Die vorgeschlagene Gruppierung berücksichtigt zusätzlich die geografische Nachbarschaft -- nur tatsächlich angrenzende Regionen können zusammengelegt werden.',
         ofWeekdaysLabel: 'der Werktage', activeDaysLabel: 'Tage mit Stufenwechsel', stratumAllLevels: 'Alle Stufen', stratumHighLevels: 'Stufen 3-5',
         naLabel: 'Nur 1 Region (nicht analysiert)',
@@ -139,18 +152,18 @@
         groupLabel: 'Gruppe', aloneLabel: 'allein (keine Fusion vorgeschlagen)', withLabel: 'Mit:',
         clusterLegendNote: 'Benachbarte Gruppen: immer verschiedene Farben (anderswo wiederverwendet).',
         mapExportError: 'Kartenexport nicht möglich (evtl. CORS-Einschränkung der Hintergrundkarte).',
-        fusionTitle: 'Fusionsanalyse (Kantonskombinationen)',
-        fusionHint: 'Kantone, die eine gemeinsame Warnregion bilden möchten, werden wie ein einziger Kanton ausgewertet.',
+        fusionTitle: 'Fusionsanalyse (Kantone oder Warnregionen)',
+        fusionHint: 'Kantone oder Warnregionen, deren Zusammenlegung geprüft wird, werden wie eine einzige Einheit ausgewertet und untereinander verglichen.',
         fusionKpiIdentical: 'Tage mit identischer Stufe',
         fusionKpiWithin1: 'Tage mit Abweichung ≤ 1 Stufe',
-        fusionKpiActive: 'Gemeinsame aktive Tage',
+        fusionKpiActive: 'Tage mit Stufenwechsel',
         fusionKpiVerdict: 'Vorschlag',
         fusionVerdictMerge: 'Zusammenlegen',
         fusionVerdictSeparate: 'Getrennt belassen',
         fusionVerdictPartial: 'Teilweise zusammenlegen',
         fusionThreshold: 'Schwelle: mindestens {x} % identische Stufen',
         fusionUnion: 'Kontrolle (alle Publikationstage, gültige Stufe): {p} % an {n} Tagen',
-        fusionTimelineTitle: 'Zeitverlauf der Stufen (aktive Tage)',
+        fusionTimelineTitle: 'Zeitverlauf der Stufen (ausgewählte Tage)',
         fusionDiffRow: 'Differenz',
         fusionDiffLegend: 'Differenz: 0 = identisch, 1 Stufe, 2 oder mehr Stufen',
         fusionMatrixTitle: 'Stufenvergleich (Anzahl Tage)',
@@ -162,7 +175,7 @@
         fusionCsv: 'CSV exportieren',
         fusionDaysUnit: 'Tage',
         fusionGroupProposed: 'Vorgeschlagene Gruppen',
-        fusionNote: 'Aktiver Tag = mindestens eine Region wechselt an diesem Tag die Stufe (Option aktiv) bzw. alle Tage mit Wert (Option inaktiv). Die Kontrolle verwendet alle Publikationstage mit der jeweils gültigen Stufe. Zusammenlegung wird vorgeschlagen, wenn die Stufen an mindestens {x} % der Tage identisch sind und die Regionen aneinandergrenzen.',
+        fusionNote: 'Tage mit Stufenwechsel = mindestens eine der untersuchten Regionen wechselt an diesem Tag die Stufe (Option aktiv); sonst alle Tage mit Wert. Eine Zusammenlegung wird vorgeschlagen, wenn die Stufen an mindestens {x} % der Tage identisch sind und die Regionen aneinandergrenzen. Die Kontrolle verwendet alle Publikationstage mit der jeweils gültigen Stufe. Gilt für ganze Kantone wie für einzelne Warnregionen.',
         footerSource: 'Datenquelle: eigene Analyse auf Basis der API waldbrandgefahr.ch (inoffiziell) | Warnregionen: © Bundesamt für Umwelt (BAFU), geo.admin.ch | Kartenhintergrund: © swisstopo | Kartografie: Leaflet',
         footerDisclaimer: 'Diese Analyse ist ein persönliches, exploratives Werkzeug — keine offizielle Publikation des BAFU.',
         footerPublisher: 'Yannick Barton, Bundesamt für Umwelt BAFU, Abteilung Wald',
@@ -173,6 +186,7 @@
         overviewTitle: "Indicateurs d'harmonisation cantonale",
         titleConcordance: 'Jours avec niveau identique dans tout le canton',
         titleCluster: 'Regroupement objectif proposé (régions souvent identiques)',
+        titleGroups: 'Nombre de groupes proposés par canton',
         methodologyNote: "Seuls les cantons avec ≥2 régions d'alerte sont pris en compte. Jour « actif » = le canton a réellement publié une mise à jour ce jour-là (hors reconduction de weekend), que le niveau ait changé ou non. Deux catégories : « Tous niveaux » (tous les jours actifs) et « Niveaux 3-5 » (uniquement les jours où au moins une région atteint le niveau 3 ou plus). Les cantons avec moins de 5 jours actifs dans une catégorie sont exclus pour cette catégorie. Le regroupement proposé respecte en plus la contiguïté géographique — seules des régions effectivement voisines peuvent être fusionnées.",
         ofWeekdaysLabel: 'des jours ouvrés', activeDaysLabel: 'Jours de changement', stratumAllLevels: 'Tous niveaux', stratumHighLevels: 'Niveaux 3-5',
         naLabel: '1 seule région (non analysé)',
@@ -181,18 +195,18 @@
         groupLabel: 'Groupe', aloneLabel: 'seule (aucune fusion proposée)', withLabel: 'Avec :',
         clusterLegendNote: "Groupes voisins : couleurs toujours différentes (réutilisées plus loin).",
         mapExportError: "Export de la carte impossible (probablement une restriction CORS du fond de carte).",
-        fusionTitle: 'Analyse de fusion (combinaisons de cantons)',
-        fusionHint: 'Les cantons qui souhaitent former une seule région d\'alerte sont analysés comme un canton unique.',
+        fusionTitle: 'Analyse de fusion (cantons ou régions d\'alerte)',
+        fusionHint: 'Cantons ou régions d\'alerte dont la fusion est envisagée : ils sont analysés comme une seule entité et comparés entre eux.',
         fusionKpiIdentical: 'Jours à niveau identique',
         fusionKpiWithin1: 'Jours à écart ≤ 1 degré',
-        fusionKpiActive: 'Jours actifs communs',
+        fusionKpiActive: 'Jours de changement',
         fusionKpiVerdict: 'Proposition',
         fusionVerdictMerge: 'Fusionner',
         fusionVerdictSeparate: 'Garder séparées',
         fusionVerdictPartial: 'Fusion partielle',
         fusionThreshold: 'Seuil : au moins {x} % de niveaux identiques',
         fusionUnion: 'Contrôle (tous les jours de publication, niveau en vigueur) : {p} % sur {n} jours',
-        fusionTimelineTitle: 'Évolution des niveaux (jours actifs)',
+        fusionTimelineTitle: 'Évolution des niveaux (jours retenus)',
         fusionDiffRow: 'Écart',
         fusionDiffLegend: 'Écart : 0 = identique, 1 degré, 2 degrés ou plus',
         fusionMatrixTitle: 'Comparaison des niveaux (nombre de jours)',
@@ -204,7 +218,7 @@
         fusionCsv: 'Exporter en CSV',
         fusionDaysUnit: 'jours',
         fusionGroupProposed: 'Groupes proposés',
-        fusionNote: 'Jour actif = au moins une région change de niveau ce jour-là (option cochée), ou tous les jours avec une valeur (option décochée). Le contrôle utilise tous les jours de publication avec le niveau en vigueur. Une fusion est proposée si les niveaux sont identiques au moins {x} % des jours et que les régions sont limitrophes.',
+        fusionNote: 'Jours de changement = au moins une des régions analysées change de niveau ce jour-là (option cochée) ; sinon, tous les jours disposant d\'une valeur. Une fusion est proposée si les niveaux sont identiques au moins {x} % des jours et que les régions sont limitrophes. Le contrôle utilise tous les jours de publication avec le niveau en vigueur. Valable pour des cantons entiers comme pour des régions d\'alerte individuelles.',
         footerSource: "Source des données : analyse propre basée sur l'API waldbrandgefahr.ch (non officielle) | Régions d'alerte : © Office fédéral de l'environnement (OFEV), geo.admin.ch | Fond de carte : © swisstopo | Cartographie : Leaflet",
         footerDisclaimer: "Cette analyse est un outil personnel et exploratoire — elle ne constitue pas une publication officielle de l'OFEV.",
         footerPublisher: "Yannick Barton, Office fédéral de l'environnement OFEV, Division Forêt",
@@ -215,6 +229,7 @@
         overviewTitle: 'Indicatori di armonizzazione cantonale',
         titleConcordance: 'Giorni con livello identico in tutto il cantone',
         titleCluster: 'Raggruppamento oggettivo proposto (regioni spesso identiche)',
+        titleGroups: 'Numero di gruppi proposti per cantone',
         methodologyNote: 'Sono considerati solo i cantoni con ≥2 regioni di allerta. Giorno "attivo" = il cantone ha effettivamente pubblicato un aggiornamento quel giorno (esclusi i valori riportati nei weekend), indipendentemente dal fatto che il livello sia cambiato. Due categorie: "Tutti i livelli" (tutti i giorni attivi) e "Livelli 3-5" (solo i giorni in cui almeno una regione raggiunge il livello 3 o superiore). I cantoni con meno di 5 giorni attivi in una categoria sono esclusi per quella categoria. Il raggruppamento proposto rispetta inoltre la contiguità geografica — solo regioni effettivamente confinanti possono essere fuse.',
         ofWeekdaysLabel: 'dei giorni feriali', activeDaysLabel: 'Giorni attivi', stratumAllLevels: 'Tutti i livelli', stratumHighLevels: 'Livelli 3-5',
         naLabel: 'Solo 1 regione (non analizzato)',
@@ -223,18 +238,18 @@
         groupLabel: 'Gruppo', aloneLabel: 'da sola (nessuna fusione proposta)', withLabel: 'Con:',
         clusterLegendNote: 'Gruppi confinanti: colori sempre diversi (riutilizzati altrove).',
         mapExportError: 'Esportazione mappa non riuscita (probabile restrizione CORS dello sfondo).',
-        fusionTitle: 'Analisi di fusione (combinazioni di cantoni)',
-        fusionHint: 'I cantoni che desiderano formare un\'unica regione di allerta sono analizzati come un solo cantone.',
+        fusionTitle: 'Analisi di fusione (cantoni o regioni di allerta)',
+        fusionHint: 'Cantoni o regioni di allerta di cui si valuta la fusione: sono analizzati come un\'unica entità e confrontati tra loro.',
         fusionKpiIdentical: 'Giorni con livello identico',
         fusionKpiWithin1: 'Giorni con scarto ≤ 1 grado',
-        fusionKpiActive: 'Giorni attivi comuni',
+        fusionKpiActive: 'Giorni con cambio di livello',
         fusionKpiVerdict: 'Proposta',
         fusionVerdictMerge: 'Unire',
         fusionVerdictSeparate: 'Mantenere separate',
         fusionVerdictPartial: 'Fusione parziale',
         fusionThreshold: 'Soglia: almeno {x} % di livelli identici',
         fusionUnion: 'Controllo (tutti i giorni di pubblicazione, livello in vigore): {p} % su {n} giorni',
-        fusionTimelineTitle: 'Andamento dei livelli (giorni attivi)',
+        fusionTimelineTitle: 'Andamento dei livelli (giorni considerati)',
         fusionDiffRow: 'Scarto',
         fusionDiffLegend: 'Scarto: 0 = identico, 1 grado, 2 gradi o più',
         fusionMatrixTitle: 'Confronto dei livelli (numero di giorni)',
@@ -246,7 +261,7 @@
         fusionCsv: 'Esporta in CSV',
         fusionDaysUnit: 'giorni',
         fusionGroupProposed: 'Gruppi proposti',
-        fusionNote: 'Giorno attivo = almeno una regione cambia livello quel giorno (opzione attiva), oppure tutti i giorni con un valore (opzione disattivata). Il controllo usa tutti i giorni di pubblicazione con il livello in vigore. Si propone la fusione se i livelli sono identici in almeno {x} % dei giorni e le regioni sono confinanti.',
+        fusionNote: 'Giorni con cambio di livello = almeno una delle regioni analizzate cambia livello quel giorno (opzione attiva); altrimenti tutti i giorni con un valore. Si propone la fusione se i livelli sono identici in almeno {x} % dei giorni e le regioni sono confinanti. Il controllo usa tutti i giorni di pubblicazione con il livello in vigore. Vale per interi cantoni come per singole regioni di allerta.',
         footerSource: "Fonte dei dati: analisi propria basata sull'API waldbrandgefahr.ch (non ufficiale) | Regioni di allerta: © Ufficio federale dell'ambiente (UFAM), geo.admin.ch | Sfondo mappa: © swisstopo | Cartografia: Leaflet",
         footerDisclaimer: "Questa analisi è uno strumento personale ed esplorativo — non è una pubblicazione ufficiale dell'UFAM.",
         footerPublisher: "Yannick Barton, Ufficio federale dell'ambiente UFAM, Divisione Foreste",
@@ -257,6 +272,7 @@
         overviewTitle: 'Canton harmonization indicators',
         titleConcordance: 'Days with identical level across the whole canton',
         titleCluster: 'Objective proposed grouping (frequently identical regions)',
+        titleGroups: 'Number of proposed groups per canton',
         methodologyNote: 'Only cantons with ≥2 warning regions are considered. "Active" day = the canton actually published an update that day (excluding weekend carry-forward values), regardless of whether the level changed. Two categories: "All levels" (all active days) and "Levels 3-5" (only days where at least one region reaches level 3 or higher). Cantons with fewer than 5 active days in a category are excluded for that category. The proposed grouping also respects geographic adjacency — only actually neighboring regions can be merged.',
         ofWeekdaysLabel: 'of weekdays', activeDaysLabel: 'Active days', stratumAllLevels: 'All levels', stratumHighLevels: 'Levels 3-5',
         naLabel: 'Only 1 region (not analyzed)',
@@ -265,18 +281,18 @@
         groupLabel: 'Group', aloneLabel: 'alone (no merge proposed)', withLabel: 'With:',
         clusterLegendNote: 'Neighboring groups: always different colors (reused elsewhere).',
         mapExportError: 'Map export failed (likely a CORS restriction on the basemap).',
-        fusionTitle: 'Merge analysis (canton combinations)',
-        fusionHint: 'Cantons that want to form a single warning region are analysed as one canton.',
+        fusionTitle: 'Merge analysis (cantons or alert regions)',
+        fusionHint: 'Cantons or alert regions considered for a merge are analysed as a single entity and compared with each other.',
         fusionKpiIdentical: 'Days with identical level',
         fusionKpiWithin1: 'Days within 1 level',
-        fusionKpiActive: 'Shared active days',
+        fusionKpiActive: 'Level-change days',
         fusionKpiVerdict: 'Proposal',
         fusionVerdictMerge: 'Merge',
         fusionVerdictSeparate: 'Keep separate',
         fusionVerdictPartial: 'Partial merge',
         fusionThreshold: 'Threshold: at least {x} % identical levels',
         fusionUnion: 'Control (all publication days, level in force): {p} % over {n} days',
-        fusionTimelineTitle: 'Level timeline (active days)',
+        fusionTimelineTitle: 'Level timeline (selected days)',
         fusionDiffRow: 'Difference',
         fusionDiffLegend: 'Difference: 0 = identical, 1 level, 2 levels or more',
         fusionMatrixTitle: 'Level comparison (number of days)',
@@ -288,7 +304,7 @@
         fusionCsv: 'Export CSV',
         fusionDaysUnit: 'days',
         fusionGroupProposed: 'Proposed groups',
-        fusionNote: 'Active day = at least one region changes level that day (option checked), or every day with a value (unchecked). The control uses all publication days with the level in force. A merge is proposed when levels are identical on at least {x} % of days and the regions are adjacent.',
+        fusionNote: 'Level-change days = at least one of the analysed regions changes level that day (option checked); otherwise every day with a value. A merge is proposed when levels are identical on at least {x} % of days and the regions are adjacent. The control uses all publication days with the level in force. Applies to whole cantons as well as individual alert regions.',
         footerSource: 'Data source: own analysis based on the waldbrandgefahr.ch API (unofficial) | Warning regions: © Federal Office for the Environment (FOEN), geo.admin.ch | Basemap: © swisstopo | Mapping: Leaflet',
         footerDisclaimer: 'This analysis is a personal, exploratory tool — it is not an official FOEN publication.',
         footerPublisher: 'Yannick Barton, Federal Office for the Environment FOEN, Forest Division',
@@ -375,6 +391,13 @@
       { key: 'cluster_id', perRegion: true, categorical: true, mapId: 'map-cluster', legendId: 'legend-cluster', titleId: 'map-title-cluster', titleKey: 'titleCluster',
         colorScale: (v, feature) => colorForCluster(feature, v),
         format: (v) => v === null ? 'n/d' : `${t('groupLabel')} ${v}` },
+      { key: 'n_clusters_proposed', mapId: 'map-groups', legendId: 'legend-groups', titleId: 'map-title-groups', titleKey: 'titleGroups',
+        colorScale: (v) => v === null || v === undefined ? '#cccccc' : v <= 1 ? '#229954' : v === 2 ? '#a8d9be' : v === 3 ? '#f4d03f' : v === 4 ? '#e67e22' : '#cb4335',
+        legendBins: [
+          { label: '1', color: '#229954' }, { label: '2', color: '#a8d9be' }, { label: '3', color: '#f4d03f' },
+          { label: '4', color: '#e67e22' }, { label: '≥5', color: '#cb4335' },
+        ],
+        format: (v) => v === null || v === undefined ? 'n/d' : `${v}` },
     ];
 
     const mapsState = {};
@@ -726,6 +749,7 @@
     const FUSION_LEVEL_COLORS = { 1: '#ccff66', 2: '#ffff00', 3: '#ff9900', 4: '#ff0000', 5: '#800000' };
     let combinations = {};
     let currentCombination = null;
+    let fusionStratum = 'all_levels';
 
     function fill(template, vars) {
       return template.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
@@ -733,7 +757,12 @@
 
     function fusionRegionLabel(combo, rid) {
       const r = combo.regions.find(x => String(x.region_id) === String(rid));
-      return r ? r.canton : String(rid);
+      if (!r) return String(rid);
+      // Cantons tous distincts -> code canton ; sinon (fusion de regions d'un meme
+      // canton ou fusion mixte) -> nom de la region d'alerte dans la langue courante.
+      const distinct = new Set(combo.regions.map(x => x.canton)).size === combo.regions.length;
+      if (combo.kind !== 'regions' && distinct) return r.canton;
+      return r[`name_${currentLang}`] || r.name_fr || r.name_de || `${r.canton} #${r.region_id}`;
     }
 
     function fusionActiveDayIndexes(combo) {
@@ -744,7 +773,7 @@
       const changesOnly = document.getElementById('fusion-changes-only').checked && Array.isArray(combo.timeline.changed);
       for (let i = 0; i < n; i++) {
         if (changesOnly && !combo.timeline.changed[i]) continue;
-        if (currentStratum === 'high_levels') {
+        if (fusionStratum === 'high_levels') {
           if (keys.some(k => levels[k][i] >= (window.__highMin || 3))) idx.push(i);
         } else {
           idx.push(i);
@@ -764,6 +793,8 @@
       set('fusion-hint', t('fusionHint'));
       set('fusion-csv', t('fusionCsv'));
       set('fusion-changes-label', t('fusionChangesOnly'));
+      set('fusion-stratum-option-all', t('stratumAllLevels'));
+      set('fusion-stratum-option-high', t('stratumHighLevels'));
       set('fusion-timeline-title', t('fusionTimelineTitle'));
       set('fusion-matrix-title', t('fusionMatrixTitle'));
 
@@ -776,7 +807,7 @@
 
       const combo = combinations[currentCombination];
       const changesOnly = document.getElementById('fusion-changes-only').checked && Array.isArray(combo.timeline.changed);
-      const stat = combo[(changesOnly ? 'change_' : '') + currentStratum];
+      const stat = combo[(changesOnly ? 'change_' : '') + fusionStratum];
       const kpis = document.getElementById('fusion-kpis');
       const timelineEl = document.getElementById('fusion-timeline');
       const matrixEl = document.getElementById('fusion-matrix');
@@ -861,11 +892,12 @@
       const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `fusion_${combo.id}_${currentStratum}.csv`;
+      a.download = `fusion_${combo.id}_${fusionStratum}.csv`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     }
 
+    document.getElementById('fusion-stratum-select').addEventListener('change', (e) => { fusionStratum = e.target.value; renderFusion(); });
     document.getElementById('fusion-select').addEventListener('change', (e) => { currentCombination = e.target.value; renderFusion(); });
     document.getElementById('fusion-csv').addEventListener('click', exportFusionCsv);
     document.getElementById('fusion-changes-only').addEventListener('change', renderFusion);
@@ -875,7 +907,6 @@
       localStorage.setItem('dashboardLang', currentLang);
       applyStaticTranslations();
       restyleAllMaps();
-      renderFusion();
     });
 
     document.getElementById('stratum-select').addEventListener('change', (e) => {

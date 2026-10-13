@@ -1804,14 +1804,23 @@
         "BS",
         "BL"
       ],
+      "kind": "cantons",
       "regions": [
         {
           "region_id": 400,
-          "canton": "BL"
+          "canton": "BL",
+          "name_de": "Kanton Basel-Landschaft",
+          "name_fr": "Canton de Bâle-Campagne",
+          "name_it": "Cantone di Basilea Campagna",
+          "name_en": "Canton of Basel-Land"
         },
         {
           "region_id": 500,
-          "canton": "BS"
+          "canton": "BS",
+          "name_de": "Kanton Basel-Stadt",
+          "name_fr": "Canton de Bâle-Ville",
+          "name_it": "Cantone di Basilea Città",
+          "name_en": "Canton of Basel-Stadt"
         }
       ],
       "all_levels": {

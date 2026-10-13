@@ -86,7 +86,10 @@ REGIONS_GEOJSON = Path("public/data/processed/waldbrand_regions.geojson")
 MIN_REGIONS_PER_CANTON = 2  # cantons a une seule region exclus (rien a harmoniser)
 # Combinaisons de cantons a analyser comme un seul canton virtuel (demandes
 # cantonales de fusion de regions d'alerte). Ajouter une entree suffit :
-# "id" (cle technique), "label" (affichage), "cantons" (codes).
+# "id" (cle technique), "label" (affichage) et SOIT "cantons" (codes : tous les
+# regions de ces cantons sont reunies), SOIT "region_ids" (liste d'identifiants
+# de regions d'alerte, pour une fusion de regions au sein d'un meme canton ou
+# entre cantons). Exemple : {"id": "VS_1", "label": "Valais 3+7", "region_ids": [101, 107]}
 COMBINATIONS = [
     {"id": "BS_BL", "label": "BS + BL", "cantons": ["BS", "BL"]},
 ]
@@ -474,7 +477,8 @@ def compute_combination_stats(df_obs: pd.DataFrame, df_all: pd.DataFrame, combo:
         "ZH": "ZÜRICH", "FL": "FÜRSTENTUM LIECHTENSTEIN",
     }
     name_to_code = {v: k for k, v in code_to_name.items()}
-    cantons = [code_to_name.get(str(c).strip().upper(), str(c).strip().upper()) for c in combo["cantons"]]
+    region_filter = [int(r) for r in combo.get("region_ids", [])]
+    cantons = [code_to_name.get(str(c).strip().upper(), str(c).strip().upper()) for c in combo.get("cantons", [])]
 
     def _norm(s):
         return s.astype(str).str.strip().str.upper()
@@ -489,7 +493,11 @@ def compute_combination_stats(df_obs: pd.DataFrame, df_all: pd.DataFrame, combo:
         n_nan = int(((df_obs["canton"] == c) & df_obs["region_id"].isna()).sum())
         print(f"  [diag] {c}: {n_all} ligne(s) au total, {n_obs} avec observe=True, {n_nan} sans region_id")
 
-    sub = df_obs[df_obs["canton"].isin(cantons)].copy()
+    if region_filter:
+        sub = df_obs[df_obs["region_id"].isin(region_filter)].copy()
+        cantons = sorted(sub["canton"].unique())
+    else:
+        sub = df_obs[df_obs["canton"].isin(cantons)].copy()
 
     # Canton sans region_id (canton a region unique) : cle synthetique negative par canton.
     if sub["region_id"].isna().any():
@@ -538,12 +546,19 @@ def compute_combination_stats(df_obs: pd.DataFrame, df_all: pd.DataFrame, combo:
     entry = {
         "id": combo["id"],
         "label": combo["label"],
-        "cantons": combo["cantons"],
-        "regions": [
-            {"region_id": int(rid), "canton": name_to_code.get(sub[sub["region_id"] == rid]["canton"].iloc[0], sub[sub["region_id"] == rid]["canton"].iloc[0])}
-            for rid in wide_complete.columns
-        ],
+        "cantons": [name_to_code.get(c, c) for c in cantons],
+        "kind": "regions" if region_filter else "cantons",
+        "regions": [],
     }
+    for rid in wide_complete.columns:
+        row = sub[sub["region_id"] == rid].iloc[0]
+        cname = str(row["canton"])
+        reg = {"region_id": int(rid), "canton": name_to_code.get(cname, cname)}
+        for lang in ("de", "fr", "it", "en"):
+            v = row.get(f"name_{lang}")
+            if isinstance(v, str) and v.strip():
+                reg[f"name_{lang}"] = v.strip()
+        entry["regions"].append(reg)
     for name, wide_stratum in strata.items():
         entry[name] = _stratum_combination_stats(wide_stratum, total_weekdays, connectivity)
 
@@ -555,7 +570,7 @@ def compute_combination_stats(df_obs: pd.DataFrame, df_all: pd.DataFrame, combo:
     }
 
     # Controle : UNION des jours de publication, niveau en vigueur (repli inclus).
-    sub_all = df_all[df_all["canton"].isin(cantons)]
+    sub_all = df_all[df_all["region_id"].isin(region_filter)] if region_filter else df_all[df_all["canton"].isin(cantons)]
     pub_days = set(sub["day"].astype(str))
     wide_all = sub_all.assign(day=sub_all["day"].astype(str)).pivot_table(index="day", columns="region_id", values="level")
     wide_union = wide_all[wide_all.index.isin(pub_days)].dropna()
