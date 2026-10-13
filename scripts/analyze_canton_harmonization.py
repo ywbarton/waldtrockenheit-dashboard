@@ -367,12 +367,30 @@ def compute_canton_stats(df: pd.DataFrame) -> tuple[dict, dict]:
         if wide_complete.empty:
             continue
 
+        # Denominateur : jours ouvres de toute la periode couverte (avant filtrage).
         total_weekdays = count_weekdays(list(wide_complete.index))
         connectivity = build_connectivity(list(wide_complete.columns), geometries)
 
+        # Jours ACTIFS = jours de changement : au moins une region du canton change
+        # de niveau ce jour-la (colonne changement_niveau). observe est vrai tous les
+        # jours (validite des propositions etalee jour par jour), il ne les distingue pas.
+        if "changement_niveau" in canton_df.columns:
+            chg_flag = canton_df["changement_niveau"].astype(str).str.strip().str.lower().isin(["true", "1", "1.0"])
+            changed = (
+                canton_df.assign(_c=chg_flag)
+                .pivot_table(index="day", columns="region_id", values="_c", aggfunc="max")
+                .reindex(wide_complete.index)
+                .fillna(False)
+                .astype(bool)
+                .any(axis=1)
+            )
+            wide_active = wide_complete[changed]
+        else:
+            wide_active = wide_complete
+
         strata = {
-            "all_levels": wide_complete,
-            "high_levels": wide_complete[(wide_complete >= HIGH_LEVEL_MIN).any(axis=1)],
+            "all_levels": wide_active,
+            "high_levels": wide_active[(wide_active >= HIGH_LEVEL_MIN).any(axis=1)],
         }
 
         canton_entry = {"n_regions": len(region_ids)}
