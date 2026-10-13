@@ -52,6 +52,17 @@ COULEURS DE LA CARTE DES GROUPES : chaque region recoit aussi un indice
 "color_idx" (par categorie) calcule par coloration de graphe -- deux groupes
 limitrophes, meme de cantons differents, n'ont jamais le meme indice.
 
+ANALYSES DE FUSION (COMBINATIONS ci-dessous) : une liste de combinaisons
+de cantons, traitees comme UN SEUL canton virtuel (ex. BS + BL, chacun
+n'ayant qu'une region). Meme regle que pour un canton : jour actif = jour de
+publication effective (observe=True) ET toutes les regions de la combinaison
+ont une valeur ce jour-la. Comme deux cantons publient independamment, cela
+revient a l'INTERSECTION de leurs jours de publication ; en controle, on
+fournit aussi la concordance sur l'UNION des jours (niveau en vigueur,
+repli week-end inclus). Resultats dans output["combinations"] : indicateurs,
+groupes proposes, matrice d'accord/confusion et serie temporelle des niveaux
+(pour la bande temporelle de la page).
+
 Sortie : api/_protected/canton_harmonization.json
 """
 
@@ -73,6 +84,13 @@ OUTPUT_JSON = Path("api/_protected/canton_harmonization.json")
 REGIONS_GEOJSON = Path("public/data/processed/waldbrand_regions.geojson")
 
 MIN_REGIONS_PER_CANTON = 2  # cantons a une seule region exclus (rien a harmoniser)
+# Combinaisons de cantons a analyser comme un seul canton virtuel (demandes
+# cantonales de fusion de regions d'alerte). Ajouter une entree suffit :
+# "id" (cle technique), "label" (affichage), "cantons" (codes).
+COMBINATIONS = [
+    {"id": "BS_BL", "label": "BS + BL", "cantons": ["BS", "BL"]},
+]
+
 MIN_ACTIVE_DAYS = 5  # sous ce seuil, resultats juges trop peu fiables -> categorie exclue pour ce canton
 
 # Seuil pour la categorie "high_levels" -- au moins une region du canton
@@ -390,6 +408,147 @@ def compute_canton_stats(df: pd.DataFrame) -> tuple[dict, dict]:
     return canton_results, region_results
 
 
+def _stratum_combination_stats(wide_active: pd.DataFrame, total_weekdays: int, connectivity: np.ndarray):
+    """Statistiques d'une categorie pour une combinaison : meme base que
+    compute_stratum_stats (concordance, groupes proposes) + details utiles pour
+    comparer quelques regions (accord a +-1 degre, accord par paire, matrice
+    de confusion pour 2 regions, ecart moyen signe)."""
+    base = compute_stratum_stats(wide_active, total_weekdays, connectivity)
+    if base is None:
+        return None
+    labels = base.pop("_cluster_labels")
+    base.pop("_cluster_sizes")
+    cols = list(wide_active.columns)
+    spread = wide_active.max(axis=1) - wide_active.min(axis=1)
+    base["within1_pct"] = round(float((spread <= 1).mean() * 100), 1)
+
+    groups = {}
+    for rid, cid in labels.items():
+        groups.setdefault(int(cid), []).append(int(rid))
+    base["groups"] = [{"cluster_id": cid, "region_ids": sorted(rids)} for cid, rids in sorted(groups.items())]
+    base["verdict"] = "merge" if len(groups) == 1 else ("separate" if len(groups) == len(cols) else "partial")
+    base["agreement_threshold_pct"] = round(AGREEMENT_THRESHOLD * 100)
+
+    pairs = []
+    for i in range(len(cols)):
+        for j in range(i + 1, len(cols)):
+            agree = float((wide_active[cols[i]] == wide_active[cols[j]]).mean() * 100)
+            pairs.append({"a": int(cols[i]), "b": int(cols[j]), "agreement_pct": round(agree, 1)})
+    base["pairwise_agreement"] = pairs
+
+    if len(cols) == 2:
+        a, b = wide_active[cols[0]].astype(int), wide_active[cols[1]].astype(int)
+        matrix = [[int(((a == la) & (b == lb)).sum()) for lb in range(1, 6)] for la in range(1, 6)]
+        base["confusion"] = {"region_a": int(cols[0]), "region_b": int(cols[1]), "levels": [1, 2, 3, 4, 5], "counts": matrix}
+        base["mean_signed_diff_b_minus_a"] = round(float((b - a).mean()), 2)
+    return base
+
+
+def compute_combination_stats(df_obs: pd.DataFrame, df_all: pd.DataFrame, combo: dict, geometries: dict):
+    """Analyse d'une combinaison de cantons traitee comme un canton unique."""
+    # Le CSV contient les noms allemands complets (BASEL-STADT...), pas les codes.
+    code_to_name = {
+        "BS": "BASEL-STADT", "BL": "BASEL-LANDSCHAFT", "AG": "AARGAU", "AR": "APPENZELL AUSSERRHODEN",
+        "AI": "APPENZELL INNERRHODEN", "BE": "BERN", "FR": "FREIBURG", "GE": "GENF", "GL": "GLARUS",
+        "GR": "GRAUBÜNDEN", "JU": "JURA", "LU": "LUZERN", "NE": "NEUENBURG", "NW": "NIDWALDEN",
+        "OW": "OBWALDEN", "SH": "SCHAFFHAUSEN", "SZ": "SCHWYZ", "SO": "SOLOTHURN", "SG": "ST. GALLEN",
+        "TI": "TESSIN", "TG": "THURGAU", "UR": "URI", "VD": "WAADT", "VS": "WALLIS", "ZG": "ZUG",
+        "ZH": "ZÜRICH", "FL": "FÜRSTENTUM LIECHTENSTEIN",
+    }
+    name_to_code = {v: k for k, v in code_to_name.items()}
+    cantons = [code_to_name.get(str(c).strip().upper(), str(c).strip().upper()) for c in combo["cantons"]]
+
+    def _norm(s):
+        return s.astype(str).str.strip().str.upper()
+
+    df_obs = df_obs.assign(canton=_norm(df_obs["canton"]))
+    df_all = df_all.assign(canton=_norm(df_all["canton"]))
+
+    # Diagnostic : lignes presentes par canton demande (toutes lignes / observe=True)
+    for c in cantons:
+        n_all = int((df_all["canton"] == c).sum())
+        n_obs = int((df_obs["canton"] == c).sum())
+        n_nan = int(((df_obs["canton"] == c) & df_obs["region_id"].isna()).sum())
+        print(f"  [diag] {c}: {n_all} ligne(s) au total, {n_obs} avec observe=True, {n_nan} sans region_id")
+
+    sub = df_obs[df_obs["canton"].isin(cantons)].copy()
+
+    # Canton sans region_id (canton a region unique) : cle synthetique negative par canton.
+    if sub["region_id"].isna().any():
+        synthetic = {c: -(i + 1) for i, c in enumerate(cantons)}
+        mask = sub["region_id"].isna()
+        sub.loc[mask, "region_id"] = sub.loc[mask, "canton"].map(synthetic)
+        print(f"  [diag] region_id manquant -> cle synthetique utilisee: {synthetic}")
+
+    region_ids = sorted(sub["region_id"].dropna().unique())
+    if len(region_ids) < 2:
+        known = sorted(df_all["canton"].unique())
+        print(f"  Combinaison {combo['id']}: {len(region_ids)} region(s) trouvee(s) pour {cantons} -> ignoree")
+        print(f"  [diag] cantons presents dans le CSV: {known}")
+        return None
+
+    wide = sub.pivot_table(index="day", columns="region_id", values="level")
+    wide_complete = wide.dropna()
+    if wide_complete.empty:
+        print(f"  Combinaison {combo['id']}: aucun jour de publication commun -> ignoree")
+        return None
+
+    total_weekdays = count_weekdays(list(wide_complete.index))
+    connectivity = build_connectivity(list(wide_complete.columns), geometries)
+    # Jours de changement : au moins une region du groupe change de niveau ce jour-la
+    # (colonne changement_niveau du CSV ; observe est vrai tous les jours, il ne
+    # distingue donc pas les changements).
+    if "changement_niveau" in sub.columns:
+        chg_flag = sub["changement_niveau"].astype(str).str.strip().str.lower().isin(["true", "1", "1.0"])
+        chg_wide = (
+            sub.assign(_c=chg_flag)
+            .pivot_table(index="day", columns="region_id", values="_c", aggfunc="max")
+            .reindex(wide_complete.index)
+            .fillna(False)
+            .astype(bool)
+        )
+        changed = chg_wide.any(axis=1)
+    else:
+        changed = pd.Series(True, index=wide_complete.index)
+    wide_changes = wide_complete[changed]
+    strata = {
+        "all_levels": wide_complete,
+        "high_levels": wide_complete[(wide_complete >= HIGH_LEVEL_MIN).any(axis=1)],
+        "change_all_levels": wide_changes,
+        "change_high_levels": wide_changes[(wide_changes >= HIGH_LEVEL_MIN).any(axis=1)],
+    }
+    entry = {
+        "id": combo["id"],
+        "label": combo["label"],
+        "cantons": combo["cantons"],
+        "regions": [
+            {"region_id": int(rid), "canton": name_to_code.get(sub[sub["region_id"] == rid]["canton"].iloc[0], sub[sub["region_id"] == rid]["canton"].iloc[0])}
+            for rid in wide_complete.columns
+        ],
+    }
+    for name, wide_stratum in strata.items():
+        entry[name] = _stratum_combination_stats(wide_stratum, total_weekdays, connectivity)
+
+    # Serie temporelle (jours actifs communs) pour la bande temporelle.
+    entry["timeline"] = {
+        "days": [str(d) for d in wide_complete.index],
+        "changed": [int(bool(v)) for v in changed.reindex(wide_complete.index)],
+        "levels": {str(int(rid)): [int(v) for v in wide_complete[rid]] for rid in wide_complete.columns},
+    }
+
+    # Controle : UNION des jours de publication, niveau en vigueur (repli inclus).
+    sub_all = df_all[df_all["canton"].isin(cantons)]
+    pub_days = set(sub["day"].astype(str))
+    wide_all = sub_all.assign(day=sub_all["day"].astype(str)).pivot_table(index="day", columns="region_id", values="level")
+    wide_union = wide_all[wide_all.index.isin(pub_days)].dropna()
+    if len(wide_union) > 0:
+        entry["union_control"] = {
+            "n_days": int(len(wide_union)),
+            "concordance_pct": round(float((wide_union.max(axis=1) == wide_union.min(axis=1)).mean() * 100), 1),
+        }
+    return entry
+
+
 def main():
     if not INPUT_CSV.exists():
         raise FileNotFoundError(
@@ -403,6 +562,15 @@ def main():
     data_as_of = str(df["day"].max()) if not df.empty else None
 
     canton_stats, region_stats = compute_canton_stats(df)
+
+    combinations = {}
+    if COMBINATIONS:
+        geometries = load_region_geometries()
+        df_all = pd.read_csv(INPUT_CSV)
+        for combo in COMBINATIONS:
+            res = compute_combination_stats(df, df_all, combo, geometries)
+            if res is not None:
+                combinations[combo["id"]] = res
     output = {
         "meta": {
             "data_as_of": data_as_of,
@@ -411,6 +579,7 @@ def main():
         },
         "cantons": canton_stats,
         "regions": region_stats,
+        "combinations": combinations,
     }
 
     OUTPUT_JSON.parent.mkdir(parents=True, exist_ok=True)
@@ -432,6 +601,17 @@ def main():
         else:
             line += " | niveaux 3-5 -- pas assez de jours actifs"
         print(line)
+
+    for cid, c in combinations.items():
+        for stratum in ("all_levels", "high_levels", "change_all_levels", "change_high_levels"):
+            st = c.get(stratum)
+            if st:
+                print(f"  Fusion {c['label']} ({stratum}): identique={st['concordance_pct']}% a +-1={st['within1_pct']}% ({st['n_active_days']} j actifs) -> {st['verdict']}")
+            else:
+                print(f"  Fusion {c['label']} ({stratum}): pas assez de jours actifs communs")
+        uc = c.get("union_control")
+        if uc:
+            print(f"    controle union : {uc['concordance_pct']}% sur {uc['n_days']} jours")
 
     print(f"Resultats sauvegardes : {OUTPUT_JSON}")
 

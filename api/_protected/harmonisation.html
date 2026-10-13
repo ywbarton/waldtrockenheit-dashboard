@@ -89,6 +89,34 @@
         <p id="methodology-note" class="chart-note"></p>
       </div>
     </section>
+
+    <section class="page-section" id="fusion-section" style="display:none;">
+      <div class="chart-block">
+        <div class="section-header">
+          <div>
+            <h2 id="fusion-title">Analyse de fusion</h2>
+            <p id="fusion-hint" class="header-hint"></p>
+          </div>
+          <div class="header-right-group">
+            <select id="fusion-select" class="header-select"></select>
+            <label class="header-hint" style="display:flex;align-items:center;gap:.4em;"><input type="checkbox" id="fusion-changes-only" checked><span id="fusion-changes-label"></span></label>
+            <button id="fusion-csv" class="geoloc-btn" type="button"></button>
+          </div>
+        </div>
+        <div id="fusion-kpis" class="fusion-kpis"></div>
+        <div class="fusion-grid">
+          <div class="fusion-panel fusion-panel-wide">
+            <p id="fusion-timeline-title" class="mini-map-title"></p>
+            <div id="fusion-timeline"></div>
+          </div>
+          <div class="fusion-panel">
+            <p id="fusion-matrix-title" class="mini-map-title"></p>
+            <div id="fusion-matrix"></div>
+          </div>
+        </div>
+        <p id="fusion-note" class="chart-note"></p>
+      </div>
+    </section>
   </main>
 
   <footer id="app-footer" class="app-footer"></footer>
@@ -111,6 +139,30 @@
         groupLabel: 'Gruppe', aloneLabel: 'allein (keine Fusion vorgeschlagen)', withLabel: 'Mit:',
         clusterLegendNote: 'Benachbarte Gruppen: immer verschiedene Farben (anderswo wiederverwendet).',
         mapExportError: 'Kartenexport nicht möglich (evtl. CORS-Einschränkung der Hintergrundkarte).',
+        fusionTitle: 'Fusionsanalyse (Kantonskombinationen)',
+        fusionHint: 'Kantone, die eine gemeinsame Warnregion bilden möchten, werden wie ein einziger Kanton ausgewertet.',
+        fusionKpiIdentical: 'Tage mit identischer Stufe',
+        fusionKpiWithin1: 'Tage mit Abweichung ≤ 1 Stufe',
+        fusionKpiActive: 'Gemeinsame aktive Tage',
+        fusionKpiVerdict: 'Vorschlag',
+        fusionVerdictMerge: 'Zusammenlegen',
+        fusionVerdictSeparate: 'Getrennt belassen',
+        fusionVerdictPartial: 'Teilweise zusammenlegen',
+        fusionThreshold: 'Schwelle: mindestens {x} % identische Stufen',
+        fusionUnion: 'Kontrolle (alle Publikationstage, gültige Stufe): {p} % an {n} Tagen',
+        fusionTimelineTitle: 'Zeitverlauf der Stufen (aktive Tage)',
+        fusionDiffRow: 'Differenz',
+        fusionDiffLegend: 'Differenz: 0 = identisch, 1 Stufe, 2 oder mehr Stufen',
+        fusionMatrixTitle: 'Stufenvergleich (Anzahl Tage)',
+        fusionMatrixAxis: 'Zeilen: {a} · Spalten: {b}',
+        fusionPairTitle: 'Übereinstimmung pro Regionspaar',
+        fusionMeanDiff: 'Mittlere Differenz ({b} − {a}): {d} Stufen',
+        fusionNoData: 'Zu wenige gemeinsame aktive Tage in dieser Kategorie.',
+        fusionChangesOnly: 'Nur Tage mit Stufenwechsel',
+        fusionCsv: 'CSV exportieren',
+        fusionDaysUnit: 'Tage',
+        fusionGroupProposed: 'Vorgeschlagene Gruppen',
+        fusionNote: 'Aktiver Tag = mindestens eine Region wechselt an diesem Tag die Stufe (Option aktiv) bzw. alle Tage mit Wert (Option inaktiv). Die Kontrolle verwendet alle Publikationstage mit der jeweils gültigen Stufe. Zusammenlegung wird vorgeschlagen, wenn die Stufen an mindestens {x} % der Tage identisch sind und die Regionen aneinandergrenzen.',
         footerSource: 'Datenquelle: eigene Analyse auf Basis der API waldbrandgefahr.ch (inoffiziell) | Warnregionen: © Bundesamt für Umwelt (BAFU), geo.admin.ch | Kartenhintergrund: © swisstopo | Kartografie: Leaflet',
         footerDisclaimer: 'Diese Analyse ist ein persönliches, exploratives Werkzeug — keine offizielle Publikation des BAFU.',
         footerPublisher: 'Yannick Barton, Bundesamt für Umwelt BAFU, Abteilung Wald',
@@ -129,6 +181,30 @@
         groupLabel: 'Groupe', aloneLabel: 'seule (aucune fusion proposée)', withLabel: 'Avec :',
         clusterLegendNote: "Groupes voisins : couleurs toujours différentes (réutilisées plus loin).",
         mapExportError: "Export de la carte impossible (probablement une restriction CORS du fond de carte).",
+        fusionTitle: 'Analyse de fusion (combinaisons de cantons)',
+        fusionHint: 'Les cantons qui souhaitent former une seule région d\'alerte sont analysés comme un canton unique.',
+        fusionKpiIdentical: 'Jours à niveau identique',
+        fusionKpiWithin1: 'Jours à écart ≤ 1 degré',
+        fusionKpiActive: 'Jours actifs communs',
+        fusionKpiVerdict: 'Proposition',
+        fusionVerdictMerge: 'Fusionner',
+        fusionVerdictSeparate: 'Garder séparées',
+        fusionVerdictPartial: 'Fusion partielle',
+        fusionThreshold: 'Seuil : au moins {x} % de niveaux identiques',
+        fusionUnion: 'Contrôle (tous les jours de publication, niveau en vigueur) : {p} % sur {n} jours',
+        fusionTimelineTitle: 'Évolution des niveaux (jours actifs)',
+        fusionDiffRow: 'Écart',
+        fusionDiffLegend: 'Écart : 0 = identique, 1 degré, 2 degrés ou plus',
+        fusionMatrixTitle: 'Comparaison des niveaux (nombre de jours)',
+        fusionMatrixAxis: 'Lignes : {a} · Colonnes : {b}',
+        fusionPairTitle: 'Accord par paire de régions',
+        fusionMeanDiff: 'Écart moyen ({b} − {a}) : {d} degré(s)',
+        fusionNoData: 'Pas assez de jours actifs communs dans cette catégorie.',
+        fusionChangesOnly: 'Jours de changement uniquement',
+        fusionCsv: 'Exporter en CSV',
+        fusionDaysUnit: 'jours',
+        fusionGroupProposed: 'Groupes proposés',
+        fusionNote: 'Jour actif = au moins une région change de niveau ce jour-là (option cochée), ou tous les jours avec une valeur (option décochée). Le contrôle utilise tous les jours de publication avec le niveau en vigueur. Une fusion est proposée si les niveaux sont identiques au moins {x} % des jours et que les régions sont limitrophes.',
         footerSource: "Source des données : analyse propre basée sur l'API waldbrandgefahr.ch (non officielle) | Régions d'alerte : © Office fédéral de l'environnement (OFEV), geo.admin.ch | Fond de carte : © swisstopo | Cartographie : Leaflet",
         footerDisclaimer: "Cette analyse est un outil personnel et exploratoire — elle ne constitue pas une publication officielle de l'OFEV.",
         footerPublisher: "Yannick Barton, Office fédéral de l'environnement OFEV, Division Forêt",
@@ -147,6 +223,30 @@
         groupLabel: 'Gruppo', aloneLabel: 'da sola (nessuna fusione proposta)', withLabel: 'Con:',
         clusterLegendNote: 'Gruppi confinanti: colori sempre diversi (riutilizzati altrove).',
         mapExportError: 'Esportazione mappa non riuscita (probabile restrizione CORS dello sfondo).',
+        fusionTitle: 'Analisi di fusione (combinazioni di cantoni)',
+        fusionHint: 'I cantoni che desiderano formare un\'unica regione di allerta sono analizzati come un solo cantone.',
+        fusionKpiIdentical: 'Giorni con livello identico',
+        fusionKpiWithin1: 'Giorni con scarto ≤ 1 grado',
+        fusionKpiActive: 'Giorni attivi comuni',
+        fusionKpiVerdict: 'Proposta',
+        fusionVerdictMerge: 'Unire',
+        fusionVerdictSeparate: 'Mantenere separate',
+        fusionVerdictPartial: 'Fusione parziale',
+        fusionThreshold: 'Soglia: almeno {x} % di livelli identici',
+        fusionUnion: 'Controllo (tutti i giorni di pubblicazione, livello in vigore): {p} % su {n} giorni',
+        fusionTimelineTitle: 'Andamento dei livelli (giorni attivi)',
+        fusionDiffRow: 'Scarto',
+        fusionDiffLegend: 'Scarto: 0 = identico, 1 grado, 2 gradi o più',
+        fusionMatrixTitle: 'Confronto dei livelli (numero di giorni)',
+        fusionMatrixAxis: 'Righe: {a} · Colonne: {b}',
+        fusionPairTitle: 'Concordanza per coppia di regioni',
+        fusionMeanDiff: 'Scarto medio ({b} − {a}): {d} grado/i',
+        fusionNoData: 'Troppo pochi giorni attivi comuni in questa categoria.',
+        fusionChangesOnly: 'Solo giorni con cambio di livello',
+        fusionCsv: 'Esporta in CSV',
+        fusionDaysUnit: 'giorni',
+        fusionGroupProposed: 'Gruppi proposti',
+        fusionNote: 'Giorno attivo = almeno una regione cambia livello quel giorno (opzione attiva), oppure tutti i giorni con un valore (opzione disattivata). Il controllo usa tutti i giorni di pubblicazione con il livello in vigore. Si propone la fusione se i livelli sono identici in almeno {x} % dei giorni e le regioni sono confinanti.',
         footerSource: "Fonte dei dati: analisi propria basata sull'API waldbrandgefahr.ch (non ufficiale) | Regioni di allerta: © Ufficio federale dell'ambiente (UFAM), geo.admin.ch | Sfondo mappa: © swisstopo | Cartografia: Leaflet",
         footerDisclaimer: "Questa analisi è uno strumento personale ed esplorativo — non è una pubblicazione ufficiale dell'UFAM.",
         footerPublisher: "Yannick Barton, Ufficio federale dell'ambiente UFAM, Divisione Foreste",
@@ -165,6 +265,30 @@
         groupLabel: 'Group', aloneLabel: 'alone (no merge proposed)', withLabel: 'With:',
         clusterLegendNote: 'Neighboring groups: always different colors (reused elsewhere).',
         mapExportError: 'Map export failed (likely a CORS restriction on the basemap).',
+        fusionTitle: 'Merge analysis (canton combinations)',
+        fusionHint: 'Cantons that want to form a single warning region are analysed as one canton.',
+        fusionKpiIdentical: 'Days with identical level',
+        fusionKpiWithin1: 'Days within 1 level',
+        fusionKpiActive: 'Shared active days',
+        fusionKpiVerdict: 'Proposal',
+        fusionVerdictMerge: 'Merge',
+        fusionVerdictSeparate: 'Keep separate',
+        fusionVerdictPartial: 'Partial merge',
+        fusionThreshold: 'Threshold: at least {x} % identical levels',
+        fusionUnion: 'Control (all publication days, level in force): {p} % over {n} days',
+        fusionTimelineTitle: 'Level timeline (active days)',
+        fusionDiffRow: 'Difference',
+        fusionDiffLegend: 'Difference: 0 = identical, 1 level, 2 levels or more',
+        fusionMatrixTitle: 'Level comparison (number of days)',
+        fusionMatrixAxis: 'Rows: {a} · Columns: {b}',
+        fusionPairTitle: 'Agreement per region pair',
+        fusionMeanDiff: 'Mean difference ({b} − {a}): {d} level(s)',
+        fusionNoData: 'Too few shared active days in this category.',
+        fusionChangesOnly: 'Level-change days only',
+        fusionCsv: 'Export CSV',
+        fusionDaysUnit: 'days',
+        fusionGroupProposed: 'Proposed groups',
+        fusionNote: 'Active day = at least one region changes level that day (option checked), or every day with a value (unchecked). The control uses all publication days with the level in force. A merge is proposed when levels are identical on at least {x} % of days and the regions are adjacent.',
         footerSource: 'Data source: own analysis based on the waldbrandgefahr.ch API (unofficial) | Warning regions: © Federal Office for the Environment (FOEN), geo.admin.ch | Basemap: © swisstopo | Mapping: Leaflet',
         footerDisclaimer: 'This analysis is a personal, exploratory tool — it is not an official FOEN publication.',
         footerPublisher: 'Yannick Barton, Federal Office for the Environment FOEN, Forest Division',
@@ -597,16 +721,167 @@
       `;
     }
 
+
+    // ---- Analyses de fusion (combinaisons de cantons) ----
+    const FUSION_LEVEL_COLORS = { 1: '#ccff66', 2: '#ffff00', 3: '#ff9900', 4: '#ff0000', 5: '#800000' };
+    let combinations = {};
+    let currentCombination = null;
+
+    function fill(template, vars) {
+      return template.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
+    }
+
+    function fusionRegionLabel(combo, rid) {
+      const r = combo.regions.find(x => String(x.region_id) === String(rid));
+      return r ? r.canton : String(rid);
+    }
+
+    function fusionActiveDayIndexes(combo) {
+      const levels = combo.timeline.levels;
+      const keys = Object.keys(levels);
+      const n = combo.timeline.days.length;
+      const idx = [];
+      const changesOnly = document.getElementById('fusion-changes-only').checked && Array.isArray(combo.timeline.changed);
+      for (let i = 0; i < n; i++) {
+        if (changesOnly && !combo.timeline.changed[i]) continue;
+        if (currentStratum === 'high_levels') {
+          if (keys.some(k => levels[k][i] >= (window.__highMin || 3))) idx.push(i);
+        } else {
+          idx.push(i);
+        }
+      }
+      return idx;
+    }
+
+    function renderFusion() {
+      const section = document.getElementById('fusion-section');
+      const ids = Object.keys(combinations);
+      if (!ids.length) { section.style.display = 'none'; return; }
+      section.style.display = '';
+
+      const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+      set('fusion-title', t('fusionTitle'));
+      set('fusion-hint', t('fusionHint'));
+      set('fusion-csv', t('fusionCsv'));
+      set('fusion-changes-label', t('fusionChangesOnly'));
+      set('fusion-timeline-title', t('fusionTimelineTitle'));
+      set('fusion-matrix-title', t('fusionMatrixTitle'));
+
+      const select = document.getElementById('fusion-select');
+      if (!select.options.length || select.options.length !== ids.length) {
+        select.innerHTML = ids.map(id => `<option value="${id}">${combinations[id].label}</option>`).join('');
+      }
+      if (!currentCombination || !combinations[currentCombination]) currentCombination = ids[0];
+      select.value = currentCombination;
+
+      const combo = combinations[currentCombination];
+      const changesOnly = document.getElementById('fusion-changes-only').checked && Array.isArray(combo.timeline.changed);
+      const stat = combo[(changesOnly ? 'change_' : '') + currentStratum];
+      const kpis = document.getElementById('fusion-kpis');
+      const timelineEl = document.getElementById('fusion-timeline');
+      const matrixEl = document.getElementById('fusion-matrix');
+      const noteEl = document.getElementById('fusion-note');
+      noteEl.textContent = fill(t('fusionNote'), { x: stat?.agreement_threshold_pct ?? 70 });
+
+      if (!stat) {
+        kpis.innerHTML = `<div class="fusion-empty">${t('fusionNoData')}</div>`;
+        timelineEl.innerHTML = ''; matrixEl.innerHTML = '';
+        return;
+      }
+
+      const verdictKey = { merge: 'fusionVerdictMerge', separate: 'fusionVerdictSeparate', partial: 'fusionVerdictPartial' }[stat.verdict];
+      const union = combo.union_control;
+      const groupsText = (stat.groups || []).map(g =>
+        '{' + g.region_ids.map(r => fusionRegionLabel(combo, r)).join(' + ') + '}').join('  ');
+      kpis.innerHTML = `
+        <div class="fusion-kpi"><div class="fusion-kpi-value">${stat.concordance_pct} %</div>
+          <div class="fusion-kpi-label">${t('fusionKpiIdentical')}</div></div>
+        <div class="fusion-kpi"><div class="fusion-kpi-value">${stat.within1_pct} %</div>
+          <div class="fusion-kpi-label">${t('fusionKpiWithin1')}</div></div>
+        <div class="fusion-kpi"><div class="fusion-kpi-value">${stat.n_active_days}</div>
+          <div class="fusion-kpi-label">${t('fusionKpiActive')} · ${stat.active_days_pct_of_weekdays ?? '–'} % ${t('ofWeekdaysLabel')}</div></div>
+        <div class="fusion-kpi fusion-kpi-verdict fusion-verdict-${stat.verdict}">
+          <div class="fusion-kpi-value">${t(verdictKey)}</div>
+          <div class="fusion-kpi-label">${t('fusionKpiVerdict')} · ${fill(t('fusionThreshold'), { x: stat.agreement_threshold_pct })}</div>
+          <div class="fusion-kpi-sub">${t('fusionGroupProposed')}: ${groupsText}</div></div>
+        ${union ? `<div class="fusion-kpi-union">${fill(t('fusionUnion'), { p: union.concordance_pct, n: union.n_days })}</div>` : ''}`;
+
+      // Bande temporelle
+      const idx = fusionActiveDayIndexes(combo);
+      const regionKeys = Object.keys(combo.timeline.levels);
+      const cols = `repeat(${Math.max(idx.length, 1)}, minmax(2px, 1fr))`;
+      const rows = regionKeys.map(k => {
+        const cells = idx.map(i => {
+          const lvl = combo.timeline.levels[k][i];
+          return `<span class="fusion-cell" style="background:${FUSION_LEVEL_COLORS[lvl] || '#ccc'}" title="${combo.timeline.days[i]} · ${fusionRegionLabel(combo, k)} : ${lvl}"></span>`;
+        }).join('');
+        return `<div class="fusion-row"><span class="fusion-row-label">${fusionRegionLabel(combo, k)}</span><div class="fusion-strip" style="grid-template-columns:${cols}">${cells}</div></div>`;
+      }).join('');
+      const diffCells = idx.map(i => {
+        const vals = regionKeys.map(k => combo.timeline.levels[k][i]);
+        const d = Math.max(...vals) - Math.min(...vals);
+        const cls = d === 0 ? 'fusion-diff-0' : (d === 1 ? 'fusion-diff-1' : 'fusion-diff-2');
+        return `<span class="fusion-cell ${cls}" title="${combo.timeline.days[i]} · ${t('fusionDiffRow')}: ${d}"></span>`;
+      }).join('');
+      const first = idx.length ? combo.timeline.days[idx[0]] : '';
+      const last = idx.length ? combo.timeline.days[idx[idx.length - 1]] : '';
+      timelineEl.innerHTML = `${rows}
+        <div class="fusion-row"><span class="fusion-row-label">${t('fusionDiffRow')}</span><div class="fusion-strip" style="grid-template-columns:${cols}">${diffCells}</div></div>
+        <div class="fusion-axis"><span>${first}</span><span>${idx.length} ${t('fusionDaysUnit')}</span><span>${last}</span></div>
+        <div class="fusion-diff-legend"><span class="fusion-sw fusion-diff-0"></span><span class="fusion-sw fusion-diff-1"></span><span class="fusion-sw fusion-diff-2"></span> ${t('fusionDiffLegend')}</div>`;
+
+      // Matrice de confusion (2 regions) ou accord par paire (>= 3 regions)
+      if (stat.confusion) {
+        const c = stat.confusion;
+        const a = fusionRegionLabel(combo, c.region_a), b = fusionRegionLabel(combo, c.region_b);
+        const counts = c.counts;
+        const max = Math.max(1, ...counts.flat());
+        const head = c.levels.map(l => `<th><span class="fusion-lvl" style="background:${FUSION_LEVEL_COLORS[l]}"></span>${l}</th>`).join('');
+        const body = counts.map((row, i) => `<tr><th><span class="fusion-lvl" style="background:${FUSION_LEVEL_COLORS[c.levels[i]]}"></span>${c.levels[i]}</th>${row.map((v, j) =>
+          `<td class="${i === j ? 'fusion-diag' : ''}" style="--p:${Math.round(85 * v / max)}">${v || ''}</td>`).join('')}</tr>`).join('');
+        matrixEl.innerHTML = `<table class="fusion-matrix"><thead><tr><th></th>${head}</tr></thead><tbody>${body}</tbody></table>
+          <p class="chart-note">${fill(t('fusionMatrixAxis'), { a, b })}<br>${fill(t('fusionMeanDiff'), { a, b, d: (stat.mean_signed_diff_b_minus_a > 0 ? '+' : '') + stat.mean_signed_diff_b_minus_a })}</p>`;
+      } else {
+        matrixEl.innerHTML = `<p class="mini-map-title">${t('fusionPairTitle')}</p><table class="fusion-matrix"><tbody>${
+          (stat.pairwise_agreement || []).map(p => `<tr><th>${fusionRegionLabel(combo, p.a)} – ${fusionRegionLabel(combo, p.b)}</th><td style="--p:${Math.round(0.85 * p.agreement_pct)}">${p.agreement_pct} %</td></tr>`).join('')}</tbody></table>`;
+      }
+    }
+
+    function exportFusionCsv() {
+      const combo = combinations[currentCombination];
+      if (!combo) return;
+      const idx = fusionActiveDayIndexes(combo);
+      const keys = Object.keys(combo.timeline.levels);
+      const header = ['day', ...keys.map(k => fusionRegionLabel(combo, k)), 'identical'];
+      const lines = [header.join(',')];
+      idx.forEach(i => {
+        const vals = keys.map(k => combo.timeline.levels[k][i]);
+        lines.push([combo.timeline.days[i], ...vals, Math.max(...vals) === Math.min(...vals) ? 1 : 0].join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `fusion_${combo.id}_${currentStratum}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    document.getElementById('fusion-select').addEventListener('change', (e) => { currentCombination = e.target.value; renderFusion(); });
+    document.getElementById('fusion-csv').addEventListener('click', exportFusionCsv);
+    document.getElementById('fusion-changes-only').addEventListener('change', renderFusion);
+
     document.getElementById('lang-select').addEventListener('change', (e) => {
       currentLang = e.target.value;
       localStorage.setItem('dashboardLang', currentLang);
       applyStaticTranslations();
       restyleAllMaps();
+      renderFusion();
     });
 
     document.getElementById('stratum-select').addEventListener('change', (e) => {
       currentStratum = e.target.value;
       restyleAllMaps();
+      renderFusion();
     });
 
     async function init() {
@@ -624,11 +899,14 @@
           cantonStats[normCanton(canton)] = stat;
         });
         regionStats = rawStats.regions || {};
+        combinations = rawStats.combinations || {};
+        window.__highMin = rawStats.meta?.high_level_min || 3;
 
         dataAsOf = rawStats.meta?.data_as_of || null;
         updateDateBadge();
 
         applyStaticTranslations();
+        renderFusion();
 
         METRICS.forEach((metric, i) => {
           setTimeout(() => initOneMap(metric), i * 150);
