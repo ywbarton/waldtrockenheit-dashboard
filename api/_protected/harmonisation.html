@@ -77,20 +77,20 @@
             <div id="legend-concordance" class="map-legend"></div>
           </div>
           <div class="mini-map-panel">
-            <p id="map-title-cluster" class="mini-map-title">Regroupement objectif proposé (régions souvent identiques)</p>
-            <div class="mini-map-wrapper">
-              <div id="map-cluster" class="mini-map"></div>
-              <button class="download-btn" data-metric="cluster_id" data-name="regroupement" title="Télécharger">&#8681;</button>
-            </div>
-            <div id="legend-cluster" class="map-legend"></div>
-          </div>
-          <div class="mini-map-panel">
             <p id="map-title-groups" class="mini-map-title">Nombre de groupes proposés par canton</p>
             <div class="mini-map-wrapper">
               <div id="map-groups" class="mini-map"></div>
               <button class="download-btn" data-metric="n_clusters_proposed" data-name="nb-groupes" title="Télécharger">&#8681;</button>
             </div>
             <div id="legend-groups" class="map-legend"></div>
+          </div>
+          <div class="mini-map-panel">
+            <p id="map-title-cluster" class="mini-map-title">Regroupement objectif proposé (régions souvent identiques)</p>
+            <div class="mini-map-wrapper">
+              <div id="map-cluster" class="mini-map"></div>
+              <button class="download-btn" data-metric="cluster_id" data-name="regroupement" title="Télécharger">&#8681;</button>
+            </div>
+            <div id="legend-cluster" class="map-legend"></div>
           </div>
         </div>
 
@@ -217,7 +217,7 @@
         fusionChangesOnly: 'Jours de changement uniquement',
         fusionCsv: 'Exporter en CSV',
         fusionDaysUnit: 'jours',
-        fusionGroupProposed: 'Groupes proposés',
+        fusionGroupProposed: 'Groupes proposés ',
         fusionNote: 'Jours de changement = au moins une des régions analysées change de niveau ce jour-là (option cochée) ; sinon, tous les jours disposant d\'une valeur. Une fusion est proposée si les niveaux sont identiques au moins {x} % des jours et que les régions sont limitrophes. Le contrôle utilise tous les jours de publication avec le niveau en vigueur. Valable pour des cantons entiers comme pour des régions d\'alerte individuelles.',
         footerSource: "Source des données : analyse propre basée sur l'API waldbrandgefahr.ch (non officielle) | Régions d'alerte : © Office fédéral de l'environnement (OFEV), geo.admin.ch | Fond de carte : © swisstopo | Cartographie : Leaflet",
         footerDisclaimer: "Cette analyse est un outil personnel et exploratoire — elle ne constitue pas une publication officielle de l'OFEV.",
@@ -388,9 +388,6 @@
           { label: '25-60%', color: '#f4d03f' }, { label: '<25%', color: '#cb4335' },
         ],
         format: (v) => v === null ? 'n/d' : `${v.toFixed(1)}%` },
-      { key: 'cluster_id', perRegion: true, categorical: true, mapId: 'map-cluster', legendId: 'legend-cluster', titleId: 'map-title-cluster', titleKey: 'titleCluster',
-        colorScale: (v, feature) => colorForCluster(feature, v),
-        format: (v) => v === null ? 'n/d' : `${t('groupLabel')} ${v}` },
       { key: 'n_clusters_proposed', mapId: 'map-groups', legendId: 'legend-groups', titleId: 'map-title-groups', titleKey: 'titleGroups',
         colorScale: (v) => v === null || v === undefined ? '#cccccc' : v <= 1 ? '#229954' : v === 2 ? '#a8d9be' : v === 3 ? '#f4d03f' : v === 4 ? '#e67e22' : '#cb4335',
         legendBins: [
@@ -398,6 +395,9 @@
           { label: '4', color: '#e67e22' }, { label: '≥5', color: '#cb4335' },
         ],
         format: (v) => v === null || v === undefined ? 'n/d' : `${v}` },
+      { key: 'cluster_id', perRegion: true, categorical: true, mapId: 'map-cluster', legendId: 'legend-cluster', titleId: 'map-title-cluster', titleKey: 'titleCluster',
+        colorScale: (v, feature) => colorForCluster(feature, v),
+        format: (v) => v === null ? 'n/d' : `${t('groupLabel')} ${v}` },
     ];
 
     const mapsState = {};
@@ -756,6 +756,13 @@
       return template.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
     }
 
+    // "label" peut etre un texte ou un objet {de, fr, it, en} (cf. COMBINATIONS du script).
+    function fusionComboLabel(combo) {
+      const l = combo.label;
+      if (l && typeof l === 'object') return l[currentLang] || l.fr || l.de || l.en || l.it || combo.id;
+      return l || combo.id;
+    }
+
     function fusionRegionLabel(combo, rid) {
       const r = combo.regions.find(x => String(x.region_id) === String(rid));
       if (!r) return String(rid);
@@ -800,9 +807,7 @@
       set('fusion-matrix-title', t('fusionMatrixTitle'));
 
       const select = document.getElementById('fusion-select');
-      if (!select.options.length || select.options.length !== ids.length) {
-        select.innerHTML = ids.map(id => `<option value="${id}">${combinations[id].label}</option>`).join('');
-      }
+      select.innerHTML = ids.map(id => `<option value="${id}">${fusionComboLabel(combinations[id])}</option>`).join('');
       if (!currentCombination || !combinations[currentCombination]) currentCombination = ids[0];
       select.value = currentCombination;
 
@@ -908,12 +913,12 @@
       localStorage.setItem('dashboardLang', currentLang);
       applyStaticTranslations();
       restyleAllMaps();
+      renderFusion();
     });
 
     document.getElementById('stratum-select').addEventListener('change', (e) => {
       currentStratum = e.target.value;
       restyleAllMaps();
-      renderFusion();
     });
 
     async function init() {

@@ -86,7 +86,7 @@ REGIONS_GEOJSON = Path("public/data/processed/waldbrand_regions.geojson")
 MIN_REGIONS_PER_CANTON = 2  # cantons a une seule region exclus (rien a harmoniser)
 # Combinaisons de cantons a analyser comme un seul canton virtuel (demandes
 # cantonales de fusion de regions d'alerte). Ajouter une entree suffit :
-# "id" (cle technique), "label" (affichage) et SOIT "cantons" (codes : tous les
+# "id" (cle technique), "label" (affichage : texte, ou dict {"de":..,"fr":..,"it":..,"en":..} pour un libelle plurilingue) et SOIT "cantons" (codes : tous les
 # regions de ces cantons sont reunies), SOIT "region_ids" (liste d'identifiants
 # de regions d'alerte, pour une fusion de regions au sein d'un meme canton ou
 # entre cantons). Exemple : {"id": "VS_1", "label": "Valais 3+7", "region_ids": [101, 107]}
