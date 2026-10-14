@@ -1,6 +1,6 @@
 {
   "meta": {
-    "data_as_of": "2026-10-13",
+    "data_as_of": "2026-10-14",
     "n_cantons_analyzed": 10,
     "high_level_min": 3
   },
@@ -15,7 +15,7 @@
       },
       "high_levels": {
         "n_active_days": 53,
-        "active_days_pct_of_weekdays": 4.5,
+        "active_days_pct_of_weekdays": 4.4,
         "concordance_pct": 18.9,
         "n_clusters_proposed": 7
       }
@@ -54,7 +54,7 @@
       "n_regions": 3,
       "all_levels": {
         "n_active_days": 59,
-        "active_days_pct_of_weekdays": 5.0,
+        "active_days_pct_of_weekdays": 4.9,
         "concordance_pct": 96.6,
         "n_clusters_proposed": 1
       },
@@ -114,7 +114,7 @@
       "n_regions": 3,
       "all_levels": {
         "n_active_days": 271,
-        "active_days_pct_of_weekdays": 22.8,
+        "active_days_pct_of_weekdays": 22.7,
         "concordance_pct": 58.7,
         "n_clusters_proposed": 2
       },
@@ -135,7 +135,7 @@
       },
       "high_levels": {
         "n_active_days": 28,
-        "active_days_pct_of_weekdays": 2.4,
+        "active_days_pct_of_weekdays": 2.3,
         "concordance_pct": 39.3,
         "n_clusters_proposed": 3
       }
@@ -1824,8 +1824,8 @@
         }
       ],
       "all_levels": {
-        "n_active_days": 1667,
-        "active_days_pct_of_weekdays": 140.0,
+        "n_active_days": 1668,
+        "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 99.9,
         "n_clusters_proposed": 1,
         "within1_pct": 100.0,
@@ -1867,7 +1867,7 @@
             ],
             [
               0,
-              267,
+              268,
               0,
               0,
               0
@@ -1973,7 +1973,7 @@
       },
       "change_all_levels": {
         "n_active_days": 59,
-        "active_days_pct_of_weekdays": 5.0,
+        "active_days_pct_of_weekdays": 4.9,
         "concordance_pct": 96.6,
         "n_clusters_proposed": 1,
         "within1_pct": 100.0,
@@ -3787,7 +3787,8 @@
           "2026-10-10",
           "2026-10-11",
           "2026-10-12",
-          "2026-10-13"
+          "2026-10-13",
+          "2026-10-14"
         ],
         "changed": [
           0,
@@ -5452,6 +5453,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -7126,6 +7128,7 @@
             2,
             2,
             2,
+            2,
             2
           ],
           "500": [
@@ -8795,12 +8798,13 @@
             2,
             2,
             2,
+            2,
             2
           ]
         }
       },
       "union_control": {
-        "n_days": 1667,
+        "n_days": 1668,
         "concordance_pct": 99.9
       }
     }
