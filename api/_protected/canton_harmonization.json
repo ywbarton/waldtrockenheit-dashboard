@@ -1,6 +1,6 @@
 {
   "meta": {
-    "data_as_of": "2026-10-15",
+    "data_as_of": "2026-10-16",
     "n_cantons_analyzed": 10,
     "high_level_min": 3
   },
@@ -24,7 +24,7 @@
       "n_regions": 7,
       "all_levels": {
         "n_active_days": 77,
-        "active_days_pct_of_weekdays": 6.5,
+        "active_days_pct_of_weekdays": 6.4,
         "concordance_pct": 77.9,
         "n_clusters_proposed": 1
       },
@@ -45,7 +45,7 @@
       },
       "high_levels": {
         "n_active_days": 182,
-        "active_days_pct_of_weekdays": 15.3,
+        "active_days_pct_of_weekdays": 15.2,
         "concordance_pct": 1.1,
         "n_clusters_proposed": 12
       }
@@ -1824,7 +1824,7 @@
         }
       ],
       "all_levels": {
-        "n_active_days": 1669,
+        "n_active_days": 1670,
         "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 99.9,
         "n_clusters_proposed": 1,
@@ -1867,7 +1867,7 @@
             ],
             [
               0,
-              269,
+              270,
               0,
               0,
               0
@@ -3789,7 +3789,8 @@
           "2026-10-12",
           "2026-10-13",
           "2026-10-14",
-          "2026-10-15"
+          "2026-10-15",
+          "2026-10-16"
         ],
         "changed": [
           0,
@@ -5454,6 +5455,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -7132,6 +7134,7 @@
             2,
             2,
             2,
+            2,
             2
           ],
           "500": [
@@ -8803,12 +8806,13 @@
             2,
             2,
             2,
+            2,
             2
           ]
         }
       },
       "union_control": {
-        "n_days": 1669,
+        "n_days": 1670,
         "concordance_pct": 99.9
       }
     }
