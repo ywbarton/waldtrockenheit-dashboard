@@ -1,6 +1,6 @@
 {
   "meta": {
-    "data_as_of": "2026-10-20",
+    "data_as_of": "2026-10-21",
     "n_cantons_analyzed": 10,
     "high_level_min": 3
   },
@@ -8,9 +8,9 @@
     "Bern": {
       "n_regions": 48,
       "all_levels": {
-        "n_active_days": 133,
-        "active_days_pct_of_weekdays": 11.1,
-        "concordance_pct": 47.4,
+        "n_active_days": 134,
+        "active_days_pct_of_weekdays": 11.2,
+        "concordance_pct": 47.8,
         "n_clusters_proposed": 2
       },
       "high_levels": {
@@ -23,9 +23,9 @@
     "Freiburg": {
       "n_regions": 7,
       "all_levels": {
-        "n_active_days": 77,
-        "active_days_pct_of_weekdays": 6.4,
-        "concordance_pct": 77.9,
+        "n_active_days": 78,
+        "active_days_pct_of_weekdays": 6.5,
+        "concordance_pct": 78.2,
         "n_clusters_proposed": 1
       },
       "high_levels": {
@@ -1824,8 +1824,8 @@
         }
       ],
       "all_levels": {
-        "n_active_days": 1674,
-        "active_days_pct_of_weekdays": 140.0,
+        "n_active_days": 1675,
+        "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 99.9,
         "n_clusters_proposed": 1,
         "within1_pct": 100.0,
@@ -1867,7 +1867,7 @@
             ],
             [
               0,
-              274,
+              275,
               0,
               0,
               0
@@ -1899,7 +1899,7 @@
       },
       "high_levels": {
         "n_active_days": 228,
-        "active_days_pct_of_weekdays": 19.1,
+        "active_days_pct_of_weekdays": 19.0,
         "concordance_pct": 99.1,
         "n_clusters_proposed": 1,
         "within1_pct": 100.0,
@@ -3794,7 +3794,8 @@
           "2026-10-17",
           "2026-10-18",
           "2026-10-19",
-          "2026-10-20"
+          "2026-10-20",
+          "2026-10-21"
         ],
         "changed": [
           0,
@@ -5459,6 +5460,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -7147,6 +7149,7 @@
             2,
             2,
             2,
+            2,
             2
           ],
           "500": [
@@ -8823,12 +8826,13 @@
             2,
             2,
             2,
+            2,
             2
           ]
         }
       },
       "union_control": {
-        "n_days": 1674,
+        "n_days": 1675,
         "concordance_pct": 99.9
       }
     }
