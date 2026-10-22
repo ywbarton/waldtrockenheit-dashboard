@@ -1,6 +1,6 @@
 {
   "meta": {
-    "data_as_of": "2026-10-21",
+    "data_as_of": "2026-10-22",
     "n_cantons_analyzed": 10,
     "high_level_min": 3
   },
@@ -38,13 +38,13 @@
     "Graubünden": {
       "n_regions": 20,
       "all_levels": {
-        "n_active_days": 352,
-        "active_days_pct_of_weekdays": 29.4,
+        "n_active_days": 353,
+        "active_days_pct_of_weekdays": 29.5,
         "concordance_pct": 9.9,
         "n_clusters_proposed": 11
       },
       "high_levels": {
-        "n_active_days": 184,
+        "n_active_days": 185,
         "active_days_pct_of_weekdays": 15.4,
         "concordance_pct": 1.1,
         "n_clusters_proposed": 12
@@ -98,15 +98,15 @@
     "St. Gallen": {
       "n_regions": 9,
       "all_levels": {
-        "n_active_days": 78,
-        "active_days_pct_of_weekdays": 6.5,
-        "concordance_pct": 46.2,
+        "n_active_days": 79,
+        "active_days_pct_of_weekdays": 6.6,
+        "concordance_pct": 45.6,
         "n_clusters_proposed": 2
       },
       "high_levels": {
-        "n_active_days": 36,
-        "active_days_pct_of_weekdays": 3.0,
-        "concordance_pct": 33.3,
+        "n_active_days": 37,
+        "active_days_pct_of_weekdays": 3.1,
+        "concordance_pct": 32.4,
         "n_clusters_proposed": 3
       }
     },
@@ -143,14 +143,14 @@
     "Wallis": {
       "n_regions": 23,
       "all_levels": {
-        "n_active_days": 127,
-        "active_days_pct_of_weekdays": 10.6,
-        "concordance_pct": 7.9,
-        "n_clusters_proposed": 9
+        "n_active_days": 128,
+        "active_days_pct_of_weekdays": 10.7,
+        "concordance_pct": 7.8,
+        "n_clusters_proposed": 10
       },
       "high_levels": {
-        "n_active_days": 97,
-        "active_days_pct_of_weekdays": 8.1,
+        "n_active_days": 98,
+        "active_days_pct_of_weekdays": 8.2,
         "concordance_pct": 1.0,
         "n_clusters_proposed": 11
       }
@@ -1527,7 +1527,7 @@
       "all_levels": {
         "cluster_id": 2,
         "cluster_size": 1,
-        "color_idx": 2
+        "color_idx": 3
       },
       "high_levels": {
         "cluster_id": 3,
@@ -1539,8 +1539,8 @@
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 3,
-        "cluster_size": 4,
-        "color_idx": 1
+        "cluster_size": 2,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 4,
@@ -1565,8 +1565,8 @@
       "canton": "Wallis",
       "all_levels": {
         "cluster_id": 3,
-        "cluster_size": 4,
-        "color_idx": 1
+        "cluster_size": 2,
+        "color_idx": 2
       },
       "high_levels": {
         "cluster_id": 4,
@@ -1579,7 +1579,7 @@
       "all_levels": {
         "cluster_id": 5,
         "cluster_size": 2,
-        "color_idx": 2
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 6,
@@ -1592,7 +1592,7 @@
       "all_levels": {
         "cluster_id": 5,
         "cluster_size": 2,
-        "color_idx": 2
+        "color_idx": 1
       },
       "high_levels": {
         "cluster_id": 6,
@@ -1629,8 +1629,8 @@
     "2430": {
       "canton": "Wallis",
       "all_levels": {
-        "cluster_id": 3,
-        "cluster_size": 4,
+        "cluster_id": 7,
+        "cluster_size": 2,
         "color_idx": 1
       },
       "high_levels": {
@@ -1642,7 +1642,7 @@
     "2431": {
       "canton": "Wallis",
       "all_levels": {
-        "cluster_id": 7,
+        "cluster_id": 8,
         "cluster_size": 3,
         "color_idx": 2
       },
@@ -1655,8 +1655,8 @@
     "2432": {
       "canton": "Wallis",
       "all_levels": {
-        "cluster_id": 3,
-        "cluster_size": 4,
+        "cluster_id": 7,
+        "cluster_size": 2,
         "color_idx": 1
       },
       "high_levels": {
@@ -1694,7 +1694,7 @@
     "2435": {
       "canton": "Wallis",
       "all_levels": {
-        "cluster_id": 7,
+        "cluster_id": 8,
         "cluster_size": 3,
         "color_idx": 2
       },
@@ -1707,7 +1707,7 @@
     "2436": {
       "canton": "Wallis",
       "all_levels": {
-        "cluster_id": 7,
+        "cluster_id": 8,
         "cluster_size": 3,
         "color_idx": 2
       },
@@ -1746,7 +1746,7 @@
     "2439": {
       "canton": "Wallis",
       "all_levels": {
-        "cluster_id": 8,
+        "cluster_id": 9,
         "cluster_size": 2,
         "color_idx": 1
       },
@@ -1759,7 +1759,7 @@
     "2440": {
       "canton": "Wallis",
       "all_levels": {
-        "cluster_id": 8,
+        "cluster_id": 9,
         "cluster_size": 2,
         "color_idx": 1
       },
@@ -1772,7 +1772,7 @@
     "2441": {
       "canton": "Wallis",
       "all_levels": {
-        "cluster_id": 9,
+        "cluster_id": 10,
         "cluster_size": 2,
         "color_idx": 2
       },
@@ -1785,7 +1785,7 @@
     "2442": {
       "canton": "Wallis",
       "all_levels": {
-        "cluster_id": 9,
+        "cluster_id": 10,
         "cluster_size": 2,
         "color_idx": 2
       },
@@ -1824,7 +1824,7 @@
         }
       ],
       "all_levels": {
-        "n_active_days": 1675,
+        "n_active_days": 1676,
         "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 99.9,
         "n_clusters_proposed": 1,
@@ -1867,7 +1867,7 @@
             ],
             [
               0,
-              275,
+              276,
               0,
               0,
               0
@@ -3795,7 +3795,8 @@
           "2026-10-18",
           "2026-10-19",
           "2026-10-20",
-          "2026-10-21"
+          "2026-10-21",
+          "2026-10-22"
         ],
         "changed": [
           0,
@@ -5460,6 +5461,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -7150,6 +7152,7 @@
             2,
             2,
             2,
+            2,
             2
           ],
           "500": [
@@ -8827,12 +8830,13 @@
             2,
             2,
             2,
+            2,
             2
           ]
         }
       },
       "union_control": {
-        "n_days": 1675,
+        "n_days": 1676,
         "concordance_pct": 99.9
       }
     }
