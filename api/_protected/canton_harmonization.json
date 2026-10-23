@@ -1,6 +1,6 @@
 {
   "meta": {
-    "data_as_of": "2026-10-22",
+    "data_as_of": "2026-10-23",
     "n_cantons_analyzed": 10,
     "high_level_min": 3
   },
@@ -39,7 +39,7 @@
       "n_regions": 20,
       "all_levels": {
         "n_active_days": 353,
-        "active_days_pct_of_weekdays": 29.5,
+        "active_days_pct_of_weekdays": 29.4,
         "concordance_pct": 9.9,
         "n_clusters_proposed": 11
       },
@@ -98,15 +98,15 @@
     "St. Gallen": {
       "n_regions": 9,
       "all_levels": {
-        "n_active_days": 79,
-        "active_days_pct_of_weekdays": 6.6,
-        "concordance_pct": 45.6,
+        "n_active_days": 80,
+        "active_days_pct_of_weekdays": 6.7,
+        "concordance_pct": 46.2,
         "n_clusters_proposed": 2
       },
       "high_levels": {
-        "n_active_days": 37,
-        "active_days_pct_of_weekdays": 3.1,
-        "concordance_pct": 32.4,
+        "n_active_days": 38,
+        "active_days_pct_of_weekdays": 3.2,
+        "concordance_pct": 34.2,
         "n_clusters_proposed": 3
       }
     },
@@ -1824,7 +1824,7 @@
         }
       ],
       "all_levels": {
-        "n_active_days": 1676,
+        "n_active_days": 1677,
         "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 99.9,
         "n_clusters_proposed": 1,
@@ -1859,7 +1859,7 @@
           ],
           "counts": [
             [
-              1172,
+              1173,
               0,
               0,
               0,
@@ -1972,9 +1972,9 @@
         "mean_signed_diff_b_minus_a": 0.0
       },
       "change_all_levels": {
-        "n_active_days": 59,
-        "active_days_pct_of_weekdays": 4.9,
-        "concordance_pct": 96.6,
+        "n_active_days": 60,
+        "active_days_pct_of_weekdays": 5.0,
+        "concordance_pct": 96.7,
         "n_clusters_proposed": 1,
         "within1_pct": 100.0,
         "groups": [
@@ -1992,7 +1992,7 @@
           {
             "a": 400,
             "b": 500,
-            "agreement_pct": 96.6
+            "agreement_pct": 96.7
           }
         ],
         "confusion": {
@@ -2007,7 +2007,7 @@
           ],
           "counts": [
             [
-              17,
+              18,
               0,
               0,
               0,
@@ -3796,7 +3796,8 @@
           "2026-10-19",
           "2026-10-20",
           "2026-10-21",
-          "2026-10-22"
+          "2026-10-22",
+          "2026-10-23"
         ],
         "changed": [
           0,
@@ -5474,7 +5475,8 @@
           0,
           0,
           0,
-          0
+          0,
+          1
         ],
         "levels": {
           "400": [
@@ -7153,7 +7155,8 @@
             2,
             2,
             2,
-            2
+            2,
+            1
           ],
           "500": [
             2,
@@ -8831,12 +8834,13 @@
             2,
             2,
             2,
-            2
+            2,
+            1
           ]
         }
       },
       "union_control": {
-        "n_days": 1676,
+        "n_days": 1677,
         "concordance_pct": 99.9
       }
     }
