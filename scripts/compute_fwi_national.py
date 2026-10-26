@@ -151,6 +151,33 @@ def fetch_variable_full(collection: str, variable: str, ref_time: dt.datetime, h
     return ds
 
 
+def resolve_available_ref(collection: str, preferred: dt.datetime, step_hours: int, max_back_hours: int = 24):
+    """Renvoie le run MeteoSwiss a utiliser : le run prefere s'il est
+    publie, sinon un run plus recent du jour (<= 09 UTC), sinon le run precedent (un run peut manquer chez
+    MeteoSwiss -- incident ponctuel, ou pas encore publie au petit matin ;
+    la source ne garde que ~24 h de runs). Verification legere : from_source
+    interroge seulement l'API (liste des fichiers), sans telecharger de donnees.
+    Retourne None si aucun run n'est disponible dans la fenetre."""
+    # Ordre d'essai : run prefere, puis runs plus recents du meme jour (jusqu'a
+    # 09 UTC, pour que la fenetre J0 -- qui debute a 11 UTC -- reste couverte),
+    # puis runs precedents.
+    step = dt.timedelta(hours=step_hours)
+    candidates = [preferred]
+    candidates += [preferred + k * step for k in range(1, 10 // step_hours + 1)]
+    candidates += [preferred - k * step for k in range(1, max_back_hours // step_hours + 1)]
+    for k, candidate in enumerate(candidates):
+        try:
+            ekd.from_source("meteoswiss-opendata", collection=collection, variable="T_2M",
+                            perturbed=False, ref_time=candidate, lead_time=[dt.timedelta(hours=0)])
+        except ValueError:
+            continue
+        if k > 0:
+            log(f"ATTENTION : run {collection} {preferred.isoformat()} indisponible chez MeteoSwiss -- "
+                f"repli sur le run {candidate.isoformat()}.")
+        return candidate
+    return None
+
+
 def relative_humidity_from_dewpoint(temp_c, dewpoint_c):
     a, b = 17.625, 243.04
     e_dewpoint = np.exp((a * dewpoint_c) / (b + dewpoint_c))
@@ -693,8 +720,15 @@ def main():
         log("=" * 70)
 
         log("Etape 1/4 : calcul des mappings de regridding (CH1 et CH2 -- maillages natifs differents, necessite 2 appels reseau)...")
-        ch1_ref = dt.datetime.combine(today, dt.time(CH1_RUN_HOUR_UTC, 0), tzinfo=dt.timezone.utc)
-        ch2_ref = dt.datetime.combine(today, dt.time(0, 0), tzinfo=dt.timezone.utc)
+        ch1_ref_preferred = dt.datetime.combine(today, dt.time(CH1_RUN_HOUR_UTC, 0), tzinfo=dt.timezone.utc)
+        ch2_ref_preferred = dt.datetime.combine(today, dt.time(0, 0), tzinfo=dt.timezone.utc)
+        # Repli sur le run precedent si celui du jour manque chez MeteoSwiss
+        # (ICON-CH1 : un run toutes les 3 h ; ICON-CH2 : toutes les 6 h).
+        ch1_ref = resolve_available_ref("ogd-forecasting-icon-ch1", ch1_ref_preferred, 3)
+        ch2_ref = resolve_available_ref("ogd-forecasting-icon-ch2", ch2_ref_preferred, 6)
+        if ch1_ref is None or ch2_ref is None:
+            raise RuntimeError(f"Aucun run MeteoSwiss disponible (CH1={ch1_ref}, CH2={ch2_ref}) -- "
+                               f"la source ne garde que ~24 h de runs ; verifier le service Open Data.")
 
         OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
         with open(OUTPUT_DIR / "run_metadata.json", "w") as f:
