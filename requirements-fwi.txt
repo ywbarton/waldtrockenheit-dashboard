@@ -6,5 +6,5 @@
 # confondues). Reserve a macOS/Linux.
 
 earthkit-data-meteoswiss-opendata
-cffdrs @ git+https://github.com/gagreene/cffdrs.git
+cffdrs-fire==0.3.0
 pillow
