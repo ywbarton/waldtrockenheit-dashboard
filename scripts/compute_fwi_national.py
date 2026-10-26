@@ -839,7 +839,10 @@ def main():
             month = window_start_date.month
 
             ch1_hours = window_lead_hours(ch1_ref, window_start_date)
-            if max(ch1_hours) <= CH1_MAX_LEAD_HOURS:
+            # CH1 n'est utilise que si son run prevu (00 UTC) est disponible : un run de
+            # repli (03 UTC...) ferait basculer J0 sur le jeu CH1-EPS, bien plus lourd
+            # a telecharger (11 membres a 1 km) que le comportement normal (CH2).
+            if ch1_ref == ch1_ref_preferred and max(ch1_hours) <= CH1_MAX_LEAD_HOURS:
                 collection, ref_time, hours = "ogd-forecasting-icon-ch1", ch1_ref, ch1_hours
                 nearest_idx = nearest_idx_ch1
                 source_label = "CH1-EPS (1km)"
