@@ -17,5 +17,5 @@ requires-python = ">=3.11"
 # au dépassement du quota Vercel "Deployment Storage".
 dependencies = [
     "numpy",
-    "cffdrs @ git+https://github.com/gagreene/cffdrs.git",
+    "cffdrs-fire==0.3.0",
 ]
