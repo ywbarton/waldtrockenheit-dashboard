@@ -426,7 +426,12 @@
       const base = new Date(windowStartDate(dayOffset));
       base.setUTCHours(base.getUTCHours() + hourIndex);
       const dayLabel = new Intl.DateTimeFormat(LOCALE_BY_LANG[currentLang], { weekday: 'short', timeZone: 'UTC' }).format(base);
-      return `${dayLabel} ${base.getUTCHours()}h`;
+      // Jour du MOIS ajoute : l'axe est categoriel, donc deux etiquettes
+      // identiques ("jeu. 11h" le 22 et le 29) fusionnaient sur la meme
+      // position et Plotly reliait des points eloignes dans le temps
+      // (lignes plates traversant tout le graphique). Possible des que
+      // historique KENDA + prevision couvrent plus de 7 jours (trou KENDA).
+      return `${dayLabel} ${base.getUTCDate()}, ${base.getUTCHours()}h`;
     }
 
     function buildIndicatorSelect() {
@@ -647,8 +652,13 @@
         // entre les 2 traces au lieu du trou visuel signale en pratique
         // (KENDA et ICON restent 2 traces distinctes, coloration/legende
         // inchangees, seul le SEGMENT DE JONCTION devient continu).
-        const kendaLineXLabels = xLabels.length > 0 ? [...kendaXLabels, xLabels[0]] : kendaXLabels;
-        const kendaLineValues = xLabels.length > 0 ? [...kendaSeries, mainValues[0]] : kendaSeries;
+        // Jonction uniquement si le dernier jour KENDA est HIER (continuite) ;
+        // sinon un trou separe observe et prevision -- relier les deux
+        // laisserait croire a une continuite inexistante.
+        const lastKendaOffset = Math.round((new Date(kendaIncludedDays[kendaIncludedDays.length - 1]) - new Date(todayDateStr)) / 86400000);
+        const joinForecast = xLabels.length > 0 && lastKendaOffset >= -1;
+        const kendaLineXLabels = joinForecast ? [...kendaXLabels, xLabels[0]] : kendaXLabels;
+        const kendaLineValues = joinForecast ? [...kendaSeries, mainValues[0]] : kendaSeries;
         traces.push(kendaIsPrecip
           ? { x: kendaXLabels, y: kendaSeries, type: 'bar', name: t('hourlyKendaLabel'), marker: { color: '#16a085', opacity: 0.5 } }
           : { x: kendaLineXLabels, y: kendaLineValues, mode: 'lines', name: t('hourlyKendaLabel'), line: { color: '#16a085', width: 2, dash: 'dashdot' } });
@@ -1311,8 +1321,10 @@
               kendaXLabels.push(formatMultiDayHourLabel(dayOffset, h));
             }
           });
-          const kendaLineXLabels = xLabels.length > 0 ? [...kendaXLabels, xLabels[0]] : kendaXLabels;
-          const kendaLineValues = xLabels.length > 0 ? [...kendaSeries, mainValues[0]] : kendaSeries;
+          const lastKendaOffset = Math.round((new Date(kendaIncludedDays[kendaIncludedDays.length - 1]) - new Date(todayDateStr)) / 86400000);
+          const joinForecast = xLabels.length > 0 && lastKendaOffset >= -1;
+          const kendaLineXLabels = joinForecast ? [...kendaXLabels, xLabels[0]] : kendaXLabels;
+          const kendaLineValues = joinForecast ? [...kendaSeries, mainValues[0]] : kendaSeries;
           traces.push(isPrecip
             ? { x: kendaXLabels, y: kendaSeries, type: 'bar', name: t('hourlyKendaLabel'), marker: { color: '#16a085', opacity: 0.5 } }
             : { x: kendaLineXLabels, y: kendaLineValues, mode: 'lines', name: t('hourlyKendaLabel'), line: { color: '#16a085', width: 2, dash: 'dashdot' } });
