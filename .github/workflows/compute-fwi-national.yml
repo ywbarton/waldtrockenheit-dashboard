@@ -54,7 +54,7 @@ jobs:
     # runner auto-heberge n'est pas encore mesuree (processeur probablement
     # plus lent). 45 min est une valeur de depart LARGE, a resserrer a ~2x la
     # duree reelle apres quelques runs reussis.
-    timeout-minutes: 45
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
 
