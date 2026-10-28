@@ -240064,7 +240064,7 @@ Zentraltessin (TI),Tessin,1,2026-10-25
 Zernez (GR),Graubünden,2,2026-10-25
 Zulgtal (BE),Bern,1,2026-10-25
 Aaretal (BE),Bern,1,2026-10-26
-Ajoie (JU),Jura,2,2026-10-26
+Ajoie (JU),Jura,1,2026-10-26
 Aletsch (VS),Wallis,3,2026-10-26
 Alttoggenburg (SG),St. Gallen,3,2026-10-26
 Anniviers (VS),Wallis,3,2026-10-26
@@ -240080,14 +240080,14 @@ Binn (VS),Wallis,3,2026-10-26
 Broye (FR),Freiburg,1,2026-10-26
 Chablais (VS),Wallis,1,2026-10-26
 Davos - Klosters (GR),Graubünden,2,2026-10-26
-Delsberg (JU),Jura,2,2026-10-26
+Delsberg (JU),Jura,1,2026-10-26
 Diemtigtal (BE),Bern,1,2026-10-26
 Domleschg (GR),Graubünden,4,2026-10-26
 Dorneck / Thierstein (SO),Solothurn,1,2026-10-26
 Emmental Süd (BE),Bern,1,2026-10-26
 Entschligental (BE),Bern,1,2026-10-26
 Evolène (VS),Wallis,3,2026-10-26
-Freibergen (JU),Jura,2,2026-10-26
+Freibergen (JU),Jura,1,2026-10-26
 Frutig- / Kiental (BE),Bern,1,2026-10-26
 Fully (VS),Wallis,3,2026-10-26
 Fürstentum Liechtenstein,Fürstentum Liechtenstein,3,2026-10-26
@@ -240103,7 +240103,7 @@ Habkern (BE),Bern,1,2026-10-26
 Haute Gruyère - Jogne (FR),Freiburg,1,2026-10-26
 Innertkirchen/ Gadmen (BE),Bern,1,2026-10-26
 Innertkirchen/ Urbachtal (BE),Bern,1,2026-10-26
-Jura - Côte (VD),Waadt,2,2026-10-26
+Jura - Côte (VD),Waadt,1,2026-10-26
 Jura Südfuss - Olten (SO),Solothurn,1,2026-10-26
 Jura Südfuss - Solothurn (SO),Solothurn,1,2026-10-26
 Jurasüdfuss Biel/Bienne (BE),Bern,1,2026-10-26
@@ -240198,7 +240198,7 @@ Val-de-Travers (NE),Neuenburg,1,2026-10-26
 Veveyse - Glâne (FR),Freiburg,1,2026-10-26
 Vispertal (VS),Wallis,4,2026-10-26
 Waadtländische Alpen (VD),Waadt,1,2026-10-26
-Waadtländisches Mittelland (VD),Waadt,2,2026-10-26
+Waadtländisches Mittelland (VD),Waadt,1,2026-10-26
 Walensee (SG),St. Gallen,3,2026-10-26
 Werdenberg (SG),St. Gallen,3,2026-10-26
 Wil (SG),St. Gallen,3,2026-10-26
@@ -240206,3 +240206,289 @@ Worblental (BE),Bern,1,2026-10-26
 Zentraltessin (TI),Tessin,1,2026-10-26
 Zernez (GR),Graubünden,2,2026-10-26
 Zulgtal (BE),Bern,1,2026-10-26
+Aaretal (BE),Bern,1,2026-10-27
+Ajoie (JU),Jura,1,2026-10-27
+Aletsch (VS),Wallis,2,2026-10-27
+Alttoggenburg (SG),St. Gallen,3,2026-10-27
+Anniviers (VS),Wallis,2,2026-10-27
+Arpille (VS),Wallis,1,2026-10-27
+Bagnes (VS),Wallis,2,2026-10-27
+Basse Gruyère (FR),Freiburg,1,2026-10-27
+Beatenberg / Unterseen (BE),Bern,1,2026-10-27
+Bergell (GR),Graubünden,1,2026-10-27
+Bergün Filisur (GR),Graubünden,2,2026-10-27
+Berner Jura Ost (BE),Bern,1,2026-10-27
+Berner Jura West (BE),Bern,1,2026-10-27
+Binn (VS),Wallis,2,2026-10-27
+Broye (FR),Freiburg,1,2026-10-27
+Chablais (VS),Wallis,1,2026-10-27
+Davos - Klosters (GR),Graubünden,2,2026-10-27
+Delsberg (JU),Jura,1,2026-10-27
+Diemtigtal (BE),Bern,1,2026-10-27
+Domleschg (GR),Graubünden,4,2026-10-27
+Dorneck / Thierstein (SO),Solothurn,1,2026-10-27
+Emmental Süd (BE),Bern,1,2026-10-27
+Entschligental (BE),Bern,1,2026-10-27
+Evolène (VS),Wallis,2,2026-10-27
+Freibergen (JU),Jura,1,2026-10-27
+Frutig- / Kiental (BE),Bern,1,2026-10-27
+Fully (VS),Wallis,2,2026-10-27
+Fürstentum Liechtenstein,Fürstentum Liechtenstein,3,2026-10-27
+Gaster (SG),St. Gallen,3,2026-10-27
+Gd St. Bernard (VS),Wallis,1,2026-10-27
+Glarus (GL),Glarus,3,2026-10-27
+Goms (VS),Wallis,1,2026-10-27
+Grimselregion (BE),Bern,1,2026-10-27
+Grindelwald (BE),Bern,1,2026-10-27
+Grosses Moos (BE),Bern,1,2026-10-27
+Gürbetal (BE),Bern,1,2026-10-27
+Habkern (BE),Bern,1,2026-10-27
+Haute Gruyère - Jogne (FR),Freiburg,1,2026-10-27
+Innertkirchen/ Gadmen (BE),Bern,1,2026-10-27
+Innertkirchen/ Urbachtal (BE),Bern,1,2026-10-27
+Jura - Côte (VD),Waadt,1,2026-10-27
+Jura Südfuss - Olten (SO),Solothurn,1,2026-10-27
+Jura Südfuss - Solothurn (SO),Solothurn,1,2026-10-27
+Jurasüdfuss Biel/Bienne (BE),Bern,1,2026-10-27
+Jurasüdfuss Oberaargau,Bern,1,2026-10-27
+Kandersteg (BE),Bern,1,2026-10-27
+Kanton Aargau,Aargau,1,2026-10-27
+Kanton Appenzell Ausserrhoden,Appenzell Ausserrhoden,2,2026-10-27
+Kanton Appenzell Innerrhoden,Appenzell Innerrhoden,2,2026-10-27
+Kanton Basel-Landschaft,Basel-Landschaft,1,2026-10-27
+Kanton Basel-Stadt,Basel-Stadt,1,2026-10-27
+Kanton Genf,Genf,1,2026-10-27
+Kanton Luzern,Luzern,2,2026-10-27
+Kanton Nidwalden,Nidwalden,2,2026-10-27
+Kanton Obwalden,Obwalden,2,2026-10-27
+Kanton Schaffhausen,Schaffhausen,1,2026-10-27
+Kanton Schwyz,Schwyz,2,2026-10-27
+Kanton Thurgau,Thurgau,2,2026-10-27
+Kanton Uri,Uri,3,2026-10-27
+Kanton Zug,Zug,2,2026-10-27
+Kanton Zürich,Zürich,2,2026-10-27
+Kiesental (BE),Bern,1,2026-10-27
+Lauterbrunnen (BE),Bern,1,2026-10-27
+Lötschental (VS),Wallis,2,2026-10-27
+Meiringen Schattseite  (BE),Bern,1,2026-10-27
+Meiringen Sonnseite  (BE),Bern,1,2026-10-27
+Moesano (GR),Graubünden,1,2026-10-27
+Montana (VS),Wallis,2,2026-10-27
+Neuenburger Berge (NE),Neuenburg,1,2026-10-27
+Neuenburger Küste (NE),Neuenburg,1,2026-10-27
+Niedersimmental (BE),Bern,1,2026-10-27
+Nikolai (VS),Wallis,3,2026-10-27
+Nordtessin (TI),Tessin,1,2026-10-27
+Nördlich Brienzersee (BE),Bern,1,2026-10-27
+Nördlich Thunersee (BE),Bern,1,2026-10-27
+Oberaargau Nord (BE),Bern,1,2026-10-27
+Oberaargau Süd (BE),Bern,1,2026-10-27
+Obere Sense (FR),Freiburg,1,2026-10-27
+Obere Surselva (GR),Graubünden,3,2026-10-27
+Oberengadin (GR),Graubünden,1,2026-10-27
+Obertoggenburg (SG),St. Gallen,3,2026-10-27
+Olten - Mittelland (SO),Solothurn,1,2026-10-27
+Plateau de Diesse (BE),Bern,1,2026-10-27
+Prättigau (GR),Graubünden,4,2026-10-27
+Puschlav (GR),Graubünden,1,2026-10-27
+Region Bern (BE),Bern,1,2026-10-27
+Region Biel/Bienne (BE),Bern,1,2026-10-27
+Region Burgdorf (BE),Bern,1,2026-10-27
+Region Gantrisch (BE),Bern,1,2026-10-27
+Region Lenk (BE),Bern,1,2026-10-27
+Region Napf (BE),Bern,1,2026-10-27
+Region Zweisimmen (BE),Bern,1,2026-10-27
+Rheintal (GR),Graubünden,4,2026-10-27
+Rheintal (SG),St. Gallen,3,2026-10-27
+Rheinwald (GR),Graubünden,1,2026-10-27
+Riddes (VS),Wallis,2,2026-10-27
+Rüti/ Büren (BE),Bern,1,2026-10-27
+Saane - Untere Sense (FR),Freiburg,1,2026-10-27
+Saanenland (BE),Bern,1,2026-10-27
+Saas (VS),Wallis,2,2026-10-27
+Samnaun (GR),Graubünden,2,2026-10-27
+San Bernadino (GR),Graubünden,1,2026-10-27
+Sargans (SG),St. Gallen,3,2026-10-27
+Saxeten / Bödeli (BE),Bern,1,2026-10-27
+Schams - Albula (GR),Graubünden,2,2026-10-27
+Schanfigg (GR),Graubünden,4,2026-10-27
+Schwarzenburg/ Längenberg (BE),Bern,1,2026-10-27
+Scuol-Valsot (GR),Graubünden,2,2026-10-27
+See (FR),Freiburg,1,2026-10-27
+Seeland Ost (BE),Bern,1,2026-10-27
+Sensenlauf (BE),Bern,1,2026-10-27
+Simplon (VS),Wallis,2,2026-10-27
+Simplon Nord (VS),Wallis,3,2026-10-27
+Sitten-Siders (VS),Wallis,2,2026-10-27
+Solothurn - Mittelland (SO),Solothurn,1,2026-10-27
+Sottoceneri (TI),Tessin,1,2026-10-27
+St. Maurice (VS),Wallis,1,2026-10-27
+St.Gallen (SG),St. Gallen,3,2026-10-27
+Surses (GR),Graubünden,2,2026-10-27
+Südlich Breinzersee (BE),Bern,1,2026-10-27
+Südlich Thunersee (BE),Bern,1,2026-10-27
+Südrampe (VS),Wallis,3,2026-10-27
+Thal (SO),Solothurn,1,2026-10-27
+Thun (BE),Bern,1,2026-10-27
+Turtmanntal (VS),Wallis,2,2026-10-27
+Untere Emme (BE),Bern,1,2026-10-27
+Untere Surselva (GR),Graubünden,4,2026-10-27
+Urtenental (BE),Bern,1,2026-10-27
+Val Müstair (GR),Graubünden,2,2026-10-27
+Val d'Illiez (VS),Wallis,1,2026-10-27
+Val-de-Ruz (NE),Neuenburg,1,2026-10-27
+Val-de-Travers (NE),Neuenburg,1,2026-10-27
+Veveyse - Glâne (FR),Freiburg,1,2026-10-27
+Vispertal (VS),Wallis,3,2026-10-27
+Waadtländische Alpen (VD),Waadt,1,2026-10-27
+Waadtländisches Mittelland (VD),Waadt,1,2026-10-27
+Walensee (SG),St. Gallen,3,2026-10-27
+Werdenberg (SG),St. Gallen,3,2026-10-27
+Wil (SG),St. Gallen,3,2026-10-27
+Worblental (BE),Bern,1,2026-10-27
+Zentraltessin (TI),Tessin,1,2026-10-27
+Zernez (GR),Graubünden,2,2026-10-27
+Zulgtal (BE),Bern,1,2026-10-27
+Aaretal (BE),Bern,1,2026-10-28
+Ajoie (JU),Jura,1,2026-10-28
+Aletsch (VS),Wallis,2,2026-10-28
+Alttoggenburg (SG),St. Gallen,3,2026-10-28
+Anniviers (VS),Wallis,2,2026-10-28
+Arpille (VS),Wallis,1,2026-10-28
+Bagnes (VS),Wallis,2,2026-10-28
+Basse Gruyère (FR),Freiburg,1,2026-10-28
+Beatenberg / Unterseen (BE),Bern,1,2026-10-28
+Bergell (GR),Graubünden,1,2026-10-28
+Bergün Filisur (GR),Graubünden,2,2026-10-28
+Berner Jura Ost (BE),Bern,1,2026-10-28
+Berner Jura West (BE),Bern,1,2026-10-28
+Binn (VS),Wallis,2,2026-10-28
+Broye (FR),Freiburg,1,2026-10-28
+Chablais (VS),Wallis,1,2026-10-28
+Davos - Klosters (GR),Graubünden,2,2026-10-28
+Delsberg (JU),Jura,1,2026-10-28
+Diemtigtal (BE),Bern,1,2026-10-28
+Domleschg (GR),Graubünden,4,2026-10-28
+Dorneck / Thierstein (SO),Solothurn,1,2026-10-28
+Emmental Süd (BE),Bern,1,2026-10-28
+Entschligental (BE),Bern,1,2026-10-28
+Evolène (VS),Wallis,2,2026-10-28
+Freibergen (JU),Jura,1,2026-10-28
+Frutig- / Kiental (BE),Bern,1,2026-10-28
+Fully (VS),Wallis,2,2026-10-28
+Fürstentum Liechtenstein,Fürstentum Liechtenstein,3,2026-10-28
+Gaster (SG),St. Gallen,3,2026-10-28
+Gd St. Bernard (VS),Wallis,1,2026-10-28
+Glarus (GL),Glarus,3,2026-10-28
+Goms (VS),Wallis,1,2026-10-28
+Grimselregion (BE),Bern,1,2026-10-28
+Grindelwald (BE),Bern,1,2026-10-28
+Grosses Moos (BE),Bern,1,2026-10-28
+Gürbetal (BE),Bern,1,2026-10-28
+Habkern (BE),Bern,1,2026-10-28
+Haute Gruyère - Jogne (FR),Freiburg,1,2026-10-28
+Innertkirchen/ Gadmen (BE),Bern,1,2026-10-28
+Innertkirchen/ Urbachtal (BE),Bern,1,2026-10-28
+Jura - Côte (VD),Waadt,1,2026-10-28
+Jura Südfuss - Olten (SO),Solothurn,1,2026-10-28
+Jura Südfuss - Solothurn (SO),Solothurn,1,2026-10-28
+Jurasüdfuss Biel/Bienne (BE),Bern,1,2026-10-28
+Jurasüdfuss Oberaargau,Bern,1,2026-10-28
+Kandersteg (BE),Bern,1,2026-10-28
+Kanton Aargau,Aargau,1,2026-10-28
+Kanton Appenzell Ausserrhoden,Appenzell Ausserrhoden,2,2026-10-28
+Kanton Appenzell Innerrhoden,Appenzell Innerrhoden,2,2026-10-28
+Kanton Basel-Landschaft,Basel-Landschaft,1,2026-10-28
+Kanton Basel-Stadt,Basel-Stadt,1,2026-10-28
+Kanton Genf,Genf,1,2026-10-28
+Kanton Luzern,Luzern,2,2026-10-28
+Kanton Nidwalden,Nidwalden,2,2026-10-28
+Kanton Obwalden,Obwalden,2,2026-10-28
+Kanton Schaffhausen,Schaffhausen,1,2026-10-28
+Kanton Schwyz,Schwyz,2,2026-10-28
+Kanton Thurgau,Thurgau,2,2026-10-28
+Kanton Uri,Uri,3,2026-10-28
+Kanton Zug,Zug,2,2026-10-28
+Kanton Zürich,Zürich,1,2026-10-28
+Kiesental (BE),Bern,1,2026-10-28
+Lauterbrunnen (BE),Bern,1,2026-10-28
+Lötschental (VS),Wallis,2,2026-10-28
+Meiringen Schattseite  (BE),Bern,1,2026-10-28
+Meiringen Sonnseite  (BE),Bern,1,2026-10-28
+Moesano (GR),Graubünden,1,2026-10-28
+Montana (VS),Wallis,2,2026-10-28
+Neuenburger Berge (NE),Neuenburg,1,2026-10-28
+Neuenburger Küste (NE),Neuenburg,1,2026-10-28
+Niedersimmental (BE),Bern,1,2026-10-28
+Nikolai (VS),Wallis,3,2026-10-28
+Nordtessin (TI),Tessin,1,2026-10-28
+Nördlich Brienzersee (BE),Bern,1,2026-10-28
+Nördlich Thunersee (BE),Bern,1,2026-10-28
+Oberaargau Nord (BE),Bern,1,2026-10-28
+Oberaargau Süd (BE),Bern,1,2026-10-28
+Obere Sense (FR),Freiburg,1,2026-10-28
+Obere Surselva (GR),Graubünden,3,2026-10-28
+Oberengadin (GR),Graubünden,1,2026-10-28
+Obertoggenburg (SG),St. Gallen,3,2026-10-28
+Olten - Mittelland (SO),Solothurn,1,2026-10-28
+Plateau de Diesse (BE),Bern,1,2026-10-28
+Prättigau (GR),Graubünden,4,2026-10-28
+Puschlav (GR),Graubünden,1,2026-10-28
+Region Bern (BE),Bern,1,2026-10-28
+Region Biel/Bienne (BE),Bern,1,2026-10-28
+Region Burgdorf (BE),Bern,1,2026-10-28
+Region Gantrisch (BE),Bern,1,2026-10-28
+Region Lenk (BE),Bern,1,2026-10-28
+Region Napf (BE),Bern,1,2026-10-28
+Region Zweisimmen (BE),Bern,1,2026-10-28
+Rheintal (GR),Graubünden,4,2026-10-28
+Rheintal (SG),St. Gallen,3,2026-10-28
+Rheinwald (GR),Graubünden,1,2026-10-28
+Riddes (VS),Wallis,2,2026-10-28
+Rüti/ Büren (BE),Bern,1,2026-10-28
+Saane - Untere Sense (FR),Freiburg,1,2026-10-28
+Saanenland (BE),Bern,1,2026-10-28
+Saas (VS),Wallis,2,2026-10-28
+Samnaun (GR),Graubünden,2,2026-10-28
+San Bernadino (GR),Graubünden,1,2026-10-28
+Sargans (SG),St. Gallen,3,2026-10-28
+Saxeten / Bödeli (BE),Bern,1,2026-10-28
+Schams - Albula (GR),Graubünden,2,2026-10-28
+Schanfigg (GR),Graubünden,4,2026-10-28
+Schwarzenburg/ Längenberg (BE),Bern,1,2026-10-28
+Scuol-Valsot (GR),Graubünden,2,2026-10-28
+See (FR),Freiburg,1,2026-10-28
+Seeland Ost (BE),Bern,1,2026-10-28
+Sensenlauf (BE),Bern,1,2026-10-28
+Simplon (VS),Wallis,2,2026-10-28
+Simplon Nord (VS),Wallis,3,2026-10-28
+Sitten-Siders (VS),Wallis,2,2026-10-28
+Solothurn - Mittelland (SO),Solothurn,1,2026-10-28
+Sottoceneri (TI),Tessin,1,2026-10-28
+St. Maurice (VS),Wallis,1,2026-10-28
+St.Gallen (SG),St. Gallen,3,2026-10-28
+Surses (GR),Graubünden,2,2026-10-28
+Südlich Breinzersee (BE),Bern,1,2026-10-28
+Südlich Thunersee (BE),Bern,1,2026-10-28
+Südrampe (VS),Wallis,3,2026-10-28
+Thal (SO),Solothurn,1,2026-10-28
+Thun (BE),Bern,1,2026-10-28
+Turtmanntal (VS),Wallis,2,2026-10-28
+Untere Emme (BE),Bern,1,2026-10-28
+Untere Surselva (GR),Graubünden,4,2026-10-28
+Urtenental (BE),Bern,1,2026-10-28
+Val Müstair (GR),Graubünden,2,2026-10-28
+Val d'Illiez (VS),Wallis,1,2026-10-28
+Val-de-Ruz (NE),Neuenburg,1,2026-10-28
+Val-de-Travers (NE),Neuenburg,1,2026-10-28
+Veveyse - Glâne (FR),Freiburg,1,2026-10-28
+Vispertal (VS),Wallis,3,2026-10-28
+Waadtländische Alpen (VD),Waadt,1,2026-10-28
+Waadtländisches Mittelland (VD),Waadt,1,2026-10-28
+Walensee (SG),St. Gallen,3,2026-10-28
+Werdenberg (SG),St. Gallen,3,2026-10-28
+Wil (SG),St. Gallen,3,2026-10-28
+Worblental (BE),Bern,1,2026-10-28
+Zentraltessin (TI),Tessin,1,2026-10-28
+Zernez (GR),Graubünden,2,2026-10-28
+Zulgtal (BE),Bern,1,2026-10-28
