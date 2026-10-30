@@ -1,6 +1,6 @@
 {
   "meta": {
-    "data_as_of": "2026-10-29",
+    "data_as_of": "2026-10-30",
     "n_cantons_analyzed": 10,
     "high_level_min": 3
   },
@@ -38,13 +38,13 @@
     "Graubünden": {
       "n_regions": 20,
       "all_levels": {
-        "n_active_days": 353,
-        "active_days_pct_of_weekdays": 29.3,
+        "n_active_days": 354,
+        "active_days_pct_of_weekdays": 29.4,
         "concordance_pct": 9.9,
         "n_clusters_proposed": 11
       },
       "high_levels": {
-        "n_active_days": 185,
+        "n_active_days": 186,
         "active_days_pct_of_weekdays": 15.4,
         "concordance_pct": 1.1,
         "n_clusters_proposed": 12
@@ -99,7 +99,7 @@
       "n_regions": 9,
       "all_levels": {
         "n_active_days": 80,
-        "active_days_pct_of_weekdays": 6.7,
+        "active_days_pct_of_weekdays": 6.6,
         "concordance_pct": 46.2,
         "n_clusters_proposed": 2
       },
@@ -113,9 +113,9 @@
     "Tessin": {
       "n_regions": 3,
       "all_levels": {
-        "n_active_days": 273,
-        "active_days_pct_of_weekdays": 22.7,
-        "concordance_pct": 58.6,
+        "n_active_days": 274,
+        "active_days_pct_of_weekdays": 22.8,
+        "concordance_pct": 58.4,
         "n_clusters_proposed": 2
       },
       "high_levels": {
@@ -1824,7 +1824,7 @@
         }
       ],
       "all_levels": {
-        "n_active_days": 1683,
+        "n_active_days": 1684,
         "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 99.9,
         "n_clusters_proposed": 1,
@@ -1859,7 +1859,7 @@
           ],
           "counts": [
             [
-              1179,
+              1180,
               0,
               0,
               0,
@@ -1899,7 +1899,7 @@
       },
       "high_levels": {
         "n_active_days": 228,
-        "active_days_pct_of_weekdays": 19.0,
+        "active_days_pct_of_weekdays": 18.9,
         "concordance_pct": 99.1,
         "n_clusters_proposed": 1,
         "within1_pct": 100.0,
@@ -3803,7 +3803,8 @@
           "2026-10-26",
           "2026-10-27",
           "2026-10-28",
-          "2026-10-29"
+          "2026-10-29",
+          "2026-10-30"
         ],
         "changed": [
           0,
@@ -5483,6 +5484,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -7174,6 +7176,7 @@
             1,
             1,
             1,
+            1,
             1
           ],
           "500": [
@@ -8859,12 +8862,13 @@
             1,
             1,
             1,
+            1,
             1
           ]
         }
       },
       "union_control": {
-        "n_days": 1683,
+        "n_days": 1684,
         "concordance_pct": 99.9
       }
     }
