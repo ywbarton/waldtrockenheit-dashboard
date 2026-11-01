@@ -1684,6 +1684,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 350,Aaretal (BE),Aaretal (BE),Aaretal (BE),Aaretal (BE),Aaretal (BE),Bern,1,2026-10-29,True,False
 350,Aaretal (BE),Aaretal (BE),Aaretal (BE),Aaretal (BE),Aaretal (BE),Bern,1,2026-10-30,True,False
 350,Aaretal (BE),Aaretal (BE),Aaretal (BE),Aaretal (BE),Aaretal (BE),Bern,1,2026-10-31,True,False
+350,Aaretal (BE),Aaretal (BE),Aaretal (BE),Aaretal (BE),Aaretal (BE),Bern,1,2026-11-01,True,False
 1100,Ajoie (JU),Ajoie (JU),Ajoie (JU),Ajoie (JU),Ajoie (JU),Jura,2,2022-03-22,True,
 1100,Ajoie (JU),Ajoie (JU),Ajoie (JU),Ajoie (JU),Ajoie (JU),Jura,2,2022-03-23,True,False
 1100,Ajoie (JU),Ajoie (JU),Ajoie (JU),Ajoie (JU),Ajoie (JU),Jura,2,2022-03-24,True,False
@@ -3369,6 +3370,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1100,Ajoie (JU),Ajoie (JU),Ajoie (JU),Ajoie (JU),Ajoie (JU),Jura,1,2026-10-29,True,False
 1100,Ajoie (JU),Ajoie (JU),Ajoie (JU),Ajoie (JU),Ajoie (JU),Jura,1,2026-10-30,True,False
 1100,Ajoie (JU),Ajoie (JU),Ajoie (JU),Ajoie (JU),Ajoie (JU),Jura,1,2026-10-31,True,False
+1100,Ajoie (JU),Ajoie (JU),Ajoie (JU),Ajoie (JU),Ajoie (JU),Jura,1,2026-11-01,True,False
 2422,Aletsch (VS),Aletsch (VS),Aletsch (VS),Aletsch (VS),Aletsch (VS),Wallis,3,2022-03-22,True,
 2422,Aletsch (VS),Aletsch (VS),Aletsch (VS),Aletsch (VS),Aletsch (VS),Wallis,3,2022-03-23,True,False
 2422,Aletsch (VS),Aletsch (VS),Aletsch (VS),Aletsch (VS),Aletsch (VS),Wallis,3,2022-03-24,True,False
@@ -5054,6 +5056,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2422,Aletsch (VS),Aletsch (VS),Aletsch (VS),Aletsch (VS),Aletsch (VS),Wallis,2,2026-10-29,True,False
 2422,Aletsch (VS),Aletsch (VS),Aletsch (VS),Aletsch (VS),Aletsch (VS),Wallis,2,2026-10-30,True,False
 2422,Aletsch (VS),Aletsch (VS),Aletsch (VS),Aletsch (VS),Aletsch (VS),Wallis,2,2026-10-31,True,False
+2422,Aletsch (VS),Aletsch (VS),Aletsch (VS),Aletsch (VS),Aletsch (VS),Wallis,2,2026-11-01,True,False
 1601,Alttoggenburg (SG),Alttoggenburg (SG),Alttoggenburg (SG),Alttoggenburg (SG),Alttoggenburg (SG),St. Gallen,2,2022-03-22,True,
 1601,Alttoggenburg (SG),Alttoggenburg (SG),Alttoggenburg (SG),Alttoggenburg (SG),Alttoggenburg (SG),St. Gallen,2,2022-03-23,True,False
 1601,Alttoggenburg (SG),Alttoggenburg (SG),Alttoggenburg (SG),Alttoggenburg (SG),Alttoggenburg (SG),St. Gallen,2,2022-03-24,True,False
@@ -6739,6 +6742,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1601,Alttoggenburg (SG),Alttoggenburg (SG),Alttoggenburg (SG),Alttoggenburg (SG),Alttoggenburg (SG),St. Gallen,3,2026-10-29,True,False
 1601,Alttoggenburg (SG),Alttoggenburg (SG),Alttoggenburg (SG),Alttoggenburg (SG),Alttoggenburg (SG),St. Gallen,3,2026-10-30,True,False
 1601,Alttoggenburg (SG),Alttoggenburg (SG),Alttoggenburg (SG),Alttoggenburg (SG),Alttoggenburg (SG),St. Gallen,3,2026-10-31,True,False
+1601,Alttoggenburg (SG),Alttoggenburg (SG),Alttoggenburg (SG),Alttoggenburg (SG),Alttoggenburg (SG),St. Gallen,3,2026-11-01,True,False
 2433,Anniviers (VS),Anniviers (VS),Anniviers (VS),Anniviers (VS),Anniviers (VS),Wallis,1,2022-03-22,True,
 2433,Anniviers (VS),Anniviers (VS),Anniviers (VS),Anniviers (VS),Anniviers (VS),Wallis,1,2022-03-23,True,False
 2433,Anniviers (VS),Anniviers (VS),Anniviers (VS),Anniviers (VS),Anniviers (VS),Wallis,2,2022-03-24,True,True
@@ -8424,6 +8428,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2433,Anniviers (VS),Anniviers (VS),Anniviers (VS),Anniviers (VS),Anniviers (VS),Wallis,2,2026-10-29,True,False
 2433,Anniviers (VS),Anniviers (VS),Anniviers (VS),Anniviers (VS),Anniviers (VS),Wallis,2,2026-10-30,True,False
 2433,Anniviers (VS),Anniviers (VS),Anniviers (VS),Anniviers (VS),Anniviers (VS),Wallis,2,2026-10-31,True,False
+2433,Anniviers (VS),Anniviers (VS),Anniviers (VS),Anniviers (VS),Anniviers (VS),Wallis,2,2026-11-01,True,False
 2439,Arpille (VS),Arpille (VS),Arpille (VS),Arpille (VS),Arpille (VS),Wallis,1,2022-03-22,True,
 2439,Arpille (VS),Arpille (VS),Arpille (VS),Arpille (VS),Arpille (VS),Wallis,1,2022-03-23,True,False
 2439,Arpille (VS),Arpille (VS),Arpille (VS),Arpille (VS),Arpille (VS),Wallis,2,2022-03-24,True,True
@@ -10109,6 +10114,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2439,Arpille (VS),Arpille (VS),Arpille (VS),Arpille (VS),Arpille (VS),Wallis,1,2026-10-29,True,False
 2439,Arpille (VS),Arpille (VS),Arpille (VS),Arpille (VS),Arpille (VS),Wallis,1,2026-10-30,True,False
 2439,Arpille (VS),Arpille (VS),Arpille (VS),Arpille (VS),Arpille (VS),Wallis,1,2026-10-31,True,False
+2439,Arpille (VS),Arpille (VS),Arpille (VS),Arpille (VS),Arpille (VS),Wallis,1,2026-11-01,True,False
 2437,Bagnes (VS),Bagnes (VS),Bagnes (VS),Bagnes (VS),Bagnes (VS),Wallis,1,2022-03-22,True,
 2437,Bagnes (VS),Bagnes (VS),Bagnes (VS),Bagnes (VS),Bagnes (VS),Wallis,1,2022-03-23,True,False
 2437,Bagnes (VS),Bagnes (VS),Bagnes (VS),Bagnes (VS),Bagnes (VS),Wallis,2,2022-03-24,True,True
@@ -11794,6 +11800,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2437,Bagnes (VS),Bagnes (VS),Bagnes (VS),Bagnes (VS),Bagnes (VS),Wallis,2,2026-10-29,True,False
 2437,Bagnes (VS),Bagnes (VS),Bagnes (VS),Bagnes (VS),Bagnes (VS),Wallis,2,2026-10-30,True,False
 2437,Bagnes (VS),Bagnes (VS),Bagnes (VS),Bagnes (VS),Bagnes (VS),Wallis,2,2026-10-31,True,False
+2437,Bagnes (VS),Bagnes (VS),Bagnes (VS),Bagnes (VS),Bagnes (VS),Wallis,2,2026-11-01,True,False
 702,Basse Gruyère (FR),Basse Gruyère (FR),Basse Gruyère (FR),Basse Gruyère (FR),Basse Gruyère (FR),Freiburg,2,2022-03-22,True,
 702,Basse Gruyère (FR),Basse Gruyère (FR),Basse Gruyère (FR),Basse Gruyère (FR),Basse Gruyère (FR),Freiburg,2,2022-03-23,True,False
 702,Basse Gruyère (FR),Basse Gruyère (FR),Basse Gruyère (FR),Basse Gruyère (FR),Basse Gruyère (FR),Freiburg,3,2022-03-24,True,True
@@ -13479,6 +13486,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 702,Basse Gruyère (FR),Basse Gruyère (FR),Basse Gruyère (FR),Basse Gruyère (FR),Basse Gruyère (FR),Freiburg,1,2026-10-29,True,False
 702,Basse Gruyère (FR),Basse Gruyère (FR),Basse Gruyère (FR),Basse Gruyère (FR),Basse Gruyère (FR),Freiburg,1,2026-10-30,True,False
 702,Basse Gruyère (FR),Basse Gruyère (FR),Basse Gruyère (FR),Basse Gruyère (FR),Basse Gruyère (FR),Freiburg,1,2026-10-31,True,False
+702,Basse Gruyère (FR),Basse Gruyère (FR),Basse Gruyère (FR),Basse Gruyère (FR),Basse Gruyère (FR),Freiburg,1,2026-11-01,True,False
 336,Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Bern,3,2022-03-22,True,
 336,Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Bern,3,2022-03-23,True,False
 336,Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Bern,3,2022-03-24,True,False
@@ -15164,6 +15172,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 336,Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Bern,1,2026-10-29,True,False
 336,Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Bern,1,2026-10-30,True,False
 336,Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Bern,1,2026-10-31,True,False
+336,Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Beatenberg / Unterseen (BE),Bern,1,2026-11-01,True,False
 1016,Bergell (GR),Bergell (GR),Bregaglia (GR),Bregaglia (GR),Bergell / Bregaglia (GR),Graubünden,4,2022-03-22,True,
 1016,Bergell (GR),Bergell (GR),Bregaglia (GR),Bregaglia (GR),Bergell / Bregaglia (GR),Graubünden,4,2022-03-23,True,False
 1016,Bergell (GR),Bergell (GR),Bregaglia (GR),Bregaglia (GR),Bergell / Bregaglia (GR),Graubünden,4,2022-03-24,True,False
@@ -16849,6 +16858,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1016,Bergell (GR),Bergell (GR),Bregaglia (GR),Bregaglia (GR),Bergell / Bregaglia (GR),Graubünden,1,2026-10-29,True,False
 1016,Bergell (GR),Bergell (GR),Bregaglia (GR),Bregaglia (GR),Bergell / Bregaglia (GR),Graubünden,1,2026-10-30,True,False
 1016,Bergell (GR),Bergell (GR),Bregaglia (GR),Bregaglia (GR),Bergell / Bregaglia (GR),Graubünden,1,2026-10-31,True,False
+1016,Bergell (GR),Bergell (GR),Bregaglia (GR),Bregaglia (GR),Bergell / Bregaglia (GR),Graubünden,1,2026-11-01,True,False
 1008,Bergün Filisur (GR),Bergün Filisur (GR),Bergün Filisur (GR),Bergün Filisur (GR),Bergün Filisur (GR),Graubünden,2,2022-03-22,True,
 1008,Bergün Filisur (GR),Bergün Filisur (GR),Bergün Filisur (GR),Bergün Filisur (GR),Bergün Filisur (GR),Graubünden,2,2022-03-23,True,False
 1008,Bergün Filisur (GR),Bergün Filisur (GR),Bergün Filisur (GR),Bergün Filisur (GR),Bergün Filisur (GR),Graubünden,1,2022-03-24,True,True
@@ -18534,6 +18544,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1008,Bergün Filisur (GR),Bergün Filisur (GR),Bergün Filisur (GR),Bergün Filisur (GR),Bergün Filisur (GR),Graubünden,2,2026-10-29,True,False
 1008,Bergün Filisur (GR),Bergün Filisur (GR),Bergün Filisur (GR),Bergün Filisur (GR),Bergün Filisur (GR),Graubünden,2,2026-10-30,True,False
 1008,Bergün Filisur (GR),Bergün Filisur (GR),Bergün Filisur (GR),Bergün Filisur (GR),Bergün Filisur (GR),Graubünden,2,2026-10-31,True,False
+1008,Bergün Filisur (GR),Bergün Filisur (GR),Bergün Filisur (GR),Bergün Filisur (GR),Bergün Filisur (GR),Graubünden,2,2026-11-01,True,False
 318,Berner Jura Ost (BE),Berner Jura Ost (BE),Jura Bernois est (BE),Giura bernese est (BE),Berner Jura Ost (BE),Bern,2,2022-03-22,True,
 318,Berner Jura Ost (BE),Berner Jura Ost (BE),Jura Bernois est (BE),Giura bernese est (BE),Berner Jura Ost (BE),Bern,2,2022-03-23,True,False
 318,Berner Jura Ost (BE),Berner Jura Ost (BE),Jura Bernois est (BE),Giura bernese est (BE),Berner Jura Ost (BE),Bern,3,2022-03-24,True,True
@@ -20219,6 +20230,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 318,Berner Jura Ost (BE),Berner Jura Ost (BE),Jura Bernois est (BE),Giura bernese est (BE),Berner Jura Ost (BE),Bern,1,2026-10-29,True,False
 318,Berner Jura Ost (BE),Berner Jura Ost (BE),Jura Bernois est (BE),Giura bernese est (BE),Berner Jura Ost (BE),Bern,1,2026-10-30,True,False
 318,Berner Jura Ost (BE),Berner Jura Ost (BE),Jura Bernois est (BE),Giura bernese est (BE),Berner Jura Ost (BE),Bern,1,2026-10-31,True,False
+318,Berner Jura Ost (BE),Berner Jura Ost (BE),Jura Bernois est (BE),Giura bernese est (BE),Berner Jura Ost (BE),Bern,1,2026-11-01,True,False
 319,Berner Jura West (BE),Berner Jura West (BE),Jura Bernois ouest (BE),Giura bernese ovest (BE),Berner Jura West (BE),Bern,2,2022-03-22,True,
 319,Berner Jura West (BE),Berner Jura West (BE),Jura Bernois ouest (BE),Giura bernese ovest (BE),Berner Jura West (BE),Bern,2,2022-03-23,True,False
 319,Berner Jura West (BE),Berner Jura West (BE),Jura Bernois ouest (BE),Giura bernese ovest (BE),Berner Jura West (BE),Bern,3,2022-03-24,True,True
@@ -21904,6 +21916,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 319,Berner Jura West (BE),Berner Jura West (BE),Jura Bernois ouest (BE),Giura bernese ovest (BE),Berner Jura West (BE),Bern,1,2026-10-29,True,False
 319,Berner Jura West (BE),Berner Jura West (BE),Jura Bernois ouest (BE),Giura bernese ovest (BE),Berner Jura West (BE),Bern,1,2026-10-30,True,False
 319,Berner Jura West (BE),Berner Jura West (BE),Jura Bernois ouest (BE),Giura bernese ovest (BE),Berner Jura West (BE),Bern,1,2026-10-31,True,False
+319,Berner Jura West (BE),Berner Jura West (BE),Jura Bernois ouest (BE),Giura bernese ovest (BE),Berner Jura West (BE),Bern,1,2026-11-01,True,False
 2421,Binn (VS),Binn (VS),Binn (VS),Binn (VS),Binn (VS),Wallis,2,2022-03-22,True,
 2421,Binn (VS),Binn (VS),Binn (VS),Binn (VS),Binn (VS),Wallis,2,2022-03-23,True,False
 2421,Binn (VS),Binn (VS),Binn (VS),Binn (VS),Binn (VS),Wallis,2,2022-03-24,True,False
@@ -23589,6 +23602,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2421,Binn (VS),Binn (VS),Binn (VS),Binn (VS),Binn (VS),Wallis,2,2026-10-29,True,False
 2421,Binn (VS),Binn (VS),Binn (VS),Binn (VS),Binn (VS),Wallis,2,2026-10-30,True,False
 2421,Binn (VS),Binn (VS),Binn (VS),Binn (VS),Binn (VS),Wallis,2,2026-10-31,True,False
+2421,Binn (VS),Binn (VS),Binn (VS),Binn (VS),Binn (VS),Wallis,2,2026-11-01,True,False
 705,Broye (FR),Broye (FR),Broye (FR),Broye (FR),Broye (FR),Freiburg,2,2022-03-22,True,
 705,Broye (FR),Broye (FR),Broye (FR),Broye (FR),Broye (FR),Freiburg,2,2022-03-23,True,False
 705,Broye (FR),Broye (FR),Broye (FR),Broye (FR),Broye (FR),Freiburg,3,2022-03-24,True,True
@@ -25274,6 +25288,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 705,Broye (FR),Broye (FR),Broye (FR),Broye (FR),Broye (FR),Freiburg,1,2026-10-29,True,False
 705,Broye (FR),Broye (FR),Broye (FR),Broye (FR),Broye (FR),Freiburg,1,2026-10-30,True,False
 705,Broye (FR),Broye (FR),Broye (FR),Broye (FR),Broye (FR),Freiburg,1,2026-10-31,True,False
+705,Broye (FR),Broye (FR),Broye (FR),Broye (FR),Broye (FR),Freiburg,1,2026-11-01,True,False
 2442,Chablais (VS),Chablais (VS),Chablais (VS),Chablais (VS),Chablais (VS),Wallis,2,2022-03-22,True,
 2442,Chablais (VS),Chablais (VS),Chablais (VS),Chablais (VS),Chablais (VS),Wallis,2,2022-03-23,True,False
 2442,Chablais (VS),Chablais (VS),Chablais (VS),Chablais (VS),Chablais (VS),Wallis,2,2022-03-24,True,False
@@ -26959,6 +26974,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2442,Chablais (VS),Chablais (VS),Chablais (VS),Chablais (VS),Chablais (VS),Wallis,1,2026-10-29,True,False
 2442,Chablais (VS),Chablais (VS),Chablais (VS),Chablais (VS),Chablais (VS),Wallis,1,2026-10-30,True,False
 2442,Chablais (VS),Chablais (VS),Chablais (VS),Chablais (VS),Chablais (VS),Wallis,1,2026-10-31,True,False
+2442,Chablais (VS),Chablais (VS),Chablais (VS),Chablais (VS),Chablais (VS),Wallis,1,2026-11-01,True,False
 1002,Davos - Klosters (GR),Davos - Klosters (GR),Davos - Klosters (GR),Davos - Klosters (GR),Tavau - Klosters (GR),Graubünden,1,2022-03-22,True,
 1002,Davos - Klosters (GR),Davos - Klosters (GR),Davos - Klosters (GR),Davos - Klosters (GR),Tavau - Klosters (GR),Graubünden,1,2022-03-23,True,False
 1002,Davos - Klosters (GR),Davos - Klosters (GR),Davos - Klosters (GR),Davos - Klosters (GR),Tavau - Klosters (GR),Graubünden,1,2022-03-24,True,False
@@ -28644,6 +28660,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1002,Davos - Klosters (GR),Davos - Klosters (GR),Davos - Klosters (GR),Davos - Klosters (GR),Tavau - Klosters (GR),Graubünden,2,2026-10-29,True,False
 1002,Davos - Klosters (GR),Davos - Klosters (GR),Davos - Klosters (GR),Davos - Klosters (GR),Tavau - Klosters (GR),Graubünden,2,2026-10-30,True,False
 1002,Davos - Klosters (GR),Davos - Klosters (GR),Davos - Klosters (GR),Davos - Klosters (GR),Tavau - Klosters (GR),Graubünden,2,2026-10-31,True,False
+1002,Davos - Klosters (GR),Davos - Klosters (GR),Davos - Klosters (GR),Davos - Klosters (GR),Tavau - Klosters (GR),Graubünden,2,2026-11-01,True,False
 1102,Delsberg (JU),Delsberg (JU),Delémont (JU),Delémont (JU),Delémont (JU),Jura,2,2022-03-22,True,
 1102,Delsberg (JU),Delsberg (JU),Delémont (JU),Delémont (JU),Delémont (JU),Jura,2,2022-03-23,True,False
 1102,Delsberg (JU),Delsberg (JU),Delémont (JU),Delémont (JU),Delémont (JU),Jura,2,2022-03-24,True,False
@@ -30329,6 +30346,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1102,Delsberg (JU),Delsberg (JU),Delémont (JU),Delémont (JU),Delémont (JU),Jura,1,2026-10-29,True,False
 1102,Delsberg (JU),Delsberg (JU),Delémont (JU),Delémont (JU),Delémont (JU),Jura,1,2026-10-30,True,False
 1102,Delsberg (JU),Delsberg (JU),Delémont (JU),Delémont (JU),Delémont (JU),Jura,1,2026-10-31,True,False
+1102,Delsberg (JU),Delsberg (JU),Delémont (JU),Delémont (JU),Delémont (JU),Jura,1,2026-11-01,True,False
 306,Diemtigtal (BE),Diemtigtal (BE),Diemtigtal (BE),Diemtigtal (BE),Diemtigtal (BE),Bern,2,2022-03-22,True,
 306,Diemtigtal (BE),Diemtigtal (BE),Diemtigtal (BE),Diemtigtal (BE),Diemtigtal (BE),Bern,2,2022-03-23,True,False
 306,Diemtigtal (BE),Diemtigtal (BE),Diemtigtal (BE),Diemtigtal (BE),Diemtigtal (BE),Bern,3,2022-03-24,True,True
@@ -32014,6 +32032,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 306,Diemtigtal (BE),Diemtigtal (BE),Diemtigtal (BE),Diemtigtal (BE),Diemtigtal (BE),Bern,1,2026-10-29,True,False
 306,Diemtigtal (BE),Diemtigtal (BE),Diemtigtal (BE),Diemtigtal (BE),Diemtigtal (BE),Bern,1,2026-10-30,True,False
 306,Diemtigtal (BE),Diemtigtal (BE),Diemtigtal (BE),Diemtigtal (BE),Diemtigtal (BE),Bern,1,2026-10-31,True,False
+306,Diemtigtal (BE),Diemtigtal (BE),Diemtigtal (BE),Diemtigtal (BE),Diemtigtal (BE),Bern,1,2026-11-01,True,False
 1004,Domleschg (GR),Domleschg (GR),Domleschg (GR),Domleschg (GR),Domleschg (GR),Graubünden,2,2022-03-22,True,
 1004,Domleschg (GR),Domleschg (GR),Domleschg (GR),Domleschg (GR),Domleschg (GR),Graubünden,2,2022-03-23,True,False
 1004,Domleschg (GR),Domleschg (GR),Domleschg (GR),Domleschg (GR),Domleschg (GR),Graubünden,2,2022-03-24,True,False
@@ -33699,6 +33718,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1004,Domleschg (GR),Domleschg (GR),Domleschg (GR),Domleschg (GR),Domleschg (GR),Graubünden,4,2026-10-29,True,False
 1004,Domleschg (GR),Domleschg (GR),Domleschg (GR),Domleschg (GR),Domleschg (GR),Graubünden,4,2026-10-30,True,False
 1004,Domleschg (GR),Domleschg (GR),Domleschg (GR),Domleschg (GR),Domleschg (GR),Graubünden,4,2026-10-31,True,False
+1004,Domleschg (GR),Domleschg (GR),Domleschg (GR),Domleschg (GR),Domleschg (GR),Graubünden,4,2026-11-01,True,False
 1805,Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Solothurn,2,2022-03-22,True,
 1805,Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Solothurn,2,2022-03-23,True,False
 1805,Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Solothurn,3,2022-03-24,True,True
@@ -35384,6 +35404,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1805,Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Solothurn,1,2026-10-29,True,False
 1805,Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Solothurn,1,2026-10-30,True,False
 1805,Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Solothurn,1,2026-10-31,True,False
+1805,Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Dorneck / Thierstein (SO),Solothurn,1,2026-11-01,True,False
 342,Emmental Süd (BE),Emmental Süd (BE),Emmental sud (BE),Emmental sud (BE),Emmental Süd (BE),Bern,2,2022-03-22,True,
 342,Emmental Süd (BE),Emmental Süd (BE),Emmental sud (BE),Emmental sud (BE),Emmental Süd (BE),Bern,2,2022-03-23,True,False
 342,Emmental Süd (BE),Emmental Süd (BE),Emmental sud (BE),Emmental sud (BE),Emmental Süd (BE),Bern,3,2022-03-24,True,True
@@ -37069,6 +37090,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 342,Emmental Süd (BE),Emmental Süd (BE),Emmental sud (BE),Emmental sud (BE),Emmental Süd (BE),Bern,1,2026-10-29,True,False
 342,Emmental Süd (BE),Emmental Süd (BE),Emmental sud (BE),Emmental sud (BE),Emmental Süd (BE),Bern,1,2026-10-30,True,False
 342,Emmental Süd (BE),Emmental Süd (BE),Emmental sud (BE),Emmental sud (BE),Emmental Süd (BE),Bern,1,2026-10-31,True,False
+342,Emmental Süd (BE),Emmental Süd (BE),Emmental sud (BE),Emmental sud (BE),Emmental Süd (BE),Bern,1,2026-11-01,True,False
 309,Entschligental (BE),Entschligental (BE),Entschligental (BE),Entschligental (BE),Entschligental (BE),Bern,2,2022-03-22,True,
 309,Entschligental (BE),Entschligental (BE),Entschligental (BE),Entschligental (BE),Entschligental (BE),Bern,2,2022-03-23,True,False
 309,Entschligental (BE),Entschligental (BE),Entschligental (BE),Entschligental (BE),Entschligental (BE),Bern,3,2022-03-24,True,True
@@ -38754,6 +38776,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 309,Entschligental (BE),Entschligental (BE),Entschligental (BE),Entschligental (BE),Entschligental (BE),Bern,1,2026-10-29,True,False
 309,Entschligental (BE),Entschligental (BE),Entschligental (BE),Entschligental (BE),Entschligental (BE),Bern,1,2026-10-30,True,False
 309,Entschligental (BE),Entschligental (BE),Entschligental (BE),Entschligental (BE),Entschligental (BE),Bern,1,2026-10-31,True,False
+309,Entschligental (BE),Entschligental (BE),Entschligental (BE),Entschligental (BE),Entschligental (BE),Bern,1,2026-11-01,True,False
 2434,Evolène (VS),Evolène (VS),Evolène (VS),Evolène (VS),Evolène (VS),Wallis,1,2022-03-22,True,
 2434,Evolène (VS),Evolène (VS),Evolène (VS),Evolène (VS),Evolène (VS),Wallis,1,2022-03-23,True,False
 2434,Evolène (VS),Evolène (VS),Evolène (VS),Evolène (VS),Evolène (VS),Wallis,2,2022-03-24,True,True
@@ -40439,6 +40462,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2434,Evolène (VS),Evolène (VS),Evolène (VS),Evolène (VS),Evolène (VS),Wallis,2,2026-10-29,True,False
 2434,Evolène (VS),Evolène (VS),Evolène (VS),Evolène (VS),Evolène (VS),Wallis,2,2026-10-30,True,False
 2434,Evolène (VS),Evolène (VS),Evolène (VS),Evolène (VS),Evolène (VS),Wallis,2,2026-10-31,True,False
+2434,Evolène (VS),Evolène (VS),Evolène (VS),Evolène (VS),Evolène (VS),Wallis,2,2026-11-01,True,False
 1101,Freibergen (JU),Freibergen (JU),Franches-Montagnes (JU),Franches-Montagnes (JU),Franches-Montagnes (JU),Jura,2,2022-03-22,True,
 1101,Freibergen (JU),Freibergen (JU),Franches-Montagnes (JU),Franches-Montagnes (JU),Franches-Montagnes (JU),Jura,2,2022-03-23,True,False
 1101,Freibergen (JU),Freibergen (JU),Franches-Montagnes (JU),Franches-Montagnes (JU),Franches-Montagnes (JU),Jura,2,2022-03-24,True,False
@@ -42124,6 +42148,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1101,Freibergen (JU),Freibergen (JU),Franches-Montagnes (JU),Franches-Montagnes (JU),Franches-Montagnes (JU),Jura,1,2026-10-29,True,False
 1101,Freibergen (JU),Freibergen (JU),Franches-Montagnes (JU),Franches-Montagnes (JU),Franches-Montagnes (JU),Jura,1,2026-10-30,True,False
 1101,Freibergen (JU),Freibergen (JU),Franches-Montagnes (JU),Franches-Montagnes (JU),Franches-Montagnes (JU),Jura,1,2026-10-31,True,False
+1101,Freibergen (JU),Freibergen (JU),Franches-Montagnes (JU),Franches-Montagnes (JU),Franches-Montagnes (JU),Jura,1,2026-11-01,True,False
 307,Frutig- / Kiental (BE),Frutig- / Kiental (BE),Frutig- / Kiental (BE),Frutig- / Kiental (BE),Frutig- / Kiental (BE),Bern,2,2022-03-22,True,
 307,Frutig- / Kiental (BE),Frutig- / Kiental (BE),Frutig- / Kiental (BE),Frutig- / Kiental (BE),Frutig- / Kiental (BE),Bern,2,2022-03-23,True,False
 307,Frutig- / Kiental (BE),Frutig- / Kiental (BE),Frutig- / Kiental (BE),Frutig- / Kiental (BE),Frutig- / Kiental (BE),Bern,3,2022-03-24,True,True
@@ -43809,6 +43834,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 307,Frutig- / Kiental (BE),Frutig- / Kiental (BE),Frutig- / Kiental (BE),Frutig- / Kiental (BE),Frutig- / Kiental (BE),Bern,1,2026-10-29,True,False
 307,Frutig- / Kiental (BE),Frutig- / Kiental (BE),Frutig- / Kiental (BE),Frutig- / Kiental (BE),Frutig- / Kiental (BE),Bern,1,2026-10-30,True,False
 307,Frutig- / Kiental (BE),Frutig- / Kiental (BE),Frutig- / Kiental (BE),Frutig- / Kiental (BE),Frutig- / Kiental (BE),Bern,1,2026-10-31,True,False
+307,Frutig- / Kiental (BE),Frutig- / Kiental (BE),Frutig- / Kiental (BE),Frutig- / Kiental (BE),Frutig- / Kiental (BE),Bern,1,2026-11-01,True,False
 2435,Fully (VS),Fully (VS),Fully (VS),Fully (VS),Fully (VS),Wallis,2,2022-03-22,True,
 2435,Fully (VS),Fully (VS),Fully (VS),Fully (VS),Fully (VS),Wallis,2,2022-03-23,True,False
 2435,Fully (VS),Fully (VS),Fully (VS),Fully (VS),Fully (VS),Wallis,3,2022-03-24,True,True
@@ -45494,6 +45520,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2435,Fully (VS),Fully (VS),Fully (VS),Fully (VS),Fully (VS),Wallis,2,2026-10-29,True,False
 2435,Fully (VS),Fully (VS),Fully (VS),Fully (VS),Fully (VS),Wallis,2,2026-10-30,True,False
 2435,Fully (VS),Fully (VS),Fully (VS),Fully (VS),Fully (VS),Wallis,2,2026-10-31,True,False
+2435,Fully (VS),Fully (VS),Fully (VS),Fully (VS),Fully (VS),Wallis,2,2026-11-01,True,False
 600,Fürstentum Liechtenstein,Fürstentum Liechtenstein,Principauté du Liechtenstein,Principato del Liechtenstein,Principality of Liechtenstein,Fürstentum Liechtenstein,3,2022-03-22,True,
 600,Fürstentum Liechtenstein,Fürstentum Liechtenstein,Principauté du Liechtenstein,Principato del Liechtenstein,Principality of Liechtenstein,Fürstentum Liechtenstein,3,2022-03-23,True,False
 600,Fürstentum Liechtenstein,Fürstentum Liechtenstein,Principauté du Liechtenstein,Principato del Liechtenstein,Principality of Liechtenstein,Fürstentum Liechtenstein,3,2022-03-24,True,False
@@ -47179,6 +47206,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 600,Fürstentum Liechtenstein,Fürstentum Liechtenstein,Principauté du Liechtenstein,Principato del Liechtenstein,Principality of Liechtenstein,Fürstentum Liechtenstein,3,2026-10-29,True,False
 600,Fürstentum Liechtenstein,Fürstentum Liechtenstein,Principauté du Liechtenstein,Principato del Liechtenstein,Principality of Liechtenstein,Fürstentum Liechtenstein,3,2026-10-30,True,False
 600,Fürstentum Liechtenstein,Fürstentum Liechtenstein,Principauté du Liechtenstein,Principato del Liechtenstein,Principality of Liechtenstein,Fürstentum Liechtenstein,3,2026-10-31,True,False
+600,Fürstentum Liechtenstein,Fürstentum Liechtenstein,Principauté du Liechtenstein,Principato del Liechtenstein,Principality of Liechtenstein,Fürstentum Liechtenstein,3,2026-11-01,True,False
 1602,Gaster (SG),Gaster (SG),Gaster (SG),Gaster (SG),Gaster (SG),St. Gallen,2,2022-03-22,True,
 1602,Gaster (SG),Gaster (SG),Gaster (SG),Gaster (SG),Gaster (SG),St. Gallen,2,2022-03-23,True,False
 1602,Gaster (SG),Gaster (SG),Gaster (SG),Gaster (SG),Gaster (SG),St. Gallen,2,2022-03-24,True,False
@@ -48864,6 +48892,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1602,Gaster (SG),Gaster (SG),Gaster (SG),Gaster (SG),Gaster (SG),St. Gallen,3,2026-10-29,True,False
 1602,Gaster (SG),Gaster (SG),Gaster (SG),Gaster (SG),Gaster (SG),St. Gallen,3,2026-10-30,True,False
 1602,Gaster (SG),Gaster (SG),Gaster (SG),Gaster (SG),Gaster (SG),St. Gallen,3,2026-10-31,True,False
+1602,Gaster (SG),Gaster (SG),Gaster (SG),Gaster (SG),Gaster (SG),St. Gallen,3,2026-11-01,True,False
 2438,Gd St. Bernard (VS),Gd St. Bernard (VS),Gd St. Bernard (VS),Gd St. Bernard (VS),Gd St. Bernard (VS),Wallis,1,2022-03-22,True,
 2438,Gd St. Bernard (VS),Gd St. Bernard (VS),Gd St. Bernard (VS),Gd St. Bernard (VS),Gd St. Bernard (VS),Wallis,1,2022-03-23,True,False
 2438,Gd St. Bernard (VS),Gd St. Bernard (VS),Gd St. Bernard (VS),Gd St. Bernard (VS),Gd St. Bernard (VS),Wallis,2,2022-03-24,True,True
@@ -50549,6 +50578,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2438,Gd St. Bernard (VS),Gd St. Bernard (VS),Gd St. Bernard (VS),Gd St. Bernard (VS),Gd St. Bernard (VS),Wallis,1,2026-10-29,True,False
 2438,Gd St. Bernard (VS),Gd St. Bernard (VS),Gd St. Bernard (VS),Gd St. Bernard (VS),Gd St. Bernard (VS),Wallis,1,2026-10-30,True,False
 2438,Gd St. Bernard (VS),Gd St. Bernard (VS),Gd St. Bernard (VS),Gd St. Bernard (VS),Gd St. Bernard (VS),Wallis,1,2026-10-31,True,False
+2438,Gd St. Bernard (VS),Gd St. Bernard (VS),Gd St. Bernard (VS),Gd St. Bernard (VS),Gd St. Bernard (VS),Wallis,1,2026-11-01,True,False
 900,Glarus (GL),Glarus (GL),Glaris (GL),Glarona (GL),Glarus (GL),Glarus,3,2022-03-22,True,
 900,Glarus (GL),Glarus (GL),Glaris (GL),Glarona (GL),Glarus (GL),Glarus,3,2022-03-23,True,False
 900,Glarus (GL),Glarus (GL),Glaris (GL),Glarona (GL),Glarus (GL),Glarus,3,2022-03-24,True,False
@@ -52234,6 +52264,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 900,Glarus (GL),Glarus (GL),Glaris (GL),Glarona (GL),Glarus (GL),Glarus,3,2026-10-29,True,False
 900,Glarus (GL),Glarus (GL),Glaris (GL),Glarona (GL),Glarus (GL),Glarus,3,2026-10-30,True,False
 900,Glarus (GL),Glarus (GL),Glaris (GL),Glarona (GL),Glarus (GL),Glarus,3,2026-10-31,True,False
+900,Glarus (GL),Glarus (GL),Glaris (GL),Glarona (GL),Glarus (GL),Glarus,3,2026-11-01,True,False
 2420,Goms (VS),Goms (VS),Vallée de Conches (VS),Goms (VS),Goms (VS),Wallis,1,2022-03-22,True,
 2420,Goms (VS),Goms (VS),Vallée de Conches (VS),Goms (VS),Goms (VS),Wallis,1,2022-03-23,True,False
 2420,Goms (VS),Goms (VS),Vallée de Conches (VS),Goms (VS),Goms (VS),Wallis,2,2022-03-24,True,True
@@ -53919,6 +53950,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2420,Goms (VS),Goms (VS),Vallée de Conches (VS),Goms (VS),Goms (VS),Wallis,1,2026-10-29,True,False
 2420,Goms (VS),Goms (VS),Vallée de Conches (VS),Goms (VS),Goms (VS),Wallis,1,2026-10-30,True,False
 2420,Goms (VS),Goms (VS),Vallée de Conches (VS),Goms (VS),Goms (VS),Wallis,1,2026-10-31,True,False
+2420,Goms (VS),Goms (VS),Vallée de Conches (VS),Goms (VS),Goms (VS),Wallis,1,2026-11-01,True,False
 302,Grimselregion (BE),Grimselregion (BE),Grimselregion (BE),Grimselregion (BE),Grimselregion (BE),Bern,2,2022-03-22,True,
 302,Grimselregion (BE),Grimselregion (BE),Grimselregion (BE),Grimselregion (BE),Grimselregion (BE),Bern,2,2022-03-23,True,False
 302,Grimselregion (BE),Grimselregion (BE),Grimselregion (BE),Grimselregion (BE),Grimselregion (BE),Bern,3,2022-03-24,True,True
@@ -55604,6 +55636,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 302,Grimselregion (BE),Grimselregion (BE),Grimselregion (BE),Grimselregion (BE),Grimselregion (BE),Bern,1,2026-10-29,True,False
 302,Grimselregion (BE),Grimselregion (BE),Grimselregion (BE),Grimselregion (BE),Grimselregion (BE),Bern,1,2026-10-30,True,False
 302,Grimselregion (BE),Grimselregion (BE),Grimselregion (BE),Grimselregion (BE),Grimselregion (BE),Bern,1,2026-10-31,True,False
+302,Grimselregion (BE),Grimselregion (BE),Grimselregion (BE),Grimselregion (BE),Grimselregion (BE),Bern,1,2026-11-01,True,False
 303,Grindelwald (BE),Grindelwald (BE),Grindelwald (BE),Grindelwald (BE),Grindelwald (BE),Bern,2,2022-03-22,True,
 303,Grindelwald (BE),Grindelwald (BE),Grindelwald (BE),Grindelwald (BE),Grindelwald (BE),Bern,2,2022-03-23,True,False
 303,Grindelwald (BE),Grindelwald (BE),Grindelwald (BE),Grindelwald (BE),Grindelwald (BE),Bern,3,2022-03-24,True,True
@@ -57289,6 +57322,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 303,Grindelwald (BE),Grindelwald (BE),Grindelwald (BE),Grindelwald (BE),Grindelwald (BE),Bern,1,2026-10-29,True,False
 303,Grindelwald (BE),Grindelwald (BE),Grindelwald (BE),Grindelwald (BE),Grindelwald (BE),Bern,1,2026-10-30,True,False
 303,Grindelwald (BE),Grindelwald (BE),Grindelwald (BE),Grindelwald (BE),Grindelwald (BE),Bern,1,2026-10-31,True,False
+303,Grindelwald (BE),Grindelwald (BE),Grindelwald (BE),Grindelwald (BE),Grindelwald (BE),Bern,1,2026-11-01,True,False
 320,Grosses Moos (BE),Grosses Moos (BE),Grosses Moos (BE),Grosses Moos (BE),Grosses Moos (BE),Bern,2,2022-03-22,True,
 320,Grosses Moos (BE),Grosses Moos (BE),Grosses Moos (BE),Grosses Moos (BE),Grosses Moos (BE),Bern,2,2022-03-23,True,False
 320,Grosses Moos (BE),Grosses Moos (BE),Grosses Moos (BE),Grosses Moos (BE),Grosses Moos (BE),Bern,3,2022-03-24,True,True
@@ -58974,6 +59008,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 320,Grosses Moos (BE),Grosses Moos (BE),Grosses Moos (BE),Grosses Moos (BE),Grosses Moos (BE),Bern,1,2026-10-29,True,False
 320,Grosses Moos (BE),Grosses Moos (BE),Grosses Moos (BE),Grosses Moos (BE),Grosses Moos (BE),Bern,1,2026-10-30,True,False
 320,Grosses Moos (BE),Grosses Moos (BE),Grosses Moos (BE),Grosses Moos (BE),Grosses Moos (BE),Bern,1,2026-10-31,True,False
+320,Grosses Moos (BE),Grosses Moos (BE),Grosses Moos (BE),Grosses Moos (BE),Grosses Moos (BE),Bern,1,2026-11-01,True,False
 321,Gürbetal (BE),Gürbetal (BE),Gürbetal (BE),Gürbetal (BE),Gürbetal (BE),Bern,2,2022-03-22,True,
 321,Gürbetal (BE),Gürbetal (BE),Gürbetal (BE),Gürbetal (BE),Gürbetal (BE),Bern,2,2022-03-23,True,False
 321,Gürbetal (BE),Gürbetal (BE),Gürbetal (BE),Gürbetal (BE),Gürbetal (BE),Bern,3,2022-03-24,True,True
@@ -60659,6 +60694,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 321,Gürbetal (BE),Gürbetal (BE),Gürbetal (BE),Gürbetal (BE),Gürbetal (BE),Bern,1,2026-10-29,True,False
 321,Gürbetal (BE),Gürbetal (BE),Gürbetal (BE),Gürbetal (BE),Gürbetal (BE),Bern,1,2026-10-30,True,False
 321,Gürbetal (BE),Gürbetal (BE),Gürbetal (BE),Gürbetal (BE),Gürbetal (BE),Bern,1,2026-10-31,True,False
+321,Gürbetal (BE),Gürbetal (BE),Gürbetal (BE),Gürbetal (BE),Gürbetal (BE),Bern,1,2026-11-01,True,False
 314,Habkern (BE),Habkern (BE),Habkern (BE),Habkern (BE),Habkern (BE),Bern,2,2022-03-22,True,
 314,Habkern (BE),Habkern (BE),Habkern (BE),Habkern (BE),Habkern (BE),Bern,2,2022-03-23,True,False
 314,Habkern (BE),Habkern (BE),Habkern (BE),Habkern (BE),Habkern (BE),Bern,3,2022-03-24,True,True
@@ -62344,6 +62380,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 314,Habkern (BE),Habkern (BE),Habkern (BE),Habkern (BE),Habkern (BE),Bern,1,2026-10-29,True,False
 314,Habkern (BE),Habkern (BE),Habkern (BE),Habkern (BE),Habkern (BE),Bern,1,2026-10-30,True,False
 314,Habkern (BE),Habkern (BE),Habkern (BE),Habkern (BE),Habkern (BE),Bern,1,2026-10-31,True,False
+314,Habkern (BE),Habkern (BE),Habkern (BE),Habkern (BE),Habkern (BE),Bern,1,2026-11-01,True,False
 700,Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Freiburg,3,2022-03-22,True,
 700,Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Freiburg,3,2022-03-23,True,False
 700,Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Freiburg,3,2022-03-24,True,False
@@ -64029,6 +64066,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 700,Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Freiburg,1,2026-10-29,True,False
 700,Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Freiburg,1,2026-10-30,True,False
 700,Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Freiburg,1,2026-10-31,True,False
+700,Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Haute Gruyère - Jogne (FR),Freiburg,1,2026-11-01,True,False
 301,Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Bern,2,2022-03-22,True,
 301,Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Bern,2,2022-03-23,True,False
 301,Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Bern,3,2022-03-24,True,True
@@ -65714,6 +65752,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 301,Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Bern,1,2026-10-29,True,False
 301,Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Bern,1,2026-10-30,True,False
 301,Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Bern,1,2026-10-31,True,False
+301,Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Innertkirchen/ Gadmen (BE),Bern,1,2026-11-01,True,False
 344,Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Bern,2,2022-03-22,True,
 344,Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Bern,2,2022-03-23,True,False
 344,Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Bern,3,2022-03-24,True,True
@@ -67399,6 +67438,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 344,Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Bern,1,2026-10-29,True,False
 344,Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Bern,1,2026-10-30,True,False
 344,Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Bern,1,2026-10-31,True,False
+344,Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Innertkirchen/ Urbachtal (BE),Bern,1,2026-11-01,True,False
 2300,Jura - Côte (VD),Jura - Côte (VD),Jura - Côte (VD),Jura - Côte (VD),Jura - Côte (VD),Waadt,2,2022-03-22,True,
 2300,Jura - Côte (VD),Jura - Côte (VD),Jura - Côte (VD),Jura - Côte (VD),Jura - Côte (VD),Waadt,2,2022-03-23,True,False
 2300,Jura - Côte (VD),Jura - Côte (VD),Jura - Côte (VD),Jura - Côte (VD),Jura - Côte (VD),Waadt,2,2022-03-24,True,False
@@ -69084,6 +69124,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2300,Jura - Côte (VD),Jura - Côte (VD),Jura - Côte (VD),Jura - Côte (VD),Jura - Côte (VD),Waadt,1,2026-10-29,True,False
 2300,Jura - Côte (VD),Jura - Côte (VD),Jura - Côte (VD),Jura - Côte (VD),Jura - Côte (VD),Waadt,1,2026-10-30,True,False
 2300,Jura - Côte (VD),Jura - Côte (VD),Jura - Côte (VD),Jura - Côte (VD),Jura - Côte (VD),Waadt,1,2026-10-31,True,False
+2300,Jura - Côte (VD),Jura - Côte (VD),Jura - Côte (VD),Jura - Côte (VD),Jura - Côte (VD),Waadt,1,2026-11-01,True,False
 1802,Jura Südfuss - Olten (SO),Jura Südfuss - Olten (SO),Pied du Jura - Olten (SO),Piedi del Giura - Olten (SO),Jura Südfuss - Olten (SO),Solothurn,3,2022-03-22,True,
 1802,Jura Südfuss - Olten (SO),Jura Südfuss - Olten (SO),Pied du Jura - Olten (SO),Piedi del Giura - Olten (SO),Jura Südfuss - Olten (SO),Solothurn,3,2022-03-23,True,False
 1802,Jura Südfuss - Olten (SO),Jura Südfuss - Olten (SO),Pied du Jura - Olten (SO),Piedi del Giura - Olten (SO),Jura Südfuss - Olten (SO),Solothurn,3,2022-03-24,True,False
@@ -70769,6 +70810,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1802,Jura Südfuss - Olten (SO),Jura Südfuss - Olten (SO),Pied du Jura - Olten (SO),Piedi del Giura - Olten (SO),Jura Südfuss - Olten (SO),Solothurn,1,2026-10-29,True,False
 1802,Jura Südfuss - Olten (SO),Jura Südfuss - Olten (SO),Pied du Jura - Olten (SO),Piedi del Giura - Olten (SO),Jura Südfuss - Olten (SO),Solothurn,1,2026-10-30,True,False
 1802,Jura Südfuss - Olten (SO),Jura Südfuss - Olten (SO),Pied du Jura - Olten (SO),Piedi del Giura - Olten (SO),Jura Südfuss - Olten (SO),Solothurn,1,2026-10-31,True,False
+1802,Jura Südfuss - Olten (SO),Jura Südfuss - Olten (SO),Pied du Jura - Olten (SO),Piedi del Giura - Olten (SO),Jura Südfuss - Olten (SO),Solothurn,1,2026-11-01,True,False
 1803,Jura Südfuss - Solothurn (SO),Jura Südfuss - Solothurn (SO),Pied du Jura - Soleure (SO),Piedi del Giura - Soletta (SO),Jura Südfuss - Solothurn (SO),Solothurn,3,2022-03-22,True,
 1803,Jura Südfuss - Solothurn (SO),Jura Südfuss - Solothurn (SO),Pied du Jura - Soleure (SO),Piedi del Giura - Soletta (SO),Jura Südfuss - Solothurn (SO),Solothurn,3,2022-03-23,True,False
 1803,Jura Südfuss - Solothurn (SO),Jura Südfuss - Solothurn (SO),Pied du Jura - Soleure (SO),Piedi del Giura - Soletta (SO),Jura Südfuss - Solothurn (SO),Solothurn,3,2022-03-24,True,False
@@ -72454,6 +72496,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1803,Jura Südfuss - Solothurn (SO),Jura Südfuss - Solothurn (SO),Pied du Jura - Soleure (SO),Piedi del Giura - Soletta (SO),Jura Südfuss - Solothurn (SO),Solothurn,1,2026-10-29,True,False
 1803,Jura Südfuss - Solothurn (SO),Jura Südfuss - Solothurn (SO),Pied du Jura - Soleure (SO),Piedi del Giura - Soletta (SO),Jura Südfuss - Solothurn (SO),Solothurn,1,2026-10-30,True,False
 1803,Jura Südfuss - Solothurn (SO),Jura Südfuss - Solothurn (SO),Pied du Jura - Soleure (SO),Piedi del Giura - Soletta (SO),Jura Südfuss - Solothurn (SO),Solothurn,1,2026-10-31,True,False
+1803,Jura Südfuss - Solothurn (SO),Jura Südfuss - Solothurn (SO),Pied du Jura - Soleure (SO),Piedi del Giura - Soletta (SO),Jura Südfuss - Solothurn (SO),Solothurn,1,2026-11-01,True,False
 335,Jurasüdfuss Biel/Bienne (BE),Jurasüdfuss Biel/Bienne (BE),Pied du Jura Biel/Bienne (BE),Piedi del Giura Biel/Bienne (BE),Jurasüdfuss Biel/Bienne (BE),Bern,3,2022-03-22,True,
 335,Jurasüdfuss Biel/Bienne (BE),Jurasüdfuss Biel/Bienne (BE),Pied du Jura Biel/Bienne (BE),Piedi del Giura Biel/Bienne (BE),Jurasüdfuss Biel/Bienne (BE),Bern,3,2022-03-23,True,False
 335,Jurasüdfuss Biel/Bienne (BE),Jurasüdfuss Biel/Bienne (BE),Pied du Jura Biel/Bienne (BE),Piedi del Giura Biel/Bienne (BE),Jurasüdfuss Biel/Bienne (BE),Bern,3,2022-03-24,True,False
@@ -74139,6 +74182,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 335,Jurasüdfuss Biel/Bienne (BE),Jurasüdfuss Biel/Bienne (BE),Pied du Jura Biel/Bienne (BE),Piedi del Giura Biel/Bienne (BE),Jurasüdfuss Biel/Bienne (BE),Bern,1,2026-10-29,True,False
 335,Jurasüdfuss Biel/Bienne (BE),Jurasüdfuss Biel/Bienne (BE),Pied du Jura Biel/Bienne (BE),Piedi del Giura Biel/Bienne (BE),Jurasüdfuss Biel/Bienne (BE),Bern,1,2026-10-30,True,False
 335,Jurasüdfuss Biel/Bienne (BE),Jurasüdfuss Biel/Bienne (BE),Pied du Jura Biel/Bienne (BE),Piedi del Giura Biel/Bienne (BE),Jurasüdfuss Biel/Bienne (BE),Bern,1,2026-10-31,True,False
+335,Jurasüdfuss Biel/Bienne (BE),Jurasüdfuss Biel/Bienne (BE),Pied du Jura Biel/Bienne (BE),Piedi del Giura Biel/Bienne (BE),Jurasüdfuss Biel/Bienne (BE),Bern,1,2026-11-01,True,False
 328,Jurasüdfuss Oberaargau,Jurasüdfuss Oberaargau,Pied du Jura Oberargau (BE),Piedi del Giura Oberargau (BE),Jurasüdfuss Oberaargau,Bern,3,2022-03-22,True,
 328,Jurasüdfuss Oberaargau,Jurasüdfuss Oberaargau,Pied du Jura Oberargau (BE),Piedi del Giura Oberargau (BE),Jurasüdfuss Oberaargau,Bern,2,2022-03-23,True,True
 328,Jurasüdfuss Oberaargau,Jurasüdfuss Oberaargau,Pied du Jura Oberargau (BE),Piedi del Giura Oberargau (BE),Jurasüdfuss Oberaargau,Bern,3,2022-03-24,True,True
@@ -75824,6 +75868,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 328,Jurasüdfuss Oberaargau,Jurasüdfuss Oberaargau,Pied du Jura Oberargau (BE),Piedi del Giura Oberargau (BE),Jurasüdfuss Oberaargau,Bern,1,2026-10-29,True,False
 328,Jurasüdfuss Oberaargau,Jurasüdfuss Oberaargau,Pied du Jura Oberargau (BE),Piedi del Giura Oberargau (BE),Jurasüdfuss Oberaargau,Bern,1,2026-10-30,True,False
 328,Jurasüdfuss Oberaargau,Jurasüdfuss Oberaargau,Pied du Jura Oberargau (BE),Piedi del Giura Oberargau (BE),Jurasüdfuss Oberaargau,Bern,1,2026-10-31,True,False
+328,Jurasüdfuss Oberaargau,Jurasüdfuss Oberaargau,Pied du Jura Oberargau (BE),Piedi del Giura Oberargau (BE),Jurasüdfuss Oberaargau,Bern,1,2026-11-01,True,False
 305,Kandersteg (BE),Kandersteg (BE),Kandersteg (BE),Kandersteg (BE),Kandersteg (BE),Bern,2,2022-03-22,True,
 305,Kandersteg (BE),Kandersteg (BE),Kandersteg (BE),Kandersteg (BE),Kandersteg (BE),Bern,2,2022-03-23,True,False
 305,Kandersteg (BE),Kandersteg (BE),Kandersteg (BE),Kandersteg (BE),Kandersteg (BE),Bern,3,2022-03-24,True,True
@@ -77509,6 +77554,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 305,Kandersteg (BE),Kandersteg (BE),Kandersteg (BE),Kandersteg (BE),Kandersteg (BE),Bern,1,2026-10-29,True,False
 305,Kandersteg (BE),Kandersteg (BE),Kandersteg (BE),Kandersteg (BE),Kandersteg (BE),Bern,1,2026-10-30,True,False
 305,Kandersteg (BE),Kandersteg (BE),Kandersteg (BE),Kandersteg (BE),Kandersteg (BE),Bern,1,2026-10-31,True,False
+305,Kandersteg (BE),Kandersteg (BE),Kandersteg (BE),Kandersteg (BE),Kandersteg (BE),Bern,1,2026-11-01,True,False
 11,Kanton Aargau,Kanton Aargau,Canton d'Argovie,Canton Argovia,Canton of Aargau,Aargau,1,2022-03-22,True,
 11,Kanton Aargau,Kanton Aargau,Canton d'Argovie,Canton Argovia,Canton of Aargau,Aargau,2,2022-03-23,True,True
 11,Kanton Aargau,Kanton Aargau,Canton d'Argovie,Canton Argovia,Canton of Aargau,Aargau,2,2022-03-24,True,False
@@ -79194,6 +79240,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 11,Kanton Aargau,Kanton Aargau,Canton d'Argovie,Canton Argovia,Canton of Aargau,Aargau,1,2026-10-29,True,False
 11,Kanton Aargau,Kanton Aargau,Canton d'Argovie,Canton Argovia,Canton of Aargau,Aargau,1,2026-10-30,True,False
 11,Kanton Aargau,Kanton Aargau,Canton d'Argovie,Canton Argovia,Canton of Aargau,Aargau,1,2026-10-31,True,False
+11,Kanton Aargau,Kanton Aargau,Canton d'Argovie,Canton Argovia,Canton of Aargau,Aargau,1,2026-11-01,True,False
 200,Kanton Appenzell Ausserrhoden,Kanton Appenzell Ausserrhoden,Canton d'Appenzell Rhodes-Extérieures,Canton Appenzello Esterno,Appenzell Ausserrhoden,Appenzell Ausserrhoden,2,2022-03-22,True,
 200,Kanton Appenzell Ausserrhoden,Kanton Appenzell Ausserrhoden,Canton d'Appenzell Rhodes-Extérieures,Canton Appenzello Esterno,Appenzell Ausserrhoden,Appenzell Ausserrhoden,2,2022-03-23,True,False
 200,Kanton Appenzell Ausserrhoden,Kanton Appenzell Ausserrhoden,Canton d'Appenzell Rhodes-Extérieures,Canton Appenzello Esterno,Appenzell Ausserrhoden,Appenzell Ausserrhoden,2,2022-03-24,True,False
@@ -80879,6 +80926,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 200,Kanton Appenzell Ausserrhoden,Kanton Appenzell Ausserrhoden,Canton d'Appenzell Rhodes-Extérieures,Canton Appenzello Esterno,Appenzell Ausserrhoden,Appenzell Ausserrhoden,2,2026-10-29,True,False
 200,Kanton Appenzell Ausserrhoden,Kanton Appenzell Ausserrhoden,Canton d'Appenzell Rhodes-Extérieures,Canton Appenzello Esterno,Appenzell Ausserrhoden,Appenzell Ausserrhoden,2,2026-10-30,True,False
 200,Kanton Appenzell Ausserrhoden,Kanton Appenzell Ausserrhoden,Canton d'Appenzell Rhodes-Extérieures,Canton Appenzello Esterno,Appenzell Ausserrhoden,Appenzell Ausserrhoden,2,2026-10-31,True,False
+200,Kanton Appenzell Ausserrhoden,Kanton Appenzell Ausserrhoden,Canton d'Appenzell Rhodes-Extérieures,Canton Appenzello Esterno,Appenzell Ausserrhoden,Appenzell Ausserrhoden,2,2026-11-01,True,False
 100,Kanton Appenzell Innerrhoden,Kanton Appenzell Innerrhoden,Canton d'Appenzell Rhodes-Intérieures,Canton Appenzello Interno,Appenzell Innerrhoden,Appenzell Innerrhoden,2,2022-03-22,True,
 100,Kanton Appenzell Innerrhoden,Kanton Appenzell Innerrhoden,Canton d'Appenzell Rhodes-Intérieures,Canton Appenzello Interno,Appenzell Innerrhoden,Appenzell Innerrhoden,2,2022-03-23,True,False
 100,Kanton Appenzell Innerrhoden,Kanton Appenzell Innerrhoden,Canton d'Appenzell Rhodes-Intérieures,Canton Appenzello Interno,Appenzell Innerrhoden,Appenzell Innerrhoden,3,2022-03-24,True,True
@@ -82564,6 +82612,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 100,Kanton Appenzell Innerrhoden,Kanton Appenzell Innerrhoden,Canton d'Appenzell Rhodes-Intérieures,Canton Appenzello Interno,Appenzell Innerrhoden,Appenzell Innerrhoden,2,2026-10-29,True,False
 100,Kanton Appenzell Innerrhoden,Kanton Appenzell Innerrhoden,Canton d'Appenzell Rhodes-Intérieures,Canton Appenzello Interno,Appenzell Innerrhoden,Appenzell Innerrhoden,2,2026-10-30,True,False
 100,Kanton Appenzell Innerrhoden,Kanton Appenzell Innerrhoden,Canton d'Appenzell Rhodes-Intérieures,Canton Appenzello Interno,Appenzell Innerrhoden,Appenzell Innerrhoden,2,2026-10-31,True,False
+100,Kanton Appenzell Innerrhoden,Kanton Appenzell Innerrhoden,Canton d'Appenzell Rhodes-Intérieures,Canton Appenzello Interno,Appenzell Innerrhoden,Appenzell Innerrhoden,2,2026-11-01,True,False
 400,Kanton Basel-Landschaft,Kanton Basel-Landschaft,Canton de Bâle-Campagne,Cantone di Basilea Campagna,Canton of Basel-Land,Basel-Landschaft,2,2022-03-22,True,
 400,Kanton Basel-Landschaft,Kanton Basel-Landschaft,Canton de Bâle-Campagne,Cantone di Basilea Campagna,Canton of Basel-Land,Basel-Landschaft,2,2022-03-23,True,False
 400,Kanton Basel-Landschaft,Kanton Basel-Landschaft,Canton de Bâle-Campagne,Cantone di Basilea Campagna,Canton of Basel-Land,Basel-Landschaft,3,2022-03-24,True,True
@@ -84249,6 +84298,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 400,Kanton Basel-Landschaft,Kanton Basel-Landschaft,Canton de Bâle-Campagne,Cantone di Basilea Campagna,Canton of Basel-Land,Basel-Landschaft,1,2026-10-29,True,False
 400,Kanton Basel-Landschaft,Kanton Basel-Landschaft,Canton de Bâle-Campagne,Cantone di Basilea Campagna,Canton of Basel-Land,Basel-Landschaft,1,2026-10-30,True,False
 400,Kanton Basel-Landschaft,Kanton Basel-Landschaft,Canton de Bâle-Campagne,Cantone di Basilea Campagna,Canton of Basel-Land,Basel-Landschaft,1,2026-10-31,True,False
+400,Kanton Basel-Landschaft,Kanton Basel-Landschaft,Canton de Bâle-Campagne,Cantone di Basilea Campagna,Canton of Basel-Land,Basel-Landschaft,1,2026-11-01,True,False
 500,Kanton Basel-Stadt,Kanton Basel-Stadt,Canton de Bâle-Ville,Cantone di Basilea Città ,Canton of Basel-Stadt,Basel-Stadt,2,2022-03-22,True,
 500,Kanton Basel-Stadt,Kanton Basel-Stadt,Canton de Bâle-Ville,Cantone di Basilea Città ,Canton of Basel-Stadt,Basel-Stadt,2,2022-03-23,True,False
 500,Kanton Basel-Stadt,Kanton Basel-Stadt,Canton de Bâle-Ville,Cantone di Basilea Città ,Canton of Basel-Stadt,Basel-Stadt,3,2022-03-24,True,True
@@ -85934,6 +85984,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 500,Kanton Basel-Stadt,Kanton Basel-Stadt,Canton de Bâle-Ville,Cantone di Basilea Città ,Canton of Basel-Stadt,Basel-Stadt,1,2026-10-29,True,False
 500,Kanton Basel-Stadt,Kanton Basel-Stadt,Canton de Bâle-Ville,Cantone di Basilea Città ,Canton of Basel-Stadt,Basel-Stadt,1,2026-10-30,True,False
 500,Kanton Basel-Stadt,Kanton Basel-Stadt,Canton de Bâle-Ville,Cantone di Basilea Città ,Canton of Basel-Stadt,Basel-Stadt,1,2026-10-31,True,False
+500,Kanton Basel-Stadt,Kanton Basel-Stadt,Canton de Bâle-Ville,Cantone di Basilea Città ,Canton of Basel-Stadt,Basel-Stadt,1,2026-11-01,True,False
 800,Kanton Genf,Kanton Genf,Canton de Genève,Canton Ginevra,Canton of Geneva,Genf,1,2022-03-22,True,
 800,Kanton Genf,Kanton Genf,Canton de Genève,Canton Ginevra,Canton of Geneva,Genf,2,2022-03-23,True,True
 800,Kanton Genf,Kanton Genf,Canton de Genève,Canton Ginevra,Canton of Geneva,Genf,1,2022-03-24,True,True
@@ -87619,6 +87670,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 800,Kanton Genf,Kanton Genf,Canton de Genève,Canton Ginevra,Canton of Geneva,Genf,1,2026-10-29,True,False
 800,Kanton Genf,Kanton Genf,Canton de Genève,Canton Ginevra,Canton of Geneva,Genf,1,2026-10-30,True,False
 800,Kanton Genf,Kanton Genf,Canton de Genève,Canton Ginevra,Canton of Geneva,Genf,1,2026-10-31,True,False
+800,Kanton Genf,Kanton Genf,Canton de Genève,Canton Ginevra,Canton of Geneva,Genf,1,2026-11-01,True,False
 1200,Kanton Luzern,Kanton Luzern,Canton de Lucerne,Canton Lucerna,Canton of Lucerne,Luzern,2,2022-03-22,True,
 1200,Kanton Luzern,Kanton Luzern,Canton de Lucerne,Canton Lucerna,Canton of Lucerne,Luzern,2,2022-03-23,True,False
 1200,Kanton Luzern,Kanton Luzern,Canton de Lucerne,Canton Lucerna,Canton of Lucerne,Luzern,3,2022-03-24,True,True
@@ -89304,6 +89356,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1200,Kanton Luzern,Kanton Luzern,Canton de Lucerne,Canton Lucerna,Canton of Lucerne,Luzern,2,2026-10-29,True,False
 1200,Kanton Luzern,Kanton Luzern,Canton de Lucerne,Canton Lucerna,Canton of Lucerne,Luzern,2,2026-10-30,True,False
 1200,Kanton Luzern,Kanton Luzern,Canton de Lucerne,Canton Lucerna,Canton of Lucerne,Luzern,2,2026-10-31,True,False
+1200,Kanton Luzern,Kanton Luzern,Canton de Lucerne,Canton Lucerna,Canton of Lucerne,Luzern,2,2026-11-01,True,False
 1400,Kanton Nidwalden,Kanton Nidwalden,Canton de Nidwald,Canton Nidvaldo,Nidwalden,Nidwalden,2,2022-03-22,True,
 1400,Kanton Nidwalden,Kanton Nidwalden,Canton de Nidwald,Canton Nidvaldo,Nidwalden,Nidwalden,2,2022-03-23,True,False
 1400,Kanton Nidwalden,Kanton Nidwalden,Canton de Nidwald,Canton Nidvaldo,Nidwalden,Nidwalden,3,2022-03-24,True,True
@@ -90989,6 +91042,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1400,Kanton Nidwalden,Kanton Nidwalden,Canton de Nidwald,Canton Nidvaldo,Nidwalden,Nidwalden,2,2026-10-29,True,False
 1400,Kanton Nidwalden,Kanton Nidwalden,Canton de Nidwald,Canton Nidvaldo,Nidwalden,Nidwalden,2,2026-10-30,True,False
 1400,Kanton Nidwalden,Kanton Nidwalden,Canton de Nidwald,Canton Nidvaldo,Nidwalden,Nidwalden,2,2026-10-31,True,False
+1400,Kanton Nidwalden,Kanton Nidwalden,Canton de Nidwald,Canton Nidvaldo,Nidwalden,Nidwalden,2,2026-11-01,True,False
 1500,Kanton Obwalden,Kanton Obwalden,Canton de Obwald,Canton Obvaldo,Obwalden,Obwalden,2,2022-03-22,True,
 1500,Kanton Obwalden,Kanton Obwalden,Canton de Obwald,Canton Obvaldo,Obwalden,Obwalden,2,2022-03-23,True,False
 1500,Kanton Obwalden,Kanton Obwalden,Canton de Obwald,Canton Obvaldo,Obwalden,Obwalden,3,2022-03-24,True,True
@@ -92674,6 +92728,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1500,Kanton Obwalden,Kanton Obwalden,Canton de Obwald,Canton Obvaldo,Obwalden,Obwalden,2,2026-10-29,True,False
 1500,Kanton Obwalden,Kanton Obwalden,Canton de Obwald,Canton Obvaldo,Obwalden,Obwalden,2,2026-10-30,True,False
 1500,Kanton Obwalden,Kanton Obwalden,Canton de Obwald,Canton Obvaldo,Obwalden,Obwalden,2,2026-10-31,True,False
+1500,Kanton Obwalden,Kanton Obwalden,Canton de Obwald,Canton Obvaldo,Obwalden,Obwalden,2,2026-11-01,True,False
 1700,Kanton Schaffhausen,Kanton Schaffhausen,Canton de Schaffhouse,Canton Sciaffusa,Canton of Schaffhausen,Schaffhausen,2,2022-03-22,True,
 1700,Kanton Schaffhausen,Kanton Schaffhausen,Canton de Schaffhouse,Canton Sciaffusa,Canton of Schaffhausen,Schaffhausen,2,2022-03-23,True,False
 1700,Kanton Schaffhausen,Kanton Schaffhausen,Canton de Schaffhouse,Canton Sciaffusa,Canton of Schaffhausen,Schaffhausen,2,2022-03-24,True,False
@@ -94359,6 +94414,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1700,Kanton Schaffhausen,Kanton Schaffhausen,Canton de Schaffhouse,Canton Sciaffusa,Canton of Schaffhausen,Schaffhausen,1,2026-10-29,True,False
 1700,Kanton Schaffhausen,Kanton Schaffhausen,Canton de Schaffhouse,Canton Sciaffusa,Canton of Schaffhausen,Schaffhausen,1,2026-10-30,True,False
 1700,Kanton Schaffhausen,Kanton Schaffhausen,Canton de Schaffhouse,Canton Sciaffusa,Canton of Schaffhausen,Schaffhausen,1,2026-10-31,True,False
+1700,Kanton Schaffhausen,Kanton Schaffhausen,Canton de Schaffhouse,Canton Sciaffusa,Canton of Schaffhausen,Schaffhausen,1,2026-11-01,True,False
 1900,Kanton Schwyz,Kanton Schwyz,Canton de Schwytz,Canton Svitto,Canton of Schwyz,Schwyz,2,2022-03-22,True,
 1900,Kanton Schwyz,Kanton Schwyz,Canton de Schwytz,Canton Svitto,Canton of Schwyz,Schwyz,2,2022-03-23,True,False
 1900,Kanton Schwyz,Kanton Schwyz,Canton de Schwytz,Canton Svitto,Canton of Schwyz,Schwyz,3,2022-03-24,True,True
@@ -96044,6 +96100,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1900,Kanton Schwyz,Kanton Schwyz,Canton de Schwytz,Canton Svitto,Canton of Schwyz,Schwyz,2,2026-10-29,True,False
 1900,Kanton Schwyz,Kanton Schwyz,Canton de Schwytz,Canton Svitto,Canton of Schwyz,Schwyz,2,2026-10-30,True,False
 1900,Kanton Schwyz,Kanton Schwyz,Canton de Schwytz,Canton Svitto,Canton of Schwyz,Schwyz,2,2026-10-31,True,False
+1900,Kanton Schwyz,Kanton Schwyz,Canton de Schwytz,Canton Svitto,Canton of Schwyz,Schwyz,2,2026-11-01,True,False
 1901,Kanton Thurgau,Kanton Thurgau,Canton de Thurgovie,Canton Turgovia,Canton of Thurgau,Thurgau,2,2022-03-22,True,
 1901,Kanton Thurgau,Kanton Thurgau,Canton de Thurgovie,Canton Turgovia,Canton of Thurgau,Thurgau,2,2022-03-23,True,False
 1901,Kanton Thurgau,Kanton Thurgau,Canton de Thurgovie,Canton Turgovia,Canton of Thurgau,Thurgau,2,2022-03-24,True,False
@@ -97729,6 +97786,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1901,Kanton Thurgau,Kanton Thurgau,Canton de Thurgovie,Canton Turgovia,Canton of Thurgau,Thurgau,2,2026-10-29,True,False
 1901,Kanton Thurgau,Kanton Thurgau,Canton de Thurgovie,Canton Turgovia,Canton of Thurgau,Thurgau,2,2026-10-30,True,False
 1901,Kanton Thurgau,Kanton Thurgau,Canton de Thurgovie,Canton Turgovia,Canton of Thurgau,Thurgau,2,2026-10-31,True,False
+1901,Kanton Thurgau,Kanton Thurgau,Canton de Thurgovie,Canton Turgovia,Canton of Thurgau,Thurgau,2,2026-11-01,True,False
 2200,Kanton Uri,Kanton Uri,Canton d'Uri,Canton Uri,Canton of Uri,Uri,3,2022-03-22,True,
 2200,Kanton Uri,Kanton Uri,Canton d'Uri,Canton Uri,Canton of Uri,Uri,3,2022-03-23,True,False
 2200,Kanton Uri,Kanton Uri,Canton d'Uri,Canton Uri,Canton of Uri,Uri,4,2022-03-24,True,True
@@ -99414,6 +99472,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2200,Kanton Uri,Kanton Uri,Canton d'Uri,Canton Uri,Canton of Uri,Uri,3,2026-10-29,True,False
 2200,Kanton Uri,Kanton Uri,Canton d'Uri,Canton Uri,Canton of Uri,Uri,3,2026-10-30,True,False
 2200,Kanton Uri,Kanton Uri,Canton d'Uri,Canton Uri,Canton of Uri,Uri,3,2026-10-31,True,False
+2200,Kanton Uri,Kanton Uri,Canton d'Uri,Canton Uri,Canton of Uri,Uri,3,2026-11-01,True,False
 2500,Kanton Zug,Kanton Zug,Canton de Zoug,Canton Zugo,Canton of Zug,Zug,2,2022-03-22,True,
 2500,Kanton Zug,Kanton Zug,Canton de Zoug,Canton Zugo,Canton of Zug,Zug,2,2022-03-23,True,False
 2500,Kanton Zug,Kanton Zug,Canton de Zoug,Canton Zugo,Canton of Zug,Zug,2,2022-03-24,True,False
@@ -101099,6 +101158,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2500,Kanton Zug,Kanton Zug,Canton de Zoug,Canton Zugo,Canton of Zug,Zug,2,2026-10-29,True,False
 2500,Kanton Zug,Kanton Zug,Canton de Zoug,Canton Zugo,Canton of Zug,Zug,2,2026-10-30,True,False
 2500,Kanton Zug,Kanton Zug,Canton de Zoug,Canton Zugo,Canton of Zug,Zug,2,2026-10-31,True,False
+2500,Kanton Zug,Kanton Zug,Canton de Zoug,Canton Zugo,Canton of Zug,Zug,2,2026-11-01,True,False
 2600,Kanton Zürich,Kanton Zürich,Canton de Zurich,Canton Zurigo,Canton of Zurich,Zürich,2,2022-03-22,True,
 2600,Kanton Zürich,Kanton Zürich,Canton de Zurich,Canton Zurigo,Canton of Zurich,Zürich,2,2022-03-23,True,False
 2600,Kanton Zürich,Kanton Zürich,Canton de Zurich,Canton Zurigo,Canton of Zurich,Zürich,2,2022-03-24,True,False
@@ -102784,6 +102844,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2600,Kanton Zürich,Kanton Zürich,Canton de Zurich,Canton Zurigo,Canton of Zurich,Zürich,1,2026-10-29,True,False
 2600,Kanton Zürich,Kanton Zürich,Canton de Zurich,Canton Zurigo,Canton of Zurich,Zürich,1,2026-10-30,True,False
 2600,Kanton Zürich,Kanton Zürich,Canton de Zurich,Canton Zurigo,Canton of Zurich,Zürich,1,2026-10-31,True,False
+2600,Kanton Zürich,Kanton Zürich,Canton de Zurich,Canton Zurigo,Canton of Zurich,Zürich,1,2026-11-01,True,False
 332,Kiesental (BE),Kiesental (BE),Kiesental (BE),Kiesental (BE),Kiesental (BE),Bern,2,2022-03-22,True,
 332,Kiesental (BE),Kiesental (BE),Kiesental (BE),Kiesental (BE),Kiesental (BE),Bern,2,2022-03-23,True,False
 332,Kiesental (BE),Kiesental (BE),Kiesental (BE),Kiesental (BE),Kiesental (BE),Bern,3,2022-03-24,True,True
@@ -104469,6 +104530,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 332,Kiesental (BE),Kiesental (BE),Kiesental (BE),Kiesental (BE),Kiesental (BE),Bern,1,2026-10-29,True,False
 332,Kiesental (BE),Kiesental (BE),Kiesental (BE),Kiesental (BE),Kiesental (BE),Bern,1,2026-10-30,True,False
 332,Kiesental (BE),Kiesental (BE),Kiesental (BE),Kiesental (BE),Kiesental (BE),Bern,1,2026-10-31,True,False
+332,Kiesental (BE),Kiesental (BE),Kiesental (BE),Kiesental (BE),Kiesental (BE),Bern,1,2026-11-01,True,False
 304,Lauterbrunnen (BE),Lauterbrunnen (BE),Lauterbrunnen (BE),Lauterbrunnen (BE),Lauterbrunnen (BE),Bern,2,2022-03-22,True,
 304,Lauterbrunnen (BE),Lauterbrunnen (BE),Lauterbrunnen (BE),Lauterbrunnen (BE),Lauterbrunnen (BE),Bern,2,2022-03-23,True,False
 304,Lauterbrunnen (BE),Lauterbrunnen (BE),Lauterbrunnen (BE),Lauterbrunnen (BE),Lauterbrunnen (BE),Bern,3,2022-03-24,True,True
@@ -106154,6 +106216,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 304,Lauterbrunnen (BE),Lauterbrunnen (BE),Lauterbrunnen (BE),Lauterbrunnen (BE),Lauterbrunnen (BE),Bern,1,2026-10-29,True,False
 304,Lauterbrunnen (BE),Lauterbrunnen (BE),Lauterbrunnen (BE),Lauterbrunnen (BE),Lauterbrunnen (BE),Bern,1,2026-10-30,True,False
 304,Lauterbrunnen (BE),Lauterbrunnen (BE),Lauterbrunnen (BE),Lauterbrunnen (BE),Lauterbrunnen (BE),Bern,1,2026-10-31,True,False
+304,Lauterbrunnen (BE),Lauterbrunnen (BE),Lauterbrunnen (BE),Lauterbrunnen (BE),Lauterbrunnen (BE),Bern,1,2026-11-01,True,False
 2429,Lötschental (VS),Lötschental (VS),Lötschental (VS),Lötschental (VS),Lötschental (VS),Wallis,1,2022-03-22,True,
 2429,Lötschental (VS),Lötschental (VS),Lötschental (VS),Lötschental (VS),Lötschental (VS),Wallis,1,2022-03-23,True,False
 2429,Lötschental (VS),Lötschental (VS),Lötschental (VS),Lötschental (VS),Lötschental (VS),Wallis,2,2022-03-24,True,True
@@ -107839,6 +107902,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2429,Lötschental (VS),Lötschental (VS),Lötschental (VS),Lötschental (VS),Lötschental (VS),Wallis,2,2026-10-29,True,False
 2429,Lötschental (VS),Lötschental (VS),Lötschental (VS),Lötschental (VS),Lötschental (VS),Wallis,2,2026-10-30,True,False
 2429,Lötschental (VS),Lötschental (VS),Lötschental (VS),Lötschental (VS),Lötschental (VS),Wallis,2,2026-10-31,True,False
+2429,Lötschental (VS),Lötschental (VS),Lötschental (VS),Lötschental (VS),Lötschental (VS),Wallis,2,2026-11-01,True,False
 317,Meiringen Schattseite  (BE),Meiringen Schattseite  (BE),Meiringen versant nord (BE),Meiringen versante nord (BE),Meiringen Schattseite  (BE),Bern,3,2022-03-22,True,
 317,Meiringen Schattseite  (BE),Meiringen Schattseite  (BE),Meiringen versant nord (BE),Meiringen versante nord (BE),Meiringen Schattseite  (BE),Bern,3,2022-03-23,True,False
 317,Meiringen Schattseite  (BE),Meiringen Schattseite  (BE),Meiringen versant nord (BE),Meiringen versante nord (BE),Meiringen Schattseite  (BE),Bern,3,2022-03-24,True,False
@@ -109524,6 +109588,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 317,Meiringen Schattseite  (BE),Meiringen Schattseite  (BE),Meiringen versant nord (BE),Meiringen versante nord (BE),Meiringen Schattseite  (BE),Bern,1,2026-10-29,True,False
 317,Meiringen Schattseite  (BE),Meiringen Schattseite  (BE),Meiringen versant nord (BE),Meiringen versante nord (BE),Meiringen Schattseite  (BE),Bern,1,2026-10-30,True,False
 317,Meiringen Schattseite  (BE),Meiringen Schattseite  (BE),Meiringen versant nord (BE),Meiringen versante nord (BE),Meiringen Schattseite  (BE),Bern,1,2026-10-31,True,False
+317,Meiringen Schattseite  (BE),Meiringen Schattseite  (BE),Meiringen versant nord (BE),Meiringen versante nord (BE),Meiringen Schattseite  (BE),Bern,1,2026-11-01,True,False
 345,Meiringen Sonnseite  (BE),Meiringen Sonnseite  (BE),Meiringen versant sud (BE),Meiringen versante sud (BE),Meiringen Sonnseite  (BE),Bern,3,2022-03-22,True,
 345,Meiringen Sonnseite  (BE),Meiringen Sonnseite  (BE),Meiringen versant sud (BE),Meiringen versante sud (BE),Meiringen Sonnseite  (BE),Bern,3,2022-03-23,True,False
 345,Meiringen Sonnseite  (BE),Meiringen Sonnseite  (BE),Meiringen versant sud (BE),Meiringen versante sud (BE),Meiringen Sonnseite  (BE),Bern,3,2022-03-24,True,False
@@ -111209,6 +111274,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 345,Meiringen Sonnseite  (BE),Meiringen Sonnseite  (BE),Meiringen versant sud (BE),Meiringen versante sud (BE),Meiringen Sonnseite  (BE),Bern,1,2026-10-29,True,False
 345,Meiringen Sonnseite  (BE),Meiringen Sonnseite  (BE),Meiringen versant sud (BE),Meiringen versante sud (BE),Meiringen Sonnseite  (BE),Bern,1,2026-10-30,True,False
 345,Meiringen Sonnseite  (BE),Meiringen Sonnseite  (BE),Meiringen versant sud (BE),Meiringen versante sud (BE),Meiringen Sonnseite  (BE),Bern,1,2026-10-31,True,False
+345,Meiringen Sonnseite  (BE),Meiringen Sonnseite  (BE),Meiringen versant sud (BE),Meiringen versante sud (BE),Meiringen Sonnseite  (BE),Bern,1,2026-11-01,True,False
 1010,Moesano (GR),Moesano (GR),Moesano (GR),Moesano (GR),Moesano (GR),Graubünden,4,2022-03-22,True,
 1010,Moesano (GR),Moesano (GR),Moesano (GR),Moesano (GR),Moesano (GR),Graubünden,4,2022-03-23,True,False
 1010,Moesano (GR),Moesano (GR),Moesano (GR),Moesano (GR),Moesano (GR),Graubünden,4,2022-03-24,True,False
@@ -112894,6 +112960,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1010,Moesano (GR),Moesano (GR),Moesano (GR),Moesano (GR),Moesano (GR),Graubünden,1,2026-10-29,True,False
 1010,Moesano (GR),Moesano (GR),Moesano (GR),Moesano (GR),Moesano (GR),Graubünden,1,2026-10-30,True,False
 1010,Moesano (GR),Moesano (GR),Moesano (GR),Moesano (GR),Moesano (GR),Graubünden,1,2026-10-31,True,False
+1010,Moesano (GR),Moesano (GR),Moesano (GR),Moesano (GR),Moesano (GR),Graubünden,1,2026-11-01,True,False
 2431,Montana (VS),Montana (VS),Montana (VS),Montana (VS),Montana (VS),Wallis,2,2022-03-22,True,
 2431,Montana (VS),Montana (VS),Montana (VS),Montana (VS),Montana (VS),Wallis,2,2022-03-23,True,False
 2431,Montana (VS),Montana (VS),Montana (VS),Montana (VS),Montana (VS),Wallis,2,2022-03-24,True,False
@@ -114579,6 +114646,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2431,Montana (VS),Montana (VS),Montana (VS),Montana (VS),Montana (VS),Wallis,2,2026-10-29,True,False
 2431,Montana (VS),Montana (VS),Montana (VS),Montana (VS),Montana (VS),Wallis,2,2026-10-30,True,False
 2431,Montana (VS),Montana (VS),Montana (VS),Montana (VS),Montana (VS),Wallis,2,2026-10-31,True,False
+2431,Montana (VS),Montana (VS),Montana (VS),Montana (VS),Montana (VS),Wallis,2,2026-11-01,True,False
 1301,Neuenburger Berge (NE),Neuenburger Berge (NE),Montagnes neuchâteloises (NE),Montagne neocastellane (NE),Neuchâtel mountains (NE),Neuenburg,2,2022-03-22,True,
 1301,Neuenburger Berge (NE),Neuenburger Berge (NE),Montagnes neuchâteloises (NE),Montagne neocastellane (NE),Neuchâtel mountains (NE),Neuenburg,2,2022-03-23,True,False
 1301,Neuenburger Berge (NE),Neuenburger Berge (NE),Montagnes neuchâteloises (NE),Montagne neocastellane (NE),Neuchâtel mountains (NE),Neuenburg,3,2022-03-24,True,True
@@ -116264,6 +116332,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1301,Neuenburger Berge (NE),Neuenburger Berge (NE),Montagnes neuchâteloises (NE),Montagne neocastellane (NE),Neuchâtel mountains (NE),Neuenburg,1,2026-10-29,True,False
 1301,Neuenburger Berge (NE),Neuenburger Berge (NE),Montagnes neuchâteloises (NE),Montagne neocastellane (NE),Neuchâtel mountains (NE),Neuenburg,1,2026-10-30,True,False
 1301,Neuenburger Berge (NE),Neuenburger Berge (NE),Montagnes neuchâteloises (NE),Montagne neocastellane (NE),Neuchâtel mountains (NE),Neuenburg,1,2026-10-31,True,False
+1301,Neuenburger Berge (NE),Neuenburger Berge (NE),Montagnes neuchâteloises (NE),Montagne neocastellane (NE),Neuchâtel mountains (NE),Neuenburg,1,2026-11-01,True,False
 1300,Neuenburger Küste (NE),Neuenburger Küste (NE),Littoral neuchâtelois (NE),Littorale neocastellano (NE),Neuchâtel coastline (NE),Neuenburg,3,2022-03-22,True,
 1300,Neuenburger Küste (NE),Neuenburger Küste (NE),Littoral neuchâtelois (NE),Littorale neocastellano (NE),Neuchâtel coastline (NE),Neuenburg,3,2022-03-23,True,False
 1300,Neuenburger Küste (NE),Neuenburger Küste (NE),Littoral neuchâtelois (NE),Littorale neocastellano (NE),Neuchâtel coastline (NE),Neuenburg,3,2022-03-24,True,False
@@ -117949,6 +118018,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1300,Neuenburger Küste (NE),Neuenburger Küste (NE),Littoral neuchâtelois (NE),Littorale neocastellano (NE),Neuchâtel coastline (NE),Neuenburg,1,2026-10-29,True,False
 1300,Neuenburger Küste (NE),Neuenburger Küste (NE),Littoral neuchâtelois (NE),Littorale neocastellano (NE),Neuchâtel coastline (NE),Neuenburg,1,2026-10-30,True,False
 1300,Neuenburger Küste (NE),Neuenburger Küste (NE),Littoral neuchâtelois (NE),Littorale neocastellano (NE),Neuchâtel coastline (NE),Neuenburg,1,2026-10-31,True,False
+1300,Neuenburger Küste (NE),Neuenburger Küste (NE),Littoral neuchâtelois (NE),Littorale neocastellano (NE),Neuchâtel coastline (NE),Neuenburg,1,2026-11-01,True,False
 316,Niedersimmental (BE),Niedersimmental (BE),Niedersimmental (BE),Niedersimmental (BE),Niedersimmental (BE),Bern,3,2022-03-22,True,
 316,Niedersimmental (BE),Niedersimmental (BE),Niedersimmental (BE),Niedersimmental (BE),Niedersimmental (BE),Bern,3,2022-03-23,True,False
 316,Niedersimmental (BE),Niedersimmental (BE),Niedersimmental (BE),Niedersimmental (BE),Niedersimmental (BE),Bern,3,2022-03-24,True,False
@@ -119634,6 +119704,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 316,Niedersimmental (BE),Niedersimmental (BE),Niedersimmental (BE),Niedersimmental (BE),Niedersimmental (BE),Bern,1,2026-10-29,True,False
 316,Niedersimmental (BE),Niedersimmental (BE),Niedersimmental (BE),Niedersimmental (BE),Niedersimmental (BE),Bern,1,2026-10-30,True,False
 316,Niedersimmental (BE),Niedersimmental (BE),Niedersimmental (BE),Niedersimmental (BE),Niedersimmental (BE),Bern,1,2026-10-31,True,False
+316,Niedersimmental (BE),Niedersimmental (BE),Niedersimmental (BE),Niedersimmental (BE),Niedersimmental (BE),Bern,1,2026-11-01,True,False
 2427,Nikolai (VS),Nikolai (VS),Nikolai (VS),Nikolai (VS),Nikolai (VS),Wallis,2,2022-03-22,True,
 2427,Nikolai (VS),Nikolai (VS),Nikolai (VS),Nikolai (VS),Nikolai (VS),Wallis,2,2022-03-23,True,False
 2427,Nikolai (VS),Nikolai (VS),Nikolai (VS),Nikolai (VS),Nikolai (VS),Wallis,2,2022-03-24,True,False
@@ -121319,6 +121390,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2427,Nikolai (VS),Nikolai (VS),Nikolai (VS),Nikolai (VS),Nikolai (VS),Wallis,3,2026-10-29,True,False
 2427,Nikolai (VS),Nikolai (VS),Nikolai (VS),Nikolai (VS),Nikolai (VS),Wallis,3,2026-10-30,True,False
 2427,Nikolai (VS),Nikolai (VS),Nikolai (VS),Nikolai (VS),Nikolai (VS),Wallis,3,2026-10-31,True,False
+2427,Nikolai (VS),Nikolai (VS),Nikolai (VS),Nikolai (VS),Nikolai (VS),Wallis,3,2026-11-01,True,False
 2100,Nordtessin (TI),Nordtessin (TI),Haut Tessin (TI),Alto Ticino (TI),Northern Ticino (TI),Tessin,3,2022-03-22,True,
 2100,Nordtessin (TI),Nordtessin (TI),Haut Tessin (TI),Alto Ticino (TI),Northern Ticino (TI),Tessin,3,2022-03-23,True,False
 2100,Nordtessin (TI),Nordtessin (TI),Haut Tessin (TI),Alto Ticino (TI),Northern Ticino (TI),Tessin,4,2022-03-24,True,True
@@ -123004,6 +123076,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2100,Nordtessin (TI),Nordtessin (TI),Haut Tessin (TI),Alto Ticino (TI),Northern Ticino (TI),Tessin,1,2026-10-29,True,False
 2100,Nordtessin (TI),Nordtessin (TI),Haut Tessin (TI),Alto Ticino (TI),Northern Ticino (TI),Tessin,2,2026-10-30,True,True
 2100,Nordtessin (TI),Nordtessin (TI),Haut Tessin (TI),Alto Ticino (TI),Northern Ticino (TI),Tessin,2,2026-10-31,True,False
+2100,Nordtessin (TI),Nordtessin (TI),Haut Tessin (TI),Alto Ticino (TI),Northern Ticino (TI),Tessin,2,2026-11-01,True,False
 333,Nördlich Brienzersee (BE),Nördlich Brienzersee (BE),Brienzersee nord (BE),Brienzersee nord (BE),Nördlich Brienzersee (BE),Bern,3,2022-03-22,True,
 333,Nördlich Brienzersee (BE),Nördlich Brienzersee (BE),Brienzersee nord (BE),Brienzersee nord (BE),Nördlich Brienzersee (BE),Bern,3,2022-03-23,True,False
 333,Nördlich Brienzersee (BE),Nördlich Brienzersee (BE),Brienzersee nord (BE),Brienzersee nord (BE),Nördlich Brienzersee (BE),Bern,3,2022-03-24,True,False
@@ -124689,6 +124762,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 333,Nördlich Brienzersee (BE),Nördlich Brienzersee (BE),Brienzersee nord (BE),Brienzersee nord (BE),Nördlich Brienzersee (BE),Bern,1,2026-10-29,True,False
 333,Nördlich Brienzersee (BE),Nördlich Brienzersee (BE),Brienzersee nord (BE),Brienzersee nord (BE),Nördlich Brienzersee (BE),Bern,1,2026-10-30,True,False
 333,Nördlich Brienzersee (BE),Nördlich Brienzersee (BE),Brienzersee nord (BE),Brienzersee nord (BE),Nördlich Brienzersee (BE),Bern,1,2026-10-31,True,False
+333,Nördlich Brienzersee (BE),Nördlich Brienzersee (BE),Brienzersee nord (BE),Brienzersee nord (BE),Nördlich Brienzersee (BE),Bern,1,2026-11-01,True,False
 312,Nördlich Thunersee (BE),Nördlich Thunersee (BE),Thunersee nord (BE),Thunersee nord (BE),Nördlich Thunersee (BE),Bern,3,2022-03-22,True,
 312,Nördlich Thunersee (BE),Nördlich Thunersee (BE),Thunersee nord (BE),Thunersee nord (BE),Nördlich Thunersee (BE),Bern,3,2022-03-23,True,False
 312,Nördlich Thunersee (BE),Nördlich Thunersee (BE),Thunersee nord (BE),Thunersee nord (BE),Nördlich Thunersee (BE),Bern,3,2022-03-24,True,False
@@ -126374,6 +126448,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 312,Nördlich Thunersee (BE),Nördlich Thunersee (BE),Thunersee nord (BE),Thunersee nord (BE),Nördlich Thunersee (BE),Bern,1,2026-10-29,True,False
 312,Nördlich Thunersee (BE),Nördlich Thunersee (BE),Thunersee nord (BE),Thunersee nord (BE),Nördlich Thunersee (BE),Bern,1,2026-10-30,True,False
 312,Nördlich Thunersee (BE),Nördlich Thunersee (BE),Thunersee nord (BE),Thunersee nord (BE),Nördlich Thunersee (BE),Bern,1,2026-10-31,True,False
+312,Nördlich Thunersee (BE),Nördlich Thunersee (BE),Thunersee nord (BE),Thunersee nord (BE),Nördlich Thunersee (BE),Bern,1,2026-11-01,True,False
 329,Oberaargau Nord (BE),Oberaargau Nord (BE),Oberaargau nord (BE),Oberaargau nord (BE),Oberaargau Nord (BE),Bern,2,2022-03-22,True,
 329,Oberaargau Nord (BE),Oberaargau Nord (BE),Oberaargau nord (BE),Oberaargau nord (BE),Oberaargau Nord (BE),Bern,2,2022-03-23,True,False
 329,Oberaargau Nord (BE),Oberaargau Nord (BE),Oberaargau nord (BE),Oberaargau nord (BE),Oberaargau Nord (BE),Bern,3,2022-03-24,True,True
@@ -128059,6 +128134,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 329,Oberaargau Nord (BE),Oberaargau Nord (BE),Oberaargau nord (BE),Oberaargau nord (BE),Oberaargau Nord (BE),Bern,1,2026-10-29,True,False
 329,Oberaargau Nord (BE),Oberaargau Nord (BE),Oberaargau nord (BE),Oberaargau nord (BE),Oberaargau Nord (BE),Bern,1,2026-10-30,True,False
 329,Oberaargau Nord (BE),Oberaargau Nord (BE),Oberaargau nord (BE),Oberaargau nord (BE),Oberaargau Nord (BE),Bern,1,2026-10-31,True,False
+329,Oberaargau Nord (BE),Oberaargau Nord (BE),Oberaargau nord (BE),Oberaargau nord (BE),Oberaargau Nord (BE),Bern,1,2026-11-01,True,False
 322,Oberaargau Süd (BE),Oberaargau Süd (BE),Oberaargau sud (BE),Oberaargau sud (BE),Oberaargau Süd (BE),Bern,2,2022-03-22,True,
 322,Oberaargau Süd (BE),Oberaargau Süd (BE),Oberaargau sud (BE),Oberaargau sud (BE),Oberaargau Süd (BE),Bern,2,2022-03-23,True,False
 322,Oberaargau Süd (BE),Oberaargau Süd (BE),Oberaargau sud (BE),Oberaargau sud (BE),Oberaargau Süd (BE),Bern,3,2022-03-24,True,True
@@ -129744,6 +129820,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 322,Oberaargau Süd (BE),Oberaargau Süd (BE),Oberaargau sud (BE),Oberaargau sud (BE),Oberaargau Süd (BE),Bern,1,2026-10-29,True,False
 322,Oberaargau Süd (BE),Oberaargau Süd (BE),Oberaargau sud (BE),Oberaargau sud (BE),Oberaargau Süd (BE),Bern,1,2026-10-30,True,False
 322,Oberaargau Süd (BE),Oberaargau Süd (BE),Oberaargau sud (BE),Oberaargau sud (BE),Oberaargau Süd (BE),Bern,1,2026-10-31,True,False
+322,Oberaargau Süd (BE),Oberaargau Süd (BE),Oberaargau sud (BE),Oberaargau sud (BE),Oberaargau Süd (BE),Bern,1,2026-11-01,True,False
 703,Obere Sense (FR),Obere Sense (FR),Haute Singine (FR),Haute Singine (FR),Haute Singine (FR),Freiburg,2,2022-03-22,True,
 703,Obere Sense (FR),Obere Sense (FR),Haute Singine (FR),Haute Singine (FR),Haute Singine (FR),Freiburg,2,2022-03-23,True,False
 703,Obere Sense (FR),Obere Sense (FR),Haute Singine (FR),Haute Singine (FR),Haute Singine (FR),Freiburg,3,2022-03-24,True,True
@@ -131429,6 +131506,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 703,Obere Sense (FR),Obere Sense (FR),Haute Singine (FR),Haute Singine (FR),Haute Singine (FR),Freiburg,1,2026-10-29,True,False
 703,Obere Sense (FR),Obere Sense (FR),Haute Singine (FR),Haute Singine (FR),Haute Singine (FR),Freiburg,1,2026-10-30,True,False
 703,Obere Sense (FR),Obere Sense (FR),Haute Singine (FR),Haute Singine (FR),Haute Singine (FR),Freiburg,1,2026-10-31,True,False
+703,Obere Sense (FR),Obere Sense (FR),Haute Singine (FR),Haute Singine (FR),Haute Singine (FR),Freiburg,1,2026-11-01,True,False
 1012,Obere Surselva (GR),Obere Surselva (GR),Haute Surselva (GR),Alta Surselva (GR),Surselva ota (GR),Graubünden,2,2022-03-22,True,
 1012,Obere Surselva (GR),Obere Surselva (GR),Haute Surselva (GR),Alta Surselva (GR),Surselva ota (GR),Graubünden,2,2022-03-23,True,False
 1012,Obere Surselva (GR),Obere Surselva (GR),Haute Surselva (GR),Alta Surselva (GR),Surselva ota (GR),Graubünden,2,2022-03-24,True,False
@@ -133114,6 +133192,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1012,Obere Surselva (GR),Obere Surselva (GR),Haute Surselva (GR),Alta Surselva (GR),Surselva ota (GR),Graubünden,3,2026-10-29,True,False
 1012,Obere Surselva (GR),Obere Surselva (GR),Haute Surselva (GR),Alta Surselva (GR),Surselva ota (GR),Graubünden,3,2026-10-30,True,False
 1012,Obere Surselva (GR),Obere Surselva (GR),Haute Surselva (GR),Alta Surselva (GR),Surselva ota (GR),Graubünden,3,2026-10-31,True,False
+1012,Obere Surselva (GR),Obere Surselva (GR),Haute Surselva (GR),Alta Surselva (GR),Surselva ota (GR),Graubünden,3,2026-11-01,True,False
 1015,Oberengadin (GR),Oberengadin (GR),Haute Engadine (GR),Alta Engadina (GR),Engiadina Ota / Oberengadin (GR),Graubünden,1,2022-03-22,True,
 1015,Oberengadin (GR),Oberengadin (GR),Haute Engadine (GR),Alta Engadina (GR),Engiadina Ota / Oberengadin (GR),Graubünden,1,2022-03-23,True,False
 1015,Oberengadin (GR),Oberengadin (GR),Haute Engadine (GR),Alta Engadina (GR),Engiadina Ota / Oberengadin (GR),Graubünden,1,2022-03-24,True,False
@@ -134799,6 +134878,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1015,Oberengadin (GR),Oberengadin (GR),Haute Engadine (GR),Alta Engadina (GR),Engiadina Ota / Oberengadin (GR),Graubünden,1,2026-10-29,True,False
 1015,Oberengadin (GR),Oberengadin (GR),Haute Engadine (GR),Alta Engadina (GR),Engiadina Ota / Oberengadin (GR),Graubünden,1,2026-10-30,True,False
 1015,Oberengadin (GR),Oberengadin (GR),Haute Engadine (GR),Alta Engadina (GR),Engiadina Ota / Oberengadin (GR),Graubünden,1,2026-10-31,True,False
+1015,Oberengadin (GR),Oberengadin (GR),Haute Engadine (GR),Alta Engadina (GR),Engiadina Ota / Oberengadin (GR),Graubünden,1,2026-11-01,True,False
 1604,Obertoggenburg (SG),Obertoggenburg (SG),Obertoggenburg (SG),Obertoggenburg (SG),Obertoggenburg (SG),St. Gallen,2,2022-03-22,True,
 1604,Obertoggenburg (SG),Obertoggenburg (SG),Obertoggenburg (SG),Obertoggenburg (SG),Obertoggenburg (SG),St. Gallen,2,2022-03-23,True,False
 1604,Obertoggenburg (SG),Obertoggenburg (SG),Obertoggenburg (SG),Obertoggenburg (SG),Obertoggenburg (SG),St. Gallen,2,2022-03-24,True,False
@@ -136484,6 +136564,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1604,Obertoggenburg (SG),Obertoggenburg (SG),Obertoggenburg (SG),Obertoggenburg (SG),Obertoggenburg (SG),St. Gallen,3,2026-10-29,True,False
 1604,Obertoggenburg (SG),Obertoggenburg (SG),Obertoggenburg (SG),Obertoggenburg (SG),Obertoggenburg (SG),St. Gallen,3,2026-10-30,True,False
 1604,Obertoggenburg (SG),Obertoggenburg (SG),Obertoggenburg (SG),Obertoggenburg (SG),Obertoggenburg (SG),St. Gallen,3,2026-10-31,True,False
+1604,Obertoggenburg (SG),Obertoggenburg (SG),Obertoggenburg (SG),Obertoggenburg (SG),Obertoggenburg (SG),St. Gallen,3,2026-11-01,True,False
 1801,Olten - Mittelland (SO),Olten - Mittelland (SO),Plateau Olten (SO),Olten - Mittelland (SO),Olten - Mittelland (SO),Solothurn,2,2022-03-22,True,
 1801,Olten - Mittelland (SO),Olten - Mittelland (SO),Plateau Olten (SO),Olten - Mittelland (SO),Olten - Mittelland (SO),Solothurn,2,2022-03-23,True,False
 1801,Olten - Mittelland (SO),Olten - Mittelland (SO),Plateau Olten (SO),Olten - Mittelland (SO),Olten - Mittelland (SO),Solothurn,3,2022-03-24,True,True
@@ -138169,6 +138250,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1801,Olten - Mittelland (SO),Olten - Mittelland (SO),Plateau Olten (SO),Olten - Mittelland (SO),Olten - Mittelland (SO),Solothurn,1,2026-10-29,True,False
 1801,Olten - Mittelland (SO),Olten - Mittelland (SO),Plateau Olten (SO),Olten - Mittelland (SO),Olten - Mittelland (SO),Solothurn,1,2026-10-30,True,False
 1801,Olten - Mittelland (SO),Olten - Mittelland (SO),Plateau Olten (SO),Olten - Mittelland (SO),Olten - Mittelland (SO),Solothurn,1,2026-10-31,True,False
+1801,Olten - Mittelland (SO),Olten - Mittelland (SO),Plateau Olten (SO),Olten - Mittelland (SO),Olten - Mittelland (SO),Solothurn,1,2026-11-01,True,False
 324,Plateau de Diesse (BE),Plateau de Diesse (BE),Plateau de Diesse (BE),Plateau de Diesse (BE),Plateau de Diesse (BE),Bern,3,2022-03-22,True,
 324,Plateau de Diesse (BE),Plateau de Diesse (BE),Plateau de Diesse (BE),Plateau de Diesse (BE),Plateau de Diesse (BE),Bern,3,2022-03-23,True,False
 324,Plateau de Diesse (BE),Plateau de Diesse (BE),Plateau de Diesse (BE),Plateau de Diesse (BE),Plateau de Diesse (BE),Bern,3,2022-03-24,True,False
@@ -139854,6 +139936,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 324,Plateau de Diesse (BE),Plateau de Diesse (BE),Plateau de Diesse (BE),Plateau de Diesse (BE),Plateau de Diesse (BE),Bern,1,2026-10-29,True,False
 324,Plateau de Diesse (BE),Plateau de Diesse (BE),Plateau de Diesse (BE),Plateau de Diesse (BE),Plateau de Diesse (BE),Bern,1,2026-10-30,True,False
 324,Plateau de Diesse (BE),Plateau de Diesse (BE),Plateau de Diesse (BE),Plateau de Diesse (BE),Plateau de Diesse (BE),Bern,1,2026-10-31,True,False
+324,Plateau de Diesse (BE),Plateau de Diesse (BE),Plateau de Diesse (BE),Plateau de Diesse (BE),Plateau de Diesse (BE),Bern,1,2026-11-01,True,False
 1001,Prättigau (GR),Prättigau (GR),Prättigau (GR),Prättigau (GR),Prättigau (GR),Graubünden,2,2022-03-22,True,
 1001,Prättigau (GR),Prättigau (GR),Prättigau (GR),Prättigau (GR),Prättigau (GR),Graubünden,2,2022-03-23,True,False
 1001,Prättigau (GR),Prättigau (GR),Prättigau (GR),Prättigau (GR),Prättigau (GR),Graubünden,2,2022-03-24,True,False
@@ -141539,6 +141622,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1001,Prättigau (GR),Prättigau (GR),Prättigau (GR),Prättigau (GR),Prättigau (GR),Graubünden,4,2026-10-29,True,False
 1001,Prättigau (GR),Prättigau (GR),Prättigau (GR),Prättigau (GR),Prättigau (GR),Graubünden,4,2026-10-30,True,False
 1001,Prättigau (GR),Prättigau (GR),Prättigau (GR),Prättigau (GR),Prättigau (GR),Graubünden,4,2026-10-31,True,False
+1001,Prättigau (GR),Prättigau (GR),Prättigau (GR),Prättigau (GR),Prättigau (GR),Graubünden,4,2026-11-01,True,False
 1017,Puschlav (GR),Puschlav (GR),Val de Poschiavo (GR),Val Poschiavo (GR),Val Poschiavo / Puschlav (GR),Graubünden,4,2022-03-22,True,
 1017,Puschlav (GR),Puschlav (GR),Val de Poschiavo (GR),Val Poschiavo (GR),Val Poschiavo / Puschlav (GR),Graubünden,4,2022-03-23,True,False
 1017,Puschlav (GR),Puschlav (GR),Val de Poschiavo (GR),Val Poschiavo (GR),Val Poschiavo / Puschlav (GR),Graubünden,4,2022-03-24,True,False
@@ -143224,6 +143308,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1017,Puschlav (GR),Puschlav (GR),Val de Poschiavo (GR),Val Poschiavo (GR),Val Poschiavo / Puschlav (GR),Graubünden,1,2026-10-29,True,False
 1017,Puschlav (GR),Puschlav (GR),Val de Poschiavo (GR),Val Poschiavo (GR),Val Poschiavo / Puschlav (GR),Graubünden,1,2026-10-30,True,False
 1017,Puschlav (GR),Puschlav (GR),Val de Poschiavo (GR),Val Poschiavo (GR),Val Poschiavo / Puschlav (GR),Graubünden,1,2026-10-31,True,False
+1017,Puschlav (GR),Puschlav (GR),Val de Poschiavo (GR),Val Poschiavo (GR),Val Poschiavo / Puschlav (GR),Graubünden,1,2026-11-01,True,False
 313,Region Bern (BE),Region Bern (BE),Région Bern (BE),Regione Bern (BE),Region Bern (BE),Bern,2,2022-03-22,True,
 313,Region Bern (BE),Region Bern (BE),Région Bern (BE),Regione Bern (BE),Region Bern (BE),Bern,2,2022-03-23,True,False
 313,Region Bern (BE),Region Bern (BE),Région Bern (BE),Regione Bern (BE),Region Bern (BE),Bern,3,2022-03-24,True,True
@@ -144909,6 +144994,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 313,Region Bern (BE),Region Bern (BE),Région Bern (BE),Regione Bern (BE),Region Bern (BE),Bern,1,2026-10-29,True,False
 313,Region Bern (BE),Region Bern (BE),Région Bern (BE),Regione Bern (BE),Region Bern (BE),Bern,1,2026-10-30,True,False
 313,Region Bern (BE),Region Bern (BE),Région Bern (BE),Regione Bern (BE),Region Bern (BE),Bern,1,2026-10-31,True,False
+313,Region Bern (BE),Region Bern (BE),Région Bern (BE),Regione Bern (BE),Region Bern (BE),Bern,1,2026-11-01,True,False
 338,Region Biel/Bienne (BE),Region Biel/Bienne (BE),Région Biel/Bienne (BE),Regione Biel/Bienne (BE),Region Biel/Bienne (BE),Bern,2,2022-03-22,True,
 338,Region Biel/Bienne (BE),Region Biel/Bienne (BE),Région Biel/Bienne (BE),Regione Biel/Bienne (BE),Region Biel/Bienne (BE),Bern,2,2022-03-23,True,False
 338,Region Biel/Bienne (BE),Region Biel/Bienne (BE),Région Biel/Bienne (BE),Regione Biel/Bienne (BE),Region Biel/Bienne (BE),Bern,3,2022-03-24,True,True
@@ -146594,6 +146680,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 338,Region Biel/Bienne (BE),Region Biel/Bienne (BE),Région Biel/Bienne (BE),Regione Biel/Bienne (BE),Region Biel/Bienne (BE),Bern,1,2026-10-29,True,False
 338,Region Biel/Bienne (BE),Region Biel/Bienne (BE),Région Biel/Bienne (BE),Regione Biel/Bienne (BE),Region Biel/Bienne (BE),Bern,1,2026-10-30,True,False
 338,Region Biel/Bienne (BE),Region Biel/Bienne (BE),Région Biel/Bienne (BE),Regione Biel/Bienne (BE),Region Biel/Bienne (BE),Bern,1,2026-10-31,True,False
+338,Region Biel/Bienne (BE),Region Biel/Bienne (BE),Région Biel/Bienne (BE),Regione Biel/Bienne (BE),Region Biel/Bienne (BE),Bern,1,2026-11-01,True,False
 330,Region Burgdorf (BE),Region Burgdorf (BE),Région Burgdorf (BE),Regione Burgdorf (BE),Region Burgdorf (BE),Bern,2,2022-03-22,True,
 330,Region Burgdorf (BE),Region Burgdorf (BE),Région Burgdorf (BE),Regione Burgdorf (BE),Region Burgdorf (BE),Bern,2,2022-03-23,True,False
 330,Region Burgdorf (BE),Region Burgdorf (BE),Région Burgdorf (BE),Regione Burgdorf (BE),Region Burgdorf (BE),Bern,3,2022-03-24,True,True
@@ -148279,6 +148366,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 330,Region Burgdorf (BE),Region Burgdorf (BE),Région Burgdorf (BE),Regione Burgdorf (BE),Region Burgdorf (BE),Bern,1,2026-10-29,True,False
 330,Region Burgdorf (BE),Region Burgdorf (BE),Région Burgdorf (BE),Regione Burgdorf (BE),Region Burgdorf (BE),Bern,1,2026-10-30,True,False
 330,Region Burgdorf (BE),Region Burgdorf (BE),Région Burgdorf (BE),Regione Burgdorf (BE),Region Burgdorf (BE),Bern,1,2026-10-31,True,False
+330,Region Burgdorf (BE),Region Burgdorf (BE),Région Burgdorf (BE),Regione Burgdorf (BE),Region Burgdorf (BE),Bern,1,2026-11-01,True,False
 340,Region Gantrisch (BE),Region Gantrisch (BE),Région Gantrisch (BE),Regione Gantrisch (BE),Region Gantrisch (BE),Bern,2,2022-03-22,True,
 340,Region Gantrisch (BE),Region Gantrisch (BE),Région Gantrisch (BE),Regione Gantrisch (BE),Region Gantrisch (BE),Bern,2,2022-03-23,True,False
 340,Region Gantrisch (BE),Region Gantrisch (BE),Région Gantrisch (BE),Regione Gantrisch (BE),Region Gantrisch (BE),Bern,3,2022-03-24,True,True
@@ -149964,6 +150052,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 340,Region Gantrisch (BE),Region Gantrisch (BE),Région Gantrisch (BE),Regione Gantrisch (BE),Region Gantrisch (BE),Bern,1,2026-10-29,True,False
 340,Region Gantrisch (BE),Region Gantrisch (BE),Région Gantrisch (BE),Regione Gantrisch (BE),Region Gantrisch (BE),Bern,1,2026-10-30,True,False
 340,Region Gantrisch (BE),Region Gantrisch (BE),Région Gantrisch (BE),Regione Gantrisch (BE),Region Gantrisch (BE),Bern,1,2026-10-31,True,False
+340,Region Gantrisch (BE),Region Gantrisch (BE),Région Gantrisch (BE),Regione Gantrisch (BE),Region Gantrisch (BE),Bern,1,2026-11-01,True,False
 308,Region Lenk (BE),Region Lenk (BE),Région Lenk (BE),Regione Lenk (BE),Region Lenk (BE),Bern,2,2022-03-22,True,
 308,Region Lenk (BE),Region Lenk (BE),Région Lenk (BE),Regione Lenk (BE),Region Lenk (BE),Bern,2,2022-03-23,True,False
 308,Region Lenk (BE),Region Lenk (BE),Région Lenk (BE),Regione Lenk (BE),Region Lenk (BE),Bern,3,2022-03-24,True,True
@@ -151649,6 +151738,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 308,Region Lenk (BE),Region Lenk (BE),Région Lenk (BE),Regione Lenk (BE),Region Lenk (BE),Bern,1,2026-10-29,True,False
 308,Region Lenk (BE),Region Lenk (BE),Région Lenk (BE),Regione Lenk (BE),Region Lenk (BE),Bern,1,2026-10-30,True,False
 308,Region Lenk (BE),Region Lenk (BE),Région Lenk (BE),Regione Lenk (BE),Region Lenk (BE),Bern,1,2026-10-31,True,False
+308,Region Lenk (BE),Region Lenk (BE),Région Lenk (BE),Regione Lenk (BE),Region Lenk (BE),Bern,1,2026-11-01,True,False
 341,Region Napf (BE),Region Napf (BE),Région Napf (BE),Regione Napf (BE),Region Napf (BE),Bern,2,2022-03-22,True,
 341,Region Napf (BE),Region Napf (BE),Région Napf (BE),Regione Napf (BE),Region Napf (BE),Bern,2,2022-03-23,True,False
 341,Region Napf (BE),Region Napf (BE),Région Napf (BE),Regione Napf (BE),Region Napf (BE),Bern,3,2022-03-24,True,True
@@ -153334,6 +153424,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 341,Region Napf (BE),Region Napf (BE),Région Napf (BE),Regione Napf (BE),Region Napf (BE),Bern,1,2026-10-29,True,False
 341,Region Napf (BE),Region Napf (BE),Région Napf (BE),Regione Napf (BE),Region Napf (BE),Bern,1,2026-10-30,True,False
 341,Region Napf (BE),Region Napf (BE),Région Napf (BE),Regione Napf (BE),Region Napf (BE),Bern,1,2026-10-31,True,False
+341,Region Napf (BE),Region Napf (BE),Région Napf (BE),Regione Napf (BE),Region Napf (BE),Bern,1,2026-11-01,True,False
 310,Region Zweisimmen (BE),Region Zweisimmen (BE),Région Zweisimmen (BE),Regione Zweisimmen (BE),Region Zweisimmen (BE),Bern,2,2022-03-22,True,
 310,Region Zweisimmen (BE),Region Zweisimmen (BE),Région Zweisimmen (BE),Regione Zweisimmen (BE),Region Zweisimmen (BE),Bern,2,2022-03-23,True,False
 310,Region Zweisimmen (BE),Region Zweisimmen (BE),Région Zweisimmen (BE),Regione Zweisimmen (BE),Region Zweisimmen (BE),Bern,3,2022-03-24,True,True
@@ -155019,6 +155110,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 310,Region Zweisimmen (BE),Region Zweisimmen (BE),Région Zweisimmen (BE),Regione Zweisimmen (BE),Region Zweisimmen (BE),Bern,1,2026-10-29,True,False
 310,Region Zweisimmen (BE),Region Zweisimmen (BE),Région Zweisimmen (BE),Regione Zweisimmen (BE),Region Zweisimmen (BE),Bern,1,2026-10-30,True,False
 310,Region Zweisimmen (BE),Region Zweisimmen (BE),Région Zweisimmen (BE),Regione Zweisimmen (BE),Region Zweisimmen (BE),Bern,1,2026-10-31,True,False
+310,Region Zweisimmen (BE),Region Zweisimmen (BE),Région Zweisimmen (BE),Regione Zweisimmen (BE),Region Zweisimmen (BE),Bern,1,2026-11-01,True,False
 1000,Rheintal (GR),Rheintal (GR),Vallée du Rhin (GR),Valle del Reno (GR),Rheintal (GR),Graubünden,3,2022-03-22,True,
 1000,Rheintal (GR),Rheintal (GR),Vallée du Rhin (GR),Valle del Reno (GR),Rheintal (GR),Graubünden,3,2022-03-23,True,False
 1000,Rheintal (GR),Rheintal (GR),Vallée du Rhin (GR),Valle del Reno (GR),Rheintal (GR),Graubünden,3,2022-03-24,True,False
@@ -156704,6 +156796,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1000,Rheintal (GR),Rheintal (GR),Vallée du Rhin (GR),Valle del Reno (GR),Rheintal (GR),Graubünden,4,2026-10-29,True,False
 1000,Rheintal (GR),Rheintal (GR),Vallée du Rhin (GR),Valle del Reno (GR),Rheintal (GR),Graubünden,4,2026-10-30,True,False
 1000,Rheintal (GR),Rheintal (GR),Vallée du Rhin (GR),Valle del Reno (GR),Rheintal (GR),Graubünden,4,2026-10-31,True,False
+1000,Rheintal (GR),Rheintal (GR),Vallée du Rhin (GR),Valle del Reno (GR),Rheintal (GR),Graubünden,4,2026-11-01,True,False
 1608,Rheintal (SG),Rheintal (SG),Vallée du Rhin (SG,Valle del Reno (SG,Rheintal (SG),St. Gallen,3,2022-03-22,True,
 1608,Rheintal (SG),Rheintal (SG),Vallée du Rhin (SG,Valle del Reno (SG,Rheintal (SG),St. Gallen,3,2022-03-23,True,False
 1608,Rheintal (SG),Rheintal (SG),Vallée du Rhin (SG,Valle del Reno (SG,Rheintal (SG),St. Gallen,3,2022-03-24,True,False
@@ -158389,6 +158482,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1608,Rheintal (SG),Rheintal (SG),Vallée du Rhin (SG,Valle del Reno (SG,Rheintal (SG),St. Gallen,3,2026-10-29,True,False
 1608,Rheintal (SG),Rheintal (SG),Vallée du Rhin (SG,Valle del Reno (SG,Rheintal (SG),St. Gallen,3,2026-10-30,True,False
 1608,Rheintal (SG),Rheintal (SG),Vallée du Rhin (SG,Valle del Reno (SG,Rheintal (SG),St. Gallen,3,2026-10-31,True,False
+1608,Rheintal (SG),Rheintal (SG),Vallée du Rhin (SG,Valle del Reno (SG,Rheintal (SG),St. Gallen,3,2026-11-01,True,False
 1006,Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Graubünden,1,2022-03-22,True,
 1006,Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Graubünden,1,2022-03-23,True,False
 1006,Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Graubünden,1,2022-03-24,True,False
@@ -160074,6 +160168,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1006,Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Graubünden,1,2026-10-29,True,False
 1006,Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Graubünden,1,2026-10-30,True,False
 1006,Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Graubünden,1,2026-10-31,True,False
+1006,Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Rheinwald (GR),Graubünden,1,2026-11-01,True,False
 2436,Riddes (VS),Riddes (VS),Riddes (VS),Riddes (VS),Riddes (VS),Wallis,2,2022-03-22,True,
 2436,Riddes (VS),Riddes (VS),Riddes (VS),Riddes (VS),Riddes (VS),Wallis,2,2022-03-23,True,False
 2436,Riddes (VS),Riddes (VS),Riddes (VS),Riddes (VS),Riddes (VS),Wallis,2,2022-03-24,True,False
@@ -161759,6 +161854,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2436,Riddes (VS),Riddes (VS),Riddes (VS),Riddes (VS),Riddes (VS),Wallis,2,2026-10-29,True,False
 2436,Riddes (VS),Riddes (VS),Riddes (VS),Riddes (VS),Riddes (VS),Wallis,2,2026-10-30,True,False
 2436,Riddes (VS),Riddes (VS),Riddes (VS),Riddes (VS),Riddes (VS),Wallis,2,2026-10-31,True,False
+2436,Riddes (VS),Riddes (VS),Riddes (VS),Riddes (VS),Riddes (VS),Wallis,2,2026-11-01,True,False
 337,Rüti/ Büren (BE),Rüti/ Büren (BE),Rüti/ Büren (BE),Rüti/ Büren (BE),Rüti/ Büren (BE),Bern,2,2022-03-22,True,
 337,Rüti/ Büren (BE),Rüti/ Büren (BE),Rüti/ Büren (BE),Rüti/ Büren (BE),Rüti/ Büren (BE),Bern,2,2022-03-23,True,False
 337,Rüti/ Büren (BE),Rüti/ Büren (BE),Rüti/ Büren (BE),Rüti/ Büren (BE),Rüti/ Büren (BE),Bern,3,2022-03-24,True,True
@@ -163444,6 +163540,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 337,Rüti/ Büren (BE),Rüti/ Büren (BE),Rüti/ Büren (BE),Rüti/ Büren (BE),Rüti/ Büren (BE),Bern,1,2026-10-29,True,False
 337,Rüti/ Büren (BE),Rüti/ Büren (BE),Rüti/ Büren (BE),Rüti/ Büren (BE),Rüti/ Büren (BE),Bern,1,2026-10-30,True,False
 337,Rüti/ Büren (BE),Rüti/ Büren (BE),Rüti/ Büren (BE),Rüti/ Büren (BE),Rüti/ Büren (BE),Bern,1,2026-10-31,True,False
+337,Rüti/ Büren (BE),Rüti/ Büren (BE),Rüti/ Büren (BE),Rüti/ Büren (BE),Rüti/ Büren (BE),Bern,1,2026-11-01,True,False
 704,Saane - Untere Sense (FR),Saane - Untere Sense (FR),Sarine - Basse Singine (FR),Sarine - Basse Singine (FR),Sarine - Basse Singine (FR),Freiburg,2,2022-03-22,True,
 704,Saane - Untere Sense (FR),Saane - Untere Sense (FR),Sarine - Basse Singine (FR),Sarine - Basse Singine (FR),Sarine - Basse Singine (FR),Freiburg,2,2022-03-23,True,False
 704,Saane - Untere Sense (FR),Saane - Untere Sense (FR),Sarine - Basse Singine (FR),Sarine - Basse Singine (FR),Sarine - Basse Singine (FR),Freiburg,3,2022-03-24,True,True
@@ -165129,6 +165226,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 704,Saane - Untere Sense (FR),Saane - Untere Sense (FR),Sarine - Basse Singine (FR),Sarine - Basse Singine (FR),Sarine - Basse Singine (FR),Freiburg,1,2026-10-29,True,False
 704,Saane - Untere Sense (FR),Saane - Untere Sense (FR),Sarine - Basse Singine (FR),Sarine - Basse Singine (FR),Sarine - Basse Singine (FR),Freiburg,1,2026-10-30,True,False
 704,Saane - Untere Sense (FR),Saane - Untere Sense (FR),Sarine - Basse Singine (FR),Sarine - Basse Singine (FR),Sarine - Basse Singine (FR),Freiburg,1,2026-10-31,True,False
+704,Saane - Untere Sense (FR),Saane - Untere Sense (FR),Sarine - Basse Singine (FR),Sarine - Basse Singine (FR),Sarine - Basse Singine (FR),Freiburg,1,2026-11-01,True,False
 346,Saanenland (BE),Saanenland (BE),Saanenland (BE),Saanenland (BE),Saanenland (BE),Bern,2,2022-03-22,True,
 346,Saanenland (BE),Saanenland (BE),Saanenland (BE),Saanenland (BE),Saanenland (BE),Bern,2,2022-03-23,True,False
 346,Saanenland (BE),Saanenland (BE),Saanenland (BE),Saanenland (BE),Saanenland (BE),Bern,3,2022-03-24,True,True
@@ -166814,6 +166912,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 346,Saanenland (BE),Saanenland (BE),Saanenland (BE),Saanenland (BE),Saanenland (BE),Bern,1,2026-10-29,True,False
 346,Saanenland (BE),Saanenland (BE),Saanenland (BE),Saanenland (BE),Saanenland (BE),Bern,1,2026-10-30,True,False
 346,Saanenland (BE),Saanenland (BE),Saanenland (BE),Saanenland (BE),Saanenland (BE),Bern,1,2026-10-31,True,False
+346,Saanenland (BE),Saanenland (BE),Saanenland (BE),Saanenland (BE),Saanenland (BE),Bern,1,2026-11-01,True,False
 2426,Saas (VS),Saas (VS),Saas (VS),Saas (VS),Saas (VS),Wallis,2,2022-03-22,True,
 2426,Saas (VS),Saas (VS),Saas (VS),Saas (VS),Saas (VS),Wallis,2,2022-03-23,True,False
 2426,Saas (VS),Saas (VS),Saas (VS),Saas (VS),Saas (VS),Wallis,2,2022-03-24,True,False
@@ -168499,6 +168598,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2426,Saas (VS),Saas (VS),Saas (VS),Saas (VS),Saas (VS),Wallis,2,2026-10-29,True,False
 2426,Saas (VS),Saas (VS),Saas (VS),Saas (VS),Saas (VS),Wallis,2,2026-10-30,True,False
 2426,Saas (VS),Saas (VS),Saas (VS),Saas (VS),Saas (VS),Wallis,2,2026-10-31,True,False
+2426,Saas (VS),Saas (VS),Saas (VS),Saas (VS),Saas (VS),Wallis,2,2026-11-01,True,False
 1019,Samnaun (GR),Samnaun (GR),Samnaun (GR),Samnaun (GR),Samnaun (GR),Graubünden,1,2022-03-22,True,
 1019,Samnaun (GR),Samnaun (GR),Samnaun (GR),Samnaun (GR),Samnaun (GR),Graubünden,1,2022-03-23,True,False
 1019,Samnaun (GR),Samnaun (GR),Samnaun (GR),Samnaun (GR),Samnaun (GR),Graubünden,1,2022-03-24,True,False
@@ -170184,6 +170284,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1019,Samnaun (GR),Samnaun (GR),Samnaun (GR),Samnaun (GR),Samnaun (GR),Graubünden,2,2026-10-29,True,False
 1019,Samnaun (GR),Samnaun (GR),Samnaun (GR),Samnaun (GR),Samnaun (GR),Graubünden,2,2026-10-30,True,False
 1019,Samnaun (GR),Samnaun (GR),Samnaun (GR),Samnaun (GR),Samnaun (GR),Graubünden,2,2026-10-31,True,False
+1019,Samnaun (GR),Samnaun (GR),Samnaun (GR),Samnaun (GR),Samnaun (GR),Graubünden,2,2026-11-01,True,False
 1009,San Bernadino (GR),San Bernadino (GR),San Bernadino (GR),San Bernadino (GR),San Bernadino (GR),Graubünden,4,2022-03-22,True,
 1009,San Bernadino (GR),San Bernadino (GR),San Bernadino (GR),San Bernadino (GR),San Bernadino (GR),Graubünden,4,2022-03-23,True,False
 1009,San Bernadino (GR),San Bernadino (GR),San Bernadino (GR),San Bernadino (GR),San Bernadino (GR),Graubünden,4,2022-03-24,True,False
@@ -171869,6 +171970,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1009,San Bernadino (GR),San Bernadino (GR),San Bernadino (GR),San Bernadino (GR),San Bernadino (GR),Graubünden,1,2026-10-29,True,False
 1009,San Bernadino (GR),San Bernadino (GR),San Bernadino (GR),San Bernadino (GR),San Bernadino (GR),Graubünden,1,2026-10-30,True,False
 1009,San Bernadino (GR),San Bernadino (GR),San Bernadino (GR),San Bernadino (GR),San Bernadino (GR),Graubünden,1,2026-10-31,True,False
+1009,San Bernadino (GR),San Bernadino (GR),San Bernadino (GR),San Bernadino (GR),San Bernadino (GR),Graubünden,1,2026-11-01,True,False
 1607,Sargans (SG),Sargans (SG),Sargans (SG),Sargans (SG),Sargans (SG),St. Gallen,3,2022-03-22,True,
 1607,Sargans (SG),Sargans (SG),Sargans (SG),Sargans (SG),Sargans (SG),St. Gallen,3,2022-03-23,True,False
 1607,Sargans (SG),Sargans (SG),Sargans (SG),Sargans (SG),Sargans (SG),St. Gallen,3,2022-03-24,True,False
@@ -173554,6 +173656,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1607,Sargans (SG),Sargans (SG),Sargans (SG),Sargans (SG),Sargans (SG),St. Gallen,3,2026-10-29,True,False
 1607,Sargans (SG),Sargans (SG),Sargans (SG),Sargans (SG),Sargans (SG),St. Gallen,3,2026-10-30,True,False
 1607,Sargans (SG),Sargans (SG),Sargans (SG),Sargans (SG),Sargans (SG),St. Gallen,3,2026-10-31,True,False
+1607,Sargans (SG),Sargans (SG),Sargans (SG),Sargans (SG),Sargans (SG),St. Gallen,3,2026-11-01,True,False
 334,Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Bern,2,2022-03-22,True,
 334,Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Bern,2,2022-03-23,True,False
 334,Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Bern,3,2022-03-24,True,True
@@ -175239,6 +175342,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 334,Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Bern,1,2026-10-29,True,False
 334,Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Bern,1,2026-10-30,True,False
 334,Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Bern,1,2026-10-31,True,False
+334,Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Saxeten / Bödeli (BE),Bern,1,2026-11-01,True,False
 1005,Schams - Albula (GR),Schams - Albula (GR),Schams - Albula (GR),Schams - Albula (GR),Schams - Albula (GR),Graubünden,2,2022-03-22,True,
 1005,Schams - Albula (GR),Schams - Albula (GR),Schams - Albula (GR),Schams - Albula (GR),Schams - Albula (GR),Graubünden,2,2022-03-23,True,False
 1005,Schams - Albula (GR),Schams - Albula (GR),Schams - Albula (GR),Schams - Albula (GR),Schams - Albula (GR),Graubünden,2,2022-03-24,True,False
@@ -176924,6 +177028,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1005,Schams - Albula (GR),Schams - Albula (GR),Schams - Albula (GR),Schams - Albula (GR),Schams - Albula (GR),Graubünden,2,2026-10-29,True,False
 1005,Schams - Albula (GR),Schams - Albula (GR),Schams - Albula (GR),Schams - Albula (GR),Schams - Albula (GR),Graubünden,2,2026-10-30,True,False
 1005,Schams - Albula (GR),Schams - Albula (GR),Schams - Albula (GR),Schams - Albula (GR),Schams - Albula (GR),Graubünden,2,2026-10-31,True,False
+1005,Schams - Albula (GR),Schams - Albula (GR),Schams - Albula (GR),Schams - Albula (GR),Schams - Albula (GR),Graubünden,2,2026-11-01,True,False
 1003,Schanfigg (GR),Schanfigg (GR),Schanfigg (GR),Schanfigg (GR),Schanfigg (GR),Graubünden,2,2022-03-22,True,
 1003,Schanfigg (GR),Schanfigg (GR),Schanfigg (GR),Schanfigg (GR),Schanfigg (GR),Graubünden,2,2022-03-23,True,False
 1003,Schanfigg (GR),Schanfigg (GR),Schanfigg (GR),Schanfigg (GR),Schanfigg (GR),Graubünden,2,2022-03-24,True,False
@@ -178609,6 +178714,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1003,Schanfigg (GR),Schanfigg (GR),Schanfigg (GR),Schanfigg (GR),Schanfigg (GR),Graubünden,4,2026-10-29,True,False
 1003,Schanfigg (GR),Schanfigg (GR),Schanfigg (GR),Schanfigg (GR),Schanfigg (GR),Graubünden,3,2026-10-30,True,True
 1003,Schanfigg (GR),Schanfigg (GR),Schanfigg (GR),Schanfigg (GR),Schanfigg (GR),Graubünden,3,2026-10-31,True,False
+1003,Schanfigg (GR),Schanfigg (GR),Schanfigg (GR),Schanfigg (GR),Schanfigg (GR),Graubünden,3,2026-11-01,True,False
 311,Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Bern,2,2022-03-22,True,
 311,Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Bern,2,2022-03-23,True,False
 311,Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Bern,3,2022-03-24,True,True
@@ -180294,6 +180400,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 311,Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Bern,1,2026-10-29,True,False
 311,Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Bern,1,2026-10-30,True,False
 311,Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Bern,1,2026-10-31,True,False
+311,Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Schwarzenburg/ Längenberg (BE),Bern,1,2026-11-01,True,False
 1013,Scuol-Valsot (GR),Scuol-Valsot (GR),Scuol-Valsot (GR),Scuol-Valsot (GR),Scuol-Valsot (GR),Graubünden,2,2022-03-22,True,
 1013,Scuol-Valsot (GR),Scuol-Valsot (GR),Scuol-Valsot (GR),Scuol-Valsot (GR),Scuol-Valsot (GR),Graubünden,2,2022-03-23,True,False
 1013,Scuol-Valsot (GR),Scuol-Valsot (GR),Scuol-Valsot (GR),Scuol-Valsot (GR),Scuol-Valsot (GR),Graubünden,2,2022-03-24,True,False
@@ -181979,6 +182086,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1013,Scuol-Valsot (GR),Scuol-Valsot (GR),Scuol-Valsot (GR),Scuol-Valsot (GR),Scuol-Valsot (GR),Graubünden,2,2026-10-29,True,False
 1013,Scuol-Valsot (GR),Scuol-Valsot (GR),Scuol-Valsot (GR),Scuol-Valsot (GR),Scuol-Valsot (GR),Graubünden,2,2026-10-30,True,False
 1013,Scuol-Valsot (GR),Scuol-Valsot (GR),Scuol-Valsot (GR),Scuol-Valsot (GR),Scuol-Valsot (GR),Graubünden,2,2026-10-31,True,False
+1013,Scuol-Valsot (GR),Scuol-Valsot (GR),Scuol-Valsot (GR),Scuol-Valsot (GR),Scuol-Valsot (GR),Graubünden,2,2026-11-01,True,False
 706,See (FR),See (FR),Lac (FR),Lac (FR),Lac (FR),Freiburg,2,2022-03-22,True,
 706,See (FR),See (FR),Lac (FR),Lac (FR),Lac (FR),Freiburg,2,2022-03-23,True,False
 706,See (FR),See (FR),Lac (FR),Lac (FR),Lac (FR),Freiburg,3,2022-03-24,True,True
@@ -183664,6 +183772,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 706,See (FR),See (FR),Lac (FR),Lac (FR),Lac (FR),Freiburg,1,2026-10-29,True,False
 706,See (FR),See (FR),Lac (FR),Lac (FR),Lac (FR),Freiburg,1,2026-10-30,True,False
 706,See (FR),See (FR),Lac (FR),Lac (FR),Lac (FR),Freiburg,1,2026-10-31,True,False
+706,See (FR),See (FR),Lac (FR),Lac (FR),Lac (FR),Freiburg,1,2026-11-01,True,False
 323,Seeland Ost (BE),Seeland Ost (BE),Seeloand est (BE),Seeland est (BE),Seeland Ost (BE),Bern,2,2022-03-22,True,
 323,Seeland Ost (BE),Seeland Ost (BE),Seeloand est (BE),Seeland est (BE),Seeland Ost (BE),Bern,2,2022-03-23,True,False
 323,Seeland Ost (BE),Seeland Ost (BE),Seeloand est (BE),Seeland est (BE),Seeland Ost (BE),Bern,3,2022-03-24,True,True
@@ -185349,6 +185458,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 323,Seeland Ost (BE),Seeland Ost (BE),Seeloand est (BE),Seeland est (BE),Seeland Ost (BE),Bern,1,2026-10-29,True,False
 323,Seeland Ost (BE),Seeland Ost (BE),Seeloand est (BE),Seeland est (BE),Seeland Ost (BE),Bern,1,2026-10-30,True,False
 323,Seeland Ost (BE),Seeland Ost (BE),Seeloand est (BE),Seeland est (BE),Seeland Ost (BE),Bern,1,2026-10-31,True,False
+323,Seeland Ost (BE),Seeland Ost (BE),Seeloand est (BE),Seeland est (BE),Seeland Ost (BE),Bern,1,2026-11-01,True,False
 325,Sensenlauf (BE),Sensenlauf (BE),Sensenlauf (BE),Sensenlauf (BE),Sensenlauf (BE),Bern,2,2022-03-22,True,
 325,Sensenlauf (BE),Sensenlauf (BE),Sensenlauf (BE),Sensenlauf (BE),Sensenlauf (BE),Bern,2,2022-03-23,True,False
 325,Sensenlauf (BE),Sensenlauf (BE),Sensenlauf (BE),Sensenlauf (BE),Sensenlauf (BE),Bern,3,2022-03-24,True,True
@@ -187034,6 +187144,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 325,Sensenlauf (BE),Sensenlauf (BE),Sensenlauf (BE),Sensenlauf (BE),Sensenlauf (BE),Bern,1,2026-10-29,True,False
 325,Sensenlauf (BE),Sensenlauf (BE),Sensenlauf (BE),Sensenlauf (BE),Sensenlauf (BE),Bern,1,2026-10-30,True,False
 325,Sensenlauf (BE),Sensenlauf (BE),Sensenlauf (BE),Sensenlauf (BE),Sensenlauf (BE),Bern,1,2026-10-31,True,False
+325,Sensenlauf (BE),Sensenlauf (BE),Sensenlauf (BE),Sensenlauf (BE),Sensenlauf (BE),Bern,1,2026-11-01,True,False
 2424,Simplon (VS),Simplon (VS),Simplon (VS),Sempione (VS),Simplon (VS),Wallis,2,2022-03-22,True,
 2424,Simplon (VS),Simplon (VS),Simplon (VS),Sempione (VS),Simplon (VS),Wallis,2,2022-03-23,True,False
 2424,Simplon (VS),Simplon (VS),Simplon (VS),Sempione (VS),Simplon (VS),Wallis,2,2022-03-24,True,False
@@ -188719,6 +188830,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2424,Simplon (VS),Simplon (VS),Simplon (VS),Sempione (VS),Simplon (VS),Wallis,2,2026-10-29,True,False
 2424,Simplon (VS),Simplon (VS),Simplon (VS),Sempione (VS),Simplon (VS),Wallis,2,2026-10-30,True,False
 2424,Simplon (VS),Simplon (VS),Simplon (VS),Sempione (VS),Simplon (VS),Wallis,2,2026-10-31,True,False
+2424,Simplon (VS),Simplon (VS),Simplon (VS),Sempione (VS),Simplon (VS),Wallis,2,2026-11-01,True,False
 2423,Simplon Nord (VS),Simplon Nord (VS),Simplon Nord (VS),Sempione Nord (VS),Simplon north (VS),Wallis,2,2022-03-22,True,
 2423,Simplon Nord (VS),Simplon Nord (VS),Simplon Nord (VS),Sempione Nord (VS),Simplon north (VS),Wallis,2,2022-03-23,True,False
 2423,Simplon Nord (VS),Simplon Nord (VS),Simplon Nord (VS),Sempione Nord (VS),Simplon north (VS),Wallis,2,2022-03-24,True,False
@@ -190404,6 +190516,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2423,Simplon Nord (VS),Simplon Nord (VS),Simplon Nord (VS),Sempione Nord (VS),Simplon north (VS),Wallis,3,2026-10-29,True,False
 2423,Simplon Nord (VS),Simplon Nord (VS),Simplon Nord (VS),Sempione Nord (VS),Simplon north (VS),Wallis,3,2026-10-30,True,False
 2423,Simplon Nord (VS),Simplon Nord (VS),Simplon Nord (VS),Sempione Nord (VS),Simplon north (VS),Wallis,3,2026-10-31,True,False
+2423,Simplon Nord (VS),Simplon Nord (VS),Simplon Nord (VS),Sempione Nord (VS),Simplon north (VS),Wallis,3,2026-11-01,True,False
 2432,Sitten-Siders (VS),Sitten-Siders (VS),Sion-Sierre (VS),Sion-Sierre (VS),Sion-Sierre (VS),Wallis,3,2022-03-22,True,
 2432,Sitten-Siders (VS),Sitten-Siders (VS),Sion-Sierre (VS),Sion-Sierre (VS),Sion-Sierre (VS),Wallis,3,2022-03-23,True,False
 2432,Sitten-Siders (VS),Sitten-Siders (VS),Sion-Sierre (VS),Sion-Sierre (VS),Sion-Sierre (VS),Wallis,3,2022-03-24,True,False
@@ -192089,6 +192202,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2432,Sitten-Siders (VS),Sitten-Siders (VS),Sion-Sierre (VS),Sion-Sierre (VS),Sion-Sierre (VS),Wallis,2,2026-10-29,True,False
 2432,Sitten-Siders (VS),Sitten-Siders (VS),Sion-Sierre (VS),Sion-Sierre (VS),Sion-Sierre (VS),Wallis,2,2026-10-30,True,False
 2432,Sitten-Siders (VS),Sitten-Siders (VS),Sion-Sierre (VS),Sion-Sierre (VS),Sion-Sierre (VS),Wallis,2,2026-10-31,True,False
+2432,Sitten-Siders (VS),Sitten-Siders (VS),Sion-Sierre (VS),Sion-Sierre (VS),Sion-Sierre (VS),Wallis,2,2026-11-01,True,False
 1800,Solothurn - Mittelland (SO),Solothurn - Mittelland (SO),Plateau Soleure (SO),Soletta - Mittelland (SO),Solothurn - Mittelland (SO),Solothurn,2,2022-03-22,True,
 1800,Solothurn - Mittelland (SO),Solothurn - Mittelland (SO),Plateau Soleure (SO),Soletta - Mittelland (SO),Solothurn - Mittelland (SO),Solothurn,2,2022-03-23,True,False
 1800,Solothurn - Mittelland (SO),Solothurn - Mittelland (SO),Plateau Soleure (SO),Soletta - Mittelland (SO),Solothurn - Mittelland (SO),Solothurn,3,2022-03-24,True,True
@@ -193774,6 +193888,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1800,Solothurn - Mittelland (SO),Solothurn - Mittelland (SO),Plateau Soleure (SO),Soletta - Mittelland (SO),Solothurn - Mittelland (SO),Solothurn,1,2026-10-29,True,False
 1800,Solothurn - Mittelland (SO),Solothurn - Mittelland (SO),Plateau Soleure (SO),Soletta - Mittelland (SO),Solothurn - Mittelland (SO),Solothurn,1,2026-10-30,True,False
 1800,Solothurn - Mittelland (SO),Solothurn - Mittelland (SO),Plateau Soleure (SO),Soletta - Mittelland (SO),Solothurn - Mittelland (SO),Solothurn,1,2026-10-31,True,False
+1800,Solothurn - Mittelland (SO),Solothurn - Mittelland (SO),Plateau Soleure (SO),Soletta - Mittelland (SO),Solothurn - Mittelland (SO),Solothurn,1,2026-11-01,True,False
 2102,Sottoceneri (TI),Sottoceneri (TI),Sottoceneri (TI),Sottoceneri (TI),Sottoceneri (TI),Tessin,4,2022-03-22,True,
 2102,Sottoceneri (TI),Sottoceneri (TI),Sottoceneri (TI),Sottoceneri (TI),Sottoceneri (TI),Tessin,4,2022-03-23,True,False
 2102,Sottoceneri (TI),Sottoceneri (TI),Sottoceneri (TI),Sottoceneri (TI),Sottoceneri (TI),Tessin,4,2022-03-24,True,False
@@ -195459,6 +195574,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2102,Sottoceneri (TI),Sottoceneri (TI),Sottoceneri (TI),Sottoceneri (TI),Sottoceneri (TI),Tessin,1,2026-10-29,True,False
 2102,Sottoceneri (TI),Sottoceneri (TI),Sottoceneri (TI),Sottoceneri (TI),Sottoceneri (TI),Tessin,1,2026-10-30,True,False
 2102,Sottoceneri (TI),Sottoceneri (TI),Sottoceneri (TI),Sottoceneri (TI),Sottoceneri (TI),Tessin,1,2026-10-31,True,False
+2102,Sottoceneri (TI),Sottoceneri (TI),Sottoceneri (TI),Sottoceneri (TI),Sottoceneri (TI),Tessin,1,2026-11-01,True,False
 2440,St. Maurice (VS),St. Maurice (VS),St. Maurice (VS),St. Maurice (VS),St. Maurice (VS),Wallis,2,2022-03-22,True,
 2440,St. Maurice (VS),St. Maurice (VS),St. Maurice (VS),St. Maurice (VS),St. Maurice (VS),Wallis,2,2022-03-23,True,False
 2440,St. Maurice (VS),St. Maurice (VS),St. Maurice (VS),St. Maurice (VS),St. Maurice (VS),Wallis,2,2022-03-24,True,False
@@ -197144,6 +197260,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2440,St. Maurice (VS),St. Maurice (VS),St. Maurice (VS),St. Maurice (VS),St. Maurice (VS),Wallis,1,2026-10-29,True,False
 2440,St. Maurice (VS),St. Maurice (VS),St. Maurice (VS),St. Maurice (VS),St. Maurice (VS),Wallis,1,2026-10-30,True,False
 2440,St. Maurice (VS),St. Maurice (VS),St. Maurice (VS),St. Maurice (VS),St. Maurice (VS),Wallis,1,2026-10-31,True,False
+2440,St. Maurice (VS),St. Maurice (VS),St. Maurice (VS),St. Maurice (VS),St. Maurice (VS),Wallis,1,2026-11-01,True,False
 1603,St.Gallen (SG),St.Gallen (SG),Saint-Gall (SG),San Gallo (SG),St.Gallen (SG),St. Gallen,2,2022-03-22,True,
 1603,St.Gallen (SG),St.Gallen (SG),Saint-Gall (SG),San Gallo (SG),St.Gallen (SG),St. Gallen,2,2022-03-23,True,False
 1603,St.Gallen (SG),St.Gallen (SG),Saint-Gall (SG),San Gallo (SG),St.Gallen (SG),St. Gallen,2,2022-03-24,True,False
@@ -198829,6 +198946,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1603,St.Gallen (SG),St.Gallen (SG),Saint-Gall (SG),San Gallo (SG),St.Gallen (SG),St. Gallen,3,2026-10-29,True,False
 1603,St.Gallen (SG),St.Gallen (SG),Saint-Gall (SG),San Gallo (SG),St.Gallen (SG),St. Gallen,3,2026-10-30,True,False
 1603,St.Gallen (SG),St.Gallen (SG),Saint-Gall (SG),San Gallo (SG),St.Gallen (SG),St. Gallen,3,2026-10-31,True,False
+1603,St.Gallen (SG),St.Gallen (SG),Saint-Gall (SG),San Gallo (SG),St.Gallen (SG),St. Gallen,3,2026-11-01,True,False
 1007,Surses (GR),Surses (GR),Surses (GR),Surses (GR),Surses (GR),Graubünden,2,2022-03-22,True,
 1007,Surses (GR),Surses (GR),Surses (GR),Surses (GR),Surses (GR),Graubünden,2,2022-03-23,True,False
 1007,Surses (GR),Surses (GR),Surses (GR),Surses (GR),Surses (GR),Graubünden,2,2022-03-24,True,False
@@ -200514,6 +200632,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1007,Surses (GR),Surses (GR),Surses (GR),Surses (GR),Surses (GR),Graubünden,2,2026-10-29,True,False
 1007,Surses (GR),Surses (GR),Surses (GR),Surses (GR),Surses (GR),Graubünden,2,2026-10-30,True,False
 1007,Surses (GR),Surses (GR),Surses (GR),Surses (GR),Surses (GR),Graubünden,2,2026-10-31,True,False
+1007,Surses (GR),Surses (GR),Surses (GR),Surses (GR),Surses (GR),Graubünden,2,2026-11-01,True,False
 315,Südlich Breinzersee (BE),Südlich Breinzersee (BE),Breinzersee sud (BE),Breinzersee sud (BE),Südlich Breinzersee (BE),Bern,2,2022-03-22,True,
 315,Südlich Breinzersee (BE),Südlich Breinzersee (BE),Breinzersee sud (BE),Breinzersee sud (BE),Südlich Breinzersee (BE),Bern,2,2022-03-23,True,False
 315,Südlich Breinzersee (BE),Südlich Breinzersee (BE),Breinzersee sud (BE),Breinzersee sud (BE),Südlich Breinzersee (BE),Bern,3,2022-03-24,True,True
@@ -202199,6 +202318,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 315,Südlich Breinzersee (BE),Südlich Breinzersee (BE),Breinzersee sud (BE),Breinzersee sud (BE),Südlich Breinzersee (BE),Bern,1,2026-10-29,True,False
 315,Südlich Breinzersee (BE),Südlich Breinzersee (BE),Breinzersee sud (BE),Breinzersee sud (BE),Südlich Breinzersee (BE),Bern,1,2026-10-30,True,False
 315,Südlich Breinzersee (BE),Südlich Breinzersee (BE),Breinzersee sud (BE),Breinzersee sud (BE),Südlich Breinzersee (BE),Bern,1,2026-10-31,True,False
+315,Südlich Breinzersee (BE),Südlich Breinzersee (BE),Breinzersee sud (BE),Breinzersee sud (BE),Südlich Breinzersee (BE),Bern,1,2026-11-01,True,False
 331,Südlich Thunersee (BE),Südlich Thunersee (BE),Thunersee sud (BE),Thunersee sud (BE),Südlich Thunersee (BE),Bern,3,2022-03-22,True,
 331,Südlich Thunersee (BE),Südlich Thunersee (BE),Thunersee sud (BE),Thunersee sud (BE),Südlich Thunersee (BE),Bern,2,2022-03-23,True,True
 331,Südlich Thunersee (BE),Südlich Thunersee (BE),Thunersee sud (BE),Thunersee sud (BE),Südlich Thunersee (BE),Bern,3,2022-03-24,True,True
@@ -203884,6 +204004,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 331,Südlich Thunersee (BE),Südlich Thunersee (BE),Thunersee sud (BE),Thunersee sud (BE),Südlich Thunersee (BE),Bern,1,2026-10-29,True,False
 331,Südlich Thunersee (BE),Südlich Thunersee (BE),Thunersee sud (BE),Thunersee sud (BE),Südlich Thunersee (BE),Bern,1,2026-10-30,True,False
 331,Südlich Thunersee (BE),Südlich Thunersee (BE),Thunersee sud (BE),Thunersee sud (BE),Südlich Thunersee (BE),Bern,1,2026-10-31,True,False
+331,Südlich Thunersee (BE),Südlich Thunersee (BE),Thunersee sud (BE),Thunersee sud (BE),Südlich Thunersee (BE),Bern,1,2026-11-01,True,False
 2430,Südrampe (VS),Südrampe (VS),Südrampe (VS),Südrampe (VS),Südrampe (VS),Wallis,3,2022-03-22,True,
 2430,Südrampe (VS),Südrampe (VS),Südrampe (VS),Südrampe (VS),Südrampe (VS),Wallis,3,2022-03-23,True,False
 2430,Südrampe (VS),Südrampe (VS),Südrampe (VS),Südrampe (VS),Südrampe (VS),Wallis,3,2022-03-24,True,False
@@ -205569,6 +205690,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2430,Südrampe (VS),Südrampe (VS),Südrampe (VS),Südrampe (VS),Südrampe (VS),Wallis,3,2026-10-29,True,False
 2430,Südrampe (VS),Südrampe (VS),Südrampe (VS),Südrampe (VS),Südrampe (VS),Wallis,3,2026-10-30,True,False
 2430,Südrampe (VS),Südrampe (VS),Südrampe (VS),Südrampe (VS),Südrampe (VS),Wallis,3,2026-10-31,True,False
+2430,Südrampe (VS),Südrampe (VS),Südrampe (VS),Südrampe (VS),Südrampe (VS),Wallis,3,2026-11-01,True,False
 1804,Thal (SO),Thal (SO),Thal (SO),Thal (SO),Thal (SO),Solothurn,2,2022-03-22,True,
 1804,Thal (SO),Thal (SO),Thal (SO),Thal (SO),Thal (SO),Solothurn,2,2022-03-23,True,False
 1804,Thal (SO),Thal (SO),Thal (SO),Thal (SO),Thal (SO),Solothurn,3,2022-03-24,True,True
@@ -207254,6 +207376,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1804,Thal (SO),Thal (SO),Thal (SO),Thal (SO),Thal (SO),Solothurn,1,2026-10-29,True,False
 1804,Thal (SO),Thal (SO),Thal (SO),Thal (SO),Thal (SO),Solothurn,1,2026-10-30,True,False
 1804,Thal (SO),Thal (SO),Thal (SO),Thal (SO),Thal (SO),Solothurn,1,2026-10-31,True,False
+1804,Thal (SO),Thal (SO),Thal (SO),Thal (SO),Thal (SO),Solothurn,1,2026-11-01,True,False
 339,Thun (BE),Thun (BE),Thun (BE),Thun (BE),Thun (BE),Bern,3,2022-03-22,True,
 339,Thun (BE),Thun (BE),Thun (BE),Thun (BE),Thun (BE),Bern,3,2022-03-23,True,False
 339,Thun (BE),Thun (BE),Thun (BE),Thun (BE),Thun (BE),Bern,3,2022-03-24,True,False
@@ -208939,6 +209062,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 339,Thun (BE),Thun (BE),Thun (BE),Thun (BE),Thun (BE),Bern,1,2026-10-29,True,False
 339,Thun (BE),Thun (BE),Thun (BE),Thun (BE),Thun (BE),Bern,1,2026-10-30,True,False
 339,Thun (BE),Thun (BE),Thun (BE),Thun (BE),Thun (BE),Bern,1,2026-10-31,True,False
+339,Thun (BE),Thun (BE),Thun (BE),Thun (BE),Thun (BE),Bern,1,2026-11-01,True,False
 2428,Turtmanntal (VS),Turtmanntal (VS),Vallée de Tourtemagne (VS),Valle di Turtmann (VS),Turtmann Valley (VS),Wallis,2,2022-03-22,True,
 2428,Turtmanntal (VS),Turtmanntal (VS),Vallée de Tourtemagne (VS),Valle di Turtmann (VS),Turtmann Valley (VS),Wallis,2,2022-03-23,True,False
 2428,Turtmanntal (VS),Turtmanntal (VS),Vallée de Tourtemagne (VS),Valle di Turtmann (VS),Turtmann Valley (VS),Wallis,2,2022-03-24,True,False
@@ -210624,6 +210748,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2428,Turtmanntal (VS),Turtmanntal (VS),Vallée de Tourtemagne (VS),Valle di Turtmann (VS),Turtmann Valley (VS),Wallis,2,2026-10-29,True,False
 2428,Turtmanntal (VS),Turtmanntal (VS),Vallée de Tourtemagne (VS),Valle di Turtmann (VS),Turtmann Valley (VS),Wallis,2,2026-10-30,True,False
 2428,Turtmanntal (VS),Turtmanntal (VS),Vallée de Tourtemagne (VS),Valle di Turtmann (VS),Turtmann Valley (VS),Wallis,2,2026-10-31,True,False
+2428,Turtmanntal (VS),Turtmanntal (VS),Vallée de Tourtemagne (VS),Valle di Turtmann (VS),Turtmann Valley (VS),Wallis,2,2026-11-01,True,False
 343,Untere Emme (BE),Untere Emme (BE),Untere Emme (BE),Untere Emme (BE),Untere Emme (BE),Bern,2,2022-03-22,True,
 343,Untere Emme (BE),Untere Emme (BE),Untere Emme (BE),Untere Emme (BE),Untere Emme (BE),Bern,2,2022-03-23,True,False
 343,Untere Emme (BE),Untere Emme (BE),Untere Emme (BE),Untere Emme (BE),Untere Emme (BE),Bern,3,2022-03-24,True,True
@@ -212309,6 +212434,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 343,Untere Emme (BE),Untere Emme (BE),Untere Emme (BE),Untere Emme (BE),Untere Emme (BE),Bern,1,2026-10-29,True,False
 343,Untere Emme (BE),Untere Emme (BE),Untere Emme (BE),Untere Emme (BE),Untere Emme (BE),Bern,1,2026-10-30,True,False
 343,Untere Emme (BE),Untere Emme (BE),Untere Emme (BE),Untere Emme (BE),Untere Emme (BE),Bern,1,2026-10-31,True,False
+343,Untere Emme (BE),Untere Emme (BE),Untere Emme (BE),Untere Emme (BE),Untere Emme (BE),Bern,1,2026-11-01,True,False
 1011,Untere Surselva (GR),Untere Surselva (GR),Basse Surselva (GR),Bassa Surselva (GR),Surselva bassa (GR),Graubünden,3,2022-03-22,True,
 1011,Untere Surselva (GR),Untere Surselva (GR),Basse Surselva (GR),Bassa Surselva (GR),Surselva bassa (GR),Graubünden,3,2022-03-23,True,False
 1011,Untere Surselva (GR),Untere Surselva (GR),Basse Surselva (GR),Bassa Surselva (GR),Surselva bassa (GR),Graubünden,3,2022-03-24,True,False
@@ -213994,6 +214120,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1011,Untere Surselva (GR),Untere Surselva (GR),Basse Surselva (GR),Bassa Surselva (GR),Surselva bassa (GR),Graubünden,4,2026-10-29,True,False
 1011,Untere Surselva (GR),Untere Surselva (GR),Basse Surselva (GR),Bassa Surselva (GR),Surselva bassa (GR),Graubünden,4,2026-10-30,True,False
 1011,Untere Surselva (GR),Untere Surselva (GR),Basse Surselva (GR),Bassa Surselva (GR),Surselva bassa (GR),Graubünden,4,2026-10-31,True,False
+1011,Untere Surselva (GR),Untere Surselva (GR),Basse Surselva (GR),Bassa Surselva (GR),Surselva bassa (GR),Graubünden,4,2026-11-01,True,False
 326,Urtenental (BE),Urtenental (BE),Urtenental (BE),Urtenental (BE),Urtenental (BE),Bern,2,2022-03-22,True,
 326,Urtenental (BE),Urtenental (BE),Urtenental (BE),Urtenental (BE),Urtenental (BE),Bern,2,2022-03-23,True,False
 326,Urtenental (BE),Urtenental (BE),Urtenental (BE),Urtenental (BE),Urtenental (BE),Bern,3,2022-03-24,True,True
@@ -215679,6 +215806,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 326,Urtenental (BE),Urtenental (BE),Urtenental (BE),Urtenental (BE),Urtenental (BE),Bern,1,2026-10-29,True,False
 326,Urtenental (BE),Urtenental (BE),Urtenental (BE),Urtenental (BE),Urtenental (BE),Bern,1,2026-10-30,True,False
 326,Urtenental (BE),Urtenental (BE),Urtenental (BE),Urtenental (BE),Urtenental (BE),Bern,1,2026-10-31,True,False
+326,Urtenental (BE),Urtenental (BE),Urtenental (BE),Urtenental (BE),Urtenental (BE),Bern,1,2026-11-01,True,False
 1018,Val Müstair (GR),Val Müstair (GR),Val Müstair (GR),Val Monastero (GR),Val Müstair (GR),Graubünden,3,2022-03-22,True,
 1018,Val Müstair (GR),Val Müstair (GR),Val Müstair (GR),Val Monastero (GR),Val Müstair (GR),Graubünden,3,2022-03-23,True,False
 1018,Val Müstair (GR),Val Müstair (GR),Val Müstair (GR),Val Monastero (GR),Val Müstair (GR),Graubünden,3,2022-03-24,True,False
@@ -217364,6 +217492,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1018,Val Müstair (GR),Val Müstair (GR),Val Müstair (GR),Val Monastero (GR),Val Müstair (GR),Graubünden,2,2026-10-29,True,False
 1018,Val Müstair (GR),Val Müstair (GR),Val Müstair (GR),Val Monastero (GR),Val Müstair (GR),Graubünden,2,2026-10-30,True,False
 1018,Val Müstair (GR),Val Müstair (GR),Val Müstair (GR),Val Monastero (GR),Val Müstair (GR),Graubünden,2,2026-10-31,True,False
+1018,Val Müstair (GR),Val Müstair (GR),Val Müstair (GR),Val Monastero (GR),Val Müstair (GR),Graubünden,2,2026-11-01,True,False
 2441,Val d'Illiez (VS),Val d'Illiez (VS),Val d'Illiez (VS),Val d'Illiez (VS),Val d'Illiez (VS),Wallis,1,2022-03-22,True,
 2441,Val d'Illiez (VS),Val d'Illiez (VS),Val d'Illiez (VS),Val d'Illiez (VS),Val d'Illiez (VS),Wallis,1,2022-03-23,True,False
 2441,Val d'Illiez (VS),Val d'Illiez (VS),Val d'Illiez (VS),Val d'Illiez (VS),Val d'Illiez (VS),Wallis,2,2022-03-24,True,True
@@ -219049,6 +219178,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2441,Val d'Illiez (VS),Val d'Illiez (VS),Val d'Illiez (VS),Val d'Illiez (VS),Val d'Illiez (VS),Wallis,1,2026-10-29,True,False
 2441,Val d'Illiez (VS),Val d'Illiez (VS),Val d'Illiez (VS),Val d'Illiez (VS),Val d'Illiez (VS),Wallis,1,2026-10-30,True,False
 2441,Val d'Illiez (VS),Val d'Illiez (VS),Val d'Illiez (VS),Val d'Illiez (VS),Val d'Illiez (VS),Wallis,1,2026-10-31,True,False
+2441,Val d'Illiez (VS),Val d'Illiez (VS),Val d'Illiez (VS),Val d'Illiez (VS),Val d'Illiez (VS),Wallis,1,2026-11-01,True,False
 1302,Val-de-Ruz (NE),Val-de-Ruz (NE),Val-de-Ruz (NE),Val-de-Ruz (NE),Val-de-Ruz (NE),Neuenburg,2,2022-03-22,True,
 1302,Val-de-Ruz (NE),Val-de-Ruz (NE),Val-de-Ruz (NE),Val-de-Ruz (NE),Val-de-Ruz (NE),Neuenburg,2,2022-03-23,True,False
 1302,Val-de-Ruz (NE),Val-de-Ruz (NE),Val-de-Ruz (NE),Val-de-Ruz (NE),Val-de-Ruz (NE),Neuenburg,3,2022-03-24,True,True
@@ -220734,6 +220864,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1302,Val-de-Ruz (NE),Val-de-Ruz (NE),Val-de-Ruz (NE),Val-de-Ruz (NE),Val-de-Ruz (NE),Neuenburg,1,2026-10-29,True,False
 1302,Val-de-Ruz (NE),Val-de-Ruz (NE),Val-de-Ruz (NE),Val-de-Ruz (NE),Val-de-Ruz (NE),Neuenburg,1,2026-10-30,True,False
 1302,Val-de-Ruz (NE),Val-de-Ruz (NE),Val-de-Ruz (NE),Val-de-Ruz (NE),Val-de-Ruz (NE),Neuenburg,1,2026-10-31,True,False
+1302,Val-de-Ruz (NE),Val-de-Ruz (NE),Val-de-Ruz (NE),Val-de-Ruz (NE),Val-de-Ruz (NE),Neuenburg,1,2026-11-01,True,False
 1303,Val-de-Travers (NE),Val-de-Travers (NE),Val-de-Travers (NE),Val-de-Travers (NE),Val-de-Travers (NE),Neuenburg,2,2022-03-22,True,
 1303,Val-de-Travers (NE),Val-de-Travers (NE),Val-de-Travers (NE),Val-de-Travers (NE),Val-de-Travers (NE),Neuenburg,2,2022-03-23,True,False
 1303,Val-de-Travers (NE),Val-de-Travers (NE),Val-de-Travers (NE),Val-de-Travers (NE),Val-de-Travers (NE),Neuenburg,3,2022-03-24,True,True
@@ -222419,6 +222550,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1303,Val-de-Travers (NE),Val-de-Travers (NE),Val-de-Travers (NE),Val-de-Travers (NE),Val-de-Travers (NE),Neuenburg,1,2026-10-29,True,False
 1303,Val-de-Travers (NE),Val-de-Travers (NE),Val-de-Travers (NE),Val-de-Travers (NE),Val-de-Travers (NE),Neuenburg,1,2026-10-30,True,False
 1303,Val-de-Travers (NE),Val-de-Travers (NE),Val-de-Travers (NE),Val-de-Travers (NE),Val-de-Travers (NE),Neuenburg,1,2026-10-31,True,False
+1303,Val-de-Travers (NE),Val-de-Travers (NE),Val-de-Travers (NE),Val-de-Travers (NE),Val-de-Travers (NE),Neuenburg,1,2026-11-01,True,False
 701,Veveyse - Glâne (FR),Veveyse - Glâne (FR),Veveyse - Glâne (FR),Veveyse - Glâne (FR),Veveyse - Glâne (FR),Freiburg,2,2022-03-22,True,
 701,Veveyse - Glâne (FR),Veveyse - Glâne (FR),Veveyse - Glâne (FR),Veveyse - Glâne (FR),Veveyse - Glâne (FR),Freiburg,2,2022-03-23,True,False
 701,Veveyse - Glâne (FR),Veveyse - Glâne (FR),Veveyse - Glâne (FR),Veveyse - Glâne (FR),Veveyse - Glâne (FR),Freiburg,3,2022-03-24,True,True
@@ -224104,6 +224236,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 701,Veveyse - Glâne (FR),Veveyse - Glâne (FR),Veveyse - Glâne (FR),Veveyse - Glâne (FR),Veveyse - Glâne (FR),Freiburg,1,2026-10-29,True,False
 701,Veveyse - Glâne (FR),Veveyse - Glâne (FR),Veveyse - Glâne (FR),Veveyse - Glâne (FR),Veveyse - Glâne (FR),Freiburg,1,2026-10-30,True,False
 701,Veveyse - Glâne (FR),Veveyse - Glâne (FR),Veveyse - Glâne (FR),Veveyse - Glâne (FR),Veveyse - Glâne (FR),Freiburg,1,2026-10-31,True,False
+701,Veveyse - Glâne (FR),Veveyse - Glâne (FR),Veveyse - Glâne (FR),Veveyse - Glâne (FR),Veveyse - Glâne (FR),Freiburg,1,2026-11-01,True,False
 2425,Vispertal (VS),Vispertal (VS),Vispertal (VS),Vispertal (VS),Vispertal (VS),Wallis,3,2022-03-22,True,
 2425,Vispertal (VS),Vispertal (VS),Vispertal (VS),Vispertal (VS),Vispertal (VS),Wallis,2,2022-03-23,True,True
 2425,Vispertal (VS),Vispertal (VS),Vispertal (VS),Vispertal (VS),Vispertal (VS),Wallis,3,2022-03-24,True,True
@@ -225789,6 +225922,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2425,Vispertal (VS),Vispertal (VS),Vispertal (VS),Vispertal (VS),Vispertal (VS),Wallis,3,2026-10-29,True,False
 2425,Vispertal (VS),Vispertal (VS),Vispertal (VS),Vispertal (VS),Vispertal (VS),Wallis,3,2026-10-30,True,False
 2425,Vispertal (VS),Vispertal (VS),Vispertal (VS),Vispertal (VS),Vispertal (VS),Wallis,3,2026-10-31,True,False
+2425,Vispertal (VS),Vispertal (VS),Vispertal (VS),Vispertal (VS),Vispertal (VS),Wallis,3,2026-11-01,True,False
 2302,Waadtländische Alpen (VD),Waadtländische Alpen (VD),Alpes vaudoises (VD),Alpi vodesi (VD),Vaudoises Alps (VD),Waadt,2,2022-03-22,True,
 2302,Waadtländische Alpen (VD),Waadtländische Alpen (VD),Alpes vaudoises (VD),Alpi vodesi (VD),Vaudoises Alps (VD),Waadt,2,2022-03-23,True,False
 2302,Waadtländische Alpen (VD),Waadtländische Alpen (VD),Alpes vaudoises (VD),Alpi vodesi (VD),Vaudoises Alps (VD),Waadt,2,2022-03-24,True,False
@@ -227474,6 +227608,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2302,Waadtländische Alpen (VD),Waadtländische Alpen (VD),Alpes vaudoises (VD),Alpi vodesi (VD),Vaudoises Alps (VD),Waadt,1,2026-10-29,True,False
 2302,Waadtländische Alpen (VD),Waadtländische Alpen (VD),Alpes vaudoises (VD),Alpi vodesi (VD),Vaudoises Alps (VD),Waadt,1,2026-10-30,True,False
 2302,Waadtländische Alpen (VD),Waadtländische Alpen (VD),Alpes vaudoises (VD),Alpi vodesi (VD),Vaudoises Alps (VD),Waadt,1,2026-10-31,True,False
+2302,Waadtländische Alpen (VD),Waadtländische Alpen (VD),Alpes vaudoises (VD),Alpi vodesi (VD),Vaudoises Alps (VD),Waadt,1,2026-11-01,True,False
 2301,Waadtländisches Mittelland (VD),Waadtländisches Mittelland (VD),Plateau vaudois (VD),Pianura vodese (VD),Plateau vaudois (VD),Waadt,2,2022-03-22,True,
 2301,Waadtländisches Mittelland (VD),Waadtländisches Mittelland (VD),Plateau vaudois (VD),Pianura vodese (VD),Plateau vaudois (VD),Waadt,2,2022-03-23,True,False
 2301,Waadtländisches Mittelland (VD),Waadtländisches Mittelland (VD),Plateau vaudois (VD),Pianura vodese (VD),Plateau vaudois (VD),Waadt,2,2022-03-24,True,False
@@ -229159,6 +229294,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2301,Waadtländisches Mittelland (VD),Waadtländisches Mittelland (VD),Plateau vaudois (VD),Pianura vodese (VD),Plateau vaudois (VD),Waadt,1,2026-10-29,True,False
 2301,Waadtländisches Mittelland (VD),Waadtländisches Mittelland (VD),Plateau vaudois (VD),Pianura vodese (VD),Plateau vaudois (VD),Waadt,1,2026-10-30,True,False
 2301,Waadtländisches Mittelland (VD),Waadtländisches Mittelland (VD),Plateau vaudois (VD),Pianura vodese (VD),Plateau vaudois (VD),Waadt,1,2026-10-31,True,False
+2301,Waadtländisches Mittelland (VD),Waadtländisches Mittelland (VD),Plateau vaudois (VD),Pianura vodese (VD),Plateau vaudois (VD),Waadt,1,2026-11-01,True,False
 1605,Walensee (SG),Walensee (SG),Lac de Walenstadt (SG),Lago di Walsenstadt (SG),Lake Walsenstadt (SG),St. Gallen,3,2022-03-22,True,
 1605,Walensee (SG),Walensee (SG),Lac de Walenstadt (SG),Lago di Walsenstadt (SG),Lake Walsenstadt (SG),St. Gallen,3,2022-03-23,True,False
 1605,Walensee (SG),Walensee (SG),Lac de Walenstadt (SG),Lago di Walsenstadt (SG),Lake Walsenstadt (SG),St. Gallen,3,2022-03-24,True,False
@@ -230844,6 +230980,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1605,Walensee (SG),Walensee (SG),Lac de Walenstadt (SG),Lago di Walsenstadt (SG),Lake Walsenstadt (SG),St. Gallen,3,2026-10-29,True,False
 1605,Walensee (SG),Walensee (SG),Lac de Walenstadt (SG),Lago di Walsenstadt (SG),Lake Walsenstadt (SG),St. Gallen,3,2026-10-30,True,False
 1605,Walensee (SG),Walensee (SG),Lac de Walenstadt (SG),Lago di Walsenstadt (SG),Lake Walsenstadt (SG),St. Gallen,3,2026-10-31,True,False
+1605,Walensee (SG),Walensee (SG),Lac de Walenstadt (SG),Lago di Walsenstadt (SG),Lake Walsenstadt (SG),St. Gallen,3,2026-11-01,True,False
 1606,Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),St. Gallen,3,2022-03-22,True,
 1606,Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),St. Gallen,3,2022-03-23,True,False
 1606,Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),St. Gallen,3,2022-03-24,True,False
@@ -232529,6 +232666,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1606,Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),St. Gallen,3,2026-10-29,True,False
 1606,Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),St. Gallen,3,2026-10-30,True,False
 1606,Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),St. Gallen,3,2026-10-31,True,False
+1606,Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),Werdenberg (SG),St. Gallen,3,2026-11-01,True,False
 1600,Wil (SG),Wil (SG),Wil (SG),Wil (SG),Wil (SG),St. Gallen,2,2022-03-22,True,
 1600,Wil (SG),Wil (SG),Wil (SG),Wil (SG),Wil (SG),St. Gallen,2,2022-03-23,True,False
 1600,Wil (SG),Wil (SG),Wil (SG),Wil (SG),Wil (SG),St. Gallen,2,2022-03-24,True,False
@@ -234214,6 +234352,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1600,Wil (SG),Wil (SG),Wil (SG),Wil (SG),Wil (SG),St. Gallen,3,2026-10-29,True,False
 1600,Wil (SG),Wil (SG),Wil (SG),Wil (SG),Wil (SG),St. Gallen,3,2026-10-30,True,False
 1600,Wil (SG),Wil (SG),Wil (SG),Wil (SG),Wil (SG),St. Gallen,3,2026-10-31,True,False
+1600,Wil (SG),Wil (SG),Wil (SG),Wil (SG),Wil (SG),St. Gallen,3,2026-11-01,True,False
 327,Worblental (BE),Worblental (BE),Worblental (BE),Worblental (BE),Worblental (BE),Bern,2,2022-03-22,True,
 327,Worblental (BE),Worblental (BE),Worblental (BE),Worblental (BE),Worblental (BE),Bern,2,2022-03-23,True,False
 327,Worblental (BE),Worblental (BE),Worblental (BE),Worblental (BE),Worblental (BE),Bern,3,2022-03-24,True,True
@@ -235899,6 +236038,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 327,Worblental (BE),Worblental (BE),Worblental (BE),Worblental (BE),Worblental (BE),Bern,1,2026-10-29,True,False
 327,Worblental (BE),Worblental (BE),Worblental (BE),Worblental (BE),Worblental (BE),Bern,1,2026-10-30,True,False
 327,Worblental (BE),Worblental (BE),Worblental (BE),Worblental (BE),Worblental (BE),Bern,1,2026-10-31,True,False
+327,Worblental (BE),Worblental (BE),Worblental (BE),Worblental (BE),Worblental (BE),Bern,1,2026-11-01,True,False
 2101,Zentraltessin (TI),Zentraltessin (TI),Tessin central (TI),Ticino centrale (TI),Central Ticino (TI),Tessin,4,2022-03-22,True,
 2101,Zentraltessin (TI),Zentraltessin (TI),Tessin central (TI),Ticino centrale (TI),Central Ticino (TI),Tessin,4,2022-03-23,True,False
 2101,Zentraltessin (TI),Zentraltessin (TI),Tessin central (TI),Ticino centrale (TI),Central Ticino (TI),Tessin,4,2022-03-24,True,False
@@ -237584,6 +237724,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 2101,Zentraltessin (TI),Zentraltessin (TI),Tessin central (TI),Ticino centrale (TI),Central Ticino (TI),Tessin,1,2026-10-29,True,False
 2101,Zentraltessin (TI),Zentraltessin (TI),Tessin central (TI),Ticino centrale (TI),Central Ticino (TI),Tessin,1,2026-10-30,True,False
 2101,Zentraltessin (TI),Zentraltessin (TI),Tessin central (TI),Ticino centrale (TI),Central Ticino (TI),Tessin,1,2026-10-31,True,False
+2101,Zentraltessin (TI),Zentraltessin (TI),Tessin central (TI),Ticino centrale (TI),Central Ticino (TI),Tessin,1,2026-11-01,True,False
 1014,Zernez (GR),Zernez (GR),Zernez (GR),Zernez (GR),Zernez (GR),Graubünden,2,2022-03-22,True,
 1014,Zernez (GR),Zernez (GR),Zernez (GR),Zernez (GR),Zernez (GR),Graubünden,2,2022-03-23,True,False
 1014,Zernez (GR),Zernez (GR),Zernez (GR),Zernez (GR),Zernez (GR),Graubünden,2,2022-03-24,True,False
@@ -239269,6 +239410,7 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 1014,Zernez (GR),Zernez (GR),Zernez (GR),Zernez (GR),Zernez (GR),Graubünden,2,2026-10-29,True,False
 1014,Zernez (GR),Zernez (GR),Zernez (GR),Zernez (GR),Zernez (GR),Graubünden,2,2026-10-30,True,False
 1014,Zernez (GR),Zernez (GR),Zernez (GR),Zernez (GR),Zernez (GR),Graubünden,2,2026-10-31,True,False
+1014,Zernez (GR),Zernez (GR),Zernez (GR),Zernez (GR),Zernez (GR),Graubünden,2,2026-11-01,True,False
 347,Zulgtal (BE),Zulgtal (BE),Zulgtal (BE),Zulgtal (BE),Zulgtal (BE),Bern,2,2022-03-22,True,
 347,Zulgtal (BE),Zulgtal (BE),Zulgtal (BE),Zulgtal (BE),Zulgtal (BE),Bern,2,2022-03-23,True,False
 347,Zulgtal (BE),Zulgtal (BE),Zulgtal (BE),Zulgtal (BE),Zulgtal (BE),Bern,3,2022-03-24,True,True
@@ -240954,3 +241096,4 @@ region_id,region_source,name_de,name_fr,name_it,name_en,canton,level,day,observe
 347,Zulgtal (BE),Zulgtal (BE),Zulgtal (BE),Zulgtal (BE),Zulgtal (BE),Bern,1,2026-10-29,True,False
 347,Zulgtal (BE),Zulgtal (BE),Zulgtal (BE),Zulgtal (BE),Zulgtal (BE),Bern,1,2026-10-30,True,False
 347,Zulgtal (BE),Zulgtal (BE),Zulgtal (BE),Zulgtal (BE),Zulgtal (BE),Bern,1,2026-10-31,True,False
+347,Zulgtal (BE),Zulgtal (BE),Zulgtal (BE),Zulgtal (BE),Zulgtal (BE),Bern,1,2026-11-01,True,False
