@@ -1,6 +1,6 @@
 {
   "meta": {
-    "data_as_of": "2026-11-02",
+    "data_as_of": "2026-11-03",
     "n_cantons_analyzed": 10,
     "high_level_min": 3
   },
@@ -113,9 +113,9 @@
     "Tessin": {
       "n_regions": 3,
       "all_levels": {
-        "n_active_days": 274,
-        "active_days_pct_of_weekdays": 22.7,
-        "concordance_pct": 58.4,
+        "n_active_days": 275,
+        "active_days_pct_of_weekdays": 22.8,
+        "concordance_pct": 58.5,
         "n_clusters_proposed": 2
       },
       "high_levels": {
@@ -1824,7 +1824,7 @@
         }
       ],
       "all_levels": {
-        "n_active_days": 1687,
+        "n_active_days": 1688,
         "active_days_pct_of_weekdays": 140.0,
         "concordance_pct": 99.9,
         "n_clusters_proposed": 1,
@@ -1859,7 +1859,7 @@
           ],
           "counts": [
             [
-              1183,
+              1184,
               0,
               0,
               0,
@@ -3807,7 +3807,8 @@
           "2026-10-30",
           "2026-10-31",
           "2026-11-01",
-          "2026-11-02"
+          "2026-11-02",
+          "2026-11-03"
         ],
         "changed": [
           0,
@@ -5487,6 +5488,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -7186,6 +7188,7 @@
             1,
             1,
             1,
+            1,
             1
           ],
           "500": [
@@ -8875,12 +8878,13 @@
             1,
             1,
             1,
+            1,
             1
           ]
         }
       },
       "union_control": {
-        "n_days": 1687,
+        "n_days": 1688,
         "concordance_pct": 99.9
       }
     }
