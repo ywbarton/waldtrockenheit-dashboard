@@ -117,6 +117,9 @@
             <a id="csv-download-link" class="back-button" href="data/processed/waldbrand_niveaux_history.csv" download>
               &#8681; <span id="csv-download-label">CSV</span>
             </a>
+            <a id="csv-meta-link" class="back-button" href="data/processed/waldbrand_regions_metadata.csv" download>
+              &#8681; <span id="csv-meta-label">CSV</span>
+            </a>
           </div>
         </div>
 
@@ -133,6 +136,11 @@
       <div class="chart-block">
         <div class="section-header">
           <h2 id="regional-section-title">Vergangene Ereignisse</h2>
+          <div class="header-right-group">
+            <button id="regional-csv-btn" type="button" class="back-button">
+              &#8681; <span id="regional-csv-label">CSV</span>
+            </button>
+          </div>
         </div>
 
         <p id="barplot-resolution-note" class="barplot-resolution-note"></p>
@@ -175,7 +183,9 @@
         headerHint: 'Klicken Sie auf eine Region für den Verlauf.',
         mapSectionTitle: 'Aktuelle Gefahrenlage',
         regionalSectionTitleTemplate: 'Vergangene Ereignisse Region {region}',
-        csvDownloadLabel: 'CSV herunterladen',
+        csvDownloadLabel: 'Alle Regionen (CSV, ab 2014)',
+        csvMetaLabel: 'Regionen-Metadaten (CSV)',
+        regionalCsvLabel: 'CSV dieser Region',
         dataDate: 'Datenstand:',
         levelLabel: 'Stufe',
         levelNames: { 1: 'gering', 2: 'mässig', 3: 'erheblich', 4: 'gross', 5: 'sehr gross' },
@@ -195,7 +205,9 @@
         headerHint: 'Cliquez sur une région pour voir son historique.',
         mapSectionTitle: 'Situation actuelle du danger',
         regionalSectionTitleTemplate: 'Événements passés — Région {region}',
-        csvDownloadLabel: 'Télécharger le CSV',
+        csvDownloadLabel: 'Toutes les régions (CSV, depuis 2014)',
+        csvMetaLabel: 'Métadonnées des régions (CSV)',
+        regionalCsvLabel: 'CSV de cette région',
         dataDate: 'Données au :',
         levelLabel: 'Niveau',
         levelNames: { 1: 'faible', 2: 'limité', 3: 'marqué', 4: 'fort', 5: 'très fort' },
@@ -215,7 +227,9 @@
         headerHint: 'Clicca su una regione per vedere lo storico.',
         mapSectionTitle: 'Situazione attuale del pericolo',
         regionalSectionTitleTemplate: 'Eventi passati — Regione {region}',
-        csvDownloadLabel: 'Scarica il CSV',
+        csvDownloadLabel: 'Tutte le regioni (CSV, dal 2014)',
+        csvMetaLabel: 'Metadati delle regioni (CSV)',
+        regionalCsvLabel: 'CSV di questa regione',
         dataDate: 'Dati aggiornati al:',
         levelLabel: 'Livello',
         levelNames: { 1: 'basso', 2: 'moderato', 3: 'considerevole', 4: 'elevato', 5: 'molto elevato' },
@@ -235,7 +249,9 @@
         headerHint: 'Click a region to see its history.',
         mapSectionTitle: 'Current danger situation',
         regionalSectionTitleTemplate: 'Past events — Region {region}',
-        csvDownloadLabel: 'Download CSV',
+        csvDownloadLabel: 'All regions (CSV, since 2014)',
+        csvMetaLabel: 'Region metadata (CSV)',
+        regionalCsvLabel: 'CSV for this region',
         dataDate: 'Data as of:',
         levelLabel: 'Level',
         levelNames: { 1: 'low', 2: 'moderate', 3: 'considerable', 4: 'high', 5: 'very high' },
@@ -426,6 +442,27 @@
       return { dates: bucketedDates, levels: bucketedLevels };
     }
 
+    // Telechargement de la serie de la region selectionnee (construite dans le
+    // navigateur a partir des donnees deja chargees -- aucun fichier supplementaire).
+    function downloadRegionCsv() {
+      if (selectedRegionId == null || !currentSeries.dates.length) return;
+      const name = String(regionName(selectedRegionId) || '').replace(/"/g, '""');
+      const rows = ['region_id,region_name,day,level,methode'];
+      currentSeries.dates.forEach((d, i) => {
+        rows.push(`${selectedRegionId},"${name}",${d},${currentSeries.levels[i]},${d < LEGACY_BEFORE ? 'legacy_mapped' : 'ignis'}`);
+      });
+      const blob = new Blob([rows.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `waldbrand_niveaux_region_${selectedRegionId}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+    document.getElementById('regional-csv-btn').addEventListener('click', downloadRegionCsv);
+
     // Avant cette date : niveaux reconstruits (anciennes regions mappees), affiches plus pales.
     const LEGACY_BEFORE = '2022-03-22';
 
@@ -559,6 +596,8 @@
       set('map-section-title', t('mapSectionTitle'));
       set('nav-overview-btn', t('mapSectionTitle'));
       set('csv-download-label', t('csvDownloadLabel'));
+      set('csv-meta-label', t('csvMetaLabel'));
+      set('regional-csv-label', t('regionalCsvLabel'));
 
       updateRegionalTitle();
       renderLegend();

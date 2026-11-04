@@ -75,6 +75,7 @@ import pandas as pd
 from shapely.geometry import shape
 
 INPUT_CSV = Path("public/data/processed/waldbrand_niveaux_history.csv")
+METADATA_CSV = Path("public/data/processed/waldbrand_regions_metadata.csv")
 # api/_protected/, PAS public/data/processed/ -- donnee CONFIDENTIELLE,
 # servie uniquement apres authentification par harmonisation-data.js
 # (cf. son propre avertissement explicite a ce sujet). Ecrire dans
@@ -582,6 +583,24 @@ def compute_combination_stats(df_obs: pd.DataFrame, df_all: pd.DataFrame, combo:
     return entry
 
 
+def load_history() -> pd.DataFrame:
+    """Historique observe (IGNIS) avec canton et noms de regions.
+
+    Le CSV public est allege (region_id, level, day, observe, changement_niveau,
+    methode) : les colonnes descriptives viennent du fichier de metadonnees. Les
+    jours RECONSTRUITS (2014-2020, methode = legacy_mapped) sont exclus : cette
+    analyse porte sur de vraies decisions cantonales.
+    """
+    df = pd.read_csv(INPUT_CSV)
+    if "methode" in df.columns:
+        df = df[df["methode"] == "ignis"]
+    if "canton" not in df.columns:
+        meta = pd.read_csv(METADATA_CSV).drop(
+            columns=["legacy_region_nr", "part_region_couverte"], errors="ignore")
+        df = df.merge(meta, on="region_id", how="left")
+    return df
+
+
 def main():
     if not INPUT_CSV.exists():
         raise FileNotFoundError(
@@ -589,7 +608,7 @@ def main():
             "Lancer d'abord update_waldbrand_pipeline.py pour generer l'historique."
         )
 
-    df = pd.read_csv(INPUT_CSV)
+    df = load_history()
     df = df[df["observe"] == True]  # noqa: E712 -- jours ACTIFS (vraie publication), pas de repli week-end ; comparaison explicite plus lisible ici
 
     data_as_of = str(df["day"].max()) if not df.empty else None
@@ -599,7 +618,7 @@ def main():
     combinations = {}
     if COMBINATIONS:
         geometries = load_region_geometries()
-        df_all = pd.read_csv(INPUT_CSV)
+        df_all = load_history()
         for combo in COMBINATIONS:
             res = compute_combination_stats(df, df_all, combo, geometries)
             if res is not None:

@@ -11,7 +11,8 @@ le repo (CSV), independant de la profondeur de retention reelle du serveur
 source.
 
 Sorties (dans data/processed/) :
-- waldbrand_niveaux_history.csv   : historique complet, une ligne = 1 region x 1 jour
+- waldbrand_niveaux_history.csv   : historique complet 2014-aujourd hui, une ligne = 1 region x 1 jour (colonnes allegees : region_id, level, day, observe, changement_niveau, methode)
+- waldbrand_regions_metadata.csv  : une ligne par region (noms 4 langues, canton, ancienne region utilisee pour 2014-2020)
 - waldbrand_levels_by_date.json   : { "AAAA-MM-JJ": { "<region>": <niveau>, ... }, ... }
 - waldbrand_dates_index.json      : liste triee des dates disponibles (pour le selecteur)
 """
@@ -44,10 +45,19 @@ PUBLIC_DATA_DIR = Path("public/data/processed")
 PUBLIC_HISTORY_CSV = PUBLIC_DATA_DIR / "waldbrand_niveaux_history.csv"
 BY_DATE_JSON = PUBLIC_DATA_DIR / "waldbrand_levels_by_date.json"
 DATES_INDEX_JSON = PUBLIC_DATA_DIR / "waldbrand_dates_index.json"
-# Niveaux reconstruits 2014-2020 (anciennes regions mappees sur les regions
-# IGNIS, cf. fichier). Ajoutes a la serie affichee uniquement pour les jours
-# ABSENTS de l'historique observe -- jamais en remplacement d'une valeur observee.
-LEGACY_CSV = PUBLIC_DATA_DIR / "waldbrand_niveaux_history_2014-2020_reconstruit.csv"
+# Metadonnees des regions (noms 4 langues, canton, ancienne region utilisee pour
+# la reconstruction) -- evite de dupliquer ces colonnes sur chaque ligne de
+# l'historique public.
+METADATA_CSV = PUBLIC_DATA_DIR / "waldbrand_regions_metadata.csv"
+# Niveaux reconstruits 2014-2020 (anciennes regions d'alerte reportees sur les
+# regions IGNIS par meilleur recouvrement geographique, methode inspiree du WSL).
+# Fichiers INTERNES (sources statiques, non regeneres par le pipeline) :
+#   LEGACY_CSV     : region_id, level, day, changement_niveau
+#   LEGACY_MAP_CSV : region_id, legacy_region_nr, part_region_couverte
+# Ajoutes a la serie UNIQUEMENT pour les jours absents de l'historique
+# observe -- jamais en remplacement d'une valeur observee.
+LEGACY_CSV = DATA_DIR / "waldbrand_niveaux_history_2014-2020_reconstruit.csv"
+LEGACY_MAP_CSV = DATA_DIR / "waldbrand_legacy_region_mapping.csv"
 REGIONS_GEOJSON = PUBLIC_DATA_DIR / "waldbrand_regions.geojson"
 
 # Source officielle des limites geographiques des regions d'alerte (BAFU /
@@ -258,13 +268,19 @@ def upsert_history(existing: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
     return combined.sort_values(["day", "region"]).reset_index(drop=True)
 
 
-def add_legacy_days(by_date: dict) -> dict:
-    """Ajoute les jours reconstruits (2014-2020) manquants a by_date."""
+def load_legacy():
+    """Series reconstruites 2014-2020 (None si le fichier est absent)."""
     if not LEGACY_CSV.exists():
+        return None
+    return pd.read_csv(LEGACY_CSV, dtype={"region_id": "Int64", "level": "Int64"})
+
+
+def add_legacy_days(by_date: dict, legacy) -> dict:
+    """Ajoute les jours reconstruits (2014-2020) manquants a by_date."""
+    if legacy is None:
         return by_date
-    leg = pd.read_csv(LEGACY_CSV, usecols=["region_id", "level", "day"])
     added = 0
-    for day, grp in leg.groupby("day"):
+    for day, grp in legacy.groupby("day"):
         if day in by_date:
             continue
         by_date[day] = {str(int(r)): int(l) for r, l in zip(grp["region_id"], grp["level"])}
@@ -301,10 +317,30 @@ def write_outputs(history: pd.DataFrame, regions_ref: pd.DataFrame):
         on="region_id", how="left",
     )
 
-    out_cols = ["region_id", "region", "name_de", "name_fr", "name_it", "name_en",
-                "canton", "level", "day", "observe", "changement_niveau"]
-    out_cols = [c for c in out_cols if c in h.columns]
-    h[out_cols].rename(columns={"region": "region_source"}).to_csv(PUBLIC_HISTORY_CSV, index=False)
+    legacy = load_legacy()
+
+    # --- Metadonnees : une ligne par region (colonnes dupliquees sorties de l'historique)
+    meta_cols = ["region_id", "region", "canton", "name_de", "name_fr", "name_it", "name_en"]
+    meta = (h[meta_cols].dropna(subset=["region_id"]).drop_duplicates(subset="region_id")
+            .rename(columns={"region": "region_source"}))
+    meta["region_id"] = meta["region_id"].astype(int)
+    if LEGACY_MAP_CSV.exists():
+        meta = meta.merge(pd.read_csv(LEGACY_MAP_CSV), on="region_id", how="left")
+    meta.sort_values("region_id").to_csv(METADATA_CSV, index=False)
+
+    # --- Historique public allege : observe (IGNIS) + reconstruit (2014-2020)
+    main_df = h[["region_id", "level", "day", "observe", "changement_niveau"]].copy()
+    main_df["methode"] = "ignis"
+    if legacy is not None:
+        first_obs = main_df.groupby("region_id")["day"].min()
+        leg = legacy.copy()
+        leg = leg[leg["day"] < leg["region_id"].map(first_obs).fillna("9999-12-31")]
+        leg["observe"] = False
+        leg["methode"] = "legacy_mapped"
+        main_df = pd.concat([main_df, leg[main_df.columns]], ignore_index=True)
+    main_df["region_id"] = main_df["region_id"].astype("Int64")
+    main_df = main_df.sort_values(["region_id", "day"]).reset_index(drop=True)
+    main_df.to_csv(PUBLIC_HISTORY_CSV, index=False)
 
     by_date = {}
     for day, grp in h.groupby("day"):
@@ -315,7 +351,7 @@ def write_outputs(history: pd.DataFrame, regions_ref: pd.DataFrame):
         # des int64, non serialisables tels quels par le module json.
         levels = grp["level"].apply(lambda v: int(v) if pd.notna(v) else None)
         by_date[day] = dict(zip(keys, levels))
-    by_date = add_legacy_days(by_date)
+    by_date = add_legacy_days(by_date, legacy)
     with open(BY_DATE_JSON, "w", encoding="utf-8") as f:
         json.dump(by_date, f, ensure_ascii=False, separators=(",", ":"))
 
