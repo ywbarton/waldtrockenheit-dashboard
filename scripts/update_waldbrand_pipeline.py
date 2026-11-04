@@ -11,7 +11,7 @@ le repo (CSV), independant de la profondeur de retention reelle du serveur
 source.
 
 Sorties (dans data/processed/) :
-- waldbrand_niveaux_history.csv   : historique complet 2014-aujourd hui, une ligne = 1 region x 1 jour (colonnes allegees : region_id, level, day, observe, changement_niveau, methode)
+- waldbrand_niveaux_history.csv   : historique complet 2014-aujourd hui, une ligne = 1 region x 1 jour (format long allege : region_id, day, level, reconstruit)
 - waldbrand_regions_metadata.csv  : une ligne par region (noms 4 langues, canton, ancienne region utilisee pour 2014-2020)
 - waldbrand_levels_by_date.json   : { "AAAA-MM-JJ": { "<region>": <niveau>, ... }, ... }
 - waldbrand_dates_index.json      : liste triee des dates disponibles (pour le selecteur)
@@ -328,18 +328,22 @@ def write_outputs(history: pd.DataFrame, regions_ref: pd.DataFrame):
         meta = meta.merge(pd.read_csv(LEGACY_MAP_CSV), on="region_id", how="left")
     meta.sort_values("region_id").to_csv(METADATA_CSV, index=False)
 
-    # --- Historique public allege : observe (IGNIS) + reconstruit (2014-2020)
-    main_df = h[["region_id", "level", "day", "observe", "changement_niveau"]].copy()
-    main_df["methode"] = "ignis"
+    # --- Historique public allege (format "long", une ligne = region x jour) :
+    # region_id, day, level, reconstruit (0 = IGNIS observe, 1 = reconstruit 2014-2020).
+    # `observe` (vrai pour 99,99 % des lignes) et `changement_niveau` (calculable :
+    # level != niveau de la veille) ne sont volontairement plus publies.
+    main_df = h[["region_id", "day", "level"]].copy()
+    main_df["reconstruit"] = 0
     if legacy is not None:
         first_obs = main_df.groupby("region_id")["day"].min()
-        leg = legacy.copy()
+        leg = legacy[["region_id", "day", "level"]].copy()
         leg = leg[leg["day"] < leg["region_id"].map(first_obs).fillna("9999-12-31")]
-        leg["observe"] = False
-        leg["methode"] = "legacy_mapped"
-        main_df = pd.concat([main_df, leg[main_df.columns]], ignore_index=True)
+        leg["reconstruit"] = 1
+        main_df = pd.concat([main_df, leg], ignore_index=True)
     main_df["region_id"] = main_df["region_id"].astype("Int64")
-    main_df = main_df.sort_values(["region_id", "day"]).reset_index(drop=True)
+    # Tri par jour puis region : les nouvelles lignes s'ajoutent en fin de fichier,
+    # donc Git ne stocke que l'ajout quotidien.
+    main_df = main_df.sort_values(["day", "region_id"]).reset_index(drop=True)
     main_df.to_csv(PUBLIC_HISTORY_CSV, index=False)
 
     by_date = {}

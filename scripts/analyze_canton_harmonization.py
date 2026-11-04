@@ -76,6 +76,7 @@ from shapely.geometry import shape
 
 INPUT_CSV = Path("public/data/processed/waldbrand_niveaux_history.csv")
 METADATA_CSV = Path("public/data/processed/waldbrand_regions_metadata.csv")
+INTERNAL_CSV = Path("data/processed/waldbrand_niveaux_history_internal.csv")
 # api/_protected/, PAS public/data/processed/ -- donnee CONFIDENTIELLE,
 # servie uniquement apres authentification par harmonisation-data.js
 # (cf. son propre avertissement explicite a ce sujet). Ecrire dans
@@ -584,20 +585,31 @@ def compute_combination_stats(df_obs: pd.DataFrame, df_all: pd.DataFrame, combo:
 
 
 def load_history() -> pd.DataFrame:
-    """Historique observe (IGNIS) avec canton et noms de regions.
+    """Historique observe (IGNIS) avec canton, noms et colonnes derivees.
 
-    Le CSV public est allege (region_id, level, day, observe, changement_niveau,
-    methode) : les colonnes descriptives viennent du fichier de metadonnees. Les
-    jours RECONSTRUITS (2014-2020, methode = legacy_mapped) sont exclus : cette
-    analyse porte sur de vraies decisions cantonales.
+    Le CSV public est allege (region_id, day, level, reconstruit) : les colonnes
+    descriptives viennent du fichier de metadonnees, et `changement_niveau`
+    (niveau different de celui de la veille, premier jour exclu) est recalcule ici.
+    `observe` (jour de vraie publication, par opposition a un comblement de
+    week-end) est reconstitue a partir de l'historique interne brut, qui ne
+    contient que les jours publies. Les jours RECONSTRUITS (2014-2020) sont
+    exclus : cette analyse porte sur de vraies decisions cantonales.
     """
     df = pd.read_csv(INPUT_CSV)
-    if "methode" in df.columns:
-        df = df[df["methode"] == "ignis"]
-    if "canton" not in df.columns:
-        meta = pd.read_csv(METADATA_CSV).drop(
-            columns=["legacy_region_nr", "part_region_couverte"], errors="ignore")
-        df = df.merge(meta, on="region_id", how="left")
+    if "reconstruit" in df.columns:
+        df = df[df["reconstruit"] == 0].drop(columns=["reconstruit"])
+    meta = pd.read_csv(METADATA_CSV).drop(
+        columns=["legacy_region_nr", "part_region_couverte"], errors="ignore")
+    df = df.merge(meta, on="region_id", how="left")
+    df = df.sort_values(["region_id", "day"]).reset_index(drop=True)
+    prev = df.groupby("region_id")["level"].shift(1)
+    df["changement_niveau"] = prev.notna() & (df["level"] != prev)
+    if INTERNAL_CSV.exists():
+        raw = pd.read_csv(INTERNAL_CSV, usecols=["region", "day"])
+        published = set(zip(raw["region"], raw["day"].astype(str)))
+        df["observe"] = [(r, str(d)) in published for r, d in zip(df["region_source"], df["day"])]
+    else:
+        df["observe"] = True
     return df
 
 

@@ -447,9 +447,9 @@
     function downloadRegionCsv() {
       if (selectedRegionId == null || !currentSeries.dates.length) return;
       const name = String(regionName(selectedRegionId) || '').replace(/"/g, '""');
-      const rows = ['region_id,region_name,day,level,methode'];
+      const rows = ['region_id,region_name,day,level,reconstruit'];
       currentSeries.dates.forEach((d, i) => {
-        rows.push(`${selectedRegionId},"${name}",${d},${currentSeries.levels[i]},${d < LEGACY_BEFORE ? 'legacy_mapped' : 'ignis'}`);
+        rows.push(`${selectedRegionId},"${name}",${d},${currentSeries.levels[i]},${d < LEGACY_BEFORE ? 1 : 0}`);
       });
       const blob = new Blob([rows.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' });
       const url = URL.createObjectURL(blob);
