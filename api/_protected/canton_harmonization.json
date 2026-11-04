@@ -1,6 +1,6 @@
 {
   "meta": {
-    "data_as_of": "2026-11-03",
+    "data_as_of": "2026-11-04",
     "n_cantons_analyzed": 10,
     "high_level_min": 3
   },
@@ -39,7 +39,7 @@
       "n_regions": 20,
       "all_levels": {
         "n_active_days": 354,
-        "active_days_pct_of_weekdays": 29.4,
+        "active_days_pct_of_weekdays": 29.3,
         "concordance_pct": 9.9,
         "n_clusters_proposed": 11
       },
@@ -105,7 +105,7 @@
       },
       "high_levels": {
         "n_active_days": 38,
-        "active_days_pct_of_weekdays": 3.2,
+        "active_days_pct_of_weekdays": 3.1,
         "concordance_pct": 34.2,
         "n_clusters_proposed": 3
       }
@@ -129,7 +129,7 @@
       "n_regions": 3,
       "all_levels": {
         "n_active_days": 73,
-        "active_days_pct_of_weekdays": 6.1,
+        "active_days_pct_of_weekdays": 6.0,
         "concordance_pct": 65.8,
         "n_clusters_proposed": 2
       },
@@ -1824,8 +1824,8 @@
         }
       ],
       "all_levels": {
-        "n_active_days": 1688,
-        "active_days_pct_of_weekdays": 140.0,
+        "n_active_days": 1689,
+        "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 99.9,
         "n_clusters_proposed": 1,
         "within1_pct": 100.0,
@@ -1859,7 +1859,7 @@
           ],
           "counts": [
             [
-              1184,
+              1185,
               0,
               0,
               0,
@@ -3808,7 +3808,8 @@
           "2026-10-31",
           "2026-11-01",
           "2026-11-02",
-          "2026-11-03"
+          "2026-11-03",
+          "2026-11-04"
         ],
         "changed": [
           0,
@@ -5488,6 +5489,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -7189,6 +7191,7 @@
             1,
             1,
             1,
+            1,
             1
           ],
           "500": [
@@ -8879,12 +8882,13 @@
             1,
             1,
             1,
+            1,
             1
           ]
         }
       },
       "union_control": {
-        "n_days": 1688,
+        "n_days": 1689,
         "concordance_pct": 99.9
       }
     }
