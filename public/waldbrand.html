@@ -181,6 +181,7 @@
         barplotYAxis: 'Gefahrenstufe', barplotXAxis: 'Datum',
         barplotWeeklyNote: 'Wöchentliche Aggregation (Höchststufe der Woche) -- der gewählte Zeitraum ist zu lang für eine tägliche Darstellung.',
         barplotMonthlyNote: 'Monatliche Aggregation (Höchststufe des Monats) -- der gewählte Zeitraum ist zu lang für eine tägliche Darstellung.',
+        legacyNote: 'Vor dem 22.03.2022: aus den früheren Warnregionen auf die heutigen Regionen übertragen (rekonstruiert, ca. 80 % exakte Übereinstimmung, 97 % ±1 Stufe) -- blasser dargestellt. Lücke 09.12.2020 bis 21.03.2022: keine Daten.',
         mapUnavailable: 'Karte nicht verfügbar.',
         loadError: 'Daten konnten nicht geladen werden',
         footerSource: 'Datenquelle: API waldbrandgefahr.ch (inoffiziell) | Warnregionen: © Bundesamt für Umwelt (BAFU), geo.admin.ch | Kartenhintergrund: © swisstopo | Kartografie: Leaflet',
@@ -199,6 +200,7 @@
         barplotYAxis: 'Niveau de danger', barplotXAxis: 'Date',
         barplotWeeklyNote: 'Agrégation hebdomadaire (niveau maximum de la semaine) -- la période choisie est trop longue pour un affichage quotidien.',
         barplotMonthlyNote: 'Agrégation mensuelle (niveau maximum du mois) -- la période choisie est trop longue pour un affichage quotidien.',
+        legacyNote: 'Avant le 22.03.2022 : niveaux reportés des anciennes régions d\'alerte vers les régions actuelles (reconstruits, environ 80 % de concordance exacte, 97 % à ±1 niveau) -- affichés plus pâles. Lacune du 09.12.2020 au 21.03.2022 : pas de données.',
         mapUnavailable: 'Carte indisponible.',
         loadError: 'Impossible de charger les données',
         footerSource: "Source des données : API waldbrandgefahr.ch (non officielle) | Régions d'alerte : © Office fédéral de l'environnement (OFEV), geo.admin.ch | Fond de carte : © swisstopo | Cartographie : Leaflet",
@@ -217,6 +219,7 @@
         barplotYAxis: 'Livello di pericolo', barplotXAxis: 'Data',
         barplotWeeklyNote: 'Aggregazione settimanale (livello massimo della settimana) -- il periodo scelto è troppo lungo per una visualizzazione giornaliera.',
         barplotMonthlyNote: 'Aggregazione mensile (livello massimo del mese) -- il periodo scelto è troppo lungo per una visualizzazione giornaliera.',
+        legacyNote: 'Prima del 22.03.2022: livelli riportati dalle vecchie regioni di allerta alle regioni attuali (ricostruiti, circa 80 % di concordanza esatta, 97 % a ±1 livello) -- mostrati più chiari. Lacuna dal 09.12.2020 al 21.03.2022: nessun dato.',
         mapUnavailable: 'Mappa non disponibile.',
         loadError: 'Impossibile caricare i dati',
         footerSource: "Fonte dei dati: API waldbrandgefahr.ch (non ufficiale) | Regioni di allerta: © Ufficio federale dell'ambiente (UFAM), geo.admin.ch | Sfondo mappa: © swisstopo | Cartografia: Leaflet",
@@ -235,6 +238,7 @@
         barplotYAxis: 'Danger level', barplotXAxis: 'Date',
         barplotWeeklyNote: 'Weekly aggregation (highest level of the week) -- the selected period is too long for a daily view.',
         barplotMonthlyNote: 'Monthly aggregation (highest level of the month) -- the selected period is too long for a daily view.',
+        legacyNote: 'Before 22.03.2022: levels transferred from the former warning regions to the current regions (reconstructed, about 80 % exact agreement, 97 % within ±1 level) -- shown paler. Gap 09.12.2020 to 21.03.2022: no data.',
         mapUnavailable: 'Map unavailable.',
         loadError: 'Could not load data',
         footerSource: 'Data source: waldbrandgefahr.ch API (unofficial) | Warning regions: © Federal Office for the Environment (FOEN), geo.admin.ch | Basemap: © swisstopo | Mapping: Leaflet',
@@ -417,6 +421,9 @@
       return { dates: bucketedDates, levels: bucketedLevels };
     }
 
+    // Avant cette date : niveaux reconstruits (anciennes regions mappees), affiches plus pales.
+    const LEGACY_BEFORE = '2022-03-22';
+
     function renderBarplot() {
       const container = document.getElementById('region-history-barplot');
       const { dates, levels } = currentSeries;
@@ -444,11 +451,15 @@
         noteKey = 'barplotMonthlyNote';
       }
       const noteEl = document.getElementById('barplot-resolution-note');
-      if (noteEl) noteEl.textContent = noteKey ? t(noteKey) : '';
+      const hasLegacy = dSlice.length > 0 && dSlice[0] < LEGACY_BEFORE;
+      const noteParts = [];
+      if (noteKey) noteParts.push(t(noteKey));
+      if (hasLegacy) noteParts.push(t('legacyNote'));
+      if (noteEl) noteEl.textContent = noteParts.join(' ');
 
       const trace = {
         x: dSlice, y: lSlice, type: 'bar',
-        marker: { color: lSlice.map(l => LEVEL_COLORS[l] || '#cccccc'), opacity: 0.75 }, // meme alpha que fillOpacity sur la carte
+        marker: { color: lSlice.map(l => LEVEL_COLORS[l] || '#cccccc'), opacity: dSlice.map(d => d < LEGACY_BEFORE ? 0.35 : 0.75) }, // meme alpha que fillOpacity sur la carte
         hoverinfo: 'none', // tooltip natif Plotly desactive -- son accroche par un coin (pas centree) n'est pas configurable ; on construit le notre ci-dessous
       };
       const layout = {

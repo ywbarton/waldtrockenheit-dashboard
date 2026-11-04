@@ -44,6 +44,10 @@ PUBLIC_DATA_DIR = Path("public/data/processed")
 PUBLIC_HISTORY_CSV = PUBLIC_DATA_DIR / "waldbrand_niveaux_history.csv"
 BY_DATE_JSON = PUBLIC_DATA_DIR / "waldbrand_levels_by_date.json"
 DATES_INDEX_JSON = PUBLIC_DATA_DIR / "waldbrand_dates_index.json"
+# Niveaux reconstruits 2014-2020 (anciennes regions mappees sur les regions
+# IGNIS, cf. fichier). Ajoutes a la serie affichee uniquement pour les jours
+# ABSENTS de l'historique observe -- jamais en remplacement d'une valeur observee.
+LEGACY_CSV = PUBLIC_DATA_DIR / "waldbrand_niveaux_history_2014-2020_reconstruit.csv"
 REGIONS_GEOJSON = PUBLIC_DATA_DIR / "waldbrand_regions.geojson"
 
 # Source officielle des limites geographiques des regions d'alerte (BAFU /
@@ -254,6 +258,21 @@ def upsert_history(existing: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
     return combined.sort_values(["day", "region"]).reset_index(drop=True)
 
 
+def add_legacy_days(by_date: dict) -> dict:
+    """Ajoute les jours reconstruits (2014-2020) manquants a by_date."""
+    if not LEGACY_CSV.exists():
+        return by_date
+    leg = pd.read_csv(LEGACY_CSV, usecols=["region_id", "level", "day"])
+    added = 0
+    for day, grp in leg.groupby("day"):
+        if day in by_date:
+            continue
+        by_date[day] = {str(int(r)): int(l) for r, l in zip(grp["region_id"], grp["level"])}
+        added += 1
+    print(f"Jours reconstruits ajoutes a la serie affichee : {added}")
+    return by_date
+
+
 def write_outputs(history: pd.DataFrame, regions_ref: pd.DataFrame):
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     PUBLIC_DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -296,6 +315,7 @@ def write_outputs(history: pd.DataFrame, regions_ref: pd.DataFrame):
         # des int64, non serialisables tels quels par le module json.
         levels = grp["level"].apply(lambda v: int(v) if pd.notna(v) else None)
         by_date[day] = dict(zip(keys, levels))
+    by_date = add_legacy_days(by_date)
     with open(BY_DATE_JSON, "w", encoding="utf-8") as f:
         json.dump(by_date, f, ensure_ascii=False, separators=(",", ":"))
 
