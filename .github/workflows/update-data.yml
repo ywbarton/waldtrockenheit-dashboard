@@ -86,9 +86,27 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add public/data/processed/*.json data/processed/vhi_csv_timeseries.csv data/processed/vhi_stratified_daily.csv
-          git diff --cached --quiet || git commit -m "Mise a jour automatique des donnees VHI ($(date -u +%Y-%m-%d))"
-          # Rebase avant le push : ce job peut durer longtemps, et d'autres
-          # workflows (prevision FWI, waldbrand) committent sur main pendant ce
-          # temps -- sans cela, le push serait rejete.
-          git pull --rebase
-          git push
+          if git diff --cached --quiet; then
+            echo "Rien a publier."
+            exit 0
+          fi
+          git commit -m "Mise a jour automatique des donnees VHI ($(date -u +%Y-%m-%d))"
+          # Publication robuste : ces fichiers sont generes et appartiennent a ce
+          # workflow -- en cas de commit concurrent (autre workflow, run manuel),
+          # la version fraichement calculee PRIME (-X theirs = notre commit pendant
+          # un rebase). Evite l'echec "CONFLIT ... manifest.json" sans perdre le calcul.
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            if git rebase -X theirs origin/main; then
+              if git push origin HEAD:main; then
+                echo "Push reussi (tentative $i)."
+                exit 0
+              fi
+            else
+              git rebase --abort || true
+            fi
+            echo "Tentative $i echouee -- nouvel essai."
+            sleep $((RANDOM % 10 + 5))
+          done
+          echo "Publication impossible apres 5 tentatives." >&2
+          exit 1
