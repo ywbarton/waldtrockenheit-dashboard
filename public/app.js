@@ -39,6 +39,14 @@ const I18N = {
     longtermHeatTitle: 'VHI-Monatsmittel seit 1991 –',
     longtermNote: 'Datenbasis: 1991–2016 monatliche Landsat-Komposite (30 m); ab 2018 Monatsmittel der täglichen Sentinel-2-Werte (10 m); 2017 fehlt. Beide Produkte beziehen sich auf die Referenz 1991–2020. Ein Vergleich der Monatsmittel zeigt gute Übereinstimmung von Juli bis September, aber deutliche Abweichungen im Frühling und Herbst: April, Mai, Juni und Oktober sind blass dargestellt und werden nicht klassiert.',
     longtermNoYear: '2017: keine Daten',
+    ltMapsTitle: 'Rang des VHI seit 1991 nach Region',
+    ltMapsIntro: 'Rang der aktuellen Jahreswerte pro Region (1 = tiefster Wert seit 1991). Nur Juli–September sind über beide Produkte vergleichbar.',
+    ltRank1: 'Rang 1 (Minimum)',
+    ltRank3: 'Rang 2–3',
+    ltRank5: 'Rang 4–5',
+    ltRank10: 'Rang 6–10',
+    ltRankMore: 'Rang > 10',
+    ltRankNone: 'Keine Daten',
     overviewTitle: 'Übersicht', navOverview: 'Übersicht', navRegional: 'Regionalanalyse',
     footerSource: 'Datenquelle: swissEO VHI, © Bundesamt für Landestopografie swisstopo | Waldgefahrenregionen: © Bundesamt für Umwelt (BAFU) | Kartenhintergrund: © swisstopo | Kartografie: Leaflet',
     footerDisclaimer: 'Dieses Dashboard ist ein persönliches Werkzeug auf Basis offener Daten (OGD) — keine offizielle Publikation von swisstopo oder BAFU.', footerPublisher: 'Yannick Barton, Bundesamt für Umwelt BAFU, Abteilung Wald',
@@ -81,6 +89,14 @@ const I18N = {
     longtermHeatTitle: 'Moyennes mensuelles du VHI depuis 1991 –',
     longtermNote: 'Base de données : 1991–2016 composites mensuels Landsat (30 m) ; dès 2018 moyennes mensuelles des valeurs quotidiennes Sentinel-2 (10 m) ; 2017 manque. Les deux produits se réfèrent à la période de référence 1991–2020. La comparaison des moyennes mensuelles montre une bonne cohérence de juillet à septembre, mais des écarts nets au printemps et en automne : avril, mai, juin et octobre sont affichés plus pâles et ne sont pas classés.',
     longtermNoYear: '2017 : pas de données',
+    ltMapsTitle: 'Rang du VHI depuis 1991 par région',
+    ltMapsIntro: 'Rang de l\'année en cours dans chaque région (1 = valeur la plus basse depuis 1991). Seuls juillet–septembre sont comparables entre les deux produits.',
+    ltRank1: 'Rang 1 (minimum)',
+    ltRank3: 'Rang 2–3',
+    ltRank5: 'Rang 4–5',
+    ltRank10: 'Rang 6–10',
+    ltRankMore: 'Rang > 10',
+    ltRankNone: 'Pas de données',
     overviewTitle: "Vue d'ensemble", navOverview: "Vue d'ensemble", navRegional: 'Analyse régionale',
     footerSource: 'Source des données : swissEO VHI, © Office fédéral de topographie swisstopo | Régions de danger forêt : © Office fédéral de l\'environnement (OFEV) | Fond de carte : © swisstopo | Cartographie : Leaflet',
     footerDisclaimer: 'Ce dashboard est un outil personnel utilisant des données ouvertes (OGD) — il ne constitue pas une publication officielle de swisstopo ou de l\'OFEV.', footerPublisher: 'Yannick Barton, Office fédéral de l\'environnement OFEV, Division Forêt',
@@ -123,6 +139,14 @@ const I18N = {
     longtermHeatTitle: 'Medie mensili del VHI dal 1991 –',
     longtermNote: 'Base dati: 1991–2016 composite mensili Landsat (30 m); dal 2018 medie mensili dei valori giornalieri Sentinel-2 (10 m); manca il 2017. Entrambi i prodotti si riferiscono al periodo di riferimento 1991–2020. Il confronto delle medie mensili mostra una buona coerenza da luglio a settembre, ma differenze nette in primavera e in autunno: aprile, maggio, giugno e ottobre sono mostrati più chiari e non sono classificati.',
     longtermNoYear: '2017: nessun dato',
+    ltMapsTitle: 'Posizione del VHI dal 1991 per regione',
+    ltMapsIntro: 'Posizione dell\'anno in corso in ogni regione (1 = valore più basso dal 1991). Solo luglio–settembre sono confrontabili tra i due prodotti.',
+    ltRank1: 'Posizione 1 (minimo)',
+    ltRank3: 'Posizione 2–3',
+    ltRank5: 'Posizione 4–5',
+    ltRank10: 'Posizione 6–10',
+    ltRankMore: 'Posizione > 10',
+    ltRankNone: 'Nessun dato',
     overviewTitle: 'Panoramica', navOverview: 'Panoramica', navRegional: 'Analisi regionale',
     footerSource: 'Fonte dei dati: swissEO VHI, © Ufficio federale di topografia swisstopo | Regioni di pericolo forestale: © Ufficio federale dell\'ambiente (UFAM) | Sfondo mappa: © swisstopo | Cartografia: Leaflet',
     footerDisclaimer: 'Questa dashboard è uno strumento personale basato su dati aperti (OGD) — non è una pubblicazione ufficiale di swisstopo o dell\'UFAM.', footerPublisher: 'Yannick Barton, Ufficio federale dell\'ambiente UFAM, Divisione Foreste',
@@ -165,6 +189,14 @@ const I18N = {
     longtermHeatTitle: 'Monthly mean VHI since 1991 –',
     longtermNote: 'Data basis: 1991–2016 monthly Landsat composites (30 m); from 2018 monthly means of the daily Sentinel-2 values (10 m); 2017 is missing. Both products refer to the 1991–2020 reference period. Comparing monthly means shows good agreement from July to September but clear differences in spring and autumn: April, May, June and October are shown paler and are not ranked.',
     longtermNoYear: '2017: no data',
+    ltMapsTitle: 'VHI rank since 1991 by region',
+    ltMapsIntro: 'Rank of the current year in each region (1 = lowest value since 1991). Only July–September are comparable across the two products.',
+    ltRank1: 'Rank 1 (minimum)',
+    ltRank3: 'Rank 2–3',
+    ltRank5: 'Rank 4–5',
+    ltRank10: 'Rank 6–10',
+    ltRankMore: 'Rank > 10',
+    ltRankNone: 'No data',
     overviewTitle: 'Overview', navOverview: 'Overview', navRegional: 'Regional analysis',
     footerSource: 'Data source: swissEO VHI, © Federal Office of Topography swisstopo | Forest hazard regions: © Federal Office for the Environment (FOEN) | Basemap: © swisstopo | Mapping: Leaflet',
     footerDisclaimer: 'This dashboard is a personal tool built on open data (OGD) — it is not an official publication of swisstopo or FOEN.', footerPublisher: 'Yannick Barton, Federal Office for the Environment FOEN, Forest Division',
@@ -314,6 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateRecordBanner();
     updateExtremeDaysBarplot();
     updateLongtermSection();
+    updateLongtermMapsText();
   });
 });
 
@@ -1079,6 +1112,7 @@ function initAllMaps() {
   // chargement (450ms de pause pure avant meme que la derniere carte ne
   // commence a se construire).
   MAP_CONFIGS.forEach(config => initOneMap(config));
+  initLongtermMaps();
   updateDateBadge();
 }
 
@@ -1265,6 +1299,116 @@ function longtermRank(values, idx) {
   if (cur === null || cur === undefined) return null;
   const valid = values.filter(v => v !== null && v !== undefined);
   return { value: cur, rank: 1 + valid.filter(v => v < cur).length, n: valid.length };
+}
+
+
+// ---------------------------------------------------------------------------
+// 4 cartes : rang de l'annee en cours par region (juil., aout, sept., moy. juil.-sept.)
+// ---------------------------------------------------------------------------
+const LT_MAPS = [
+  { key: '7', div: 'lt-map-7', title: 'lt-map-title-7', month: 7 },
+  { key: '8', div: 'lt-map-8', title: 'lt-map-title-8', month: 8 },
+  { key: '9', div: 'lt-map-9', title: 'lt-map-title-9', month: 9 },
+  { key: 'jas', div: 'lt-map-jas', title: 'lt-map-title-jas', month: null },
+];
+const LT_RANK_BINS = [
+  { max: 1, color: '#7b241c', label: 'ltRank1' },
+  { max: 3, color: '#cb4335', label: 'ltRank3' },
+  { max: 5, color: '#e67e22', label: 'ltRank5' },
+  { max: 10, color: '#f4d03f', label: 'ltRank10' },
+  { max: Infinity, color: '#a9dfbf', label: 'ltRankMore' },
+];
+const ltMapsState = {};
+
+function ltRankFor(regionId, mapCfg) {
+  const rd = longtermData?.regions?.[regionId];
+  if (!rd) return null;
+  const meta = longtermData.meta;
+  const ranked = meta.ranked_months;
+  let curIdx = meta.years.length - 1;
+  while (curIdx > 0 && ranked.every(m => rd[String(m)][curIdx] === null)) curIdx--;
+  const series = mapCfg.month
+    ? rd[String(mapCfg.month)]
+    : meta.years.map((_, i) => {
+        const v = ranked.map(m => rd[String(m)][i]);
+        return v.every(x => x !== null) ? v.reduce((a, b) => a + b, 0) / v.length : null;
+      });
+  const r = longtermRank(series, curIdx);
+  return r ? { ...r, year: meta.years[curIdx] } : null;
+}
+
+function ltMapLabel(mapCfg, year) {
+  return mapCfg.month ? `${t('monthAbbr')[mapCfg.month - 1]} ${year}` : t('longtermSeasonLabel').replace('{year}', year);
+}
+
+function ltStyle(regionId, mapCfg) {
+  const r = ltRankFor(regionId, mapCfg);
+  const color = r ? LT_RANK_BINS.find(b => r.rank <= b.max).color : '#cccccc';
+  return { fillColor: color, fillOpacity: 0.85, color: '#555555', weight: 0.8 };
+}
+
+function initLongtermMaps() {
+  if (!longtermData || typeof L === 'undefined' || !regionsGeoJSON) return;
+  const wrap = document.getElementById('longterm-maps');
+  if (!wrap) return;
+  wrap.style.display = '';
+  LT_MAPS.forEach(cfg => {
+    if (ltMapsState[cfg.key]) return;
+    const map = L.map(cfg.div, {
+      zoomControl: false, scrollWheelZoom: false, dragging: false, touchZoom: false,
+      doubleClickZoom: false, boxZoom: false, keyboard: false, attributionControl: false,
+    }).setView([46.8, 8.2], 8);
+    L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg', {
+      maxZoom: 18,
+      errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAOTk5AAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==',
+    }).addTo(map);
+    const group = L.geoJSON(regionsGeoJSON, {
+      style: f => ltStyle(String(f.properties.ID), cfg),
+      onEachFeature: (f, layer) => {
+        const id = String(f.properties.ID);
+        layer.bindTooltip(() => {
+          const r = ltRankFor(id, cfg);
+          const head = `<strong>${regionName(id)}</strong><br>`;
+          if (!r) return head + t('ltRankNone');
+          return head + t('longtermRankText')
+            .replace('{month} {year}', ltMapLabel(cfg, r.year)).replace('{value}', r.value.toFixed(1))
+            .replace('{rank}', r.rank).replace('{n}', r.n);
+        });
+        layer.on('click', () => {
+          selectRegion(id);
+          document.getElementById('regional-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        layer.on('mouseover', () => layer.setStyle({ weight: 2 }));
+        layer.on('mouseout', () => layer.setStyle(ltStyle(id, cfg)));
+      },
+    }).addTo(map);
+    const bounds = group.getBounds();
+    fitBoundsRobust(map, bounds);
+    setTimeout(() => { map.invalidateSize(); fitBoundsRobust(map, bounds); }, 0);
+    window.addEventListener('resize', () => setTimeout(() => { map.invalidateSize(); fitBoundsRobust(map, bounds); }, 150));
+    ltMapsState[cfg.key] = { map, group };
+  });
+  updateLongtermMapsText();
+}
+
+function updateLongtermMapsText() {
+  if (!longtermData) return;
+  const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+  set('lt-maps-title', t('ltMapsTitle'));
+  set('lt-maps-intro', t('ltMapsIntro'));
+  const sample = Object.keys(longtermData.regions)[0];
+  LT_MAPS.forEach(cfg => {
+    const r = sample ? ltRankFor(sample, cfg) : null;
+    set(cfg.title, ltMapLabel(cfg, r ? r.year : longtermData.meta.years[longtermData.meta.years.length - 1]));
+    const st = ltMapsState[cfg.key];
+    if (st) st.group.eachLayer(l => l.setStyle(ltStyle(String(l.feature.properties.ID), cfg)));
+  });
+  const lg = document.getElementById('lt-maps-legend');
+  if (lg) {
+    lg.innerHTML = LT_RANK_BINS.map(b =>
+      `<span class="legend-item"><span class="legend-swatch" style="background:${b.color}"></span>${t(b.label)}</span>`).join('') +
+      `<span class="legend-item"><span class="legend-swatch" style="background:#cccccc"></span>${t('ltRankNone')}</span>`;
+  }
 }
 
 function updateLongtermSection() {
