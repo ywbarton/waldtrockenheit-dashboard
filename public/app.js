@@ -13,8 +13,8 @@ const I18N = {
     forestAll: 'Alle Wälder', forestBroadleaf: 'Laubwald', forestConifer: 'Nadelwald', forestMixed: 'Mischwald',
     indicatorLabel: 'Indikator:', indicatorVhi: 'Aktueller VHI', indicatorDeficit: 'Kumuliertes Gesundheitsdefizit (Σ(40−VHI))', indicatorExtremeDays: 'Tage in extremem Stress', indicatorTrend: 'Tendenz VHI (7 Tage)', mapExportError: 'Kartenexport nicht möglich (evtl. CORS-Einschränkung der Hintergrundkarte).', discochTitle: 'DiscoCH — Frühzeitige Buchenverbräunung', discochHint: 'Prototyp — WSL-Daten 2026, Kartenhintergrund © swisstopo.', discochLegendTitle: 'Wahrscheinlichkeit der Verbräunung', discochNote: 'Vorlaufige Ergebnisse des DiscoCH-Modells (WSL) — noch nicht operationell validiert.',
     extremeDaysLabel: 'Tage VHI<10', barplotTitle: 'Tage in extremem Stress pro Jahr',
-    recordBannerIntro: 'Neue Rekorde seit dem', recordBannerSuffix: '(vor 7 Tagen):', trendWorseningStrong: 'Starke Verschlechterung', trendWorseningMild: 'Leichte Verschlechterung', trendStable: 'Stabil', trendImprovingMild: 'Leichte Verbesserung', trendImprovingStrong: 'Starke Verbesserung',
-    catBelowMedian: 'Unter dem Median', catMedianP90: 'Median–P90', catAboveP90: 'Über P90 (ungewöhnlich)', catRecord: 'Historischer Rekord',
+    recordBannerIntro: 'Neue Rekorde (Tagesdaten seit 2018) seit dem', recordBannerSuffix: '(vor 7 Tagen):', trendWorseningStrong: 'Starke Verschlechterung', trendWorseningMild: 'Leichte Verschlechterung', trendStable: 'Stabil', trendImprovingMild: 'Leichte Verbesserung', trendImprovingStrong: 'Starke Verbesserung',
+    catBelowMedian: 'Unter dem Median', catMedianP90: 'Median–P90', catAboveP90: 'Über P90 (ungewöhnlich)', catRecord: 'Rekord seit 2018',
     legendVhi: ['Extrem gestresst (<10)', 'Sehr gestresst (10-20)', 'Gestresst (20-30)', 'Leicht gestresst (30-40)', 'Normal (40-50)', 'Gut (50-60)', 'Exzellent (60-100)'],
     vhiLegend: ['Extrem gestresst (<10)', 'Sehr gestresst (10-20)', 'Gestresst (20-30)', 'Leicht gestresst (30-40)', 'Normal (40-50)', 'Gut (50-60)', 'Exzellent (60-100)'],
     deficitTitlePrefix: 'Kumuliertes Gesundheitsdefizit (Σ(40−VHI)) —',
@@ -30,6 +30,15 @@ const I18N = {
     dataDate: 'Datenstand:',
     seasonEnd: 'letzter Datenstand der Saison',
     seasonEndHint: 'Vegetationsperiode April–Oktober: Die Karten werden ab April 2027 wieder aktualisiert.',
+    longtermTitle: 'Langzeitvergleich seit 1991 (Monatsbasis)',
+    longtermIntro: 'Wo steht das laufende Jahr im Vergleich zu allen Jahren seit 1991? Verglichen werden Monatsmittel des VHI; klassiert werden nur Juli bis September.',
+    longtermRankText: '{month} {year}: VHI {value} – Rang {rank} von {n} (1 = tiefster Wert seit 1991)',
+    longtermSeasonLabel: 'Ø Jul–Sep {year}',
+    longtermNoData: 'noch keine Daten',
+    longtermPartial: 'Monat unvollständig',
+    longtermHeatTitle: 'VHI-Monatsmittel seit 1991 –',
+    longtermNote: 'Datenbasis: 1991–2016 monatliche Landsat-Komposite (30 m); ab 2018 Monatsmittel der täglichen Sentinel-2-Werte (10 m); 2017 fehlt. Beide Produkte beziehen sich auf die Referenz 1991–2020. Ein Vergleich der Monatsmittel zeigt gute Übereinstimmung von Juli bis September, aber deutliche Abweichungen im Frühling und Herbst: April, Mai, Juni und Oktober sind blass dargestellt und werden nicht klassiert.',
+    longtermNoYear: '2017: keine Daten',
     overviewTitle: 'Übersicht', navOverview: 'Übersicht', navRegional: 'Regionalanalyse',
     footerSource: 'Datenquelle: swissEO VHI, © Bundesamt für Landestopografie swisstopo | Waldgefahrenregionen: © Bundesamt für Umwelt (BAFU) | Kartenhintergrund: © swisstopo | Kartografie: Leaflet',
     footerDisclaimer: 'Dieses Dashboard ist ein persönliches Werkzeug auf Basis offener Daten (OGD) — keine offizielle Publikation von swisstopo oder BAFU.', footerPublisher: 'Yannick Barton, Bundesamt für Umwelt BAFU, Abteilung Wald',
@@ -47,8 +56,8 @@ const I18N = {
     forestAll: 'Toutes forêts', forestBroadleaf: 'Feuillus', forestConifer: 'Résineux', forestMixed: 'Mixte',
     indicatorLabel: 'Indicateur :', indicatorVhi: 'VHI actuel', indicatorDeficit: 'Déficit cumulé de santé forestière (Σ(40−VHI))', indicatorExtremeDays: 'Jours en stress extrême', indicatorTrend: 'Tendance VHI (7 jours)', mapExportError: "Export de la carte impossible (probablement une restriction CORS du fond de carte).", discochTitle: 'DiscoCH — Décoloration précoce du hêtre', discochHint: "Prototype — données WSL 2026, fond de carte © swisstopo.", discochLegendTitle: 'Probabilité de décoloration', discochNote: "Résultats préliminaires du modèle DiscoCH (WSL) — pas encore validés opérationnellement.",
     extremeDaysLabel: 'Jours VHI<10', barplotTitle: 'Jours en stress extrême par année',
-    recordBannerIntro: 'Nouveaux records depuis le', recordBannerSuffix: '(il y a 7 jours) :', trendWorseningStrong: 'Forte dégradation', trendWorseningMild: 'Légère dégradation', trendStable: 'Stable', trendImprovingMild: 'Légère amélioration', trendImprovingStrong: 'Forte amélioration',
-    catBelowMedian: 'Sous la médiane', catMedianP90: 'Médiane–P90', catAboveP90: 'Au-dessus du P90 (inhabituel)', catRecord: 'Record historique',
+    recordBannerIntro: 'Nouveaux records (données journalières depuis 2018) depuis le', recordBannerSuffix: '(il y a 7 jours) :', trendWorseningStrong: 'Forte dégradation', trendWorseningMild: 'Légère dégradation', trendStable: 'Stable', trendImprovingMild: 'Légère amélioration', trendImprovingStrong: 'Forte amélioration',
+    catBelowMedian: 'Sous la médiane', catMedianP90: 'Médiane–P90', catAboveP90: 'Au-dessus du P90 (inhabituel)', catRecord: 'Record depuis 2018',
     legendVhi: ['Extrêmement stressé (<10)', 'Très stressé (10-20)', 'Stressé (20-30)', 'Légèrement stressé (30-40)', 'Normal (40-50)', 'Bon (50-60)', 'Excellent (60-100)'],
     deficitTitlePrefix: 'Déficit cumulé de santé forestière (Σ(40−VHI)) —',
     noClimData: 'Climatologie de référence indisponible.',
@@ -63,6 +72,15 @@ const I18N = {
     dataDate: 'Données au :',
     seasonEnd: 'dernières données de la saison',
     seasonEndHint: 'Période de végétation d\'avril à octobre : les cartes seront de nouveau mises à jour à partir d\'avril 2027.',
+    longtermTitle: 'Comparaison long terme depuis 1991 (base mensuelle)',
+    longtermIntro: 'Où se situe l\'année en cours par rapport à toutes les années depuis 1991 ? On compare les moyennes mensuelles du VHI ; seuls les mois de juillet à septembre sont classés.',
+    longtermRankText: '{month} {year} : VHI {value} – rang {rank} sur {n} (1 = valeur la plus basse depuis 1991)',
+    longtermSeasonLabel: 'Moy. juil.–sept. {year}',
+    longtermNoData: 'pas encore de données',
+    longtermPartial: 'mois incomplet',
+    longtermHeatTitle: 'Moyennes mensuelles du VHI depuis 1991 –',
+    longtermNote: 'Base de données : 1991–2016 composites mensuels Landsat (30 m) ; dès 2018 moyennes mensuelles des valeurs quotidiennes Sentinel-2 (10 m) ; 2017 manque. Les deux produits se réfèrent à la période de référence 1991–2020. La comparaison des moyennes mensuelles montre une bonne cohérence de juillet à septembre, mais des écarts nets au printemps et en automne : avril, mai, juin et octobre sont affichés plus pâles et ne sont pas classés.',
+    longtermNoYear: '2017 : pas de données',
     overviewTitle: "Vue d'ensemble", navOverview: "Vue d'ensemble", navRegional: 'Analyse régionale',
     footerSource: 'Source des données : swissEO VHI, © Office fédéral de topographie swisstopo | Régions de danger forêt : © Office fédéral de l\'environnement (OFEV) | Fond de carte : © swisstopo | Cartographie : Leaflet',
     footerDisclaimer: 'Ce dashboard est un outil personnel utilisant des données ouvertes (OGD) — il ne constitue pas une publication officielle de swisstopo ou de l\'OFEV.', footerPublisher: 'Yannick Barton, Office fédéral de l\'environnement OFEV, Division Forêt',
@@ -80,8 +98,8 @@ const I18N = {
     forestAll: 'Tutti i boschi', forestBroadleaf: 'Latifoglie', forestConifer: 'Conifere', forestMixed: 'Misto',
     indicatorLabel: 'Indicatore:', indicatorVhi: 'VHI attuale', indicatorDeficit: 'Deficit cumulato di salute forestale (Σ(40−VHI))', indicatorExtremeDays: 'Giorni in stress estremo', indicatorTrend: 'Tendenza VHI (7 giorni)', mapExportError: 'Esportazione mappa non riuscita (probabile restrizione CORS dello sfondo).', discochTitle: 'DiscoCH — Scolorimento precoce del faggio', discochHint: 'Prototipo — dati WSL 2026, sfondo mappa © swisstopo.', discochLegendTitle: 'Probabilita di scolorimento', discochNote: 'Risultati preliminari del modello DiscoCH (WSL) — non ancora validati operativamente.',
     extremeDaysLabel: 'Giorni VHI<10', barplotTitle: 'Giorni in stress estremo per anno',
-    recordBannerIntro: 'Nuovi record dal', recordBannerSuffix: '(7 giorni fa):', trendWorseningStrong: 'Forte peggioramento', trendWorseningMild: 'Lieve peggioramento', trendStable: 'Stabile', trendImprovingMild: 'Lieve miglioramento', trendImprovingStrong: 'Forte miglioramento',
-    catBelowMedian: 'Sotto la mediana', catMedianP90: 'Mediana–P90', catAboveP90: 'Sopra il P90 (insolito)', catRecord: 'Record storico',
+    recordBannerIntro: 'Nuovi record (dati giornalieri dal 2018) dal', recordBannerSuffix: '(7 giorni fa):', trendWorseningStrong: 'Forte peggioramento', trendWorseningMild: 'Lieve peggioramento', trendStable: 'Stabile', trendImprovingMild: 'Lieve miglioramento', trendImprovingStrong: 'Forte miglioramento',
+    catBelowMedian: 'Sotto la mediana', catMedianP90: 'Mediana–P90', catAboveP90: 'Sopra il P90 (insolito)', catRecord: 'Record dal 2018',
     legendVhi: ['Estremamente stressato (<10)', 'Molto stressato (10-20)', 'Stressato (20-30)', 'Leggermente stressato (30-40)', 'Normale (40-50)', 'Buono (50-60)', 'Eccellente (60-100)'],
     deficitTitlePrefix: 'Deficit cumulato di salute forestale (Σ(40−VHI)) —',
     noClimData: 'Climatologia di riferimento non disponibile.',
@@ -96,6 +114,15 @@ const I18N = {
     dataDate: 'Dati aggiornati al:',
     seasonEnd: 'ultimi dati della stagione',
     seasonEndHint: 'Periodo vegetativo da aprile a ottobre: le mappe saranno aggiornate di nuovo a partire da aprile 2027.',
+    longtermTitle: 'Confronto a lungo termine dal 1991 (base mensile)',
+    longtermIntro: 'Dove si colloca l\'anno in corso rispetto a tutti gli anni dal 1991? Si confrontano le medie mensili del VHI; sono classificati solo i mesi da luglio a settembre.',
+    longtermRankText: '{month} {year}: VHI {value} – posizione {rank} su {n} (1 = valore più basso dal 1991)',
+    longtermSeasonLabel: 'Media lug.–sett. {year}',
+    longtermNoData: 'ancora nessun dato',
+    longtermPartial: 'mese incompleto',
+    longtermHeatTitle: 'Medie mensili del VHI dal 1991 –',
+    longtermNote: 'Base dati: 1991–2016 composite mensili Landsat (30 m); dal 2018 medie mensili dei valori giornalieri Sentinel-2 (10 m); manca il 2017. Entrambi i prodotti si riferiscono al periodo di riferimento 1991–2020. Il confronto delle medie mensili mostra una buona coerenza da luglio a settembre, ma differenze nette in primavera e in autunno: aprile, maggio, giugno e ottobre sono mostrati più chiari e non sono classificati.',
+    longtermNoYear: '2017: nessun dato',
     overviewTitle: 'Panoramica', navOverview: 'Panoramica', navRegional: 'Analisi regionale',
     footerSource: 'Fonte dei dati: swissEO VHI, © Ufficio federale di topografia swisstopo | Regioni di pericolo forestale: © Ufficio federale dell\'ambiente (UFAM) | Sfondo mappa: © swisstopo | Cartografia: Leaflet',
     footerDisclaimer: 'Questa dashboard è uno strumento personale basato su dati aperti (OGD) — non è una pubblicazione ufficiale di swisstopo o dell\'UFAM.', footerPublisher: 'Yannick Barton, Ufficio federale dell\'ambiente UFAM, Divisione Foreste',
@@ -113,8 +140,8 @@ const I18N = {
     forestAll: 'All forests', forestBroadleaf: 'Broadleaf', forestConifer: 'Conifer', forestMixed: 'Mixed',
     indicatorLabel: 'Indicator:', indicatorVhi: 'Current VHI', indicatorDeficit: 'Cumulative forest health deficit (Σ(40−VHI))', indicatorExtremeDays: 'Days in extreme stress', indicatorTrend: 'Trend VHI (7 days)', mapExportError: 'Map export failed (likely a CORS restriction on the basemap).', discochTitle: 'DiscoCH — Early Beech Discoloration', discochHint: 'Prototype — WSL data 2026, basemap © swisstopo.', discochLegendTitle: 'Discoloration probability', discochNote: 'Preliminary DiscoCH model results (WSL) — not yet operationally validated.',
     extremeDaysLabel: 'Days VHI<10', barplotTitle: 'Days in extreme stress per year',
-    recordBannerIntro: 'New records since', recordBannerSuffix: '(7 days ago):', trendWorseningStrong: 'Strong worsening', trendWorseningMild: 'Mild worsening', trendStable: 'Stable', trendImprovingMild: 'Mild improvement', trendImprovingStrong: 'Strong improvement',
-    catBelowMedian: 'Below median', catMedianP90: 'Median–P90', catAboveP90: 'Above P90 (unusual)', catRecord: 'Historical record',
+    recordBannerIntro: 'New records (daily data since 2018) since', recordBannerSuffix: '(7 days ago):', trendWorseningStrong: 'Strong worsening', trendWorseningMild: 'Mild worsening', trendStable: 'Stable', trendImprovingMild: 'Mild improvement', trendImprovingStrong: 'Strong improvement',
+    catBelowMedian: 'Below median', catMedianP90: 'Median–P90', catAboveP90: 'Above P90 (unusual)', catRecord: 'Record since 2018',
     legendVhi: ['Extremely stressed (<10)', 'Very stressed (10-20)', 'Stressed (20-30)', 'Slightly stressed (30-40)', 'Normal (40-50)', 'Good (50-60)', 'Excellent (60-100)'],
     deficitTitlePrefix: 'Cumulative forest health deficit (Σ(40−VHI)) —',
     noClimData: 'Reference climatology unavailable.',
@@ -129,6 +156,15 @@ const I18N = {
     dataDate: 'Data as of:',
     seasonEnd: 'last data of the season',
     seasonEndHint: 'Vegetation period April to October: the maps will be updated again from April 2027.',
+    longtermTitle: 'Long-term comparison since 1991 (monthly basis)',
+    longtermIntro: 'Where does the current year stand compared with all years since 1991? Monthly mean VHI values are compared; only July to September are ranked.',
+    longtermRankText: '{month} {year}: VHI {value} – rank {rank} of {n} (1 = lowest value since 1991)',
+    longtermSeasonLabel: 'Mean Jul–Sep {year}',
+    longtermNoData: 'no data yet',
+    longtermPartial: 'incomplete month',
+    longtermHeatTitle: 'Monthly mean VHI since 1991 –',
+    longtermNote: 'Data basis: 1991–2016 monthly Landsat composites (30 m); from 2018 monthly means of the daily Sentinel-2 values (10 m); 2017 is missing. Both products refer to the 1991–2020 reference period. Comparing monthly means shows good agreement from July to September but clear differences in spring and autumn: April, May, June and October are shown paler and are not ranked.',
+    longtermNoYear: '2017: no data',
     overviewTitle: 'Overview', navOverview: 'Overview', navRegional: 'Regional analysis',
     footerSource: 'Data source: swissEO VHI, © Federal Office of Topography swisstopo | Forest hazard regions: © Federal Office for the Environment (FOEN) | Basemap: © swisstopo | Mapping: Leaflet',
     footerDisclaimer: 'This dashboard is a personal tool built on open data (OGD) — it is not an official publication of swisstopo or FOEN.', footerPublisher: 'Yannick Barton, Federal Office for the Environment FOEN, Forest Division',
@@ -164,6 +200,7 @@ const DASHBOARD_VERSION = 'V2';
 let selectedMapForestType = 'global'; // 'global' | 'feuillus' | 'resineux'
 
 let timeseriesData = {};
+let longtermData = null; // serie mensuelle 1991-aujourd'hui (vhi_monthly_longterm.json), optionnelle
 let stratifiedTimeseriesData = {}; // { regionId: { feuillus: {climatology, years}, resineux: {...} } }
 let regionsGeoJSON = null;
 
@@ -276,6 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateDateBadge();
     updateRecordBanner();
     updateExtremeDaysBarplot();
+    updateLongtermSection();
   });
 });
 
@@ -333,6 +371,10 @@ async function initDashboard() {
     if (!tsResp.ok) throw new Error(`${t('loadError')} (${tsResp.status})`);
     timeseriesData = await tsResp.json();
     stratifiedTimeseriesData = stratTsResp.ok ? await stratTsResp.json() : {};
+    try {
+      const ltResp = await fetch('data/processed/vhi_monthly_longterm.json');
+      if (ltResp.ok) longtermData = await ltResp.json();
+    } catch (e) { longtermData = null; } // section optionnelle : ne bloque jamais le reste
 
     if (geoResp.ok) {
       regionsGeoJSON = await geoResp.json();
@@ -383,6 +425,7 @@ async function initDashboard() {
       restyleAllMaps();
       updateDeficitChart();
       updateExtremeDaysBarplot();
+      updateLongtermSection();
     }
     updateRecordBanner();
 
@@ -1198,6 +1241,116 @@ function selectRegion(regionId) {
   restyleAllMaps();
   updateDeficitChart();
   updateExtremeDaysBarplot();
+  updateLongtermSection();
+}
+
+
+// ---------------------------------------------------------------------------
+// Comparaison long terme depuis 1991 (base mensuelle) : rang de l'annee en
+// cours + carte thermique annee x mois pour la region selectionnee.
+// Deux produits differents (Landsat 30 m mensuel avant 2017, Sentinel-2 10 m
+// quotidien ensuite) : seuls les mois "classes" (meta.ranked_months) sont
+// comparables, les autres sont affiches pales (voir build_monthly_longterm_json.py).
+// ---------------------------------------------------------------------------
+const VHI_STEP_COLORSCALE = [
+  [0, '#7b241c'], [0.1, '#7b241c'], [0.1, '#cb4335'], [0.2, '#cb4335'],
+  [0.2, '#e67e22'], [0.3, '#e67e22'], [0.3, '#f4d03f'], [0.4, '#f4d03f'],
+  [0.4, '#d4efdf'], [0.5, '#d4efdf'], [0.5, '#58d68d'], [0.6, '#58d68d'],
+  [0.6, '#229954'], [1, '#229954'],
+];
+
+function longtermRank(values, idx) {
+  // rang 1 = valeur la plus basse ; null si pas de valeur courante
+  const cur = values[idx];
+  if (cur === null || cur === undefined) return null;
+  const valid = values.filter(v => v !== null && v !== undefined);
+  return { value: cur, rank: 1 + valid.filter(v => v < cur).length, n: valid.length };
+}
+
+function updateLongtermSection() {
+  const section = document.getElementById('longterm-section');
+  if (!section) return;
+  const regionData = longtermData?.regions?.[selectedRegionId];
+  if (!regionData || typeof Plotly === 'undefined') { section.style.display = 'none'; return; }
+  section.style.display = '';
+
+  const meta = longtermData.meta;
+  const years = meta.years;
+  const ranked = meta.ranked_months;
+  const months = meta.season_months;
+  const monthAbbr = t('monthAbbr');
+
+  const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+  set('longterm-title', t('longtermTitle'));
+  set('longterm-intro', t('longtermIntro'));
+  set('longterm-note', t('longtermNote'));
+
+  // Annee courante = derniere annee ayant au moins un mois classe renseigne
+  let curIdx = years.length - 1;
+  while (curIdx > 0 && ranked.every(m => regionData[String(m)][curIdx] === null)) curIdx--;
+  const curYear = years[curIdx];
+
+  const cards = [];
+  ranked.forEach(m => {
+    const r = longtermRank(regionData[String(m)], curIdx);
+    const partial = meta.partial.some(p => p[0] === curYear && p[1] === m);
+    cards.push({ label: `${monthAbbr[m - 1]} ${curYear}`, r, partial });
+  });
+  // Moyenne juillet-septembre (annees ou les trois mois sont disponibles)
+  const seasonVals = years.map((_, i) => {
+    const vals = ranked.map(m => regionData[String(m)][i]);
+    return vals.every(v => v !== null) ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
+  });
+  cards.push({ label: t('longtermSeasonLabel').replace('{year}', curYear), r: longtermRank(seasonVals, curIdx), partial: false });
+
+  const ranksEl = document.getElementById('longterm-ranks');
+  if (ranksEl) {
+    ranksEl.innerHTML = '';
+    cards.forEach(c => {
+      const div = document.createElement('div');
+      div.className = 'longterm-card';
+      if (!c.r) {
+        div.style.borderLeftColor = '#cccccc';
+        div.textContent = `${c.label}: ${t('longtermNoData')}`;
+      } else {
+        div.style.borderLeftColor = getColorForVHI(c.r.value);
+        const txt = t('longtermRankText')
+          .replace('{month} {year}', c.label).replace('{month}', c.label).replace('{year}', '')
+          .replace('{value}', c.r.value.toFixed(1))
+          .replace('{rank}', c.r.rank).replace('{n}', c.r.n);
+        div.textContent = txt + (c.partial ? ` (${t('longtermPartial')})` : '');
+      }
+      ranksEl.appendChild(div);
+    });
+  }
+
+  // Carte thermique annee (y) x mois (x) : mois classes en couleur pleine,
+  // autres mois pales (meme echelle, deuxieme trace a opacite reduite)
+  const zFor = (include) => years.map((_, i) =>
+    months.map(m => (include(m) ? regionData[String(m)][i] : null)));
+  const xLabels = months.map(m => monthAbbr[m - 1]);
+  const hover = '%{y}, %{x}<br>VHI %{z:.1f}<extra></extra>';
+  const traces = [
+    { type: 'heatmap', x: xLabels, y: years, z: zFor(m => ranked.includes(m)),
+      zmin: 0, zmax: 100, colorscale: VHI_STEP_COLORSCALE, hoverongaps: false, hovertemplate: hover,
+      xgap: 1, ygap: 1,
+      colorbar: { title: { text: 'VHI' }, thickness: 12, len: 0.6, tickvals: [0, 10, 20, 30, 40, 50, 60, 100] } },
+    { type: 'heatmap', x: xLabels, y: years, z: zFor(m => !ranked.includes(m)),
+      zmin: 0, zmax: 100, colorscale: VHI_STEP_COLORSCALE, showscale: false, opacity: 0.4,
+      hoverongaps: false, hovertemplate: hover, xgap: 1, ygap: 1 },
+  ];
+  const layout = {
+    title: { text: `${t('longtermHeatTitle')} ${regionName(selectedRegionId)}`, font: { size: 16 } },
+    height: 620,
+    margin: { l: 50, r: 20, t: 50, b: 40 },
+    xaxis: { side: 'top', fixedrange: true },
+    yaxis: { dtick: 2, fixedrange: true },
+    annotations: [{ xref: 'paper', x: 0.5, yref: 'y', y: 2017, text: t('longtermNoYear'),
+      showarrow: false, font: { size: 10, color: '#888' } }],
+    hoverlabel: { bgcolor: '#f5f5f5', bordercolor: '#333333', font: { color: '#333333' } },
+  };
+  Plotly.react('longterm-heatmap', traces, layout, { responsive: true });
+  requestAnimationFrame(() => Plotly.Plots.resize('longterm-heatmap'));
 }
 
 // Barplot : nombre de jours en stress extreme, une barre par annee,

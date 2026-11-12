@@ -1496,3 +1496,35 @@ html[data-theme="dark"] .js-plotly-plot .modebar { background: transparent !impo
   .fusion-row-label { flex-basis: 44px; }
   .fusion-axis, .fusion-diff-legend { margin-left: 52px; }
 }
+
+/* Comparaison long terme depuis 1991 (base mensuelle) */
+.longterm-section {
+  margin-top: 28px;
+  padding-top: 8px;
+  border-top: 1px solid #e3e3e3;
+}
+.longterm-section h3 {
+  font-size: 17px;
+  margin: 12px 0 4px;
+}
+.longterm-ranks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+.longterm-card {
+  border-left: 6px solid #cccccc;
+  background: #fafafa;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+html[data-theme="dark"] .longterm-card {
+  background: #2a2a2a;
+  color: #dddddd;
+}
+html[data-theme="dark"] .longterm-section {
+  border-top-color: #444444;
+}
