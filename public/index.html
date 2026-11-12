@@ -88,7 +88,7 @@
         fwiDataDate: 'Lauf vom:',
         catDrought: 'Trockenheit', catFire: 'Waldbrand',
         discochTagline: 'Frühzeitige Buchenverbräunung',
-        dataDate: 'Datenstand:', dateUnavailable: 'Datum nicht verfügbar', loading: 'Wird geladen...',
+        dataDate: 'Datenstand:', seasonEnd: 'letzter Datenstand der Saison', seasonEndHint: 'Vegetationsperiode April–Oktober: Die Karten werden ab April 2027 wieder aktualisiert.', dateUnavailable: 'Datum nicht verfügbar', loading: 'Wird geladen...',
       },
       fr: {
         title: 'État actuel des forêts',
@@ -99,7 +99,7 @@
         fwiDataDate: 'Run du :',
         catDrought: 'Sécheresse', catFire: 'Incendie de forêt',
         discochTagline: 'Décoloration précoce du hêtre',
-        dataDate: 'Données au :', dateUnavailable: 'Date indisponible', loading: 'Chargement...',
+        dataDate: 'Données au :', seasonEnd: 'dernières données de la saison', seasonEndHint: 'Période de végétation d\'avril à octobre : les cartes seront de nouveau mises à jour à partir d\'avril 2027.', dateUnavailable: 'Date indisponible', loading: 'Chargement...',
       },
       it: {
         title: 'Stato attuale dei boschi',
@@ -110,7 +110,7 @@
         fwiDataDate: 'Run del:',
         catDrought: 'Siccità', catFire: 'Incendi',
         discochTagline: 'Scolorimento precoce del faggio',
-        dataDate: 'Dati aggiornati al:', dateUnavailable: 'Data non disponibile', loading: 'Caricamento...',
+        dataDate: 'Dati aggiornati al:', seasonEnd: 'ultimi dati della stagione', seasonEndHint: 'Periodo vegetativo da aprile a ottobre: le mappe saranno aggiornate di nuovo a partire da aprile 2027.', dateUnavailable: 'Data non disponibile', loading: 'Caricamento...',
       },
       en: {
         title: 'Current Forest Status',
@@ -121,7 +121,7 @@
         fwiDataDate: 'Run from:',
         catDrought: 'Drought', catFire: 'Fire',
         discochTagline: 'Early beech discoloration',
-        dataDate: 'Data as of:', dateUnavailable: 'Date unavailable', loading: 'Loading...',
+        dataDate: 'Data as of:', seasonEnd: 'last data of the season', seasonEndHint: 'Vegetation period April to October: the maps will be updated again from April 2027.', dateUnavailable: 'Date unavailable', loading: 'Loading...',
       },
     };
 
@@ -139,6 +139,27 @@
       return `${t.dataDate} ${d}.${m}.${y}`;
     }
 
+    // Le pipeline VHI ne calcule que la periode de vegetation (avril a octobre).
+    function isOutsideVegetationSeason() {
+      const month = new Date().getMonth() + 1;
+      return month < 4 || month > 10;
+    }
+
+    function setVhiBadge() {
+      const t = LANDING_I18N[currentLang];
+      const el = document.getElementById('landing-vhi-date');
+      if (!vhiLatestDate) { el.textContent = t.loading; return; }
+      let text = formatDateBadge(vhiLatestDate);
+      el.title = '';
+      el.classList.remove('season-end');
+      if (isOutsideVegetationSeason()) {
+        text += ` · ${t.seasonEnd}`;
+        el.title = t.seasonEndHint;
+        el.classList.add('season-end');
+      }
+      el.textContent = text;
+    }
+
     function applyLandingLang() {
       const t = LANDING_I18N[currentLang];
       const langSelect = document.getElementById('lang-select');
@@ -148,7 +169,7 @@
       document.getElementById('landing-cat-fire').textContent = t.catFire;
       document.getElementById('landing-vhi-name').textContent = t.vhiName;
       document.getElementById('landing-vhi-tagline').textContent = t.vhiTagline;
-      document.getElementById('landing-vhi-date').textContent = vhiLatestDate ? formatDateBadge(vhiLatestDate) : t.loading;
+      setVhiBadge();
       document.getElementById('landing-waldbrand-name').textContent = t.waldbrandName;
       document.getElementById('landing-waldbrand-tagline').textContent = t.waldbrandTagline;
       document.getElementById('landing-waldbrand-date').textContent = waldbrandLatestDate ? formatDateBadge(waldbrandLatestDate) : t.loading;

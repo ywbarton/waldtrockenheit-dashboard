@@ -273,6 +273,14 @@ h1 {
   white-space: nowrap;
 }
 
+.map-date-badge-header.season-end {
+  white-space: normal;
+  color: #8a5a00;
+  background: #fdf3dc;
+  border-color: #e6c27a;
+  cursor: help;
+}
+
 .beta-badge {
   font-size: 11px;
   font-weight: 700;

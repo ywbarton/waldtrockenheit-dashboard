@@ -28,6 +28,8 @@ const I18N = {
     unreliableData: 'unzuverlässige Daten',
     coverage: 'Abdeckung', daysLabel: 'Tage', pixelsLabel: 'Pixel', legendAbove: 'Über dem Median', legendBelow: 'Unter dem Median',
     dataDate: 'Datenstand:',
+    seasonEnd: 'letzter Datenstand der Saison',
+    seasonEndHint: 'Vegetationsperiode April–Oktober: Die Karten werden ab April 2027 wieder aktualisiert.',
     overviewTitle: 'Übersicht', navOverview: 'Übersicht', navRegional: 'Regionalanalyse',
     footerSource: 'Datenquelle: swissEO VHI, © Bundesamt für Landestopografie swisstopo | Waldgefahrenregionen: © Bundesamt für Umwelt (BAFU) | Kartenhintergrund: © swisstopo | Kartografie: Leaflet',
     footerDisclaimer: 'Dieses Dashboard ist ein persönliches Werkzeug auf Basis offener Daten (OGD) — keine offizielle Publikation von swisstopo oder BAFU.', footerPublisher: 'Yannick Barton, Bundesamt für Umwelt BAFU, Abteilung Wald',
@@ -59,6 +61,8 @@ const I18N = {
     unreliableData: 'donnée peu fiable',
     coverage: 'couverture', daysLabel: 'jours', pixelsLabel: 'pixels', legendAbove: 'Au-dessus de la médiane', legendBelow: 'Sous la médiane',
     dataDate: 'Données au :',
+    seasonEnd: 'dernières données de la saison',
+    seasonEndHint: 'Période de végétation d\'avril à octobre : les cartes seront de nouveau mises à jour à partir d\'avril 2027.',
     overviewTitle: "Vue d'ensemble", navOverview: "Vue d'ensemble", navRegional: 'Analyse régionale',
     footerSource: 'Source des données : swissEO VHI, © Office fédéral de topographie swisstopo | Régions de danger forêt : © Office fédéral de l\'environnement (OFEV) | Fond de carte : © swisstopo | Cartographie : Leaflet',
     footerDisclaimer: 'Ce dashboard est un outil personnel utilisant des données ouvertes (OGD) — il ne constitue pas une publication officielle de swisstopo ou de l\'OFEV.', footerPublisher: 'Yannick Barton, Office fédéral de l\'environnement OFEV, Division Forêt',
@@ -90,6 +94,8 @@ const I18N = {
     unreliableData: 'dato poco affidabile',
     coverage: 'copertura', daysLabel: 'giorni', pixelsLabel: 'pixel', legendAbove: 'Sopra la mediana', legendBelow: 'Sotto la mediana',
     dataDate: 'Dati aggiornati al:',
+    seasonEnd: 'ultimi dati della stagione',
+    seasonEndHint: 'Periodo vegetativo da aprile a ottobre: le mappe saranno aggiornate di nuovo a partire da aprile 2027.',
     overviewTitle: 'Panoramica', navOverview: 'Panoramica', navRegional: 'Analisi regionale',
     footerSource: 'Fonte dei dati: swissEO VHI, © Ufficio federale di topografia swisstopo | Regioni di pericolo forestale: © Ufficio federale dell\'ambiente (UFAM) | Sfondo mappa: © swisstopo | Cartografia: Leaflet',
     footerDisclaimer: 'Questa dashboard è uno strumento personale basato su dati aperti (OGD) — non è una pubblicazione ufficiale di swisstopo o dell\'UFAM.', footerPublisher: 'Yannick Barton, Ufficio federale dell\'ambiente UFAM, Divisione Foreste',
@@ -121,6 +127,8 @@ const I18N = {
     unreliableData: 'unreliable data',
     coverage: 'coverage', daysLabel: 'days', pixelsLabel: 'pixels', legendAbove: 'Above median', legendBelow: 'Below median',
     dataDate: 'Data as of:',
+    seasonEnd: 'last data of the season',
+    seasonEndHint: 'Vegetation period April to October: the maps will be updated again from April 2027.',
     overviewTitle: 'Overview', navOverview: 'Overview', navRegional: 'Regional analysis',
     footerSource: 'Data source: swissEO VHI, © Federal Office of Topography swisstopo | Forest hazard regions: © Federal Office for the Environment (FOEN) | Basemap: © swisstopo | Mapping: Leaflet',
     footerDisclaimer: 'This dashboard is a personal tool built on open data (OGD) — it is not an official publication of swisstopo or FOEN.', footerPublisher: 'Yannick Barton, Federal Office for the Environment FOEN, Forest Division',
@@ -1059,7 +1067,24 @@ function updateDateBadge() {
   const latest = getLatestDataDate();
   if (!latest) { badge.textContent = ''; return; }
   const [y, m, d] = latest.split('-');
-  badge.textContent = `${t('dataDate')} ${d}.${m}.${y}`;
+  let text = `${t('dataDate')} ${d}.${m}.${y}`;
+  badge.title = '';
+  // Hors saison de vegetation (novembre a mars) : pas de nouvelle donnee VHI
+  // avant avril -- on l'indique clairement dans la pastille.
+  if (isOutsideVegetationSeason()) {
+    text += ` · ${t('seasonEnd')}`;
+    badge.title = t('seasonEndHint');
+    badge.classList.add('season-end');
+  } else {
+    badge.classList.remove('season-end');
+  }
+  badge.textContent = text;
+}
+
+// Le pipeline VHI ne calcule que la periode de vegetation (avril a octobre).
+function isOutsideVegetationSeason() {
+  const month = new Date().getMonth() + 1;
+  return month < 4 || month > 10;
 }
 
 function getLegendClasses(indicatorType) {
