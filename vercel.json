@@ -1,6 +1,20 @@
 {
   "rewrites": [
-    { "source": "/harmonisation.html", "destination": "/api/harmonisation" },
-    { "source": "/harmonisation", "destination": "/api/harmonisation" }
+    {
+      "source": "/harmonisation.html",
+      "destination": "/api/harmonisation"
+    },
+    {
+      "source": "/harmonisation",
+      "destination": "/api/harmonisation"
+    },
+    {
+      "source": "/waldbrand.html",
+      "destination": "/api/waldbrand"
+    },
+    {
+      "source": "/waldbrand",
+      "destination": "/api/waldbrand"
+    }
   ]
 }
