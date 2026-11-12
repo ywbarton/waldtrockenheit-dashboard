@@ -1,6 +1,6 @@
 {
   "meta": {
-    "data_as_of": "2026-11-11",
+    "data_as_of": "2026-11-12",
     "n_cantons_analyzed": 10,
     "high_level_min": 3
   },
@@ -9,7 +9,7 @@
       "n_regions": 48,
       "all_levels": {
         "n_active_days": 134,
-        "active_days_pct_of_weekdays": 11.1,
+        "active_days_pct_of_weekdays": 11.0,
         "concordance_pct": 47.8,
         "n_clusters_proposed": 2
       },
@@ -84,7 +84,7 @@
       "n_regions": 6,
       "all_levels": {
         "n_active_days": 77,
-        "active_days_pct_of_weekdays": 6.4,
+        "active_days_pct_of_weekdays": 6.3,
         "concordance_pct": 87.0,
         "n_clusters_proposed": 1
       },
@@ -1824,7 +1824,7 @@
         }
       ],
       "all_levels": {
-        "n_active_days": 1696,
+        "n_active_days": 1697,
         "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 99.9,
         "n_clusters_proposed": 1,
@@ -1859,7 +1859,7 @@
           ],
           "counts": [
             [
-              1192,
+              1193,
               0,
               0,
               0,
@@ -1973,7 +1973,7 @@
       },
       "change_all_levels": {
         "n_active_days": 60,
-        "active_days_pct_of_weekdays": 5.0,
+        "active_days_pct_of_weekdays": 4.9,
         "concordance_pct": 96.7,
         "n_clusters_proposed": 1,
         "within1_pct": 100.0,
@@ -3816,7 +3816,8 @@
           "2026-11-08",
           "2026-11-09",
           "2026-11-10",
-          "2026-11-11"
+          "2026-11-11",
+          "2026-11-12"
         ],
         "changed": [
           0,
@@ -5496,6 +5497,7 @@
           0,
           0,
           1,
+          0,
           0,
           0,
           0,
@@ -7213,6 +7215,7 @@
             1,
             1,
             1,
+            1,
             1
           ],
           "500": [
@@ -8911,12 +8914,13 @@
             1,
             1,
             1,
+            1,
             1
           ]
         }
       },
       "union_control": {
-        "n_days": 1696,
+        "n_days": 1697,
         "concordance_pct": 99.9
       }
     }
