@@ -1528,3 +1528,7 @@ html[data-theme="dark"] .longterm-card {
 html[data-theme="dark"] .longterm-section {
   border-top-color: #444444;
 }
+
+/* Le bloc long terme est enfant flex/bloc d'un conteneur Plotly : sans largeur explicite le heatmap se dimensionne sur son contenu et deborde */
+.longterm-section { min-width: 0; max-width: 100%; overflow-x: hidden; }
+#longterm-heatmap { width: 100%; min-width: 0; }

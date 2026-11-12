@@ -41,10 +41,10 @@ const I18N = {
     longtermNoYear: '2017: keine Daten',
     ltMapsTitle: 'Rang des VHI seit 1991 nach Region',
     ltMapsIntro: 'Rang der aktuellen Jahreswerte pro Region (1 = tiefster Wert seit 1991). Nur Juli–September sind über beide Produkte vergleichbar.',
-    ltRank1: 'Rang 1 (Minimum)',
-    ltRank3: 'Rang 2–3',
-    ltRank5: 'Rang 4–5',
-    ltRank10: 'Rang 6–10',
+    ltRank1: 'Rang 1',
+    ltRank2: 'Rang 2',
+    ltRank3: 'Rang 3',
+    ltRank10: 'Rang 4–10',
     ltRankMore: 'Rang > 10',
     ltRankNone: 'Keine Daten',
     overviewTitle: 'Übersicht', navOverview: 'Übersicht', navRegional: 'Regionalanalyse',
@@ -91,10 +91,10 @@ const I18N = {
     longtermNoYear: '2017 : pas de données',
     ltMapsTitle: 'Rang du VHI depuis 1991 par région',
     ltMapsIntro: 'Rang de l\'année en cours dans chaque région (1 = valeur la plus basse depuis 1991). Seuls juillet–septembre sont comparables entre les deux produits.',
-    ltRank1: 'Rang 1 (minimum)',
-    ltRank3: 'Rang 2–3',
-    ltRank5: 'Rang 4–5',
-    ltRank10: 'Rang 6–10',
+    ltRank1: 'Rang 1',
+    ltRank2: 'Rang 2',
+    ltRank3: 'Rang 3',
+    ltRank10: 'Rang 4–10',
     ltRankMore: 'Rang > 10',
     ltRankNone: 'Pas de données',
     overviewTitle: "Vue d'ensemble", navOverview: "Vue d'ensemble", navRegional: 'Analyse régionale',
@@ -141,10 +141,10 @@ const I18N = {
     longtermNoYear: '2017: nessun dato',
     ltMapsTitle: 'Posizione del VHI dal 1991 per regione',
     ltMapsIntro: 'Posizione dell\'anno in corso in ogni regione (1 = valore più basso dal 1991). Solo luglio–settembre sono confrontabili tra i due prodotti.',
-    ltRank1: 'Posizione 1 (minimo)',
-    ltRank3: 'Posizione 2–3',
-    ltRank5: 'Posizione 4–5',
-    ltRank10: 'Posizione 6–10',
+    ltRank1: 'Posizione 1',
+    ltRank2: 'Posizione 2',
+    ltRank3: 'Posizione 3',
+    ltRank10: 'Posizione 4–10',
     ltRankMore: 'Posizione > 10',
     ltRankNone: 'Nessun dato',
     overviewTitle: 'Panoramica', navOverview: 'Panoramica', navRegional: 'Analisi regionale',
@@ -191,10 +191,10 @@ const I18N = {
     longtermNoYear: '2017: no data',
     ltMapsTitle: 'VHI rank since 1991 by region',
     ltMapsIntro: 'Rank of the current year in each region (1 = lowest value since 1991). Only July–September are comparable across the two products.',
-    ltRank1: 'Rank 1 (minimum)',
-    ltRank3: 'Rank 2–3',
-    ltRank5: 'Rank 4–5',
-    ltRank10: 'Rank 6–10',
+    ltRank1: 'Rank 1',
+    ltRank2: 'Rank 2',
+    ltRank3: 'Rank 3',
+    ltRank10: 'Rank 4–10',
     ltRankMore: 'Rank > 10',
     ltRankNone: 'No data',
     overviewTitle: 'Overview', navOverview: 'Overview', navRegional: 'Regional analysis',
@@ -1313,8 +1313,8 @@ const LT_MAPS = [
 ];
 const LT_RANK_BINS = [
   { max: 1, color: '#7b241c', label: 'ltRank1' },
-  { max: 3, color: '#cb4335', label: 'ltRank3' },
-  { max: 5, color: '#e67e22', label: 'ltRank5' },
+  { max: 2, color: '#cb4335', label: 'ltRank2' },
+  { max: 3, color: '#e67e22', label: 'ltRank3' },
   { max: 10, color: '#f4d03f', label: 'ltRank10' },
   { max: Infinity, color: '#a9dfbf', label: 'ltRankMore' },
 ];
@@ -1592,7 +1592,8 @@ function updateDeficitChart() {
     if (chartDiv) chartDiv.innerHTML = `<p style="padding:20px;color:#888;">${t('noClimData')}</p>`;
     return;
   }
-  if (chartDiv) chartDiv.innerHTML = '';
+  // purge d'abord : vider innerHTML seul laisse l'etat interne de Plotly, et Plotly.react ne redessine alors rien
+  if (chartDiv) { try { Plotly.purge(chartDiv); } catch (e) { /* pas encore de graphique */ } chartDiv.innerHTML = ''; }
 
   const rName = regionName(selectedRegionId);
   const clim = regionEntry.climatology;
