@@ -638,7 +638,11 @@
           // individuellement pour CHAQUE jour inclus (pas suppose a partir
           // de sa simple position dans le tableau), pour rester correct
           // meme si un jour intermediaire a ete saute.
-          const dayOffset = Math.round((new Date(dayStr) - new Date(todayDateStr)) / 86400000);
+          // included_days = date de FIN de fenetre : la fenetre du jour D couvre
+          // midi LST de D-1 -> midi LST de D (cf. compute_kenda_hourly_fwi.py), donc
+          // elle DEBUTE un jour avant D, comme les fenetres de prevision (etiquetees
+          // par leur debut). Sans ce -1, KENDA etait decale de +24 h.
+          const dayOffset = Math.round((new Date(dayStr) - new Date(todayDateStr)) / 86400000) - 1;
           for (let h = 0; h < 24 && kendaXLabels.length < kendaSeries.length; h++) {
             kendaXLabels.push(formatMultiDayHourLabel(dayOffset, h));
           }
@@ -652,11 +656,12 @@
         // entre les 2 traces au lieu du trou visuel signale en pratique
         // (KENDA et ICON restent 2 traces distinctes, coloration/legende
         // inchangees, seul le SEGMENT DE JONCTION devient continu).
-        // Jonction uniquement si le dernier jour KENDA est HIER (continuite) ;
+        // Jonction uniquement si la derniere fenetre KENDA se termine a midi d'AUJOURD'HUI
+        // (= debut de la prevision, donc continuite) ;
         // sinon un trou separe observe et prevision -- relier les deux
         // laisserait croire a une continuite inexistante.
         const lastKendaOffset = Math.round((new Date(kendaIncludedDays[kendaIncludedDays.length - 1]) - new Date(todayDateStr)) / 86400000);
-        const joinForecast = xLabels.length > 0 && lastKendaOffset >= -1;
+        const joinForecast = xLabels.length > 0 && lastKendaOffset >= 0;
         const kendaLineXLabels = joinForecast ? [...kendaXLabels, xLabels[0]] : kendaXLabels;
         const kendaLineValues = joinForecast ? [...kendaSeries, mainValues[0]] : kendaSeries;
         traces.push(kendaIsPrecip
@@ -1316,13 +1321,14 @@
         if (kendaSeries && kendaSeries.length > 0 && kendaIncludedDays.length > 0) {
           const todayDateStr = windowStartDate(0).toISOString().slice(0, 10);
           kendaIncludedDays.forEach((dayStr) => {
-            const dayOffset = Math.round((new Date(dayStr) - new Date(todayDateStr)) / 86400000);
+            // fenetre du jour D = midi LST D-1 -> midi LST D : debute un jour avant D
+            const dayOffset = Math.round((new Date(dayStr) - new Date(todayDateStr)) / 86400000) - 1;
             for (let h = 0; h < 24 && kendaXLabels.length < kendaSeries.length; h++) {
               kendaXLabels.push(formatMultiDayHourLabel(dayOffset, h));
             }
           });
           const lastKendaOffset = Math.round((new Date(kendaIncludedDays[kendaIncludedDays.length - 1]) - new Date(todayDateStr)) / 86400000);
-          const joinForecast = xLabels.length > 0 && lastKendaOffset >= -1;
+          const joinForecast = xLabels.length > 0 && lastKendaOffset >= 0;
           const kendaLineXLabels = joinForecast ? [...kendaXLabels, xLabels[0]] : kendaXLabels;
           const kendaLineValues = joinForecast ? [...kendaSeries, mainValues[0]] : kendaSeries;
           traces.push(isPrecip
