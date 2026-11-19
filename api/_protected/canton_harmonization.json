@@ -1,6 +1,6 @@
 {
   "meta": {
-    "data_as_of": "2026-11-15",
+    "data_as_of": "2026-11-19",
     "n_cantons_analyzed": 10,
     "high_level_min": 3
   },
@@ -38,13 +38,13 @@
     "Graubünden": {
       "n_regions": 20,
       "all_levels": {
-        "n_active_days": 355,
+        "n_active_days": 356,
         "active_days_pct_of_weekdays": 29.2,
-        "concordance_pct": 9.9,
+        "concordance_pct": 9.8,
         "n_clusters_proposed": 11
       },
       "high_levels": {
-        "n_active_days": 187,
+        "n_active_days": 188,
         "active_days_pct_of_weekdays": 15.4,
         "concordance_pct": 1.1,
         "n_clusters_proposed": 12
@@ -60,7 +60,7 @@
       },
       "high_levels": {
         "n_active_days": 14,
-        "active_days_pct_of_weekdays": 1.2,
+        "active_days_pct_of_weekdays": 1.1,
         "concordance_pct": 92.9,
         "n_clusters_proposed": 1
       }
@@ -114,7 +114,7 @@
       "n_regions": 3,
       "all_levels": {
         "n_active_days": 275,
-        "active_days_pct_of_weekdays": 22.7,
+        "active_days_pct_of_weekdays": 22.6,
         "concordance_pct": 58.5,
         "n_clusters_proposed": 2
       },
@@ -143,14 +143,14 @@
     "Wallis": {
       "n_regions": 23,
       "all_levels": {
-        "n_active_days": 130,
-        "active_days_pct_of_weekdays": 10.7,
-        "concordance_pct": 7.7,
+        "n_active_days": 131,
+        "active_days_pct_of_weekdays": 10.8,
+        "concordance_pct": 8.4,
         "n_clusters_proposed": 10
       },
       "high_levels": {
         "n_active_days": 99,
-        "active_days_pct_of_weekdays": 8.2,
+        "active_days_pct_of_weekdays": 8.1,
         "concordance_pct": 1.0,
         "n_clusters_proposed": 11
       }
@@ -1824,8 +1824,8 @@
         }
       ],
       "all_levels": {
-        "n_active_days": 1700,
-        "active_days_pct_of_weekdays": 140.0,
+        "n_active_days": 1704,
+        "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 99.9,
         "n_clusters_proposed": 1,
         "within1_pct": 100.0,
@@ -1859,7 +1859,7 @@
           ],
           "counts": [
             [
-              1196,
+              1200,
               0,
               0,
               0,
@@ -1899,7 +1899,7 @@
       },
       "high_levels": {
         "n_active_days": 228,
-        "active_days_pct_of_weekdays": 18.8,
+        "active_days_pct_of_weekdays": 18.7,
         "concordance_pct": 99.1,
         "n_clusters_proposed": 1,
         "within1_pct": 100.0,
@@ -3820,7 +3820,11 @@
           "2026-11-12",
           "2026-11-13",
           "2026-11-14",
-          "2026-11-15"
+          "2026-11-15",
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19"
         ],
         "changed": [
           0,
@@ -5500,6 +5504,10 @@
           0,
           0,
           1,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -7225,6 +7233,10 @@
             1,
             1,
             1,
+            1,
+            1,
+            1,
+            1,
             1
           ],
           "500": [
@@ -8927,12 +8939,16 @@
             1,
             1,
             1,
+            1,
+            1,
+            1,
+            1,
             1
           ]
         }
       },
       "union_control": {
-        "n_days": 1700,
+        "n_days": 1704,
         "concordance_pct": 99.9
       }
     }
