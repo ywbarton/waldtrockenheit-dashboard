@@ -9,8 +9,8 @@
       10.574388883658788
     ]
   },
-  "run_date": "2026-11-20",
-  "run_datetime_utc": "2026-11-20T00:00:00+00:00",
+  "run_date": "2026-11-24",
+  "run_datetime_utc": "2026-11-24T00:00:00+00:00",
   "day_sources": {
     "0": {
       "source": "CH2-EPS (2.1km)",
@@ -207,11 +207,11 @@
             "values": "precip_sum_iqr_J0_values.bin",
             "unit": "mm",
             "discrete_bounds": [
-              5.24,
-              10.48,
-              15.72,
-              20.96,
-              26.2
+              2.74,
+              5.48,
+              8.22,
+              10.96,
+              13.7
             ],
             "discrete_colors": [
               "#440154",
@@ -271,11 +271,11 @@
             "values": "rh_min_iqr_J0_values.bin",
             "unit": "%",
             "discrete_bounds": [
-              3.6,
-              7.2,
-              10.79,
-              14.39,
-              17.99
+              7.37,
+              14.75,
+              22.12,
+              29.5,
+              36.87
             ],
             "discrete_colors": [
               "#440154",
@@ -324,11 +324,11 @@
             "values": "temp_max_iqr_J0_values.bin",
             "unit": "\u00b0C",
             "discrete_bounds": [
-              0.31,
-              0.62,
-              0.93,
-              1.24,
-              1.55
+              0.68,
+              1.36,
+              2.03,
+              2.71,
+              3.39
             ],
             "discrete_colors": [
               "#440154",
@@ -391,11 +391,11 @@
             "values": "wind_max_iqr_J0_values.bin",
             "unit": "km/h",
             "discrete_bounds": [
-              2.77,
-              5.54,
-              8.31,
-              11.08,
-              13.85
+              3.0,
+              6.0,
+              8.99,
+              11.99,
+              14.99
             ],
             "discrete_colors": [
               "#440154",
@@ -609,11 +609,11 @@
             "values": "precip_sum_iqr_J1_values.bin",
             "unit": "mm",
             "discrete_bounds": [
-              3.88,
-              7.77,
-              11.65,
-              15.53,
-              19.42
+              3.36,
+              6.72,
+              10.09,
+              13.45,
+              16.81
             ],
             "discrete_colors": [
               "#440154",
@@ -673,11 +673,11 @@
             "values": "rh_min_iqr_J1_values.bin",
             "unit": "%",
             "discrete_bounds": [
-              3.53,
-              7.05,
-              10.58,
-              14.11,
-              17.64
+              6.09,
+              12.17,
+              18.26,
+              24.34,
+              30.43
             ],
             "discrete_colors": [
               "#440154",
@@ -726,11 +726,11 @@
             "values": "temp_max_iqr_J1_values.bin",
             "unit": "\u00b0C",
             "discrete_bounds": [
-              0.36,
-              0.72,
-              1.08,
-              1.44,
-              1.8
+              0.88,
+              1.76,
+              2.64,
+              3.52,
+              4.4
             ],
             "discrete_colors": [
               "#440154",
@@ -793,11 +793,11 @@
             "values": "wind_max_iqr_J1_values.bin",
             "unit": "km/h",
             "discrete_bounds": [
-              3.21,
-              6.42,
-              9.63,
-              12.84,
-              16.06
+              4.6,
+              9.2,
+              13.8,
+              18.4,
+              23.0
             ],
             "discrete_colors": [
               "#440154",
@@ -1011,11 +1011,11 @@
             "values": "precip_sum_iqr_J2_values.bin",
             "unit": "mm",
             "discrete_bounds": [
-              14.35,
-              28.7,
-              43.05,
-              57.4,
-              71.76
+              1.13,
+              2.27,
+              3.4,
+              4.53,
+              5.67
             ],
             "discrete_colors": [
               "#440154",
@@ -1075,11 +1075,11 @@
             "values": "rh_min_iqr_J2_values.bin",
             "unit": "%",
             "discrete_bounds": [
-              5.59,
-              11.18,
-              16.77,
-              22.36,
-              27.95
+              10.23,
+              20.47,
+              30.7,
+              40.94,
+              51.17
             ],
             "discrete_colors": [
               "#440154",
@@ -1128,11 +1128,11 @@
             "values": "temp_max_iqr_J2_values.bin",
             "unit": "\u00b0C",
             "discrete_bounds": [
-              0.66,
-              1.32,
-              1.98,
-              2.63,
-              3.29
+              0.7,
+              1.4,
+              2.11,
+              2.81,
+              3.51
             ],
             "discrete_colors": [
               "#440154",
@@ -1195,11 +1195,11 @@
             "values": "wind_max_iqr_J2_values.bin",
             "unit": "km/h",
             "discrete_bounds": [
-              10.33,
-              20.66,
-              31.0,
-              41.33,
-              51.66
+              2.5,
+              5.0,
+              7.49,
+              9.99,
+              12.49
             ],
             "discrete_colors": [
               "#440154",
@@ -1413,11 +1413,11 @@
             "values": "precip_sum_iqr_J3_values.bin",
             "unit": "mm",
             "discrete_bounds": [
-              3.63,
-              7.27,
-              10.9,
-              14.54,
-              18.17
+              0.24,
+              0.48,
+              0.72,
+              0.96,
+              1.19
             ],
             "discrete_colors": [
               "#440154",
@@ -1477,11 +1477,11 @@
             "values": "rh_min_iqr_J3_values.bin",
             "unit": "%",
             "discrete_bounds": [
-              11.18,
-              22.36,
-              33.54,
-              44.73,
-              55.91
+              9.59,
+              19.18,
+              28.77,
+              38.36,
+              47.95
             ],
             "discrete_colors": [
               "#440154",
@@ -1530,11 +1530,11 @@
             "values": "temp_max_iqr_J3_values.bin",
             "unit": "\u00b0C",
             "discrete_bounds": [
-              0.86,
-              1.72,
-              2.59,
-              3.45,
-              4.31
+              1.26,
+              2.51,
+              3.77,
+              5.02,
+              6.28
             ],
             "discrete_colors": [
               "#440154",
@@ -1597,11 +1597,11 @@
             "values": "wind_max_iqr_J3_values.bin",
             "unit": "km/h",
             "discrete_bounds": [
-              5.41,
-              10.81,
-              16.22,
-              21.62,
-              27.03
+              4.66,
+              9.31,
+              13.97,
+              18.63,
+              23.29
             ],
             "discrete_colors": [
               "#440154",
