@@ -1,6 +1,6 @@
 {
   "meta": {
-    "data_as_of": "2026-11-24",
+    "data_as_of": "2026-11-21",
     "n_cantons_analyzed": 10,
     "high_level_min": 3
   },
@@ -38,14 +38,14 @@
     "Graubünden": {
       "n_regions": 20,
       "all_levels": {
-        "n_active_days": 358,
+        "n_active_days": 357,
         "active_days_pct_of_weekdays": 29.3,
         "concordance_pct": 9.8,
         "n_clusters_proposed": 11
       },
       "high_levels": {
-        "n_active_days": 190,
-        "active_days_pct_of_weekdays": 15.6,
+        "n_active_days": 189,
+        "active_days_pct_of_weekdays": 15.5,
         "concordance_pct": 1.1,
         "n_clusters_proposed": 12
       }
@@ -114,7 +114,7 @@
       "n_regions": 3,
       "all_levels": {
         "n_active_days": 275,
-        "active_days_pct_of_weekdays": 22.5,
+        "active_days_pct_of_weekdays": 22.6,
         "concordance_pct": 58.5,
         "n_clusters_proposed": 2
       },
@@ -1824,7 +1824,7 @@
         }
       ],
       "all_levels": {
-        "n_active_days": 1709,
+        "n_active_days": 1706,
         "active_days_pct_of_weekdays": 140.0,
         "concordance_pct": 99.9,
         "n_clusters_proposed": 1,
@@ -1859,7 +1859,7 @@
           ],
           "counts": [
             [
-              1205,
+              1202,
               0,
               0,
               0,
@@ -3826,10 +3826,7 @@
           "2026-11-18",
           "2026-11-19",
           "2026-11-20",
-          "2026-11-21",
-          "2026-11-22",
-          "2026-11-23",
-          "2026-11-24"
+          "2026-11-21"
         ],
         "changed": [
           0,
@@ -5509,9 +5506,6 @@
           0,
           0,
           1,
-          0,
-          0,
-          0,
           0,
           0,
           0,
@@ -7249,9 +7243,6 @@
             1,
             1,
             1,
-            1,
-            1,
-            1,
             1
           ],
           "500": [
@@ -8960,15 +8951,12 @@
             1,
             1,
             1,
-            1,
-            1,
-            1,
             1
           ]
         }
       },
       "union_control": {
-        "n_days": 1709,
+        "n_days": 1706,
         "concordance_pct": 99.9
       }
     }
