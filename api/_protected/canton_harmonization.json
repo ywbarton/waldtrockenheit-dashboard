@@ -1,6 +1,6 @@
 {
   "meta": {
-    "data_as_of": "2026-11-27",
+    "data_as_of": "2026-11-26",
     "n_cantons_analyzed": 10,
     "high_level_min": 3
   },
@@ -9,7 +9,7 @@
       "n_regions": 48,
       "all_levels": {
         "n_active_days": 134,
-        "active_days_pct_of_weekdays": 10.9,
+        "active_days_pct_of_weekdays": 11.0,
         "concordance_pct": 47.8,
         "n_clusters_proposed": 2
       },
@@ -38,9 +38,9 @@
     "Graubünden": {
       "n_regions": 20,
       "all_levels": {
-        "n_active_days": 359,
+        "n_active_days": 358,
         "active_days_pct_of_weekdays": 29.3,
-        "concordance_pct": 10.0,
+        "concordance_pct": 9.8,
         "n_clusters_proposed": 11
       },
       "high_levels": {
@@ -1824,7 +1824,7 @@
         }
       ],
       "all_levels": {
-        "n_active_days": 1712,
+        "n_active_days": 1711,
         "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 99.9,
         "n_clusters_proposed": 1,
@@ -1859,7 +1859,7 @@
           ],
           "counts": [
             [
-              1208,
+              1207,
               0,
               0,
               0,
@@ -3831,8 +3831,7 @@
           "2026-11-23",
           "2026-11-24",
           "2026-11-25",
-          "2026-11-26",
-          "2026-11-27"
+          "2026-11-26"
         ],
         "changed": [
           0,
@@ -5512,7 +5511,6 @@
           0,
           0,
           1,
-          0,
           0,
           0,
           0,
@@ -7260,7 +7258,6 @@
             1,
             1,
             1,
-            1,
             1
           ],
           "500": [
@@ -8974,13 +8971,12 @@
             1,
             1,
             1,
-            1,
             1
           ]
         }
       },
       "union_control": {
-        "n_days": 1712,
+        "n_days": 1711,
         "concordance_pct": 99.9
       }
     }
