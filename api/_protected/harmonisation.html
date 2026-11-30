@@ -792,7 +792,7 @@
 
     function renderFusion() {
       const section = document.getElementById('fusion-section');
-      const ids = Object.keys(combinations).sort((a, b) => fusionComboLabel(combinations[a]).localeCompare(fusionComboLabel(combinations[b])));
+      const ids = Object.keys(combinations);
       if (!ids.length) { section.style.display = 'none'; return; }
       section.style.display = '';
 
