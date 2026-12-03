@@ -1,6 +1,6 @@
 {
   "meta": {
-    "data_as_of": "2026-11-21",
+    "data_as_of": "2026-12-03",
     "n_cantons_analyzed": 10,
     "high_level_min": 3
   },
@@ -9,7 +9,7 @@
       "n_regions": 48,
       "all_levels": {
         "n_active_days": 134,
-        "active_days_pct_of_weekdays": 11.0,
+        "active_days_pct_of_weekdays": 10.9,
         "concordance_pct": 47.8,
         "n_clusters_proposed": 2
       },
@@ -38,13 +38,13 @@
     "Graubünden": {
       "n_regions": 20,
       "all_levels": {
-        "n_active_days": 357,
+        "n_active_days": 360,
         "active_days_pct_of_weekdays": 29.3,
-        "concordance_pct": 9.8,
+        "concordance_pct": 10.0,
         "n_clusters_proposed": 11
       },
       "high_levels": {
-        "n_active_days": 189,
+        "n_active_days": 190,
         "active_days_pct_of_weekdays": 15.5,
         "concordance_pct": 1.1,
         "n_clusters_proposed": 12
@@ -113,9 +113,9 @@
     "Tessin": {
       "n_regions": 3,
       "all_levels": {
-        "n_active_days": 275,
-        "active_days_pct_of_weekdays": 22.6,
-        "concordance_pct": 58.5,
+        "n_active_days": 276,
+        "active_days_pct_of_weekdays": 22.5,
+        "concordance_pct": 58.7,
         "n_clusters_proposed": 2
       },
       "high_levels": {
@@ -129,7 +129,7 @@
       "n_regions": 3,
       "all_levels": {
         "n_active_days": 73,
-        "active_days_pct_of_weekdays": 6.0,
+        "active_days_pct_of_weekdays": 5.9,
         "concordance_pct": 65.8,
         "n_clusters_proposed": 2
       },
@@ -1824,8 +1824,8 @@
         }
       ],
       "all_levels": {
-        "n_active_days": 1706,
-        "active_days_pct_of_weekdays": 140.0,
+        "n_active_days": 1718,
+        "active_days_pct_of_weekdays": 139.9,
         "concordance_pct": 99.9,
         "n_clusters_proposed": 1,
         "within1_pct": 100.0,
@@ -1859,7 +1859,7 @@
           ],
           "counts": [
             [
-              1202,
+              1214,
               0,
               0,
               0,
@@ -1899,7 +1899,7 @@
       },
       "high_levels": {
         "n_active_days": 228,
-        "active_days_pct_of_weekdays": 18.7,
+        "active_days_pct_of_weekdays": 18.6,
         "concordance_pct": 99.1,
         "n_clusters_proposed": 1,
         "within1_pct": 100.0,
@@ -2047,7 +2047,7 @@
       },
       "change_high_levels": {
         "n_active_days": 19,
-        "active_days_pct_of_weekdays": 1.6,
+        "active_days_pct_of_weekdays": 1.5,
         "concordance_pct": 89.5,
         "n_clusters_proposed": 1,
         "within1_pct": 100.0,
@@ -3826,7 +3826,19 @@
           "2026-11-18",
           "2026-11-19",
           "2026-11-20",
-          "2026-11-21"
+          "2026-11-21",
+          "2026-11-22",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-28",
+          "2026-11-29",
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03"
         ],
         "changed": [
           0,
@@ -5506,6 +5518,18 @@
           0,
           0,
           1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -7243,6 +7267,18 @@
             1,
             1,
             1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
             1
           ],
           "500": [
@@ -8951,12 +8987,24 @@
             1,
             1,
             1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
             1
           ]
         }
       },
       "union_control": {
-        "n_days": 1706,
+        "n_days": 1718,
         "concordance_pct": 99.9
       }
     }
