@@ -592,7 +592,7 @@ def load_history() -> pd.DataFrame:
     (niveau different de celui de la veille, premier jour exclu) est recalcule ici.
     `observe` (jour de vraie publication, par opposition a un comblement de
     week-end) est reconstitue a partir de l'historique interne brut, qui ne
-    contient que les jours publies. Les jours RECONSTRUITS (2014-2020) sont
+    contient que les jours publies. Les jours RECONSTRUITS (2014-2022) sont
     exclus : cette analyse porte sur de vraies decisions cantonales.
     """
     df = pd.read_csv(INPUT_CSV)
