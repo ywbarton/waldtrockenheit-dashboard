@@ -1440,6 +1440,7 @@ html[data-theme="dark"] .js-plotly-plot .modebar { background: transparent !impo
 
 /* ===== Analyse de fusion (page d'harmonisation) ===== */
 .fusion-kpis {
+  align-items: flex-start;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -1469,15 +1470,17 @@ html[data-theme="dark"] .js-plotly-plot .modebar { background: transparent !impo
 .fusion-panel-wide { flex: 2 1 460px; }
 
 .fusion-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
-.fusion-row-label { flex: 0 0 64px; font-size: 12px; font-weight: 600; text-align: right; overflow: hidden; text-overflow: ellipsis; }
+.fusion-row-label { flex: 0 0 130px; font-size: 12px; font-weight: 600; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fusion-compact .fusion-row { margin-bottom: 2px; }
+.fusion-compact .fusion-strip { height: 12px; }
 .fusion-strip { flex: 1 1 0; min-width: 0; display: grid; gap: 1px; height: 22px; border-radius: 4px; overflow: hidden; }
 .fusion-cell { display: block; min-width: 0; transition: transform .15s var(--ease-out); }
 .fusion-strip .fusion-cell:hover { transform: scaleY(1.35); }
 .fusion-diff-0 { background: rgba(128,128,128,.14); }
 .fusion-diff-1 { background: #f0b45c; }
 .fusion-diff-2 { background: #c0392b; }
-.fusion-axis { display: flex; justify-content: space-between; margin: 4px 0 0 72px; font-size: 11px; opacity: .7; }
-.fusion-diff-legend { margin: 8px 0 0 72px; font-size: 11px; opacity: .8; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.fusion-axis { display: flex; justify-content: space-between; margin: 4px 0 0 138px; font-size: 11px; opacity: .7; }
+.fusion-diff-legend { margin: 8px 0 0 138px; font-size: 11px; opacity: .8; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .fusion-sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
 
 .fusion-matrix { border-collapse: separate; border-spacing: 3px; width: 100%; max-width: 360px; font-size: 13px; }
@@ -1492,9 +1495,32 @@ html[data-theme="dark"] .js-plotly-plot .modebar { background: transparent !impo
 .fusion-matrix td.fusion-diag { outline: 2px solid rgba(60,154,95,.65); outline-offset: -2px; }
 .fusion-lvl { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; border: 1px solid rgba(0,0,0,.2); }
 
+/* Groupes proposes (resume repliable) et matrice d'accord N x N (plus de 2 regions) */
+.fusion-group { margin-top: 4px; font-weight: 600; }
+.fusion-group summary { cursor: pointer; }
+.fusion-group-list { max-height: 150px; overflow: auto; margin-top: 4px; font-weight: 400; line-height: 1.4; }
+#fusion-timeline { max-height: 460px; overflow-y: auto; }
+.fusion-pm-wrap { overflow: auto; max-height: 520px; max-width: 100%; }
+.fusion-pm { border-collapse: separate; border-spacing: 1px; font-size: 11px; }
+.fusion-pm td {
+  width: var(--cell); min-width: var(--cell); height: var(--cell);
+  padding: 0; text-align: center; border-radius: 2px;
+  background: color-mix(in srgb, var(--accent-fire) calc(var(--p, 0) * 1%), rgba(128,128,128,.08));
+  font-variant-numeric: tabular-nums;
+}
+.fusion-pm td.fusion-pm-self { background: rgba(128,128,128,.25); }
+.fusion-pm td.fusion-pm-sepl { box-shadow: -2px 0 0 var(--card-bg, #fff); }
+.fusion-pm td.fusion-pm-sept { box-shadow: 0 -2px 0 var(--card-bg, #fff); }
+.fusion-pm th { font-weight: 600; font-size: 11px; }
+.fusion-pm th.fusion-pm-row { text-align: right; white-space: nowrap; padding-right: 6px; position: sticky; left: 0; background: var(--card-bg, #fff); }
+.fusion-pm th.fusion-pm-col { height: 110px; vertical-align: bottom; padding: 0 0 4px; position: sticky; top: 0; background: var(--card-bg, #fff); }
+.fusion-pm th.fusion-pm-col span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.fusion-pm-legend { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 11px; opacity: .8; flex-wrap: wrap; }
+.fusion-pm-grad { width: 80px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, rgba(128,128,128,.08), var(--accent-fire)); }
+
 @media (max-width: 600px) {
-  .fusion-row-label { flex-basis: 44px; }
-  .fusion-axis, .fusion-diff-legend { margin-left: 52px; }
+  .fusion-row-label { flex-basis: 84px; }
+  .fusion-axis, .fusion-diff-legend { margin-left: 92px; }
 }
 
 /* Comparaison long terme depuis 1991 (base mensuelle) */

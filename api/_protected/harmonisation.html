@@ -169,6 +169,14 @@
         fusionMatrixTitle: 'Stufenvergleich (Anzahl Tage)',
         fusionMatrixAxis: 'Zeilen: {a} · Spalten: {b}',
         fusionPairTitle: 'Übereinstimmung pro Regionspaar',
+        fusionPairLegend: 'Anteil Tage mit identischer Stufe',
+        fusionPairMean: 'Mittlere Übereinstimmung',
+        fusionPairLeast: 'Geringste Übereinstimmung',
+        fusionRegionsCount: 'Regionen',
+        fusionGroupsCount: 'Gruppe(n)',
+        fusionOptCantons: 'Kantone',
+        fusionOptCombos: 'Kombinationen',
+        fusionMore: 'anzeigen',
         fusionMeanDiff: 'Mittlere Differenz ({b} − {a}): {d} Stufen',
         fusionNoData: 'Zu wenige gemeinsame aktive Tage in dieser Kategorie.',
         fusionChangesOnly: 'Nur Tage mit Stufenwechsel',
@@ -212,6 +220,14 @@
         fusionMatrixTitle: 'Comparaison des niveaux (nombre de jours)',
         fusionMatrixAxis: 'Lignes : {a} · Colonnes : {b}',
         fusionPairTitle: 'Accord par paire de régions',
+        fusionPairLegend: 'Part des jours avec niveau identique',
+        fusionPairMean: 'Accord moyen',
+        fusionPairLeast: 'Accord le plus faible',
+        fusionRegionsCount: 'régions',
+        fusionGroupsCount: 'groupe(s)',
+        fusionOptCantons: 'Cantons',
+        fusionOptCombos: 'Combinaisons',
+        fusionMore: 'afficher',
         fusionMeanDiff: 'Écart moyen ({b} − {a}) : {d} degré(s)',
         fusionNoData: 'Pas assez de jours actifs communs dans cette catégorie.',
         fusionChangesOnly: 'Jours de changement uniquement',
@@ -255,6 +271,14 @@
         fusionMatrixTitle: 'Confronto dei livelli (numero di giorni)',
         fusionMatrixAxis: 'Righe: {a} · Colonne: {b}',
         fusionPairTitle: 'Concordanza per coppia di regioni',
+        fusionPairLegend: 'Quota di giorni con livello identico',
+        fusionPairMean: 'Concordanza media',
+        fusionPairLeast: 'Concordanza più bassa',
+        fusionRegionsCount: 'regioni',
+        fusionGroupsCount: 'gruppo/i',
+        fusionOptCantons: 'Cantoni',
+        fusionOptCombos: 'Combinazioni',
+        fusionMore: 'mostra',
         fusionMeanDiff: 'Scarto medio ({b} − {a}): {d} grado/i',
         fusionNoData: 'Troppo pochi giorni attivi comuni in questa categoria.',
         fusionChangesOnly: 'Solo giorni con cambio di livello',
@@ -298,6 +322,14 @@
         fusionMatrixTitle: 'Level comparison (number of days)',
         fusionMatrixAxis: 'Rows: {a} · Columns: {b}',
         fusionPairTitle: 'Agreement per region pair',
+        fusionPairLegend: 'Share of days with identical level',
+        fusionPairMean: 'Mean agreement',
+        fusionPairLeast: 'Lowest agreement',
+        fusionRegionsCount: 'regions',
+        fusionGroupsCount: 'group(s)',
+        fusionOptCantons: 'Cantons',
+        fusionOptCombos: 'Combinations',
+        fusionMore: 'show',
         fusionMeanDiff: 'Mean difference ({b} − {a}): {d} level(s)',
         fusionNoData: 'Too few shared active days in this category.',
         fusionChangesOnly: 'Level-change days only',
@@ -770,7 +802,9 @@
       // canton ou fusion mixte) -> nom de la region d'alerte dans la langue courante.
       const distinct = new Set(combo.regions.map(x => x.canton)).size === combo.regions.length;
       if (combo.kind !== 'regions' && distinct) return r.canton;
-      return r[`name_${currentLang}`] || r.name_fr || r.name_de || `${r.canton} #${r.region_id}`;
+      const nm = r[`name_${currentLang}`] || r.name_fr || r.name_de || `${r.canton} #${r.region_id}`;
+      // Un seul canton concerne : le suffixe "(BE)" est redondant et allonge inutilement les libelles.
+      return new Set(combo.regions.map(x => x.canton)).size === 1 ? nm.replace(/\s*\([A-Z]{2}\)\s*$/, '') : nm;
     }
 
     function fusionActiveDayIndexes(combo) {
@@ -807,7 +841,11 @@
       set('fusion-matrix-title', t('fusionMatrixTitle'));
 
       const select = document.getElementById('fusion-select');
-      select.innerHTML = ids.map(id => `<option value="${id}">${fusionComboLabel(combinations[id])}</option>`).join('');
+      const optHtml = id => `<option value="${id}">${fusionComboLabel(combinations[id])} · ${combinations[id].regions.length} ${t('fusionRegionsCount')}</option>`;
+      const idsCantons = ids.filter(id => combinations[id].cantons.length === 1 && combinations[id].kind !== 'regions');
+      const idsCombos = ids.filter(id => !idsCantons.includes(id));
+      select.innerHTML = (idsCantons.length ? `<optgroup label="${t('fusionOptCantons')}">${idsCantons.map(optHtml).join('')}</optgroup>` : '')
+        + (idsCombos.length ? `<optgroup label="${t('fusionOptCombos')}">${idsCombos.map(optHtml).join('')}</optgroup>` : '');
       if (!currentCombination || !combinations[currentCombination]) currentCombination = ids[0];
       select.value = currentCombination;
 
@@ -828,8 +866,14 @@
 
       const verdictKey = { merge: 'fusionVerdictMerge', separate: 'fusionVerdictSeparate', partial: 'fusionVerdictPartial' }[stat.verdict];
       const union = combo.union_control;
-      const groupsText = (stat.groups || []).map(g =>
-        '{' + g.region_ids.map(r => fusionRegionLabel(combo, r)).join(' + ') + '}').join('  ');
+      // Groupes proposes : resume compact ; les groupes de plus de 4 regions sont repliables
+      // (sinon un canton a 20-50 regions produit un bloc de texte illisible).
+      const shortName = (r) => fusionRegionLabel(combo, r).replace(/\s*\([A-Z]{2}\)\s*$/, '');
+      const groupsText = (stat.groups || []).map((g, gi) => {
+        const names = g.region_ids.map(shortName);
+        if (names.length <= 4) return '<div class="fusion-group">{' + names.join(' + ') + '}</div>';
+        return `<details class="fusion-group"><summary>${t('groupLabel')} ${gi + 1} · ${names.length} ${t('fusionRegionsCount')} (${t('fusionMore')})</summary><div class="fusion-group-list">${names.join(' · ')}</div></details>`;
+      }).join('');
       kpis.innerHTML = `
         <div class="fusion-kpi"><div class="fusion-kpi-value">${stat.concordance_pct} %</div>
           <div class="fusion-kpi-label">${t('fusionKpiIdentical')}</div></div>
@@ -840,7 +884,7 @@
         <div class="fusion-kpi fusion-kpi-verdict fusion-verdict-${stat.verdict}">
           <div class="fusion-kpi-value">${t(verdictKey)}</div>
           <div class="fusion-kpi-label">${t('fusionKpiVerdict')} · ${fill(t('fusionThreshold'), { x: stat.agreement_threshold_pct })}</div>
-          <div class="fusion-kpi-sub">${t('fusionGroupProposed')}: ${groupsText}</div></div>
+          <div class="fusion-kpi-sub">${t('fusionGroupProposed')} (${(stat.groups || []).length} ${t('fusionGroupsCount')}):${groupsText}</div></div>
         ${union ? `<div class="fusion-kpi-union">${fill(t('fusionUnion'), { p: union.concordance_pct, n: union.n_days })}</div>` : ''}`;
 
       // Bande temporelle
@@ -852,7 +896,7 @@
           const lvl = combo.timeline.levels[k][i];
           return `<span class="fusion-cell" style="background:${FUSION_LEVEL_COLORS[lvl] || '#ccc'}" title="${combo.timeline.days[i]} · ${fusionRegionLabel(combo, k)} : ${lvl}"></span>`;
         }).join('');
-        return `<div class="fusion-row"><span class="fusion-row-label">${fusionRegionLabel(combo, k)}</span><div class="fusion-strip" style="grid-template-columns:${cols}">${cells}</div></div>`;
+        return `<div class="fusion-row"><span class="fusion-row-label" title="${fusionRegionLabel(combo, k)}">${fusionRegionLabel(combo, k)}</span><div class="fusion-strip" style="grid-template-columns:${cols}">${cells}</div></div>`;
       }).join('');
       const diffCells = idx.map(i => {
         const vals = regionKeys.map(k => combo.timeline.levels[k][i]);
@@ -862,6 +906,7 @@
       }).join('');
       const first = idx.length ? combo.timeline.days[idx[0]] : '';
       const last = idx.length ? combo.timeline.days[idx[idx.length - 1]] : '';
+      timelineEl.classList.toggle('fusion-compact', regionKeys.length > 12);
       timelineEl.innerHTML = `${rows}
         <div class="fusion-row"><span class="fusion-row-label">${t('fusionDiffRow')}</span><div class="fusion-strip" style="grid-template-columns:${cols}">${diffCells}</div></div>
         <div class="fusion-axis"><span>${first}</span><span>${idx.length} ${t('fusionDaysUnit')}</span><span>${last}</span></div>
@@ -879,9 +924,52 @@
         matrixEl.innerHTML = `<table class="fusion-matrix"><thead><tr><th></th>${head}</tr></thead><tbody>${body}</tbody></table>
           <p class="chart-note">${fill(t('fusionMatrixAxis'), { a, b })}<br>${fill(t('fusionMeanDiff'), { a, b, d: (stat.mean_signed_diff_b_minus_a > 0 ? '+' : '') + stat.mean_signed_diff_b_minus_a })}</p>`;
       } else {
-        matrixEl.innerHTML = `<p class="mini-map-title">${t('fusionPairTitle')}</p><table class="fusion-matrix"><tbody>${
-          (stat.pairwise_agreement || []).map(p => `<tr><th>${fusionRegionLabel(combo, p.a)} – ${fusionRegionLabel(combo, p.b)}</th><td style="--p:${Math.round(0.85 * p.agreement_pct)}">${p.agreement_pct} %</td></tr>`).join('')}</tbody></table>`;
+        matrixEl.innerHTML = renderPairMatrix(combo, stat);
+        set('fusion-matrix-title', t('fusionPairTitle'));
       }
+    }
+
+    // Matrice symetrique N x N de l'accord par paire (% de jours au niveau identique).
+    // Regions ordonnees par groupe propose (les blocs ressortent le long de la diagonale) ;
+    // sans chiffres dans les cellules des qu'il y a plus de 8 regions (infobulle a la place).
+    function renderPairMatrix(combo, stat) {
+      const groups = stat.groups || [];
+      const order = [];
+      groups.forEach(g => g.region_ids.forEach(r => order.push(String(r))));
+      Object.keys(combo.timeline.levels).forEach(r => { if (!order.includes(String(r))) order.push(String(r)); });
+      const n = order.length;
+      const pos = new Map(order.map((r, i) => [r, i]));
+      const grp = new Map();
+      groups.forEach((g, gi) => g.region_ids.forEach(r => grp.set(String(r), gi)));
+      const M = Array.from({ length: n }, () => new Array(n).fill(null));
+      let sum = 0, cnt = 0, least = null;
+      (stat.pairwise_agreement || []).forEach(p => {
+        const i = pos.get(String(p.a)), j = pos.get(String(p.b));
+        if (i === undefined || j === undefined) return;
+        M[i][j] = M[j][i] = p.agreement_pct;
+        sum += p.agreement_pct; cnt++;
+        if (!least || p.agreement_pct < least.v) least = { v: p.agreement_pct, a: p.a, b: p.b };
+      });
+      const shortName = (r) => fusionRegionLabel(combo, r).replace(/\s*\([A-Z]{2}\)\s*$/, '');
+      const showNum = n <= 8;
+      const lo = cnt ? Math.max(0, Math.floor(Math.min(...(stat.pairwise_agreement || []).map(p => p.agreement_pct)) / 10) * 10) : 0;
+      const cell = Math.max(10, Math.min(30, Math.floor(420 / n)));
+      const colHead = order.map(r => `<th class="fusion-pm-col"><span>${shortName(r)}</span></th>`).join('');
+      const bodyRows = order.map((r, i) => {
+        const tds = order.map((r2, j) => {
+          const v = i === j ? null : M[i][j];
+          const sep = (j > 0 && grp.get(order[j - 1]) !== grp.get(r2) ? ' fusion-pm-sepl' : '') + (i > 0 && grp.get(order[i - 1]) !== grp.get(r) ? ' fusion-pm-sept' : '');
+          if (i === j) return `<td class="fusion-pm-self${sep}"></td>`;
+          const title = `${shortName(r)} – ${shortName(r2)} : ${v} %`;
+          return `<td class="${sep.trim()}" style="--p:${Math.round(90 * Math.max(0, ((v ?? lo) - lo)) / Math.max(1, 100 - lo))}" title="${title}">${showNum && v !== null ? Math.round(v) : ''}</td>`;
+        }).join('');
+        return `<tr><th class="fusion-pm-row">${shortName(r)}</th>${tds}</tr>`;
+      }).join('');
+      const meanTxt = cnt ? (sum / cnt).toFixed(1) : '–';
+      const leastTxt = least ? `${shortName(least.a)} – ${shortName(least.b)} (${least.v} %)` : '–';
+      return `<div class="fusion-pm-wrap"><table class="fusion-pm" style="--cell:${cell}px"><thead><tr><th></th>${colHead}</tr></thead><tbody>${bodyRows}</tbody></table></div>
+        <div class="fusion-pm-legend"><span class="fusion-pm-grad"></span><span>${lo} %</span><span>${t('fusionPairLegend')}</span><span>100 %</span></div>
+        <p class="chart-note">${t('fusionPairMean')}: ${meanTxt} % · ${t('fusionPairLeast')}: ${leastTxt}</p>`;
     }
 
     function exportFusionCsv() {
