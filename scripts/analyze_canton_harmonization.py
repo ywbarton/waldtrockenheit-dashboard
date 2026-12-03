@@ -95,6 +95,15 @@ MIN_REGIONS_PER_CANTON = 2  # cantons a une seule region exclus (rien a harmonis
 COMBINATIONS = [
     {"id": "BS_BL", "label": "BS + BL", "cantons": ["BS", "BL"]},
 ]
+# Un canton entier analyse seul (ses regions d'alerte comparees entre elles) :
+# permet a chaque canton de consulter directement son resultat dans l'analyse
+# de fusion. Les cantons avec moins de 2 regions sont ignores automatiquement
+# (message "ignoree" dans les logs, rien n'est ecrit dans le JSON).
+ALL_CANTON_CODES = [
+    "AG", "AI", "AR", "BE", "BL", "BS", "FL", "FR", "GE", "GL", "GR", "JU", "LU",
+    "NE", "NW", "OW", "SG", "SH", "SO", "SZ", "TG", "TI", "UR", "VD", "VS", "ZG", "ZH",
+]
+COMBINATIONS += [{"id": f"CANTON_{c}", "label": c, "cantons": [c]} for c in ALL_CANTON_CODES]
 
 MIN_ACTIVE_DAYS = 5  # sous ce seuil, resultats juges trop peu fiables -> categorie exclue pour ce canton
 
@@ -648,7 +657,7 @@ def main():
 
     OUTPUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False, indent=2)
+        json.dump(output, f, ensure_ascii=False, separators=(",", ":"))
 
     print(f"Donnees a jour au : {data_as_of}")
     print(f"{len(canton_stats)} canton(s) analyse(s) (>= {MIN_REGIONS_PER_CANTON} regions).")
