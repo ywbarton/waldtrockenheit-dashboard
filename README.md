@@ -23,6 +23,8 @@ Interface en allemand, français, italien et anglais.
 
 Le code source est publié sous licence [MIT](LICENSE).
 
+Ce projet a été développé avec l'assistance d'outils d'IA.
+
 Cette licence s'applique au code. Les données affichées proviennent de sources tierces (notamment MétéoSuisse et swisstopo) et restent soumises à leurs propres conditions d'utilisation ; la mention de la source est en général obligatoire. `public/geotiff.js` est une bibliothèque tierce distribuée sous sa propre licence.
 
 ---
@@ -32,5 +34,7 @@ Cette licence s'applique au code. Les données affichées proviennent de sources
 Dashboards (Beta) zur Überwachung von Trockenheit und Waldbrandgefahr in der Schweiz.
 
 **Live-Anwendung: <https://waldtrockenheit-dashboard.vercel.app/>**
+
+Dieses Projekt wurde mit Unterstützung von KI-Werkzeugen entwickelt.
 
 Der Quellcode steht unter der [MIT-Lizenz](LICENSE). Die angezeigten Daten stammen aus Drittquellen (u. a. MeteoSchweiz, swisstopo) und unterliegen deren Nutzungsbedingungen.
